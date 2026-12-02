@@ -21,9 +21,9 @@ PLPL is fictional and its data is synthetic: no real person is in it. But the pa
 | `items` | 2,220 | One physical or licensed copy of a title, owned by a branch |
 | `loans` | 64,000 | One checkout of one item by one patron |
 | `holds` | 7,000 | A patron's request to borrow a title when a copy is free |
-| `fines` | 3,101 | An overdue fine (PLPL went fine-free on July 1, 2025) |
+| `fines` | 3,179 | An overdue fine (PLPL went fine-free on July 1, 2025) |
 | `programs` | 510 | A library event: storytime, ESL, job help... |
-| `computer_sessions` | 44,505 | One session on a public computer |
+| `computer_sessions` | 44,491 | One session on a public computer |
 
 The activity data runs from January 2024 through November 2026.
 

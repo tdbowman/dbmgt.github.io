@@ -13,6 +13,7 @@ students have something real to find in Modules 7, 8, 12, and 13:
   * Overdue fines fell hardest on lower-income neighborhoods, and many
     cards there were blocked, until PLPL went fine-free on 2025-07-01.
   * Holds take longer to fill at branches with smaller collections.
+  * Borrowing in lower-income neighborhoods rises after the fine-free change.
 
 Run from the repository root:  python3 scripts/generate_library_data.py
 """
@@ -209,7 +210,7 @@ nb_income = {i + 1: n[2] for i, n in enumerate(NEIGHBORHOODS)}
 loans, fines, lid, fid = [], [], 0, 0
 patron_activity = [random.paretovariate(1.3) for _ in patrons]
 unpaid_before_fine_free = {}
-for _ in range(64000):
+while lid < 64000:
     p = random.choices(patrons, patron_activity)[0]
     br = p[10] if random.random() < 0.75 else random.choices(range(1, 7), weights)[0]
     pool = items_by_branch[br]
@@ -217,6 +218,9 @@ for _ in range(64000):
     if it[4] > END:
         continue
     d = rand_date(max(START, it[4], p[11]), END)
+    # Fines kept some lower-income patrons away; borrowing recovers after fine-free
+    if d < FINE_FREE and nb_income[p[9]] < 60000 and random.random() < 0.25:
+        continue
     out = ts(d)
     fmt = titles[it[1] - 1][4]
     period = 84 if fmt == "hotspot" else 7 if fmt == "dvd" else 21
@@ -224,7 +228,7 @@ for _ in range(64000):
     renew = random.choices([0, 1, 2, 3], [70, 18, 8, 4])[0]
     due += timedelta(days=period * renew)
     income = nb_income[p[9]]
-    late_p = 0.07 + (0.10 if income < 60000 else 0.03 if income < 90000 else 0)
+    late_p = 0.07 + (0.15 if income < 60000 else 0.03 if income < 90000 else 0)
     if fmt == "ebook":
         back = due
     elif random.random() < late_p:
@@ -244,7 +248,7 @@ for _ in range(64000):
             fid += 1
             assessed = min(back, FINE_FREE - timedelta(days=1))
             paid = None
-            if random.random() < (0.75 if income >= 60000 else 0.42):
+            if random.random() < (0.75 if income >= 60000 else 0.30):
                 paid = rand_date(assessed, min(assessed + timedelta(days=90), FINE_FREE - timedelta(days=1)))
             waived = paid is None  # on 2025-07-01 all unpaid fines were waived
             fines.append([fid, lid, amount, assessed, paid, waived])
@@ -334,7 +338,8 @@ nb_net = {i + 1: n[3] for i, n in enumerate(NEIGHBORHOODS)}
 by_nb = {}
 for p in patrons:
     by_nb.setdefault(p[9], []).append(p)
-branch_weight = [BRANCHES[b][4] * (1 + nb_net[BRANCHES[b][1] + 1] / 8) for b in range(6)]
+branch_weight = [BRANCHES[b][4] * (1 + nb_net[BRANCHES[b][1] + 1] / 8) * f
+                 for b, f in zip(range(6), [1.18, 0.86, 1.12, 0.93, 0.88, 1.04])]
 for _ in range(48000):
     b = random.choices(range(1, 7), branch_weight)[0]
     nb = BRANCHES[b - 1][1] + 1
