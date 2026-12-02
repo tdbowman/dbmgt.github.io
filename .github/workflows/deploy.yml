@@ -40,6 +40,11 @@ jobs:
           cd es && myst build --html
           cp -r _build/html ../_build/html/es
 
+      # A floating "Español" / "English" button on every page that opens the
+      # same page in the other edition.
+      - name: Add the English/Spanish page switch
+        run: python3 scripts/add_language_switch.py _build/html
+
       # Chapter animations (rendered by scripts/make_videos.py).
       # MyST only publishes files that pages reference, and its own video
       # embed has no play/pause controls, so each video gets a small player

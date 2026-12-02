@@ -31,7 +31,8 @@ The book is the course's required reading: every exercise and assignment can be 
 │   ├── test_sql_blocks.py         # runs every ```sql block in the book against PostgreSQL
 │   ├── make_cover.py              # draws the covers (English and Spanish) and logo
 │   ├── make_videos.py             # renders the animations (--es for the Spanish versions)
-│   └── i18n.py                    # builds the Spanish edition and reports what needs translating
+│   ├── i18n.py                    # builds the Spanish edition and reports what needs translating
+│   └── add_language_switch.py     # adds the English/Español page button to the built site
 └── .github/workflows/deploy.yml   # builds and publishes the site on every push to main
 ```
 
@@ -63,6 +64,8 @@ python3 scripts/i18n.py sheet chapters/module07/joins.md   # print the segments 
 python3 scripts/i18n.py build                          # regenerate es/ (also run by the deploy workflow)
 python3 scripts/make_videos.py --es                    # re-render the Spanish animations
 ```
+
+Every page has a floating **Español / English** button (added at deploy time by `scripts/add_language_switch.py`) that opens the same page in the other edition, and the site menu links the two editions too.
 
 After editing an English page, run `status`, translate the segments `sheet` prints into the page's file in `es/translations/` (keep the `### n fingerprint` line above each one), and run `build`. Untranslated segments fall back to English, so the site always builds. The translation is in Latin American Spanish with *tú*; conventions and a term glossary are in `es/GLOSARIO-TRADUCCION.md`. It should be reviewed by a fluent Spanish speaker with database knowledge before it's announced as final; the Spanish intro page says it's under review.
 
