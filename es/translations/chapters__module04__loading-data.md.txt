@@ -153,6 +153,7 @@ NO HAGAS ESTO: estas dos listas se construyen por separado
 Cada lista `DISTINCT` es correcta por sí sola, pero nada registra **qué nombre iba con qué teléfono**. Se pierde la conexión entre las dos columnas, que era la razón de ser de la fila. Lleva siempre la clave contigo: construye la tabla padre y luego vuelve a combinarla por una clave natural (como `card_number` arriba) para llenar la tabla hija.
 
 ### 47 0ee85ef3
+(step-5-export-your-schema-no-data)=
 ## Paso 5: Exportar tu esquema (sin datos)
 
 ### 48 a2c38820

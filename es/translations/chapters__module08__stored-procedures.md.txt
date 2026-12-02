@@ -1,0 +1,146 @@
+### 1 bbbb3036
+# Procedimientos almacenados y funciones
+
+### 2 5a4d0688
+## ¿Qué son?
+
+### 3 bf5c624b
+Las **funciones** y los **procedimientos almacenados** son bloques de código con nombre que se guardan *dentro* de la base de datos. En lugar de que cada aplicación vuelva a implementar "renovar un préstamo" o "¿cuántos ejemplares tiene prestados este usuario?", escribes la lógica una vez en la base de datos y la llamas por su nombre.
+
+### 4 3aa3af51
+| | Función | Procedimiento |
+|---------|----------|-----------|
+| Se crea con | `CREATE FUNCTION` | `CREATE PROCEDURE` |
+| Se llama con | `SELECT mi_funcion(...)`, o en cualquier lugar donde quepa una expresión | `CALL mi_procedimiento(...)` |
+| Devuelve | Un valor, una fila o un conjunto de filas (obligatorio) | Nada (puede usar parámetros `OUT`) |
+| ¿Puede hacer `COMMIT` / `ROLLBACK` adentro? | No | Sí, pero solo cuando se llama en el nivel superior, no desde un disparador ni desde una función |
+| Uso típico | Cálculos, búsquedas, consultas reutilizables, funciones de disparador | Operaciones de varios pasos: "procesar una devolución", "ejecutar la limpieza nocturna" |
+
+### 5 4b0c3846
+La mayoría se escriben en **PL/pgSQL**, el lenguaje procedimental de PostgreSQL, que agrega a SQL variables, `IF`, ciclos y manejo de errores. Las funciones sencillas se pueden escribir en SQL puro.
+
+### 6 5f8c3f6f
+Ejecuta los ejemplos de este capítulo en un bloque `BEGIN; ... ROLLBACK;` o en tu esquema `practice`, para que puedas experimentar con libertad.
+
+### 7 ea4efb60
+## Funciones
+
+### 8 fb8055ef
+### Estructura
+
+### 9 bc5af231
+variables
+
+### 10 43395b32
+sentencias
+
+### 11 1a11515e
+Los `$$ ... $$` marcan el principio y el final del código de la función, para que no tengas que escapar las comillas que hay adentro.
+
+### 12 f287d2ce
+### Una función sencilla
+
+### 13 2917545e
+¿Cuántos ejemplares tiene prestados un usuario en este momento?
+
+### 14 4fbdd008
+Las funciones sirven en cualquier lugar donde sirve una expresión
+
+### 15 59025d76
+Anteponer `p_` a los parámetros evita confundirlos con los nombres de las columnas, una fuente común de errores.
+
+### 16 1f1e43e8
+### Valores predeterminados y funciones en SQL puro
+
+### 17 547afc2a
+Una función que es solo una consulta se puede escribir en SQL, lo que es más corto y permite que el planificador la optimice:
+
+### 18 fae92765
+Periodo de préstamo en días para un formato, con un valor predeterminado para cualquier caso inesperado
+
+### 19 123739c7
+la misma entrada siempre da la misma salida
+
+### 20 71b94ce0
+### Devolver una tabla
+
+### 21 49a9144f
+Los préstamos actuales de un usuario
+
+### 22 183f0c93
+## Procedimientos
+
+### 23 19db01dd
+Un procedimiento realiza una acción. Este renueva un préstamo y hace cumplir las reglas de la PLPL:
+
+### 24 1342ee96
+Encontrar un préstamo abierto por el que nadie esté esperando y luego renovarlo
+
+### 25 9b43d637
+Las reglas viven en un solo lugar. Una aplicación web, un quiosco de autopréstamo y una herramienta para el personal pueden hacer `CALL renew_loan(...)`, y ninguno puede saltarse una comprobación.
+
+### 26 e450d626
+### Control de transacciones en los procedimientos
+
+### 27 b3c9a1dd
+Un procedimiento **puede** hacer `COMMIT` a la mitad, lo cual es útil en los trabajos por lotes largos que deben ir guardando su avance:
+
+### 28 380eef26
+guardar el trabajo de cada sucursal antes de pasar a la siguiente
+
+### 29 05028ec5
+Pero solo puede hacerlo **cuando lo llamas directamente con `CALL`** (no dentro de tu propio bloque `BEGIN ... COMMIT`, y nunca desde un disparador o una función). Si no, obtienes `invalid transaction termination`. Si tienes dudas, deja el control de la transacción a quien hace la llamada; consulta [Disparadores](triggers.md#mistake-2-commit-inside-a-trigger-or-a-procedure-a-trigger-calls).
+
+### 30 eeb997f4
+## Piezas básicas de PL/pgSQL
+
+### 31 9a5adc2a
+### Variables
+
+### 32 ec8ea166
+Guarda el resultado de una consulta en variables con `SELECT ... INTO`. Después, `FOUND` es verdadero si se encontró una fila.
+
+### 33 9010a156
+### `IF` y `CASE`
+
+### 34 6a24905e
+### Ciclos
+
+### 35 364892aa
+Antes de escribir un ciclo, pregúntate si una sola sentencia SQL podría hacer el trabajo. Un `UPDATE ... WHERE` sobre 1,000 filas es muchísimo más rápido que un ciclo que las actualiza de una en una.
+
+### 36 6a453362
+### Errores y mensajes
+
+### 37 2144e564
+## Administrar funciones y procedimientos
+
+### 38 1dafdefe
+Listar tus funciones y procedimientos
+
+### 39 b3b752ae
+Ver el código: en psql, \sf items_out   (en DBeaver: ábrelo en Schemas → library → Functions)
+
+### 40 b053e2d0
+Eliminarlos (incluye los tipos de los parámetros si varios comparten nombre)
+
+### 41 5d8bcb48
+## Para el Ejercicio 5
+
+### 42 5590e1d2
+Elige un procedimiento almacenado que haga un trabajo real para el grupo de usuarios de tu escenario y explica: qué necesitan los usuarios, qué reglas hace cumplir, cómo lo probaste (muestra una llamada exitosa y una que se rechaza correctamente) y por qué la lógica debe estar en la base de datos y no en una aplicación.
+
+### 44 30c530a7
+1. Escribe una función `branch_items(p_branch_id)` que devuelva el número de ejemplares que posee una sucursal.
+2. Escribe un procedimiento `return_item(p_loan_id)` que ponga `returned_at` y deje el ejemplar como `'available'`, y que rechace los préstamos que ya se devolvieron.
+3. Modifica `renew_loan` para que el periodo de renovación dependa del formato (usa `loan_days()`).
+
+### 46 fa618c2a
+Poner reglas como "no se renueva si alguien está esperando" dentro de la base de datos las hace coherentes: todos los usuarios reciben el mismo trato. También las hace invisibles: es posible que los usuarios y el personal de atención nunca vean la regla, solo el rechazo. Los buenos sistemas acompañan las reglas que hacen cumplir con mensajes claros (por ejemplo, "Otro usuario está esperando este título") y con una forma de que el personal haga excepciones con sentido humano.
+
+### 48 f2c18e66
+- Documentación de PostgreSQL: [PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql.html), [CREATE FUNCTION](https://www.postgresql.org/docs/current/sql-createfunction.html), [CREATE PROCEDURE](https://www.postgresql.org/docs/current/sql-createprocedure.html) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 8, secciones sobre SQL procedimental (en Canvas)
+
+### 49 ab692656
+**Siguiente:** [Disparadores](triggers.md)

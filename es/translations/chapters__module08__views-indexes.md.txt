@@ -1,0 +1,173 @@
+### 1 5603a1a7
+# Vistas, vistas materializadas e índices
+
+### 2 9f23ae52
+Este capítulo trata tres herramientas que cambian la forma en que *usas* tus tablas sin cambiar lo que se guarda en ellas:
+
+### 3 f5e59a8c
+- Una **vista** guarda una consulta con un nombre, para que puedas usarla como una tabla.
+- Una **vista materializada** guarda los *resultados* de una consulta, para que leerlos sea rápido.
+- Un **índice** es una estructura de búsqueda que ayuda a PostgreSQL a encontrar filas sin leer toda la tabla.
+
+### 4 aeadc786
+**Sobre "hoy".** Los datos de la PLPL terminan el **30 de noviembre de 2026**. Cuando una consulta necesita la fecha de hoy (por ejemplo, para encontrar los ejemplares con retraso), este libro usa `DATE '2026-11-30'` en lugar de `CURRENT_DATE`, para que tus resultados coincidan con los del libro sin importar cuándo los ejecutes. En un sistema real usarías `CURRENT_DATE`.
+
+### 5 9c8d2f98
+## Vistas
+
+### 6 f612e809
+Una **vista** es un `SELECT` guardado con un nombre. No contiene datos propios: cada vez que consultas la vista, PostgreSQL ejecuta la consulta en la que se basa.
+
+### 7 5f0fbbcf
+El personal de la biblioteca necesita ver constantemente qué está prestado en este momento. Eso requiere combinar cuatro tablas, y nadie quiere volver a escribirlo cada vez:
+
+### 8 9e0b0c98
+Ahora la vista funciona como una tabla:
+
+### 9 acbb0ad9
+Ejemplares con retraso por sucursal
+
+### 10 03012294
+### ¿Para qué usar vistas?
+
+### 11 e774572a
+| Propósito | Ejemplo |
+|---|---|
+| **Simplificar** | Ocultar una combinación complicada detrás de un nombre, como `current_loans` |
+| **Coherencia** | Que todos usen la misma definición de "con retraso" o de "usuario activo" |
+| **Seguridad** | Dar a algunos usuarios acceso a una vista que omite las columnas sensibles |
+| **Estabilidad** | Cambiar las tablas de fondo manteniendo iguales las columnas de la vista, para que los informes no se rompan |
+
+### 12 6a614f38
+El uso para la seguridad importa muchísimo en una biblioteca. Un voluntario que programa actividades necesita saber quién es un usuario, pero no su número de teléfono, su correo ni su año de nacimiento:
+
+### 13 65afa427
+En el módulo 14 aprenderás a dar acceso a la vista, pero no a la tabla:
+
+### 14 a26e04ee
+GRANT SELECT ON patron_directory TO volunteer_role;
+
+### 15 a3ecac2b
+### Modificar y eliminar vistas
+
+### 16 c16728b2
+Cambiar la definición (puedes agregar columnas al final, pero no quitarlas ni cambiarles el nombre)
+
+### 17 147c48ca
+### Vistas actualizables y `WITH CHECK OPTION`
+
+### 18 212429af
+Una vista sencilla (una sola tabla, sin `GROUP BY`, `DISTINCT`, agregados ni operaciones de conjuntos) es **actualizable** automáticamente: un `UPDATE` sobre la vista cambia la tabla de fondo. Agrega `WITH CHECK OPTION` y PostgreSQL rechaza cualquier cambio que haga que la fila quede fuera de la vista:
+
+### 19 8745cbe3
+Esto falla: la fila dejaría de estar 'blocked', así que desaparecería de la vista
+
+### 20 f35fe64e
+ERROR:  new row violates check option for view "blocked_patrons"
+
+### 21 294ed7a4
+## Vistas materializadas
+
+### 22 4e27c49e
+Una vista normal vuelve a ejecutar su consulta cada vez. Si esa consulta recorre 64,000 préstamos y el informe se abre cien veces al día, el trabajo se repite cien veces. Una **vista materializada** ejecuta la consulta una vez y **guarda los resultados** como una tabla.
+
+### 23 6b628bf7
+Los 64,000 préstamos se resumen en un par de cientos de filas. Los tableros y los informes leen el resumen:
+
+### 24 df4fe348
+En nuestra máquina de prueba, `EXPLAIN ANALYZE` (siguiente capítulo) mostró que esta consulta tardaba **0.08 ms** sobre la vista materializada y **10.2 ms** sobre la tabla `loans`: más de 100 veces más rápido. En un sistema de bibliotecas real con millones de préstamos, la diferencia es entre un informe que se carga al instante y uno que agota el tiempo de espera.
+
+### 25 4e462cab
+### El inconveniente: la actualización
+
+### 26 b37e765a
+Una vista materializada es una instantánea. Los préstamos nuevos no aparecen hasta que la **actualizas** (*refresh*):
+
+### 27 72a42d1e
+Una actualización simple bloquea la vista, así que nadie puede leerla hasta que termina. Si la vista tiene un **índice único**, puedes actualizarla sin bloquear a quienes la leen:
+
+### 28 a5d12c0f
+Las bibliotecas suelen actualizar las vistas de resumen durante la noche, o con una tarea programada cada hora.
+
+### 29 ba17bd3e
+### ¿Vista o vista materializada?
+
+### 30 80b58b7e
+| | Vista | Vista materializada |
+|---|---|---|
+| ¿Guarda datos? | No, solo la consulta | Sí, los resultados |
+| ¿Siempre al día? | Sí | Solo hasta la última actualización |
+| Velocidad | Igual que ejecutar la consulta | Rápida, como leer una tabla pequeña |
+| ¿Se puede indexar? | No | Sí |
+| Ideal para | Simplificar, seguridad, coherencia | Resúmenes costosos que se leen a menudo y pueden estar un poco desactualizados |
+
+### 32 45361191
+Una vista materializada es una decisión sobre **cuándo** se actualiza la verdad. Si un usuario paga una multa a las 10 a. m., pero el resumen de "tarjetas bloqueadas" se actualiza a medianoche, una persona del personal que lea el resumen al mediodía seguirá viendo al usuario como bloqueado. Siempre que guardes datos en caché, pregúntate a quién afecta el retraso.
+
+### 33 1e70b646
+## Índices
+
+### 34 09ab13d8
+Sin un índice, encontrar todos los préstamos del usuario 42 implica leer cada una de las 64,000 filas (un **recorrido secuencial**, *sequential scan*). Un **índice** funciona como el índice al final de un libro: una lista ordenada de valores con apuntadores a dónde vive cada fila, para que PostgreSQL pueda saltar directamente a las filas que coinciden.
+
+### 35 2d10e747
+Una sola columna
+
+### 36 f73cb3d0
+Varias columnas: ayuda a las consultas que filtran por patron_id, o por patron_id Y checked_out_at
+
+### 37 0d10e14c
+Índice único: además garantiza que no haya dos filas con el mismo valor
+
+### 38 63e42b78
+### Qué indexa PostgreSQL por ti y qué no
+
+### 39 0a915eae
+- **Las claves primarias y las restricciones `UNIQUE`**: se indexan automáticamente.
+- **Las claves foráneas: NO se indexan automáticamente.** Esto sorprende a mucha gente. Si combinas o filtras por una columna de clave foránea (y casi siempre lo haces), crea tú el índice. Mira el final de [`schema.sql`](https://github.com/tdbowman/dbmgt.github.io/blob/main/data/library/schema.sql): para eso están esas líneas `CREATE INDEX`.
+
+### 40 c9a8bfc7
+### Cuándo indexar
+
+### 41 9d3ef62b
+**Buenas candidatas:** las columnas de clave foránea; las columnas por las que filtras en `WHERE`; las columnas por las que combinas; las columnas por las que ordenas, sobre todo con `LIMIT`.
+
+### 42 a2c2db8f
+**Malas candidatas:** las tablas muy pequeñas (leerlas ya es rápido); las columnas con pocos valores distintos, como `card_status`, a menos que busques uno poco frecuente; las columnas en las que escribes constantemente, pero por las que rara vez buscas.
+
+### 43 81c7cc35
+### Todo índice tiene un costo
+
+### 44 acd52084
+| Beneficio | Costo |
+|---|---|
+| `SELECT`, `WHERE`, `JOIN` y `ORDER BY` más rápidos | `INSERT`, `UPDATE` y `DELETE` más lentos (también hay que actualizar cada índice) |
+| Puede garantizar la unicidad | Ocupa espacio en disco |
+
+### 45 b8a7144f
+Así que no lo indexes todo. Indexa lo que tus consultas necesitan y después **mide**. El siguiente capítulo, [Ajuste del rendimiento](performance-tuning.md), te muestra cómo demostrar con `EXPLAIN ANALYZE` que un índice ayudó, que es exactamente la evidencia que piden las Tareas 1 y 3.
+
+### 46 20d1c631
+### Tipos de índice
+
+### 47 8ece4e20
+| Tipo | Úsalo para |
+|---|---|
+| **B-tree** (predeterminado) | Igualdad y rangos: `=`, `<`, `>`, `BETWEEN`, `ORDER BY` |
+| **Hash** | Solo igualdad |
+| **GIN** | Valores que contienen muchas partes: arreglos, `JSONB`, búsqueda de texto completo (módulo 12) |
+| **GiST** | Datos geométricos y espaciales, rangos |
+| **BRIN** | Tablas muy grandes cuyas filas se guardan más o menos en orden, como un registro por fecha |
+
+### 48 7fad62fa
+### Ver y quitar índices
+
+### 50 0a6711d1
+1. Crea una vista `overdue_by_patron` que muestre a cada usuario con al menos un ejemplar con retraso, cuántos ejemplares y la fecha de vencimiento más antigua.
+2. Crea una vista materializada de las sesiones de computadora por sucursal y por mes (total de sesiones y total de minutos), dale un índice único y actualízala de forma concurrente.
+3. ¿Cuáles de estas columnas indexarías y por qué? `patrons.email`, `patrons.card_status`, `holds.patron_id`, `programs.category`.
+
+### 52 47b2f9e8
+- Documentación de PostgreSQL: [CREATE VIEW](https://www.postgresql.org/docs/current/sql-createview.html), [Materialized Views](https://www.postgresql.org/docs/current/rules-materializedviews.html), [Indexes](https://www.postgresql.org/docs/current/indexes.html) (en inglés)
+- Prakash, J. (2023). Indexing in Postgres: What is indexing? *Geek Culture* (Medium). (En Canvas).
+- Rob & Coronel, *Database Systems*, capítulo 8 (Advanced SQL), secciones sobre vistas (en Canvas)

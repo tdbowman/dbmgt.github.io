@@ -1,0 +1,144 @@
+### 1 635f1b15
+# Tipos de datos personalizados
+
+### 2 19deec2d
+Los tipos integrados de PostgreSQL (`INTEGER`, `VARCHAR`, `DATE`, `NUMERIC`, `BOOLEAN`, `JSONB`...) cubren la mayoría de las necesidades. Pero a veces quieres un tipo que diga más sobre tus datos: "un ISBN", "un código postal de EE. UU.", "el estado de conservación de un ejemplar", "una dirección postal". PostgreSQL te permite definir los tuyos. La Tarea 3 te pide crear al menos uno.
+
+### 3 c2c50085
+Hay tres clases que usarás más:
+
+### 4 f0f2f149
+| Clase | Qué es | Ejemplo |
+|---|---|---|
+| **ENUM** | Una lista fija y ordenada de etiquetas permitidas | `item_condition`: new, good, worn, damaged |
+| **DOMAIN** | Un tipo existente más unas reglas (restricciones) | `us_zip`: `VARCHAR(5)` con exactamente cinco dígitos |
+| **Compuesto** | Varios campos agrupados en un solo valor | `postal_address`: calle, ciudad, estado, código postal |
+
+### 5 982f8ca4
+## Tipos ENUM
+
+### 6 67552017
+Un **tipo enumerado** solo permite las etiquetas que enumeras, en el orden en que las enumeras.
+
+### 7 bf136dc2
+Como las etiquetas tienen un orden, las comparaciones y el ordenamiento lo siguen, no el orden alfabético:
+
+### 8 f9fcc619
+Todo lo que está en estado 'worn' o peor
+
+### 9 62bb0d21
+Lo que no está en la lista se rechaza:
+
+### 10 8c3ccfe2
+ERROR:  invalid input value for enum item_condition: "excellent"
+
+### 11 461dd60b
+Puedes agregar etiquetas después, pero no es fácil quitarlas ni cambiarles el nombre:
+
+### 12 169f990b
+{new,good,worn,"missing pages",damaged}
+
+### 13 63a5bcb4
+Si ejecutas `ADD VALUE` dentro de una transacción, no puedes usar la nueva etiqueta hasta que esa transacción se confirme.
+
+### 14 67678a84
+### ¿ENUM, `CHECK` o tabla de búsqueda?
+
+### 15 0f18fbd0
+El esquema de la PLPL guarda `card_status` como `VARCHAR` con `CHECK (card_status IN ('active', 'expired', 'blocked'))`. Podría haber sido un ENUM, o una tabla aparte `card_statuses` con una clave foránea. Cómo elegir:
+
+### 16 11aff490
+| Usa... | Cuando... |
+|---|---|
+| **ENUM** | La lista es corta, estable y tiene un orden natural; no necesitarás quitar valores |
+| **`CHECK (... IN (...))`** | La lista es corta y estable, y quieres que sea fácil de cambiar |
+| **Tabla de búsqueda + clave foránea** | La lista cambia, necesita información adicional (una descripción, una marca de "activo") o la administran personas que no programan a través de una interfaz |
+
+### 17 867bec99
+## Tipos DOMAIN
+
+### 18 66a7d6ed
+Un **dominio** es un tipo existente con restricciones añadidas. Defines una regla una vez y la usas en todas las tablas que la necesiten.
+
+### 19 b51d0ef2
+978 o 979, y luego 10 dígitos más
+
+### 20 2a1b875b
+bien
+
+### 21 6fd5952e
+ERROR:  value for domain us_zip violates check constraint "us_zip_check"
+
+### 22 682cd945
+Ahora cualquier tabla puede usar `us_zip` como tipo de columna y obtener la regla gratis. Si la regla cambia, la cambias en un solo lugar. Los dominios encajan de forma natural con los identificadores que este curso insiste en que guardes como texto: ISBN, códigos postales, números de teléfono, números de tarjeta.
+
+### 24 e88f7b24
+Un dominio es una regla sobre cómo es un valor *válido*, y toda regla excluye a alguien. `us_zip` rechaza los códigos postales canadienses y todas las direcciones internacionales. Un dominio de teléfono que exige diez dígitos de EE. UU. rechaza a un usuario con un celular mexicano. Antes de escribir la regla, pregúntate quiénes son en realidad tus usuarios.
+
+### 25 59a4c938
+## Tipos compuestos
+
+### 26 28468859
+Un **tipo compuesto** agrupa varios campos en un solo valor, como una fila pequeña. Es útil cuando el mismo grupo de campos aparece en varios lugares:
+
+### 27 b7cbdd75
+Fíjate en los paréntesis que hacen falta para llegar a un campo
+
+### 28 54c3eeab
+Las columnas compuestas meten varios valores en una sola columna, lo que no se lleva bien con la primera forma normal y hace más difícil indexar y restringir esos campos. Úsalas con moderación. Un tipo compuesto es más útil como **tipo de retorno de una función**, como abajo, o para un valor que realmente es una unidad, como un par de coordenadas.
+
+### 29 f9601916
+### Resultados compuestos de funciones
+
+### 30 a42fa0d4
+Las funciones a menudo devuelven varias columnas. `RETURNS TABLE (...)` define la forma compuesta en la misma línea:
+
+### 31 a9c0cb67
+| branch | items | loans_2026 |
+|---|---:|---:|
+| Southside Branch | 151 | 7049 |
+
+### 32 0bb8f93a
+(range-types-a-built-in-bonus)=
+## Tipos de rango (un extra integrado)
+
+### 33 38fe984e
+PostgreSQL también tiene tipos de **rango** integrados, como `daterange` y `tstzrange`, que guardan un inicio y un fin como un solo valor. Combinados con una **restricción de exclusión**, pueden impedir reservaciones que se traslapen, algo muy difícil de lograr con restricciones normales:
+
+### 34 315f1d0f
+&& significa "se traslapa"
+
+### 35 935a17e5
+ERROR:  conflicting key value violates exclusion constraint
+
+### 36 d876464e
+## Administrar los tipos
+
+### 37 1bf3f002
+Listar tus tipos personalizados
+
+### 38 e3716317
+No puedes eliminar un tipo mientras una columna todavía lo use:
+
+### 39 bffbaecf
+ERROR:  cannot drop type item_condition because other objects depend on it
+
+### 40 f2304f2d
+Primero elimina o cambia la columna, o usa DROP TYPE item_condition CASCADE
+
+### 41 daab90dd
+(¡que también elimina la columna!).
+
+### 42 751531d3
+## Para la Tarea 3
+
+### 43 dd19c100
+Elige un tipo personalizado que **resuelva un problema de tu escenario** y explica el problema. "Hice un ENUM porque la tarea lo pedía" vale menos que "El personal escribía las notas de estado de forma inconsistente ('ok', 'Good', 'gd'); un ENUM las limita a cuatro valores acordados que además se ordenan del mejor al peor". Muestra la definición del tipo, una tabla que lo use y la evidencia de que rechaza un valor incorrecto.
+
+### 45 dd5c17eb
+1. Crea un dominio `card_number_text` para los números de tarjeta de la PLPL (14 dígitos que empiezan con `2`). Comprueba que todos los `patrons.card_number` existentes lo cumplan.
+2. Crea un ENUM para los grupos de edad de los programas (`'all_ages'`, `'children'`, `'teens'`, `'adults'`, `'seniors'`). ¿Sería mejor aquí una tabla de búsqueda? ¿Por qué?
+3. Usa `room_bookings` para reservar tres eventos que no se traslapen y uno que sí. Después escribe una consulta que liste las reservaciones de un día usando el operador `@>` ("contiene").
+
+### 47 5cf18e63
+- Documentación de PostgreSQL: [Enumerated Types](https://www.postgresql.org/docs/current/datatype-enum.html), [CREATE DOMAIN](https://www.postgresql.org/docs/current/sql-createdomain.html), [Composite Types](https://www.postgresql.org/docs/current/rowtypes.html), [Range Types](https://www.postgresql.org/docs/current/rangetypes.html) (en inglés)

@@ -1,0 +1,406 @@
+### 1 61a49daa
+# Práctica: SQL avanzado
+
+### 2 38d11ffe
+En este cuaderno practicarás funciones avanzadas de SQL, entre ellas las vistas, los índices, las transacciones y los procedimientos almacenados.
+
+### 4 c94dcb91
+- Crear y usar vistas para simplificar las consultas
+- Entender los índices y la optimización de consultas
+- Trabajar con transacciones y las propiedades ACID
+- Escribir funciones y procedimientos almacenados
+- Usar expresiones de tabla comunes (CTE)
+- Aplicar funciones de ventana al análisis
+
+### 16 1a4df2ca
+### Paso 4: Crear la base de datos de práctica
+
+### 18 57a1484a
+### Paso 5: Crear las tablas y cargar los datos de ejemplo
+
+### 19 94e1abef
+Crear las tablas
+
+### 20 1080e2fe
+Insertar los datos de ejemplo
+
+### 21 6167ddcb
+Insertar los pedidos y sus líneas
+
+### 22 79ea637e
+Verificar que se cargaron los datos
+
+### 23 1a52cebe
+## ✅ ¡Configuración terminada! ¡A practicar SQL avanzado!
+
+### 24 578b2286
+## Parte 1: Vistas
+
+### 25 8fcc75ce
+Una **vista** es una consulta guardada que se comporta como una tabla virtual.
+
+### 26 8d67f3ca
+### Crear vistas
+
+### 27 5615db9c
+Vista: detalles del producto con su categoría
+
+### 28 93df4059
+Usar la vista como si fuera una tabla
+
+### 29 327c51c6
+Vista: resumen de los pedidos
+
+### 30 29b495da
+Consultar la vista de resumen de pedidos
+
+### 31 d8354bca
+Vista: estadísticas de los clientes
+
+### 32 e72c9143
+### 🎯 Ejercicio 1.1: Crear una vista para un tablero de ventas
+
+### 33 d5b7e025
+Crea una vista llamada `v_daily_sales` que muestre:
+- La fecha del pedido (solo la fecha, no la marca de tiempo)
+- El número de pedidos
+- Los ingresos totales
+- El valor promedio de los pedidos
+- El número de clientes distintos
+
+### 34 cca11090
+ESCRIBE TU CÓDIGO AQUÍ: crea la vista v_daily_sales
+
+### 35 8a115a1c
+Prueba tu vista
+
+### 36 e0b1a509
+### Administrar las vistas
+
+### 37 47aee28f
+Listar todas las vistas
+
+### 38 f559e45c
+Definición de la vista
+
+### 39 cfc84e8b
+## Parte 2: Índices
+
+### 40 ff2abfb9
+Los **índices** aceleran las consultas creando estructuras de datos optimizadas.
+
+### 41 8692f996
+### Crear índices
+
+### 42 784758eb
+Índice sobre una columna que se consulta con frecuencia
+
+### 43 df527982
+Índice sobre la fecha del pedido para consultas por rango de fechas
+
+### 44 1188d806
+Índice sobre la categoría del producto para filtrar
+
+### 45 ec0c1f6d
+Índice compuesto para un patrón de consulta común
+
+### 46 88a130d7
+Listar los índices de la tabla orders
+
+### 47 5a7d4f0e
+### Usar EXPLAIN para analizar las consultas
+
+### 48 7259b530
+Mostrar el plan de ejecución de la consulta
+
+### 49 91c5ab40
+Un análisis más detallado con EXPLAIN ANALYZE
+
+### 50 a95c6cb3
+Comparar: consulta que usa el índice compuesto
+
+### 51 a25cdddb
+### 🎯 Ejercicio 2.1: Crear los índices adecuados
+
+### 52 72d8991c
+A partir de la consulta de abajo, crea un índice adecuado para optimizarla:
+
+### 53 cab51969
+ESCRIBE TU CÓDIGO AQUÍ: crea el índice
+
+### 54 793ca4d2
+Probar con EXPLAIN
+
+### 55 74f0a1b7
+## Parte 3: Transacciones
+
+### 56 20994cb4
+Las **transacciones** agrupan operaciones que deben tener éxito o fallar juntas.
+
+### 57 79ef30c3
+### Fundamentos de las transacciones
+
+### 58 e6642705
+Revisar el inventario actual
+
+### 59 e19640e2
+Ejemplo de transacción: transferir inventario entre productos
+
+### 60 f21e6a92
+Reducir el inventario del producto 1
+
+### 61 eda76eb2
+Revisar el estado intermedio
+
+### 62 84e7afcd
+Revertir para deshacer los cambios
+
+### 63 533217cc
+Verificar la reversión
+
+### 64 e7599eba
+Transacción con COMMIT
+
+### 65 fac37a78
+Simular el procesamiento de un pedido
+
+### 66 24a22eb2
+Registrar el cambio en el inventario
+
+### 67 21eedc28
+Ver la bitácora del inventario
+
+### 68 e0ee9dd6
+### SAVEPOINT para una reversión parcial
+
+### 69 a54e7861
+Primera actualización
+
+### 70 895db971
+Segunda actualización (quizá queramos deshacerla)
+
+### 71 f89a010a
+Uy, revertir solo la actualización del muffin
+
+### 72 e97e6b36
+Confirmar solo la actualización del croissant
+
+### 73 a9274b6b
+## Parte 4: Funciones y procedimientos almacenados
+
+### 74 24a80b55
+Las **funciones** devuelven valores; los **procedimientos** realizan acciones.
+
+### 75 911ccbf8
+### Crear funciones
+
+### 76 ea82c2e8
+Función: calcular el total de un pedido con un descuento opcional
+
+### 77 511cf145
+Calcular el subtotal
+
+### 78 e4ec8d89
+Calcular el descuento
+
+### 79 225dbd37
+Usar la función
+
+### 80 b68b7220
+Función: obtener el nivel del cliente según lo que gasta
+
+### 81 5f6dc2da
+Usarla en una consulta
+
+### 82 eb5867ce
+### Una función que devuelve una tabla
+
+### 83 bb82da85
+Función que devuelve varias filas
+
+### 84 f11c9c19
+Llamar a la función
+
+### 85 9df0e2c0
+### Crear procedimientos almacenados
+
+### 86 0ddd6919
+Procedimiento: procesar un pedido de reabastecimiento
+
+### 87 4bc923ee
+Actualizar la cantidad en inventario
+
+### 88 420dc1a3
+Registrar el cambio
+
+### 89 e6642705
+Revisar el inventario actual
+
+### 90 17a9d4bc
+Llamar al procedimiento
+
+### 91 84c992e5
+Verificar el reabastecimiento
+
+### 92 99edd0f3
+### 🎯 Ejercicio 4.1: Crear una función
+
+### 93 f334873e
+Crea una función `calc_loyalty_points(p_order_total DECIMAL)` que devuelva los puntos de lealtad:
+- 1 punto por cada dólar gastado
+- Extra: el doble de puntos en pedidos de más de $20
+
+### 94 52fa254d
+ESCRIBE TU CÓDIGO AQUÍ: crea la función
+
+### 95 af5a3867
+Prueba tu función
+
+### 96 65d92a8c
+## Parte 5: Expresiones de tabla comunes (CTE)
+
+### 97 6b3f8c36
+Las **CTE** (cláusulas WITH) hacen más legibles las consultas complejas.
+
+### 98 adac85bb
+### CTE básica
+
+### 99 241f3dea
+CTE para lo que gasta cada cliente
+
+### 100 64b5d5d6
+### Varias CTE
+
+### 101 3299bb40
+Varias CTE para un análisis complejo
+
+### 102 c60b49b0
+### CTE recursiva
+
+### 103 7cc49f77
+CTE recursiva para la jerarquía de empleados
+
+### 104 0bacd1bc
+Caso base: el gerente de nivel superior
+
+### 105 b21770a7
+Caso recursivo: los empleados con gerente
+
+### 106 c9f2ed79
+## Parte 6: Funciones de ventana
+
+### 107 2f0b1818
+Las **funciones de ventana** hacen cálculos sobre filas relacionadas.
+
+### 108 521e4ce6
+### ROW_NUMBER, RANK, DENSE_RANK
+
+### 109 83429b81
+Clasificar los productos por precio dentro de cada categoría
+
+### 110 acbb2468
+### Totales acumulados y promedios móviles
+
+### 111 5dd3062e
+Total acumulado de las ventas diarias
+
+### 112 8c4c502e
+Promedio móvil (ventana de 3 días)
+
+### 113 2ddec42e
+### LAG y LEAD
+
+### 114 10ab4f6a
+Comparar las ventas de cada día con las del día anterior
+
+### 115 42dd0c11
+### FIRST_VALUE y LAST_VALUE
+
+### 116 b52a5c43
+Comparar el precio de cada producto con el más barato y el más caro de su categoría
+
+### 117 61279880
+### 🎯 Ejercicio 6.1: Clasificación de las compras de cada cliente
+
+### 118 7387b00e
+Para cada cliente, muestra sus pedidos clasificados por importe total, junto con:
+- La posición del pedido (1 = el más alto)
+- El total acumulado de sus pedidos
+- La diferencia con el importe de su pedido anterior
+
+### 121 4b72e19e
+### Desafío 1: Crear una vista completa de informe de ventas
+
+### 122 1fbf32a6
+Crea una vista `v_monthly_sales_report` que muestre:
+- El mes (formato AAAA-MM)
+- El total de pedidos
+- Los ingresos totales
+- El valor promedio de los pedidos
+- El cambio en los ingresos respecto del mes anterior (con LAG)
+- El cambio porcentual respecto del mes anterior
+
+### 124 db735036
+### Desafío 2: Procedimiento de gestión de inventario
+
+### 125 81b294f2
+Crea un procedimiento `process_sale(p_product_id INTEGER, p_quantity INTEGER)` que:
+1. Compruebe si hay suficiente inventario
+2. Si lo hay: reduzca el inventario y registre el cambio
+3. Si no: lance una excepción con el mensaje 'Insufficient stock'
+
+### 126 72edd6da
+Usa una transacción para garantizar la atomicidad.
+
+### 128 ae2e53b3
+### Desafío 3: Los productos más vendidos de cada categoría (con CTE + función de ventana)
+
+### 129 0a554b7d
+Escribe una consulta que muestre los 2 productos con más ingresos de cada categoría.
+
+### 130 eba4e2c3
+Incluye:
+- El nombre de la categoría
+- El nombre del producto
+- El total de unidades vendidas
+- Los ingresos totales
+- La posición dentro de la categoría
+
+### 133 d0641ae5
+### Vistas
+
+### 134 c47a8947
+### Índices
+
+### 135 9a74dd26
+Comprobar si se usa el índice
+
+### 136 f8bf6776
+### Transacciones
+
+### 137 e8c39c4d
+operaciones
+
+### 138 a04b223f
+más operaciones
+
+### 139 a94da814
+reversión parcial
+
+### 140 787db040
+o ROLLBACK;
+
+### 141 b1e410fa
+### Funciones
+
+### 142 b3d4af9f
+### Procedimientos
+
+### 143 6d8b6c1e
+### CTE
+
+### 144 f2e57f66
+### Funciones de ventana
+
+### 145 1a0e60f1
+**¡Excelente trabajo!** Dominaste técnicas avanzadas de SQL, entre ellas las vistas, los índices, las transacciones, las funciones, las CTE y las funciones de ventana.
