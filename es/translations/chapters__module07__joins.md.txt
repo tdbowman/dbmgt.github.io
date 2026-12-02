@@ -1,0 +1,200 @@
+### 1 2d1f6a6e
+# Combinaciones en SQL (JOIN)
+
+### 2 750882b9
+## ¿Por qué combinar tablas?
+
+### 3 ea47e2c3
+Una base de datos normalizada reparte la información entre varias tablas para que cada dato se guarde una sola vez. Una fila de préstamo no contiene el nombre del usuario ni el título del libro. Contiene `patron_id` e `item_id`, que apuntan a filas de otras tablas:
+
+### 4 b5804af3
+Para responder "¿quién tomó prestado qué?", **combinas** (*join*) las tablas de nuevo, haciendo coincidir cada clave foránea con la clave primaria a la que hace referencia.
+
+### 5 4e89cdb3
+## Los tipos de JOIN de un vistazo
+
+### 6 4b7c381f
+| Combinación | Devuelve |
+|---|---|
+| `INNER JOIN` | Solo las filas con coincidencia en ambas tablas |
+| `LEFT JOIN` | Todas las filas de la tabla izquierda, más las coincidencias de la derecha (o `NULL`) |
+| `RIGHT JOIN` | Todas las filas de la tabla derecha, más las coincidencias de la izquierda |
+| `FULL JOIN` | Todas las filas de ambas, emparejadas donde se pueda |
+| `CROSS JOIN` | Todas las combinaciones de filas |
+
+### 7 5f37aabc
+Imagina la tabla izquierda como un círculo y la derecha como otro. `INNER` es la intersección; `LEFT` es todo el círculo izquierdo; `FULL` son los dos círculos.
+
+### 8 6c514c82
+## `INNER JOIN`
+
+### 9 cb0d0298
+Cada préstamo con el nombre del usuario
+
+### 10 d9678580
+`INNER` es el valor predeterminado, así que `JOIN` a secas significa `INNER JOIN`. Las filas sin coincidencia en el otro lado se descartan.
+
+### 11 12e68325
+`AS l` y `AS p` son **alias de tabla**: nombres cortos que hacen legible la consulta y dejan claro de qué tabla viene cada columna.
+
+### 12 97a29d90
+**Combina por la clave foránea, no por dos claves primarias.** `ON p.patron_id = l.patron_id` empareja la *clave foránea* del préstamo con la *clave primaria* del usuario. Un error común es `ON p.patron_id = l.loan_id`, que empareja dos claves primarias que no tienen relación. PostgreSQL lo ejecuta sin quejarse, porque ambas son enteros, y devuelve disparates: el usuario 5 "tomó prestado" el préstamo 5. Revisa cada cláusula `ON`: un lado debe ser una clave foránea que apunte a la clave del otro lado.
+
+### 13 37e91bef
+### Varias condiciones
+
+### 14 1c23da36
+Préstamos hechos en la propia sucursal principal del usuario
+
+### 15 e05dada8
+## `LEFT JOIN` (combinación externa izquierda)
+
+### 16 7d8ebc55
+Un `LEFT JOIN` conserva **todas las filas de la tabla izquierda**, aunque no tengan coincidencia. Los valores faltantes vuelven como `NULL`.
+
+### 17 a09bd339
+Cada barrio y su sucursal, incluidos los barrios que no tienen
+
+### 18 9e7b5d09
+| neighborhood | branch |
+|---|---|
+| Cedar Park | *NULL* |
+| Eastgate | Eastgate Branch |
+| Harbor Heights | *NULL* |
+| ... | ... |
+
+### 19 efc48d69
+Con un `INNER JOIN`, Cedar Park y Harbor Heights simplemente desaparecerían, y un informe basado en esa consulta nunca mencionaría que dos barrios no tienen biblioteca.
+
+### 20 82b2039d
+### Encontrar filas sin coincidencia
+
+### 21 e2529e4b
+`LEFT JOIN ... WHERE derecha.clave IS NULL` encuentra las filas que **no** tienen pareja. Es uno de los patrones más útiles de SQL:
+
+### 22 a506fa0f
+Títulos que nadie ha tomado en préstamo en 2026
+
+### 23 c80c6796
+la condición de fecha va en ON...
+
+### 24 54764545
+...para que los títulos sin coincidencia lleguen hasta aquí
+
+### 25 e28c526e
+Fíjate dónde va la condición de fecha. En la cláusula `ON`, limita *qué préstamos pueden coincidir*, y los títulos sin préstamos en 2026 conservan una fila de `NULL`. Si la pasas a la cláusula `WHERE`, descartaría esas filas de `NULL` y convertiría tu `LEFT JOIN` otra vez en una combinación interna, así que la consulta no devolvería nada.
+
+### 26 d43815f6
+Usuarios que nunca han tomado nada en préstamo
+
+### 27 bd45ff26
+## `RIGHT JOIN`
+
+### 28 25559efc
+`RIGHT JOIN` es un `LEFT JOIN` con las tablas intercambiadas. Estas dos consultas son equivalentes:
+
+### 29 04ed21e1
+La mayoría de la gente escribe siempre `LEFT JOIN` y pone primero la tabla de la que quiere "conservar todo"; es más fácil de leer.
+
+### 30 6573780d
+## `FULL JOIN`
+
+### 31 ac2bef0f
+`FULL JOIN` conserva las filas sin coincidencia de **ambos** lados. Es útil para comparar dos listas:
+
+### 32 0d0efd1c
+Comparar qué sucursales tienen sesiones en computadoras públicas con cuáles organizan programas
+
+### 33 e8b73d64
+`COALESCE(a, b)` devuelve el primer valor que no sea `NULL`, así que el id de la sucursal aparece venga del lado que venga.
+
+### 34 b2d21464
+## `CROSS JOIN`
+
+### 35 124c9e42
+Un `CROSS JOIN` empareja **cada** fila de una tabla con **cada** fila de la otra. Con 6 sucursales y 5 formatos, obtienes 30 filas. Es útil para construir una cuadrícula completa y después llenarla:
+
+### 36 453690a0
+¿Cuántos títulos de cada formato tiene cada sucursal? Incluye los ceros.
+
+### 37 ebaf6006
+Sin el `CROSS JOIN`, las combinaciones de sucursal y formato sin ejemplares no aparecerían en absoluto. Pero ten cuidado: un producto cruzado accidental (una condición `ON` que falta) entre dos tablas grandes puede producir miles de millones de filas.
+
+### 38 9a27c632
+## Autocombinación (*self-join*)
+
+### 39 7b2745a9
+Una tabla puede combinarse **consigo misma**, usando dos alias distintos. ¿Qué parejas de autores han escrito un título juntos?
+
+### 40 00a18ab8
+cada pareja una vez, nunca un autor consigo mismo
+
+### 41 88b3224b
+## Combinar muchas tablas
+
+### 42 ca4da9fc
+Las preguntas reales a menudo cruzan cuatro o cinco tablas. Sigue las claves foráneas paso a paso: préstamo → ejemplar → título, y préstamo → sucursal.
+
+### 43 16dc0596
+Los 10 préstamos más recientes: quién, qué y dónde
+
+### 44 48465594
+### Cuidado con la multiplicación de filas
+
+### 45 5c1a52d5
+Combinar una fila del lado "uno" con muchas filas del lado "muchos" repite la fila del lado "uno" una vez por coincidencia. Es correcto, pero puede inflar los totales sin que lo notes:
+
+### 46 e9bb2e11
+INCORRECTO: el costo de cada ejemplar se repite una vez por préstamo, así que el "valor total" sale demasiado alto
+
+### 47 92228749
+CORRECTO: no combines tablas que no necesitas
+
+### 48 5a45f4ba
+Si un número parece demasiado grande, revisa si un JOIN multiplicó tus filas.
+
+### 49 2124b26c
+## Variantes de sintaxis
+
+### 50 14acd7cb
+JOIN ... ON explícito (preferido: la condición queda junto a la combinación)
+
+### 51 a1701f48
+USING: abreviatura cuando ambas columnas se llaman igual
+
+### 52 c34f390e
+Estilo antiguo: tablas separadas por comas y condición en WHERE. Funciona, pero si olvidas
+
+### 53 5c83e8a3
+la condición del WHERE obtienes un producto cruzado. Evítalo.
+
+### 54 59a025ec
+**Evita `NATURAL JOIN`.** Combina por *todas* las columnas que se llaman igual en ambas tablas. `patrons NATURAL JOIN branches` combinaría por `neighborhood_id` (ambas tablas la tienen) en lugar de por la sucursal principal, lo que da resultados equivocados sin avisar, y se rompe si alguien agrega después una columna con el mismo nombre.
+
+### 55 905e21ba
+## Buenas prácticas
+
+### 56 53a81565
+1. Usa `JOIN ... ON` explícito.
+2. Ponle alias a cada tabla y antepón el alias a cada columna (`p.display_name`, no `display_name`).
+3. Revisa cada `ON`: clave foránea = la clave a la que hace referencia.
+4. Usa `LEFT JOIN` cuando importen las filas sin coincidencia, y recuerda que `INNER JOIN` las oculta.
+5. Crea índices en las columnas de clave foránea que usas para combinar (módulo 8).
+6. Comprueba que los conteos tengan sentido después de combinar.
+
+### 58 ddd7ce67
+1. Enumera todas las reservas con el nombre para mostrar del usuario, el título y el nombre de la sucursal donde se recogerá.
+2. Encuentra las sucursales que no han organizado ningún programa `'author_talk'`. (Pista: `LEFT JOIN` con la condición en `ON`).
+3. ¿Qué materias no están asignadas a ningún título?
+4. Para cada préstamo de noviembre de 2026, muestra el título y si se hizo en la sucursal principal del usuario.
+
+### 60 8df77209
+Elegir entre `INNER JOIN` y `LEFT JOIN` decide quién aparece en tus resultados. Una combinación interna de barrios con sucursales hace desaparecer del informe a los dos barrios sin biblioteca, y con ellos, la evidencia más fuerte para construir una. Cuando las personas o los lugares *sin* coincidencia forman parte de la historia, usa un `LEFT JOIN` y mira los `NULL`.
+
+### 62 905f8863
+- Documentación de PostgreSQL: [Joins Between Tables](https://www.postgresql.org/docs/current/tutorial-join.html), [Joined Tables](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 8, "Advanced SQL", secciones sobre combinaciones (en Canvas)
+- Silberschatz, Korth y Sudarshan, *Database System Concepts* (7.ª ed.), sección 4.1, "Join Expressions" (en Canvas)
+
+### 63 8b0c5064
+**Siguiente:** [Subconsultas](subqueries.md)

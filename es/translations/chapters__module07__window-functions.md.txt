@@ -1,0 +1,146 @@
+### 1 633b7a32
+# Funciones de ventana
+
+### 2 d1f62654
+`GROUP BY` responde preguntas como "¿cuántos préstamos tuvo cada sucursal?" colapsando muchas filas en una fila por grupo. Pero algunas preguntas necesitan el detalle *y* el resumen al mismo tiempo:
+
+### 3 82876a51
+- ¿Cuáles fueron los **3 títulos más prestados** de cada sucursal?
+- ¿Cuál es la **proporción** de cada sucursal en el total de préstamos?
+- ¿Cuál es el **total acumulado** de préstamos mes a mes, y cuánto **cambió** cada mes respecto del anterior?
+- ¿Cuántos días pasaron entre un préstamo de un usuario y su préstamo **anterior**?
+
+### 4 55329a36
+Las **funciones de ventana** responden estas preguntas. Una función de ventana calcula sobre un conjunto de filas relacionadas con la fila actual (su *ventana*), pero, a diferencia de `GROUP BY`, **todas las filas permanecen en el resultado**.
+
+### 5 1148ac95
+Todos los ejemplos usan la base de datos del curso:
+
+### 6 d5fc5281
+## La cláusula `OVER`
+
+### 7 854f0f85
+Una función se convierte en función de ventana cuando le agregas `OVER (...)`. Compara:
+
+### 8 6f1eea66
+GROUP BY: una fila por sucursal
+
+### 9 184820f5
+Ventana: todas las filas de préstamos se conservan, y cada una también muestra el total de su sucursal
+
+### 10 fa7a5396
+Dentro de `OVER (...)` hay tres partes opcionales:
+
+### 11 31e90ec1
+| Parte | Qué hace | Es como... |
+|---|---|---|
+| `PARTITION BY` | Divide las filas en grupos; la función vuelve a empezar en cada grupo | `GROUP BY`, pero sin colapsar |
+| `ORDER BY` | Ordena las filas dentro de cada partición | `ORDER BY`, pero solo para el cálculo |
+| Marco (`ROWS BETWEEN ...`) | Qué filas cercanas incluir, p. ej. "las 2 filas anteriores y esta" | Una ventana deslizante |
+
+### 12 2e167ea3
+`OVER ()` sin nada adentro significa "todo el resultado es una sola ventana".
+
+### 13 bc9cfd8f
+## Porcentaje del total
+
+### 14 3e2c6b58
+Un uso clásico: la proporción de cada sucursal en el total de préstamos. El `count(*)` interno es el conteo normal de `GROUP BY`; `sum(count(*)) OVER ()` suma esos conteos de todas las sucursales.
+
+### 15 8ed76b4d
+| name | loans | pct_of_all_loans |
+|---|---:|---:|
+| Southside Branch | 15188 | 23.7 |
+| Northfield Branch | 14049 | 22.0 |
+| Central Library | 9324 | 14.6 |
+| ... | | |
+
+### 16 0472b3b1
+Porcentajes como este son exactamente lo que necesita un informe técnico. "Southside atendió 15,188 préstamos" significa poco por sí solo; "Southside atendió casi la cuarta parte de todos los préstamos del sistema" le dice algo a quien lee. (Fíjate en el `100.0`: con `100`, PostgreSQL haría división entera y redondearía todo hacia abajo).
+
+### 17 74d7498c
+## Clasificación: los N primeros de cada grupo
+
+### 18 85a69964
+"Los 3 primeros de cada sucursal" no se puede hacer con `LIMIT`, que limita todo el resultado, no cada grupo. En su lugar, clasifica dentro de cada partición y después filtra:
+
+### 19 7d612e34
+¿Por qué la subconsulta? Las funciones de ventana se calculan *después* del `WHERE`, así que no puedes escribir `WHERE rank() ... <= 3` directamente. Calcula la clasificación en una consulta interna y filtra en la externa. (Una CTE, `WITH ranked AS (...)`, funciona igual de bien y a menudo es más fácil de leer).
+
+### 20 f5d8579c
+Hay tres funciones de clasificación, que solo se distinguen en cómo manejan los empates:
+
+### 21 909d9964
+| Valores | `row_number()` | `rank()` | `dense_rank()` |
+|---|---|---|---|
+| 50 | 1 | 1 | 1 |
+| 40 | 2 | 2 | 2 |
+| 40 | 3 | 2 | 2 |
+| 30 | 4 | 4 | 3 |
+
+### 22 930599bf
+Usa `row_number()` cuando necesites exactamente N filas, `rank()` para una clasificación tipo competencia (los empates comparten lugar y el siguiente lugar se salta) y `dense_rank()` cuando no quieras huecos.
+
+### 23 4141f1eb
+`ntile(n)` divide las filas en `n` grupos de tamaño parecido, lo que es útil para los cuartiles:
+
+### 24 431a47f8
+Poner a los usuarios en cuatro grupos según cuánto toman en préstamo
+
+### 25 9307d564
+## Totales acumulados, cambios y promedios móviles
+
+### 26 92b00433
+Agrega `ORDER BY` dentro de `OVER` y las funciones de agregación se vuelven *acumulativas*. `lag()` mira la fila anterior; `lead()` mira la siguiente.
+
+### 27 00f65b12
+| month | loans | running_total | change_from_last_month | moving_avg_3 |
+|---|---:|---:|---:|---:|
+| 2024-01-01 | 1198 | 1198 | | 1198 |
+| 2024-02-01 | 1234 | 2432 | 36 | 1216 |
+| 2024-03-01 | 1291 | 3723 | 57 | 1241 |
+| ... | | | | |
+
+### 28 2f95a20d
+El `change` del primer mes es `NULL` porque no hay una fila anterior que `lag()` pueda leer.
+
+### 29 ec7b7c4f
+`ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` es un **marco** (*frame*): promedia este mes y los dos anteriores. Los promedios móviles suavizan los datos con mucho ruido para que las tendencias se vean mejor.
+
+### 30 b438616e
+## Comparar cada fila con la anterior, por persona
+
+### 31 71709e68
+`lag()` con `PARTITION BY` compara cada fila con la fila anterior *del mismo usuario*. La cláusula `WINDOW` te permite nombrar una ventana una vez y reutilizarla:
+
+### 32 32fa4f8c
+## Dónde van las funciones de ventana
+
+### 33 c30922dc
+Las funciones de ventana solo pueden aparecer en la lista del `SELECT` y en el `ORDER BY`. El orden en que SQL procesa realmente una consulta explica por qué:
+
+### 34 50d8dd50
+1. `FROM` / `JOIN`
+2. `WHERE`
+3. `GROUP BY` y agregados
+4. `HAVING`
+5. **Funciones de ventana**
+6. Salida de la lista del `SELECT`, `DISTINCT`
+7. `ORDER BY`, `LIMIT`
+
+### 35 c501d59e
+Por eso puedes poner una función de ventana *alrededor* de un agregado (`sum(count(*)) OVER ()`), y por eso filtrar por el resultado de una función de ventana requiere una subconsulta o una CTE.
+
+### 37 abbc256e
+1. Para cada sucursal, muestra las sesiones de computadora de cada mes y el total acumulado de la sucursal en el año. (Pista: `PARTITION BY` sucursal, `ORDER BY` mes).
+2. Enumera los 5 títulos más prestados de cada `audience` (adult, teen, juvenile). Usa `dense_rank()`.
+3. Para cada categoría de programa, muestra la asistencia de cada programa y la asistencia promedio de la categoría en la misma fila. ¿Qué programas superan el promedio de su categoría?
+4. Encuentra a los usuarios que en algún momento pasaron más de un año entre dos préstamos consecutivos. ¿Qué podría explicar esos huecos?
+
+### 39 33ca6680
+Las clasificaciones y los porcentajes aplanan el contexto. Southside atiende casi la cuarta parte de todos los préstamos con la colección más pequeña del sistema. Una gráfica de "sucursales con más circulación" mostraría a Southside como un caso de éxito; una gráfica de los tiempos de espera de las reservas por sucursal (pruébalo con `avg()` y `rank()` sobre la tabla `holds`) muestra a la misma sucursal bajo presión. Con qué número abre un informe es una decisión.
+
+### 41 153132d2
+- Documentación de PostgreSQL: [Tutorial: Window Functions](https://www.postgresql.org/docs/current/tutorial-window.html) (en inglés)
+- Documentación de PostgreSQL: [Window Function Calls](https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS) y [la lista de funciones de ventana](https://www.postgresql.org/docs/current/functions-window.html)
+- Silberschatz, Korth y Sudarshan, *Database System Concepts* (7.ª ed.), sección 5.5, "Advanced Aggregation Features"

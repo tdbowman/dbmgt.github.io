@@ -1,0 +1,196 @@
+### 1 4c353b2b
+# Subconsultas y CTE
+
+### 2 fc30b385
+## ¿Qué es una subconsulta?
+
+### 3 f1c19182
+Una **subconsulta** es una consulta dentro de otra consulta. Te permite usar la respuesta a una pregunta como parte de otra:
+
+### 4 4a442233
+> "¿Qué ejemplares cuestan más que **el ejemplar promedio**?"
+
+### 5 d8522b1d
+la subconsulta se ejecuta primero y devuelve un número
+
+### 6 d84ac9fc
+Una subconsulta siempre va entre paréntesis.
+
+### 7 eba3962f
+## Tres formas de subconsulta
+
+### 8 70a9a8e9
+Lo que devuelve una subconsulta decide dónde puedes usarla.
+
+### 9 b4850f0e
+### 1. Escalar: un solo valor
+
+### 10 bc5b07df
+La fecha del préstamo más reciente
+
+### 11 cfdbf692
+Úsala en cualquier lugar donde quepa un solo valor, como una comparación o una columna del `SELECT`.
+
+### 12 6219543d
+### 2. De columna: una lista de valores
+
+### 13 cbab42c4
+Los id de las sucursales en barrios con ingreso mediano menor de $60,000
+
+### 14 2504e355
+Úsala con `IN`, `ANY` o `ALL`.
+
+### 15 7c844e07
+### 3. De tabla: filas y columnas
+
+### 16 591e59f7
+Úsala en `FROM`, como si fuera una tabla. Necesita un alias.
+
+### 17 1e36201c
+## Dónde van las subconsultas
+
+### 18 91ed23d4
+### En `WHERE`
+
+### 19 09de90e2
+Usuarios cuya sucursal principal está en un barrio de menores ingresos
+
+### 20 f47eaa5c
+### En `SELECT`
+
+### 21 6937d853
+Cada sucursal con su proporción del total de ejemplares
+
+### 22 be7636ff
+### En `FROM` (una tabla derivada)
+
+### 23 581ee180
+Promedio de préstamos por usuario, según el estado de la tarjeta
+
+### 24 15f4bc66
+### En `HAVING`
+
+### 25 7bc4b104
+Sucursales que organizaron más programas que la sucursal promedio
+
+### 26 562605ca
+## Operadores de subconsulta
+
+### 27 8d9b391d
+### `IN` y `NOT IN`
+
+### 28 9ab88cea
+Títulos que tienen asignado al menos un encabezamiento de materia en español
+
+### 29 c8abcea7
+**`NOT IN` y `NULL` no se llevan.** Si la lista de la subconsulta contiene aunque sea un `NULL`, `x NOT IN (lista)` nunca es verdadero, y la consulta devuelve **cero filas**, sin ningún error. `computer_sessions.patron_id` es `NULL` en los pases de invitado, así que esto no devuelve nada:
+
+### 30 457a482e
+`SELECT count(*) FROM patrons WHERE patron_id NOT IN (SELECT patron_id FROM computer_sessions);`
+
+### 31 bfa5e121
+Usa `NOT EXISTS` en su lugar (abajo), o filtra los `NULL` dentro de la subconsulta.
+
+### 32 b7d3e07c
+### `EXISTS` y `NOT EXISTS`
+
+### 33 1452faf0
+`EXISTS` pregunta "¿hay al menos una fila que coincida?". No le importa qué contiene la fila, por eso se suele escribir `SELECT 1`.
+
+### 34 2cf7a41b
+Usuarios que han usado una computadora pública
+
+### 35 809f5a55
+Usuarios que nunca han usado una (seguro ante NULL, a diferencia de NOT IN)
+
+### 36 3fd30336
+### `ANY` y `ALL`
+
+### 37 59d0aab6
+Ejemplares que cuestan más que ALGÚN ejemplar de Southside (más que el más barato de ahí)
+
+### 38 279a227f
+Ejemplares que cuestan más que TODOS los ejemplares de Southside (más que el más caro)
+
+### 39 b3138553
+`> ANY` significa lo mismo que `> min(...)`, y `> ALL` lo mismo que `> max(...)`. Mucha gente encuentra más claros `min` y `max`.
+
+### 40 d40d1340
+## Subconsultas correlacionadas
+
+### 41 174b8ffd
+Las subconsultas que hemos visto se ejecutan una vez. Una subconsulta **correlacionada** hace referencia a la consulta externa, así que se ejecuta una vez *por cada fila externa*:
+
+### 42 fd0d88d3
+La fecha del préstamo más reciente de cada usuario
+
+### 43 e05bf64d
+p viene de la consulta externa
+
+### 44 c46ccc99
+Las subconsultas correlacionadas son fáciles de escribir y de leer, pero en tablas grandes pueden ser muy lentas: en [Ajuste del rendimiento](../module08/performance-tuning.md), reescribir una como JOIN hizo una consulta unas 180 veces más rápida. Si una consulta con una subconsulta correlacionada es lenta, prueba un `JOIN` con `GROUP BY` o una función de ventana.
+
+### 45 95392f3b
+## Expresiones de tabla comunes (`WITH`)
+
+### 46 4ef67aed
+Anidar subconsultas dentro de subconsultas se vuelve difícil de leer muy rápido. Una **expresión de tabla común** (CTE, por sus siglas en inglés) le pone nombre a una subconsulta desde el principio, para que puedas construir una consulta en pasos legibles:
+
+### 47 7a58bef9
+Léela de arriba hacia abajo como una receta: primero cuenta los préstamos por usuario, luego conserva a quienes toman muchos préstamos y luego cuéntalos por sucursal. Cada paso se puede probar por separado. Las CTE se usan en el resto del libro; el módulo 12 también muestra las CTE **recursivas**, que pueden seguir cadenas de relaciones.
+
+### 48 ea930921
+## ¿Subconsulta o JOIN?
+
+### 49 4890fb27
+Muchas preguntas se pueden responder de las dos maneras:
+
+### 50 80353908
+Subconsulta
+
+### 51 e0d73143
+JOIN
+
+### 52 c8613a23
+| Usa una subconsulta o CTE cuando... | Usa un JOIN cuando... |
+|---|---|
+| Filtras por una lista o compruebas si algo existe (`IN`, `EXISTS`) | Necesitas columnas de ambas tablas en la salida |
+| Necesitas primero un agregado y luego una comparación | El rendimiento importa en tablas grandes y la subconsulta es correlacionada |
+| La lógica paso a paso es más fácil de leer | La relación es una clave foránea sencilla |
+
+### 53 7bac5c20
+El planificador de PostgreSQL a menudo convierte internamente las subconsultas con `IN` y `EXISTS` en combinaciones, así que en esos casos elige la forma que se lea más claro.
+
+### 54 ed16a590
+## Patrones comunes
+
+### 55 a3682979
+### La fila con el valor máximo
+
+### 56 a274e13e
+El ejemplar más caro
+
+### 57 8b4919d5
+### Los N primeros de cada grupo
+
+### 58 cbe9d279
+El programa más reciente de cada sucursal (DISTINCT ON de PostgreSQL)
+
+### 59 3d970480
+Para los *N* primeros de cada grupo (no solo el primero), usa `rank()` en una función de ventana; consulta [Funciones de ventana](window-functions.md).
+
+### 61 da1b41d9
+1. Encuentra a los usuarios que han hecho una reserva pero nunca han tomado nada en préstamo. Escríbelo una vez con `NOT EXISTS` y otra con `LEFT JOIN ... IS NULL`.
+2. ¿Qué títulos tienen más ejemplares que el título promedio?
+3. Con una CTE, encuentra el mes con más sesiones de computadora de cada sucursal.
+4. Muestra la trampa de `NOT IN`: cuenta los usuarios `NOT IN` los id de usuario de `computer_sessions`. Después corrígelo de dos maneras distintas.
+
+### 63 71e14d7c
+La trampa de `NOT IN` es un ejemplo pequeño de un patrón grande: **los `NULL` también representan personas.** Los id de usuario `NULL` en `computer_sessions` son usuarios con pase de invitado: a menudo personas sin tarjeta de la biblioteca, y a menudo las personas a las que la biblioteca más quiere llegar. Una consulta que maneja mal los `NULL` no solo devuelve un número equivocado; las borra del análisis.
+
+### 65 98cafee4
+- Documentación de PostgreSQL: [Subquery Expressions](https://www.postgresql.org/docs/current/functions-subquery.html), [WITH Queries (Common Table Expressions)](https://www.postgresql.org/docs/current/queries-with.html) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 8, secciones sobre subconsultas (en Canvas)
+
+### 66 981f12bb
+**Siguiente:** [Agregación](aggregation.md)

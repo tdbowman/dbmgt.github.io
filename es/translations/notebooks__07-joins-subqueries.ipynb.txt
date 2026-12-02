@@ -1,0 +1,319 @@
+### 1 dd015b0e
+# Práctica: JOIN, subconsultas y agregación
+
+### 2 27558b9d
+En este cuaderno practicarás cómo combinar datos de varias tablas y escribir consultas complejas.
+
+### 4 f5185c66
+- Dominar INNER, LEFT, RIGHT y FULL JOIN
+- Escribir subconsultas en las cláusulas WHERE, SELECT y FROM
+- Usar funciones de agregación con GROUP BY y HAVING
+- Combinar estas técnicas para hacer análisis reales
+
+### 16 3c19cd43
+### Paso 4: Crear una base de datos de práctica con datos de ejemplo
+
+### 18 57a1484a
+### Paso 5: Crear las tablas y cargar los datos de ejemplo
+
+### 19 021a8fbe
+Crear la tabla categories
+
+### 20 5e6384e2
+Crear la tabla products
+
+### 21 21453e5c
+Crear la tabla customers
+
+### 22 4f488440
+Crear la tabla employees
+
+### 23 228f2821
+Crear la tabla orders
+
+### 24 64efad4c
+Crear la tabla order_items
+
+### 25 3ab6cf5d
+Insertar las categorías
+
+### 26 cdb58a1f
+Insertar los productos
+
+### 27 97156370
+Insertar los clientes
+
+### 28 0dcc2554
+Insertar los empleados
+
+### 29 ad20345f
+Insertar los pedidos
+
+### 30 8aece757
+Insertar las líneas de los pedidos
+
+### 31 385fdfc5
+Verificar nuestros datos
+
+### 32 baa52040
+## ✅ ¡Configuración terminada! ¡A practicar los JOIN!
+
+### 33 39cb7c6d
+## Parte 1: INNER JOIN
+
+### 34 63cc4197
+**INNER JOIN** devuelve solo las filas que tienen valores coincidentes en AMBAS tablas.
+
+### 35 c2fd5660
+    Tabla A          Tabla B
+   ┌─────┐          ┌─────┐
+   │     │          │     │
+   │  ███████████████████ │  ← Solo las filas que coinciden
+   │     │          │     │
+   └─────┘          └─────┘
+
+### 36 b20461a4
+### Ejemplo: productos con el nombre de su categoría
+
+### 37 8fb514f9
+### Ejemplo: pedidos con datos del cliente y del empleado
+
+### 38 c0d877fa
+### 🎯 Ejercicio 1.1: Detalle de los pedidos
+
+### 39 96ce0c59
+Escribe una consulta que muestre:
+- El ID del pedido
+- El nombre del producto
+- La cantidad
+- El precio unitario
+- El total de la línea (cantidad × unit_price)
+
+### 40 3c69a222
+Ordena por order_id y después por nombre del producto.
+
+### 42 a6ef156d
+## Parte 2: LEFT JOIN
+
+### 43 4b915923
+**LEFT JOIN** devuelve TODAS las filas de la tabla izquierda, más las filas coincidentes de la derecha.
+En las filas sin coincidencia, las columnas de la tabla derecha muestran NULL.
+
+### 44 1c17c821
+### Ejemplo: todos los clientes, aunque no tengan pedidos
+
+### 45 fbf15dd8
+### Ejemplo: encontrar a los clientes que no han hecho pedidos
+
+### 46 8a8cc36b
+### 🎯 Ejercicio 2.1: Productos que nunca se han vendido
+
+### 47 29021fc5
+Encuentra todos los productos que nunca se han pedido. Muestra:
+- El nombre del producto
+- El nombre de la categoría
+- El precio
+- La cantidad en inventario
+
+### 49 3ddc1226
+## Parte 3: Autocombinación (self JOIN)
+
+### 50 7ef4751d
+Una **autocombinación** une una tabla consigo misma. Es útil para los datos jerárquicos.
+
+### 51 f5b1d38e
+### Ejemplo: los empleados con sus gerentes
+
+### 52 25572837
+### 🎯 Ejercicio 3.1: Clientes en la misma ciudad
+
+### 53 a8ae7f7b
+Encuentra las parejas de clientes que viven en la misma ciudad. Muestra:
+- El nombre del cliente 1
+- El nombre del cliente 2
+- La ciudad
+
+### 54 3df96a48
+**Pista:** combina customers consigo misma por city y usa `c1.customer_id < c2.customer_id` para evitar duplicados.
+
+### 56 526b14db
+## Parte 4: Subconsultas
+
+### 57 2769a5d2
+Una **subconsulta** es una consulta anidada dentro de otra consulta.
+
+### 58 20122244
+### 4.1 Subconsulta escalar (devuelve un solo valor)
+
+### 59 63d90ffa
+Productos con precio mayor que el promedio
+
+### 60 eff888ef
+El producto más caro
+
+### 61 276296d2
+### 4.2 Subconsulta de columna con IN
+
+### 62 54023f02
+Clientes que han hecho pedidos
+
+### 63 4a757a48
+Productos de las categorías Beverages o Pastries
+
+### 64 806f0658
+### 4.3 Subconsulta con EXISTS
+
+### 65 efc43e03
+Clientes que han pedido Espresso
+
+### 66 ea468888
+### 4.4 Subconsulta en SELECT (correlacionada)
+
+### 67 397141c9
+Cada producto con el precio promedio de su categoría
+
+### 68 e847787b
+### 4.5 Subconsulta en FROM (tabla derivada)
+
+### 69 2918b89d
+Los clientes que más gastan
+
+### 70 f1425e36
+### 🎯 Ejercicio 4.1: Productos por encima del promedio de su categoría
+
+### 71 0e30f995
+Encuentra los productos cuyo precio es mayor que el promedio de su categoría. Muestra:
+- El nombre del producto
+- El nombre de la categoría
+- El precio
+- El precio promedio de la categoría (redondeado a 2 decimales)
+
+### 73 e8cc401a
+### 🎯 Ejercicio 4.2: El segundo precio más alto
+
+### 74 8d1de950
+Encuentra el producto o los productos con el segundo precio más alto.
+
+### 76 c2678b9d
+## Parte 5: Agregación con GROUP BY
+
+### 77 7c1026eb
+### Funciones de agregación comunes
+
+### 78 540ae3c9
+| Función | Propósito |
+|----------|--------|
+| `COUNT(*)` | Número de filas |
+| `COUNT(col)` | Valores no NULL |
+| `SUM(col)` | Total |
+| `AVG(col)` | Promedio |
+| `MIN(col)` | Mínimo |
+| `MAX(col)` | Máximo |
+
+### 79 e13226e2
+### Ejemplo: ventas por categoría
+
+### 80 4ebfd243
+### Ejemplo: ventas mensuales
+
+### 81 ae2e83c2
+### Ejemplo: HAVING para filtrar grupos
+
+### 82 f24058e6
+Categorías con más de $40 en ventas
+
+### 83 c4c06f94
+### 🎯 Ejercicio 5.1: Los productos con más ingresos
+
+### 84 d10a85a5
+Encuentra los 5 productos con más ingresos. Muestra:
+- El nombre del producto
+- Las unidades vendidas
+- Los ingresos totales
+
+### 86 7aec487e
+### 🎯 Ejercicio 5.2: Desempeño de los empleados
+
+### 87 83466123
+Muestra el desempeño de ventas de cada empleado:
+- El nombre del empleado
+- El puesto
+- El número de pedidos procesados
+- El importe total de las ventas
+
+### 88 49081925
+Incluye solo a los empleados que hayan procesado al menos 3 pedidos.
+
+### 90 83c94cf0
+## Parte 6: Combinar técnicas
+
+### 91 c70986bc
+### Ejemplo: informe completo de pedidos
+
+### 92 2da48a59
+### Ejemplo: resumen de compras por cliente con clasificación
+
+### 94 8855c628
+### Desafío 1: Informe de rentabilidad de los productos
+
+### 95 43aa9e9e
+Crea un informe que muestre:
+- El nombre del producto
+- La categoría
+- El precio y el costo
+- El porcentaje de margen de ganancia: ((price - cost) / price) × 100
+- Las unidades vendidas
+- La ganancia total: (price - cost) × units_sold
+
+### 96 d13648e4
+Muestra solo los productos que se han vendido. Ordena por ganancia total de mayor a menor.
+
+### 98 600194ba
+### Desafío 2: Análisis de cohortes de clientes
+
+### 99 efaebe48
+Agrupa a los clientes por el mes en que se registraron y muestra:
+- El mes de registro (formato AAAA-MM)
+- El número de clientes que se registraron
+- El número que ha hecho pedidos
+- Los ingresos totales de esa cohorte
+- El ingreso promedio por cliente de la cohorte
+
+### 101 86bbf482
+### Desafío 3: Análisis de la canasta de compra
+
+### 102 a4a5114f
+Encuentra los productos que se compran juntos con frecuencia. Muestra las parejas de productos que aparecen en el mismo pedido al menos dos veces.
+
+### 103 1ffdd9b3
+**Pista:** haz una autocombinación de order_items por order_id, con una desigualdad en product_id para evitar duplicados.
+
+### 106 f0959201
+### JOIN
+
+### 107 cc92d202
+| Tipo de JOIN | Devuelve |
+|-----------|--------|
+| INNER JOIN | Solo las filas que coinciden |
+| LEFT JOIN | Todas las de la izquierda + las coincidentes de la derecha |
+| RIGHT JOIN | Las coincidentes de la izquierda + todas las de la derecha |
+| FULL JOIN | Todas las de ambas tablas |
+| Self JOIN | La tabla combinada consigo misma |
+
+### 108 9406b461
+### Subconsultas
+
+### 109 cf36d262
+| Ubicación | Devuelve | Se usa con |
+|----------|---------|----------|
+| WHERE | Un solo valor | =, >, < |
+| WHERE | Una lista | IN, NOT IN |
+| WHERE | Un booleano | EXISTS |
+| SELECT | Un solo valor | Correlacionada |
+| FROM | Una tabla | Tabla derivada |
+
+### 110 1e8db8f8
+### Agregación
+
+### 111 0c4043db
+**¡Excelente trabajo!** Dominaste los JOIN, las subconsultas y la agregación: ¡las técnicas centrales para las consultas SQL complejas!
