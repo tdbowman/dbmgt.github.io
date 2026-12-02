@@ -163,7 +163,7 @@ FROM patrons AS p
 LIMIT 10;
 ```
 
-Correlated subqueries are easy to write and read, but on large tables they can be very slow: in [Performance Tuning](../module08/performance-tuning.md), rewriting one as a join made a query more than 200 times faster. If a query with a correlated subquery is slow, try a `JOIN` with `GROUP BY`, or a window function.
+Correlated subqueries are easy to write and read, but on large tables they can be very slow: in [Performance Tuning](../module08/performance-tuning.md), rewriting one as a join made a query about 180 times faster. If a query with a correlated subquery is slow, try a `JOIN` with `GROUP BY`, or a window function.
 
 ## Common table expressions (`WITH`)
 

@@ -125,7 +125,7 @@ GROUP BY branch
 ORDER BY loans_2026 DESC;
 ```
 
-On our test machine, `EXPLAIN ANALYZE` (next chapter) showed this query taking **0.06 ms** against the materialized view and **8.7 ms** against the `loans` table: over 100 times faster. On a real library system with millions of loans, the difference is between a report that loads instantly and one that times out.
+On our test machine, `EXPLAIN ANALYZE` (next chapter) showed this query taking **0.08 ms** against the materialized view and **10.2 ms** against the `loans` table: over 100 times faster. On a real library system with millions of loans, the difference is between a report that loads instantly and one that times out.
 
 ### The catch: refreshing
 

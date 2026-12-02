@@ -61,13 +61,13 @@ ORDER BY loans DESC;
 
 | name | loans | pct_of_all_loans |
 |---|---:|---:|
-| Southside Branch | 15997 | 25.0 |
-| Northfield Branch | 13309 | 20.8 |
-| Eastgate Branch | 9710 | 15.2 |
+| Southside Branch | 15188 | 23.7 |
+| Northfield Branch | 14049 | 22.0 |
+| Central Library | 9324 | 14.6 |
 | ... | | |
 
 ```{tip}
-Percentages like this are exactly what a technical report needs. "Southside handled 16,000 loans" means little on its own; "Southside handled a quarter of all loans in the system" tells the reader something. (Notice the `100.0`: with `100`, PostgreSQL would do integer division and round everything down.)
+Percentages like this are exactly what a technical report needs. "Southside handled 15,188 loans" means little on its own; "Southside handled nearly a quarter of all loans in the system" tells the reader something. (Notice the `100.0`: with `100`, PostgreSQL would do integer division and round everything down.)
 ```
 
 ## Ranking: top N per group
@@ -136,9 +136,9 @@ ORDER BY month;
 
 | month | loans | running_total | change_from_last_month | moving_avg_3 |
 |---|---:|---:|---:|---:|
-| 2024-01-01 | 1290 | 1290 | | 1290 |
-| 2024-02-01 | 1309 | 2599 | 19 | 1300 |
-| 2024-03-01 | 1414 | 4013 | 105 | 1338 |
+| 2024-01-01 | 1198 | 1198 | | 1198 |
+| 2024-02-01 | 1234 | 2432 | 36 | 1216 |
+| 2024-03-01 | 1291 | 3723 | 57 | 1241 |
 | ... | | | | |
 
 The first month's `change` is `NULL` because there's no previous row for `lag()` to read.
@@ -182,7 +182,7 @@ That's why you can put a window function *around* an aggregate (`sum(count(*)) O
 
 ```{admonition} Data & Society
 :class: seealso
-Rankings and percentages flatten context. Southside handles 25% of all loans with one of the smallest collections in the system. A "top branches by circulation" chart would show Southside as a success story; a chart of hold wait times by branch (try it with `avg()` and `rank()` on the `holds` table) shows the same branch under strain. Which number a report leads with is a choice.
+Rankings and percentages flatten context. Southside handles nearly a quarter of all loans with the smallest collection in the system. A "top branches by circulation" chart would show Southside as a success story; a chart of hold wait times by branch (try it with `avg()` and `rank()` on the `holds` table) shows the same branch under strain. Which number a report leads with is a choice.
 ```
 
 ## Optional Readings

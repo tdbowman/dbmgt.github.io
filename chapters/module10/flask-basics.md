@@ -272,7 +272,7 @@ Either approach is fine for Assignment 2. Writing SQL directly keeps you close t
 
 ```{admonition} Data & Society
 :class: seealso
-Small interface choices decide who can use a library's website: labels for screen readers, forms that work on a cheap phone and a slow connection, error messages in plain language (and in Spanish, for a library where 12% of titles are Spanish-language). The database behind the site can be perfect, and the service can still be out of reach. Test your pages the way your least-advantaged patrons will use them.
+Small interface choices decide who can use a library's website: labels for screen readers, forms that work on a cheap phone and a slow connection, error messages in plain language (and in Spanish, for a library where 13% of titles are Spanish-language). The database behind the site can be perfect, and the service can still be out of reach. Test your pages the way your least-advantaged patrons will use them.
 ```
 
 ## Optional Readings

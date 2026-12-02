@@ -1,48 +1,85 @@
-# This file was created automatically with `jupyter-book init --gh-pages` 🪄 💚
-# Ensure your GitHub Pages settings for this repository are set to deploy with **GitHub Actions**.
+name: deploy-book
 
-name: Jupyter Book (via myst) GitHub Pages Deploy
 on:
   push:
-    # Runs on pushes targeting the default branch
-    branches: [main]
-env:
-  # `BASE_URL` determines, relative to the root of the domain, the URL that your site is served from.
-  # E.g., if your site lives at `https://mydomain.org/myproject`, set `BASE_URL=/myproject`.
-  # If, instead, your site lives at the root of the domain, at `https://mydomain.org`, set `BASE_URL=''`.
-  BASE_URL: /${{ github.event.repository.name }}
+    branches:
+      - main
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
-  contents: read
   pages: write
   id-token: write
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-concurrency:
-  group: 'pages'
-  cancel-in-progress: false
+
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  deploy-book:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v3
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 18.x
-      - name: Install Jupyter Book (via myst)
-        run: npm install -g jupyter-book
-      - name: Build HTML Assets
-        run: jupyter-book build --html
+          node-version: "22"
+
+      - name: Install MyST Markdown
+        run: npm install -g mystmd
+
+      - name: Build the book
+        env:
+          BASE_URL: /dbmgt.github.io
+        run: myst build --html
+
+      # Chapter animations (rendered by scripts/make_videos.py).
+      # MyST only publishes files that pages reference, and its own video
+      # embed has no play/pause controls, so each video gets a small player
+      # page in videos/ that the chapter pages show in an iframe.
+      - name: Add chapter animation videos
+        run: cp -r videos _build/html/videos
+
+      # GoatCounter page-view counting (no cookies, no personal data).
+      # MyST has no built-in GoatCounter option, so this step adds the
+      # counter script to every built page. Set GOATCOUNTER_CODE to the
+      # site code you chose at goatcounter.com (the "xxx" in
+      # https://xxx.goatcounter.com). Leave it blank to skip counting.
+      - name: Add GoatCounter
+        env:
+          GOATCOUNTER_CODE: "tdbowman"
+        run: |
+          if [ -z "$GOATCOUNTER_CODE" ]; then
+            echo "GOATCOUNTER_CODE not set; skipping analytics."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import os, pathlib
+          code = os.environ["GOATCOUNTER_CODE"].strip()
+          # MyST pages switch chapters without a full reload, so we turn off
+          # GoatCounter's automatic count and count each new URL ourselves.
+          snippet = (
+              "<script>window.goatcounter={no_onload:true};(function(){var last=null;"
+              "function c(){var p=location.pathname;"
+              "if(p===last||!window.goatcounter.count)return;last=p;"
+              "window.goatcounter.count({path:p});}"
+              "window.addEventListener('load',function(){c();setInterval(c,1000);});"
+              "})();</script>"
+              f'<script data-goatcounter="https://{code}.goatcounter.com/count" '
+              'async src="//gc.zgo.at/count.js"></script>'
+          )
+          n = 0
+          for f in pathlib.Path("_build/html").rglob("*.html"):
+              html = f.read_text(encoding="utf-8")
+              if "gc.zgo.at/count.js" in html or "</head>" not in html:
+                  continue
+              f.write_text(html.replace("</head>", snippet + "</head>", 1), encoding="utf-8")
+              n += 1
+          print(f"GoatCounter added to {n} pages")
+          if n == 0:
+              raise SystemExit("No pages were updated; check the build output.")
+          PY
+
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
-          path: './_build/html'
+          path: _build/html
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

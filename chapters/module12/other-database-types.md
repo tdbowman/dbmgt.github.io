@@ -143,7 +143,7 @@ The search for "gardens history" finds *Gardening: A History* even though neithe
 
 ```{admonition} Data & Society
 :class: seealso
-Notice `'english'` in every call. Stemming rules are language-specific, so a Spanish title searched with English rules gets poor results. About 12% of PLPL's titles are in Spanish. A catalog that searches everything with English rules quietly serves Spanish-speaking patrons worse. PostgreSQL has a `'spanish'` configuration; how would you choose the right one for each title?
+Notice `'english'` in every call. Stemming rules are language-specific, so a Spanish title searched with English rules gets poor results. About 13% of PLPL's titles are in Spanish. A catalog that searches everything with English rules quietly serves Spanish-speaking patrons worse. PostgreSQL has a `'spanish'` configuration; how would you choose the right one for each title?
 ```
 
 ## Graph queries with recursive CTEs

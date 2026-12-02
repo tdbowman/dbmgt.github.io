@@ -1,6 +1,6 @@
 # Performance Tuning: Measure, Change, Measure Again
 
-"I added an index, so the query is faster now" is a claim. "`EXPLAIN ANALYZE` showed the query taking 3.0 ms with a sequential scan, and 0.07 ms with an index scan after I added the index" is **evidence**. Assignments 1 and 3 ask for evidence. This chapter shows you how to produce it.
+"I added an index, so the query is faster now" is a claim. "`EXPLAIN ANALYZE` showed the query taking 1.9 ms with a sequential scan, and 0.09 ms with an index scan after I added the index" is **evidence**. Assignments 1 and 3 ask for evidence. This chapter shows you how to produce it.
 
 The method is always the same:
 
@@ -25,11 +25,11 @@ WHERE patron_id = 42;
 ```
 
 ```text
- Seq Scan on computer_sessions  (cost=0.00..875.31 rows=9 width=10) (actual time=0.081..2.985 rows=12 loops=1)
+ Seq Scan on computer_sessions  (cost=0.00..875.14 rows=9 width=10) (actual time=0.061..1.811 rows=15 loops=1)
    Filter: (patron_id = 42)
-   Rows Removed by Filter: 44493
- Planning Time: 0.353 ms
- Execution Time: 3.036 ms
+   Rows Removed by Filter: 44476
+ Planning Time: 0.431 ms
+ Execution Time: 1.876 ms
 ```
 
 How to read it:
@@ -37,11 +37,11 @@ How to read it:
 | Part | Meaning |
 |---|---|
 | `Seq Scan on computer_sessions` | The step: read the whole table, row by row |
-| `cost=0.00..875.31` | PostgreSQL's *estimate* of the work, in arbitrary units (startup..total). Useful for comparing plans, not as a time |
+| `cost=0.00..875.14` | PostgreSQL's *estimate* of the work, in arbitrary units (startup..total). Useful for comparing plans, not as a time |
 | `rows=9` (in the `cost` part) | How many rows it *expected* |
-| `actual time=0.081..2.985` | Milliseconds to the first row..to the last row |
-| `rows=12` (in the `actual` part) | How many rows it *actually* returned |
-| `Rows Removed by Filter: 44493` | It read 44,505 rows to keep 12. **This is the red flag.** |
+| `actual time=0.061..1.811` | Milliseconds to the first row..to the last row |
+| `rows=15` (in the `actual` part) | How many rows it *actually* returned |
+| `Rows Removed by Filter: 44476` | It read 44,491 rows to keep 15. **This is the red flag.** |
 | `Execution Time` | Total time to run the query. This is the number to report |
 
 Plans are trees: indented steps run first and feed their results up to the step above them. Read from the most-indented line outward.
@@ -66,7 +66,7 @@ Plans are trees: indented steps run first and feed their results up to the step 
 
 ## Fix 1: Add an index
 
-The plan above reads 44,505 rows to find 12. That's the job of an index:
+The plan above reads 44,491 rows to find 15. That's the job of an index:
 
 ```sql
 CREATE INDEX idx_sessions_patron ON computer_sessions (patron_id);
@@ -79,15 +79,15 @@ WHERE patron_id = 42;
 ```
 
 ```text
- Bitmap Heap Scan on computer_sessions  (cost=4.36..35.94 rows=9 width=10) (actual time=0.028..0.043 rows=12 loops=1)
+ Bitmap Heap Scan on computer_sessions  (cost=4.36..35.94 rows=9 width=10) (actual time=0.031..0.074 rows=15 loops=1)
    Recheck Cond: (patron_id = 42)
-   Heap Blocks: exact=12
-   ->  Bitmap Index Scan on idx_sessions_patron  (cost=0.00..4.36 rows=9 width=0) (actual time=0.020..0.020 rows=12 loops=1)
+   Heap Blocks: exact=13
+   ->  Bitmap Index Scan on idx_sessions_patron  (cost=0.00..4.36 rows=9 width=0) (actual time=0.017..0.018 rows=15 loops=1)
          Index Cond: (patron_id = 42)
- Execution Time: 0.072 ms
+ Execution Time: 0.092 ms
 ```
 
-**Result:** from 3.04 ms (sequential scan of 44,505 rows) to 0.07 ms (index lookup of 12 rows), about 40 times faster. The estimated cost dropped from 875 to 36. That sentence, with those numbers, is what belongs in your report.
+**Result:** from 1.88 ms (sequential scan of 44,491 rows) to 0.09 ms (index lookup of 15 rows), about 20 times faster. The estimated cost dropped from 875 to 36. That sentence, with those numbers, is what belongs in your report.
 
 ## Fix 2: Write the query so the index can be used
 
@@ -100,8 +100,8 @@ CREATE INDEX idx_loans_checked_out ON loans (checked_out_at);
 EXPLAIN ANALYZE
 SELECT count(*) FROM loans
 WHERE date(checked_out_at) = DATE '2026-03-14';
---  Seq Scan on loans ... Rows Removed by Filter: 63933
---  Execution Time: 4.488 ms
+--  Seq Scan on loans ... Rows Removed by Filter: 63934
+--  Execution Time: 5.035 ms
 
 -- Same question, written as a range on the bare column: uses the index
 EXPLAIN ANALYZE
@@ -109,10 +109,10 @@ SELECT count(*) FROM loans
 WHERE checked_out_at >= DATE '2026-03-14'
   AND checked_out_at <  DATE '2026-03-15';
 --  Index Only Scan using idx_loans_checked_out on loans ...
---  Execution Time: 0.043 ms
+--  Execution Time: 0.062 ms
 ```
 
-The index existed in both cases. Only the second query could use it, and it ran about 100 times faster. Other patterns that hide a column from its index: `lower(email) = ...` (fix: an index on `lower(email)`), `LIKE '%term'` with a leading wildcard, and comparing a column to a value of a different type.
+The index existed in both cases. Only the second query could use it, and it ran about 80 times faster. Other patterns that hide a column from its index: `lower(email) = ...` (fix: an index on `lower(email)`), `LIKE '%term'` with a leading wildcard, and comparing a column to a value of a different type.
 
 ## Fix 3: Rewrite a slow query
 
@@ -133,7 +133,7 @@ FROM patrons AS p;
            ->  Seq Scan on holds h  (... loops=4000)
                  Filter: (patron_id = p.patron_id)
                  Rows Removed by Filter: 6998
- Execution Time: 883.905 ms
+ Execution Time: 924.534 ms
 ```
 
 `loops=4000` is the clue: the entire `holds` table was scanned 4,000 times. Rewritten as one join and one `GROUP BY`, the work is done once:
@@ -145,10 +145,10 @@ FROM patrons AS p
 LEFT JOIN holds AS h ON h.patron_id = p.patron_id
 GROUP BY p.patron_id;
 --  Hash Right Join ...
---  Execution Time: 3.768 ms
+--  Execution Time: 5.152 ms
 ```
 
-From 884 ms to 3.8 ms, more than 200 times faster, and the results are identical. (An index on `holds.patron_id` would also rescue the first version. Try it, and compare all three timings.)
+From 925 ms to 5.2 ms, about 180 times faster, and the results are identical. (An index on `holds.patron_id` would also rescue the first version. Try it, and compare all three timings.)
 
 ## Fix 4: Partition a large table
 
@@ -219,10 +219,10 @@ When rows are updated or deleted, PostgreSQL keeps the old versions until they'r
 For each optimization, your technical report should include:
 
 1. **The query** (the SQL).
-2. **The problem**: the relevant lines of the "before" plan and what they reveal ("sequential scan removed 44,493 rows to return 12").
+2. **The problem**: the relevant lines of the "before" plan and what they reveal ("sequential scan removed 44,476 rows to return 15").
 3. **The change** you made, and why you expected it to help.
 4. **The "after" plan** and timing.
-5. **The comparison**: before vs. after, as numbers and as a ratio ("3.04 ms to 0.07 ms, about 40× faster").
+5. **The comparison**: before vs. after, as numbers and as a ratio ("1.88 ms to 0.09 ms, about 20× faster").
 6. **The trade-off**, if any (slower inserts, more disk space, a summary that can be out of date).
 
 ```{tip}
@@ -233,9 +233,9 @@ A compact way to present the evidence:
 
 | Query | Change | Before | After | Speed-up |
 |---|---|---:|---:|---:|
-| Sessions for one patron | Index on `computer_sessions(patron_id)` | 3.04 ms | 0.07 ms | ~40× |
-| Loans on one day | Rewrote `date(col) =` as a range | 4.49 ms | 0.04 ms | ~100× |
-| Holds per patron | Correlated subquery → `LEFT JOIN` + `GROUP BY` | 883.9 ms | 3.8 ms | ~230× |
+| Sessions for one patron | Index on `computer_sessions(patron_id)` | 1.88 ms | 0.09 ms | ~20× |
+| Loans on one day | Rewrote `date(col) =` as a range | 5.04 ms | 0.06 ms | ~80× |
+| Holds per patron | Correlated subquery → `LEFT JOIN` + `GROUP BY` | 924.5 ms | 5.2 ms | ~180× |
 
 See the [Technical Reports](../../appendices/technical-reports.md) appendix for how to write up the rest.
 

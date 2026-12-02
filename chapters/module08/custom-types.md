@@ -154,7 +154,7 @@ SELECT * FROM branch_summary(6);
 
 | branch | items | loans_2026 |
 |---|---:|---:|
-| Southside Branch | 151 | 6567 |
+| Southside Branch | 151 | 7049 |
 
 ## Range types (a built-in bonus)
 

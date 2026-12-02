@@ -35,9 +35,9 @@ Raw counts rarely mean anything to a reader. Give them something to compare agai
 
 | Weak | Strong |
 |---|---|
-| "Southside had 15,997 loans." | "Southside handled 25% of all loans, more than any other branch, with the smallest collection in the system." |
-| "There were 3,101 fines." | "Fines fell on lower-income neighborhoods: Cedar Park patrons received about 6.6 times as many fines per patron as Old Town patrons." |
-| "The query is faster now." | "The query dropped from 3.04 ms to 0.07 ms (about 40× faster) after indexing `patron_id`." |
+| "Southside had 15,188 loans." | "Southside handled 23.7% of all loans, more than any other branch, with the smallest collection in the system." |
+| "There were 3,179 fines." | "Fines fell on lower-income neighborhoods: Cedar Park patrons received about 7 times as many fines per patron as Old Town patrons." |
+| "The query is faster now." | "The query dropped from 1.88 ms to 0.09 ms (about 20× faster) after indexing `patron_id`." |
 
 **Calculate in SQL, not by hand or in Excel.** Use `count()`, `sum()`, `avg()`, percentages with window functions (`100.0 * count(*) / sum(count(*)) OVER ()`), and `round()`. Your SQL is your evidence: anyone can rerun it and get the same number.
 
