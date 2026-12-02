@@ -1,0 +1,183 @@
+### 1 5b2479ce
+# Introducción a NoSQL
+
+### 2 20bfe790
+## ¿Qué es NoSQL?
+
+### 3 3b814e7e
+**NoSQL** significa "Not Only SQL" ("no solo SQL"): bases de datos que no usan el modelo relacional tradicional.
+
+### 4 c7b5bc16
+### ¿Por qué NoSQL?
+
+### 5 f5dd37a3
+A las bases de datos relacionales les cuesta trabajo:
+- La escala masiva (miles de millones de registros)
+- Los datos no estructurados o semiestructurados
+- Los cambios rápidos de esquema
+- Los datos de alta velocidad (IoT, tiempo real)
+
+### 6 db302bf3
+## Tipos de bases de datos NoSQL
+
+### 7 2f34bde4
+### 1. Bases de datos de documentos
+
+### 8 40f21d86
+Guardan los datos como **documentos** (normalmente JSON).
+
+### 9 662aedd9
+**Ejemplo:** MongoDB
+
+### 10 d3292819
+**Casos de uso:**
+- Gestión de contenidos
+- Perfiles de usuario
+- Catálogos de productos
+
+### 11 3f234018
+**Opciones populares:** MongoDB, CouchDB, Amazon DocumentDB
+
+### 12 5d3d8c83
+### 2. Almacenes clave-valor
+
+### 13 28dbcacd
+El modelo más sencillo: solo claves y valores.
+
+### 14 4e5dc820
+**Ejemplo:** Redis
+
+### 15 d7b55d5b
+**Casos de uso:**
+- Caché
+- Almacenamiento de sesiones
+- Carritos de compra
+
+### 16 55882132
+**Opciones populares:** Redis, Amazon DynamoDB, Memcached
+
+### 17 7481ae8c
+### 3. Almacenes de familias de columnas
+
+### 18 9ba13686
+Los datos se organizan por columnas, no por filas.
+
+### 19 3ed02122
+**Ejemplo:** Cassandra
+
+### 20 9c88a71a
+**Casos de uso:**
+- Series de tiempo
+- Analítica
+- Datos de sensores de IoT
+
+### 21 7e18fbe8
+**Opciones populares:** Apache Cassandra, HBase, ScyllaDB
+
+### 22 072fb24a
+### 4. Bases de datos de grafos
+
+### 23 a4b0eba6
+Guardan entidades y sus **relaciones**.
+
+### 24 4f2199ed
+**Ejemplo:** Neo4j
+
+### 25 c95b03e1
+**Casos de uso:**
+- Redes sociales
+- Motores de recomendación
+- Detección de fraudes
+
+### 26 7459d93d
+**Opciones populares:** Neo4j, Amazon Neptune, ArangoDB
+
+### 27 bcf78baf
+## Comparación entre SQL y NoSQL
+
+### 28 afc7e0a1
+| Aspecto | SQL (relacional) | NoSQL |
+|--------|------------------|-------|
+| Esquema | Fijo, predefinido | Flexible, dinámico |
+| Escalamiento | Vertical (un servidor más grande) | Horizontal (más servidores) |
+| Relaciones | Excelentes (JOIN) | Limitadas o distintas |
+| ACID | Soporte completo | Varía (a menudo consistencia eventual) |
+| Lenguaje de consulta | SQL | Varía según la base de datos |
+| Ideal para | Consultas complejas, transacciones | Escala, flexibilidad |
+
+### 29 6dd99989
+## El teorema CAP
+
+### 30 d5b4ec5d
+Las bases de datos distribuidas solo pueden garantizar 2 de 3:
+
+### 31 4867480e
+- **Consistencia** (*Consistency*): todos los nodos ven los mismos datos
+- **Disponibilidad** (*Availability*): el sistema siempre responde
+- **Tolerancia a particiones** (*Partition tolerance*): funciona a pesar de los problemas de red
+
+### 32 5d890c86
+| Tipo de base de datos | Normalmente prioriza |
+|---------------|----------------------|
+| Relacional | Consistencia + disponibilidad |
+| Muchas NoSQL | Disponibilidad + tolerancia a particiones |
+
+### 33 9debed28
+## Cuándo usar NoSQL
+
+### 34 913d5023
+**Encaja bien con:**
+- Requisitos que cambian rápidamente
+- La necesidad de una escala masiva
+- Datos no estructurados o variados
+- Un alto volumen de escrituras
+- La distribución geográfica
+
+### 35 6d8781ff
+**No es lo ideal para:**
+- Transacciones complejas
+- Informes y analítica complejos
+- Cuando se requiere consistencia fuerte
+- Volúmenes de datos pequeños o medianos
+
+### 36 3b260658
+## Ejemplo con MongoDB
+
+### 37 079ef0ab
+**Conectarse:**
+
+### 38 73be1f53
+**Insertar:**
+
+### 39 0cbf43b2
+**Consultar:**
+
+### 40 3011a425
+Encontrar uno
+
+### 41 c624ae5d
+Encontrar varios
+
+### 43 08c87f02
+| Tipo | Modelo | Ejemplo | Caso de uso |
+|------|-------|---------|----------|
+| De documentos | Documentos JSON | MongoDB | Contenido flexible |
+| Clave-valor | Clave → valor | Redis | Caché |
+| Familias de columnas | Grupos de columnas | Cassandra | Series de tiempo |
+| De grafos | Nodos + aristas | Neo4j | Relaciones |
+
+### 44 1708e28a
+**Elige según:**
+- La estructura de los datos
+- Los patrones de consulta
+- Los requisitos de escala
+- Las necesidades de consistencia
+
+### 46 b1c5150a
+Las bases de datos "sin esquema" igual tienen un esquema: solo que está en el código de la aplicación en lugar de en la base de datos, donde menos personas pueden verlo o revisarlo. Los documentos flexibles hacen que sea fácil empezar a recoger un dato nuevo sobre las personas sin que nadie decida si se debería. La revisión del diseño importa tanto con NoSQL como con SQL.
+
+### 48 5c37b1f2
+- Rob & Coronel, *Database Systems*, capítulo 14, "Big Data and NoSQL" (en Canvas)
+
+### 49 cd2129a1
+**Siguiente:** [Más allá de un servidor y más allá de las tablas](other-database-types.md)
