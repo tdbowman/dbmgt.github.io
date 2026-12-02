@@ -193,6 +193,15 @@ loyal_customers = customers.find({"loyalty_points": {"$gte": 100}})
 - Scale requirements
 - Consistency needs
 
+```{admonition} Data & Society
+:class: seealso
+"Schema-less" databases still have a schema: it's just in the application code instead of the database, where fewer people can see or check it. Flexible documents make it easy to start collecting a new field about people without anyone deciding whether you should. Design review matters as much with NoSQL as with SQL.
+```
+
+## Optional Readings
+
+- Rob & Coronel, *Database Systems*, Chapter 14, "Big Data and NoSQL" (on Canvas)
+
 ---
 
-**Next Module:** [Python & PostgreSQL Integration](../module10/overview.md)
+**Next:** [Beyond One Server and Beyond Tables](other-database-types.md)

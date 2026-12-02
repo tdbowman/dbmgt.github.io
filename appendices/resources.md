@@ -26,12 +26,14 @@ A curated collection of resources to support your database learning journey.
 
 ## Books
 
-### Recommended Textbooks
+### This book is the required reading
 
-These are the primary readings for our course:
+Everything you need for the course is in this online textbook. The books below are **optional**: read them for another explanation or more depth. Each chapter's *Optional Readings* section points to the relevant parts.
 
-1. **Rob, P. & Coronel, C.** (2020). - *Database Systems: Design, Implementation, & Management*, 12th ed. Boston, MA, U.S.A.: Course Technology. （PDFs on Canvas）
-2. **Vidhya, V., Jeyaram, G., & Ishwarya, K.** (2016). *Database management systems*. Alpha Science International. (Link)[https://ebookcentral.proquest.com/lib/dom/detail.action?docID=5248352]
+### Course textbooks used in earlier semesters (optional)
+
+1. **Rob, P. & Coronel, C.** (2020). *Database Systems: Design, Implementation, & Management*, 12th ed. Course Technology. (Chapter PDFs on Canvas.)
+2. **Vidhya, V., Jeyaram, G., & Ishwarya, K.** (2016). *Database management systems*. Alpha Science International. [ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/detail.action?docID=5248352)
 
 ### Other Textbooks
 - **Campesato, O.** (2022). Dealing with data pocket primer. Mercury Learning & Information. [Ebook](https://ebookcentral.proquest.com/lib/dom/detail.action?docID=6975918)
@@ -42,8 +44,16 @@ These are the primary readings for our course:
 - **Silberschatz, A., Korth, H.F., and Sudarshan, S.** (2020). *Database System Concepts*, 7th edition. McGraw-Hill. ISBN 0-07-295886-3. [Github](https://github.com/omarhosny206/Database-System-Concepts-7th-edition)  Codex at: [Codex](https://codex.cs.yale.edu/avi/db-book/)
 - **Watt, A.** (2014). *Database Design, 2nd edition*. BCcampus, Victoria, BC. [Ebook](https://opentextbc.ca/dbdesign01/)
    
+### Data, equity, and justice (Module 13)
+
+- **Bowker, G. C., & Star, S. L.** (1999). *Sorting Things Out: Classification and Its Consequences.* MIT Press.
+- **D'Ignazio, C., & Klein, L. F.** (2020). *Data Feminism.* MIT Press. [Free online](https://data-feminism.mitpress.mit.edu/)
+- **Noble, S. U.** (2018). *Algorithms of Oppression.* NYU Press.
+- **Benjamin, R.** (2019). *Race After Technology.* Polity.
+- **Eubanks, V.** (2018). *Automating Inequality.* St. Martin's Press.
+
 #### Other Resources:
-- **Gomed, E.** (2023, Nov 30). *Understanding Database Normalization: From First to Sixth Normal Forms.* Medium.com. [Medium.com](https://medium.com/@evertongomede/understanding-database-normalization-from-first-to-sixth-normal-forms-76ce75fd63d2)
+- **Gomede, E.** (2023, Nov 30). *Understanding Database Normalization: From First to Sixth Normal Forms.* Medium.com. [Medium.com](https://medium.com/@evertongomede/understanding-database-normalization-from-first-to-sixth-normal-forms-76ce75fd63d2)
 
 ## Tools & Software
 
@@ -66,7 +76,7 @@ These are the primary readings for our course:
 
 ### Python Integration
 
-- [psycopg2](https://www.psycopg.org/) - PostgreSQL adapter for Python
+- [psycopg 3](https://www.psycopg.org/psycopg3/) - PostgreSQL adapter for Python (the successor to psycopg2)
 - [SQLAlchemy](https://www.sqlalchemy.org/) - Python SQL toolkit and ORM
 - [Flask-SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/) - Flask integration for SQLAlchemy
 - [pandas](https://pandas.pydata.org/) - Data analysis with SQL integration

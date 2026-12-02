@@ -183,6 +183,16 @@ The key is understanding the trade-offs:
 - Normal forms (1NF → 2NF → 3NF → BCNF) progressively improve design
 - 3NF is the typical target for most databases
 
+```{admonition} Data & Society
+:class: seealso
+Update anomalies hurt people, not just tables. If a patron's address is copied into every loan record and they move, an update that misses some rows means overdue notices go to the old address, the patron never sees them, and the fines (and a blocked card) follow. Normalization is a data-quality practice, and data quality is a fairness issue.
+```
+
+## Optional Readings
+
+- Watt, A. (2014). *Database design* (2nd ed.), Chapter 12, "Normalization." [Free online](https://opentextbc.ca/dbdesign01/chapter/chapter-12-normalization/)
+- Rob & Coronel, *Database Systems*, Chapter 6, "Normalization of Database Tables" (on Canvas)
+
 ---
 
 **Next:** [Normal Forms](normal-forms.md)

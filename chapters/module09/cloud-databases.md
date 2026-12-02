@@ -165,6 +165,16 @@ Many organizations use a **hybrid** model:
 - Consider security, compliance, and cost factors
 - Migration can be gradual or all-at-once
 
+```{admonition} Data & Society
+:class: seealso
+Moving a library's patron database to the cloud moves it into someone else's building, sometimes in another state or country, under a contract the patrons never see. Questions to ask any vendor: Where is the data stored? Who at the company can read it? What happens to it if the contract ends? Will they tell us if law enforcement requests it? (Module 14 covers Illinois's Library Records Confidentiality Act.)
+```
+
+## Optional Readings
+
+- Rob & Coronel, *Database Systems*, Chapter 15, "Database Connectivity and Web Technologies" (on Canvas)
+- WeAreBrain. [Cloud-based vs traditional databases: Which one should you choose?](https://wearebrain.com/blog/cloud-based-vs-traditional-databases-comparison)
+
 ---
 
-**Next:** [Introduction to NoSQL](nosql-intro.md)
+**Next Module:** [Python & PostgreSQL Integration](../module10/overview.md)
