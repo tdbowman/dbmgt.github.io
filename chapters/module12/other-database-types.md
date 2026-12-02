@@ -59,14 +59,16 @@ SELECT t.title_id,
            'format',   t.format,
            'year',     t.publication_year,
            'language', t.language_code,
-           'creators', (SELECT jsonb_agg(jsonb_build_object('name', a.display_name, 'role', ta.role))
-                        FROM title_authors AS ta JOIN authors AS a ON a.author_id = ta.author_id
-                        WHERE ta.title_id = t.title_id),
-           'subjects', (SELECT jsonb_agg(s.heading)
-                        FROM title_subjects AS ts JOIN subjects AS s ON s.subject_id = ts.subject_id
-                        WHERE ts.title_id = t.title_id)
+           'creators', COALESCE((SELECT jsonb_agg(jsonb_build_object('name', a.display_name, 'role', ta.role))
+                                 FROM title_authors AS ta JOIN authors AS a ON a.author_id = ta.author_id
+                                 WHERE ta.title_id = t.title_id), '[]'::jsonb),
+           'subjects', COALESCE((SELECT jsonb_agg(s.heading)
+                                 FROM title_subjects AS ts JOIN subjects AS s ON s.subject_id = ts.subject_id
+                                 WHERE ts.title_id = t.title_id), '[]'::jsonb)
        )
 FROM titles AS t;
+-- COALESCE(..., '[]') gives titles with no creators (like hotspots) an empty
+-- array instead of JSON null, so the array functions below work on every row.
 
 SELECT jsonb_pretty(record)
 FROM catalog_records

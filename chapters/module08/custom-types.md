@@ -190,8 +190,16 @@ LEFT JOIN pg_class AS c ON c.oid = t.typrelid
 WHERE t.typnamespace = 'library'::regnamespace
   AND (t.typtype IN ('e', 'd') OR (t.typtype = 'c' AND c.relkind = 'c'));
 
-DROP TYPE IF EXISTS item_condition;   -- fails if a column still uses it
 DROP DOMAIN IF EXISTS us_zip;
+```
+
+You can't drop a type while a column still uses it:
+
+```sql
+DROP TYPE item_condition;
+-- ERROR:  cannot drop type item_condition because other objects depend on it
+-- Drop or change the column first, or use DROP TYPE item_condition CASCADE
+-- (which drops the column too!).
 ```
 
 ## For Assignment 3
