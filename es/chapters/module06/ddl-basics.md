@@ -1,137 +1,137 @@
-# DDL Basics
+# Fundamentos del DDL
 
-## What is DDL?
+## ¿Qué es el DDL?
 
-**DDL (Data Definition Language)** commands define and change the *structure* of a database: the containers, not the contents.
+Los comandos del **DDL (*Data Definition Language*, lenguaje de definición de datos)** definen y modifican la *estructura* de una base de datos: los recipientes, no el contenido.
 
-| Command | Purpose |
+| Comando | Propósito |
 |---------|---------|
-| `CREATE` | Make new objects: databases, schemas, tables, indexes, views |
-| `ALTER` | Change existing objects |
-| `DROP` | Delete objects (and everything in them) |
-| `TRUNCATE` | Remove all rows from a table, keeping the table |
+| `CREATE` | Crear objetos nuevos: bases de datos, esquemas, tablas, índices, vistas |
+| `ALTER` | Modificar objetos existentes |
+| `DROP` | Eliminar objetos (y todo lo que contienen) |
+| `TRUNCATE` | Quitar todas las filas de una tabla, conservando la tabla |
 
-This chapter covers the building blocks: **data types**, **identity columns**, and **constraints**. The next chapter puts them to work.
+Este capítulo trata las piezas básicas: los **tipos de datos**, las **columnas de identidad** y las **restricciones**. El siguiente capítulo las pone a trabajar.
 
-## Choosing data types
+## Elegir los tipos de datos
 
-Every column has a type. The type decides what values are allowed, how they sort and compare, how much space they take, and what you can do with them. Choosing well prevents whole categories of bugs.
+Cada columna tiene un tipo. El tipo decide qué valores se permiten, cómo se ordenan y comparan, cuánto espacio ocupan y qué puedes hacer con ellos. Elegir bien evita categorías enteras de errores.
 
-### Numbers
+### Números
 
-| Type | Use for | Range or precision |
+| Tipo | Úsalo para | Rango o precisión |
 |------|---------|------------|
-| `SMALLINT` | Small counts (renewals, computers per branch) | −32,768 to 32,767 |
-| `INTEGER` | Most counts and ids | about ±2.1 billion |
-| `BIGINT` | Very large counts and ids | about ±9.2 quintillion |
-| `NUMERIC(p, s)` | **Money** and anything that must be exact | `p` total digits, `s` after the decimal point |
-| `REAL`, `DOUBLE PRECISION` | Scientific measurements where tiny rounding errors are OK | Approximate |
+| `SMALLINT` | Conteos pequeños (renovaciones, computadoras por sucursal) | −32,768 a 32,767 |
+| `INTEGER` | La mayoría de los conteos e identificadores | unos ±2,100 millones |
+| `BIGINT` | Conteos e identificadores muy grandes | unos ±9.2 trillones |
+| `NUMERIC(p, s)` | **Dinero** y todo lo que deba ser exacto | `p` dígitos en total, `s` después del punto decimal |
+| `REAL`, `DOUBLE PRECISION` | Mediciones científicas donde se aceptan pequeños errores de redondeo | Aproximado |
 
 ```sql
-cost        NUMERIC(7, 2)      -- up to 99999.99, exactly
+cost        NUMERIC(7, 2)      -- hasta 99999.99, de forma exacta
 renewals    SMALLINT
 pages       INTEGER
 ```
 
 ```{warning}
-Never store money as `REAL` or `DOUBLE PRECISION`. They're approximate: `0.1 + 0.2` gives `0.30000000000000004`. Use `NUMERIC`.
+Nunca guardes dinero como `REAL` o `DOUBLE PRECISION`. Son aproximados: `0.1 + 0.2` da `0.30000000000000004`. Usa `NUMERIC`.
 ```
 
-### Text
+### Texto
 
-| Type | Description |
+| Tipo | Descripción |
 |------|-------------|
-| `VARCHAR(n)` | Up to `n` characters; use when there's a real limit |
-| `TEXT` | Any length |
-| `CHAR(n)` | Exactly `n` characters, padded with spaces; rarely worth using |
+| `VARCHAR(n)` | Hasta `n` caracteres; úsalo cuando haya un límite real |
+| `TEXT` | Cualquier longitud |
+| `CHAR(n)` | Exactamente `n` caracteres, rellenado con espacios; rara vez vale la pena |
 
-In PostgreSQL, `TEXT` and `VARCHAR` perform the same. Use `VARCHAR(n)` when the limit is meaningful (a 13-character ISBN, a 2-letter state code) and `TEXT` otherwise.
+En PostgreSQL, `TEXT` y `VARCHAR` rinden igual. Usa `VARCHAR(n)` cuando el límite tenga sentido (un ISBN de 13 caracteres, un código de estado de 2 letras) y `TEXT` en los demás casos.
 
-### Identifiers that look like numbers are text
+### Los identificadores que parecen números son texto
 
-ISBNs, phone numbers, ZIP codes, card numbers, and barcodes are **identifiers**, not quantities. Store them as text:
+Los ISBN, los números de teléfono, los códigos postales, los números de tarjeta y los códigos de barras son **identificadores**, no cantidades. Guárdalos como texto:
 
-| Value | As a number | Problem |
+| Valor | Como número | Problema |
 |---|---|---|
-| ZIP `02134` | `2134` | Leading zero lost |
-| ISBN `9780306406157` | Too big for `INTEGER`; Excel shows `9.78031E+12` | Digits lost, or the load fails |
-| Phone `(312) 555-0142` | Can't store the punctuation | Format lost; nobody adds phone numbers anyway |
-| ISBN-10 `080442957X` | `X` isn't a digit | Load fails |
+| Código postal `02134` | `2134` | Se pierde el cero inicial |
+| ISBN `9780306406157` | Demasiado grande para `INTEGER`; Excel muestra `9.78031E+12` | Se pierden dígitos o la carga falla |
+| Teléfono `(312) 555-0142` | No se puede guardar la puntuación | Se pierde el formato; además, nadie suma números de teléfono |
+| ISBN-10 `080442957X` | `X` no es un dígito | La carga falla |
 
-The test: **would you ever do arithmetic with it?** If not, it's text.
+La prueba: **¿alguna vez harías operaciones aritméticas con él?** Si no, es texto.
 
-### Dates and times
+### Fechas y horas
 
-| Type | Use for | Example |
+| Tipo | Úsalo para | Ejemplo |
 |------|---------|---------|
-| `DATE` | A calendar day | `'2026-11-30'` |
-| `TIMESTAMPTZ` | **A moment in time** (recommended) | `'2026-11-30 14:05:00-06'` |
-| `TIMESTAMP` | Date and time with no time zone | Rarely what you want |
-| `INTERVAL` | A length of time | `'21 days'`, `'2 hours'` |
+| `DATE` | Un día del calendario | `'2026-11-30'` |
+| `TIMESTAMPTZ` | **Un momento en el tiempo** (recomendado) | `'2026-11-30 14:05:00-06'` |
+| `TIMESTAMP` | Fecha y hora sin zona horaria | Rara vez es lo que quieres |
+| `INTERVAL` | Una duración | `'21 days'`, `'2 hours'` |
 
-Use `TIMESTAMPTZ` for events (checkouts, logins, sign-ups). PostgreSQL stores them unambiguously and displays them in your session's time zone, so a branch in Chicago and a server in Virginia agree on when something happened.
+Usa `TIMESTAMPTZ` para los eventos (préstamos, inicios de sesión, inscripciones). PostgreSQL los guarda sin ambigüedad y los muestra en la zona horaria de tu sesión, así que una sucursal en Chicago y un servidor en Virginia coinciden en cuándo ocurrió algo.
 
 ```sql
-SELECT DATE '2026-11-30' + 21              AS due_date,      -- adding days to a date
+SELECT DATE '2026-11-30' + 21              AS due_date,      -- sumar días a una fecha
        TIMESTAMPTZ '2026-11-30 14:00' + INTERVAL '2 hours' AS two_hours_later;
 ```
 
-### Other useful types
+### Otros tipos útiles
 
-| Type | Use for |
+| Tipo | Úsalo para |
 |------|---------|
-| `BOOLEAN` | Yes/no values: `true`, `false` (or `NULL` if unknown) |
-| `UUID` | Random identifiers that are unique across systems |
-| `JSONB` | Flexible, document-style data (Module 12) |
-| Arrays, e.g. `TEXT[]` | Short lists, though a separate table is usually better (1NF) |
-| ENUM, DOMAIN, composite | Your own types ([Custom Data Types](../module08/custom-types.md)) |
+| `BOOLEAN` | Valores de sí o no: `true`, `false` (o `NULL` si se desconoce) |
+| `UUID` | Identificadores aleatorios únicos entre sistemas |
+| `JSONB` | Datos flexibles con forma de documento (módulo 12) |
+| Arreglos, p. ej. `TEXT[]` | Listas cortas, aunque normalmente es mejor una tabla aparte (1FN) |
+| ENUM, DOMAIN, compuestos | Tus propios tipos ([Tipos de datos personalizados](../module08/custom-types.md)) |
 
-## Identity columns: automatic ids
+## Columnas de identidad: identificadores automáticos
 
-Most tables need a **surrogate key**: a number with no meaning except "this row." PostgreSQL can generate it:
+La mayoría de las tablas necesitan una **clave sustituta**: un número sin otro significado que "esta fila". PostgreSQL puede generarla:
 
 ```sql
-CREATE SCHEMA IF NOT EXISTS practice;   -- your sandbox, next to the library schema
+CREATE SCHEMA IF NOT EXISTS practice;   -- tu espacio de pruebas, junto al esquema library
 
 CREATE TABLE practice.branches_demo (
     branch_id  INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name       VARCHAR(80) NOT NULL
 );
 
-INSERT INTO practice.branches_demo (name) VALUES ('Lakeview'), ('Harbor');   -- ids 1 and 2
+INSERT INTO practice.branches_demo (name) VALUES ('Lakeview'), ('Harbor');   -- ids 1 y 2
 ```
 
-| Option | Behavior |
+| Opción | Comportamiento |
 |---|---|
-| `GENERATED ALWAYS AS IDENTITY` | PostgreSQL always supplies the value. Inserting your own value is an error unless you write `OVERRIDING SYSTEM VALUE`. **Use this by default.** |
-| `GENERATED BY DEFAULT AS IDENTITY` | PostgreSQL supplies a value only if you don't. Handy when loading data that already has ids. |
+| `GENERATED ALWAYS AS IDENTITY` | PostgreSQL siempre proporciona el valor. Insertar tu propio valor es un error, a menos que escribas `OVERRIDING SYSTEM VALUE`. **Úsala por defecto.** |
+| `GENERATED BY DEFAULT AS IDENTITY` | PostgreSQL proporciona un valor solo si tú no lo das. Es útil al cargar datos que ya traen identificadores. |
 
-### What about `SERIAL`?
+### ¿Y `SERIAL`?
 
-Older tutorials (and older parts of the PostgreSQL world) use `SERIAL`:
+Los tutoriales antiguos (y las partes más antiguas del mundo PostgreSQL) usan `SERIAL`:
 
 ```sql
-branch_id SERIAL PRIMARY KEY      -- the old way
+branch_id SERIAL PRIMARY KEY      -- la forma antigua
 ```
 
-`SERIAL` still works, but it's a PostgreSQL-only shortcut with quirks: it's not part of the SQL standard, it doesn't stop people from inserting their own ids (which later causes duplicate-key errors), and its permissions and ownership are handled separately from the table. Identity columns, added in PostgreSQL 10 and part of the SQL standard, fix all of that. Recognize `SERIAL` when you see it; write `GENERATED ALWAYS AS IDENTITY` in your own work.
+`SERIAL` sigue funcionando, pero es un atajo exclusivo de PostgreSQL con peculiaridades: no forma parte del estándar SQL, no impide que la gente inserte sus propios identificadores (lo que más adelante provoca errores de clave duplicada) y sus permisos y su propietario se manejan aparte de la tabla. Las columnas de identidad, añadidas en PostgreSQL 10 y parte del estándar SQL, corrigen todo eso. Aprende a reconocer `SERIAL` cuando lo veas; en tu propio trabajo, escribe `GENERATED ALWAYS AS IDENTITY`.
 
 ```{note}
-**Gaps are normal.** If an insert fails or a transaction is rolled back, the number it took is not reused. Ids like 1, 2, 4, 7 are fine: a surrogate key only has to be unique, not consecutive.
+**Los huecos son normales.** Si una inserción falla o una transacción se revierte, el número que tomó no se vuelve a usar. Identificadores como 1, 2, 4, 7 están bien: una clave sustituta solo tiene que ser única, no consecutiva.
 ```
 
-## Constraints
+## Restricciones
 
-**Constraints** are rules the database enforces on every change, no matter who or what makes it. They're your first line of defense for data quality.
+Las **restricciones** (*constraints*) son reglas que la base de datos hace cumplir en cada cambio, sin importar quién o qué lo haga. Son tu primera línea de defensa para la calidad de los datos.
 
-| Constraint | Rule | Example |
+| Restricción | Regla | Ejemplo |
 |---|---|---|
-| `NOT NULL` | A value is required | `display_name VARCHAR(120) NOT NULL` |
-| `UNIQUE` | No two rows share the value | `card_number VARCHAR(14) UNIQUE` |
-| `PRIMARY KEY` | Identifies each row: `NOT NULL` + `UNIQUE` | `patron_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY` |
-| `FOREIGN KEY` | Value must exist in another table | `home_branch_id INTEGER REFERENCES branches(branch_id)` |
-| `CHECK` | Any true/false rule | `CHECK (renewals BETWEEN 0 AND 3)` |
-| `DEFAULT` | Value used when none is given | `card_status VARCHAR(10) DEFAULT 'active'` |
+| `NOT NULL` | El valor es obligatorio | `display_name VARCHAR(120) NOT NULL` |
+| `UNIQUE` | No hay dos filas con el mismo valor | `card_number VARCHAR(14) UNIQUE` |
+| `PRIMARY KEY` | Identifica cada fila: `NOT NULL` + `UNIQUE` | `patron_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY` |
+| `FOREIGN KEY` | El valor debe existir en otra tabla | `home_branch_id INTEGER REFERENCES branches(branch_id)` |
+| `CHECK` | Cualquier regla de verdadero o falso | `CHECK (renewals BETWEEN 0 AND 3)` |
+| `DEFAULT` | El valor que se usa cuando no se da ninguno | `card_status VARCHAR(10) DEFAULT 'active'` |
 
 ```sql
 CREATE TABLE practice.reading_challenge (
@@ -140,13 +140,13 @@ CREATE TABLE practice.reading_challenge (
     title_id     INTEGER NOT NULL REFERENCES library.titles(title_id),
     pages_read   INTEGER CHECK (pages_read >= 0),
     logged_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
-    UNIQUE (patron_id, title_id)          -- a patron logs each title once
+    UNIQUE (patron_id, title_id)          -- un usuario registra cada título una sola vez
 );
 ```
 
-### Name your constraints
+### Ponles nombre a tus restricciones
 
-PostgreSQL invents names like `reading_challenge_pages_read_check`. Choosing your own makes error messages clearer and later changes easier:
+PostgreSQL inventa nombres como `reading_challenge_pages_read_check`. Elegir los tuyos hace más claros los mensajes de error y facilita los cambios posteriores:
 
 ```sql
 CREATE TABLE practice.items_demo (
@@ -159,48 +159,48 @@ CREATE TABLE practice.items_demo (
 );
 ```
 
-## Databases and schemas
+## Bases de datos y esquemas
 
-A PostgreSQL **server** holds several **databases**. Each database holds **schemas**. Each schema holds tables, views, functions, and other objects.
+Un **servidor** de PostgreSQL contiene varias **bases de datos**. Cada base de datos contiene **esquemas**. Cada esquema contiene tablas, vistas, funciones y otros objetos.
 
 ```text
-server
-└── library_db            (database)
-    ├── library           (schema: the course data)
-    ├── practice          (schema: your experiments)
-    └── public            (schema: the default)
+servidor
+└── library_db            (base de datos)
+    ├── library           (esquema: los datos del curso)
+    ├── practice          (esquema: tus experimentos)
+    └── public            (esquema: el predeterminado)
 ```
 
 ```sql
--- Databases (you can't create a database inside a transaction)
+-- Bases de datos (no puedes crear una base de datos dentro de una transacción)
 CREATE DATABASE my_project;
-DROP DATABASE my_project;       -- deletes everything in it; there is no undo
+DROP DATABASE my_project;       -- borra todo lo que contiene; no hay forma de deshacerlo
 
--- Schemas
+-- Esquemas
 CREATE SCHEMA IF NOT EXISTS practice;
-SET search_path TO practice, library;   -- where unqualified names are looked up
-DROP SCHEMA practice CASCADE;           -- CASCADE drops everything inside it too
+SET search_path TO practice, library;   -- dónde se buscan los nombres sin calificar
+DROP SCHEMA practice CASCADE;           -- CASCADE también elimina todo lo que hay dentro
 ```
 
-Use schemas to group related tables, to separate your work from shared data, and to control permissions (Module 14). For an assignment, one database with one schema of your own is usually right.
+Usa los esquemas para agrupar tablas relacionadas, separar tu trabajo de los datos compartidos y controlar los permisos (módulo 14). Para una tarea, normalmente lo adecuado es una base de datos con un esquema propio.
 
 ## Comprueba lo que aprendiste
 
-1. Choose a type for each: a library card's expiration date; a fine amount; the moment a hold was placed; a 10-digit phone number; the number of seats in a meeting room.
-2. Why does PLPL store `card_number` as `VARCHAR(14)` rather than `BIGINT`?
-3. What's the difference between `GENERATED ALWAYS` and `GENERATED BY DEFAULT`? When would you choose each?
-4. Write a `CHECK` constraint that allows a `birth_year` only between 1900 and the current year.
+1. Elige un tipo para cada uno: la fecha de vencimiento de una tarjeta de la biblioteca; el importe de una multa; el momento en que se hizo una reserva; un número de teléfono de 10 dígitos; el número de asientos de una sala de reuniones.
+2. ¿Por qué la PLPL guarda `card_number` como `VARCHAR(14)` y no como `BIGINT`?
+3. ¿Cuál es la diferencia entre `GENERATED ALWAYS` y `GENERATED BY DEFAULT`? ¿Cuándo elegirías cada uno?
+4. Escribe una restricción `CHECK` que permita un `birth_year` solo entre 1900 y el año actual.
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Every constraint is a statement about the world. `birth_year NOT NULL` says everyone knows their birth year (many people born in places without birth registration don't). `phone VARCHAR(10)` says every phone number has ten digits (international numbers don't). Constraints protect data quality, but each one also decides who the system can't represent. Write them with real people in mind.
+Cada restricción es una afirmación sobre el mundo. `birth_year NOT NULL` dice que todo el mundo sabe su año de nacimiento (muchas personas nacidas en lugares sin registro de nacimientos no lo saben). `phone VARCHAR(10)` dice que todos los números de teléfono tienen diez dígitos (los números internacionales no). Las restricciones protegen la calidad de los datos, pero cada una también decide a quién no puede representar el sistema. Escríbelas pensando en personas reales.
 ```
 
 ## Lecturas opcionales
 
-- PostgreSQL Documentation: [Data Types](https://www.postgresql.org/docs/current/datatype.html), [Identity Columns](https://www.postgresql.org/docs/current/ddl-identity-columns.html), [Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html), [Schemas](https://www.postgresql.org/docs/current/ddl-schemas.html)
+- Documentación de PostgreSQL: [Data Types](https://www.postgresql.org/docs/current/datatype.html), [Identity Columns](https://www.postgresql.org/docs/current/ddl-identity-columns.html), [Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html), [Schemas](https://www.postgresql.org/docs/current/ddl-schemas.html) (en inglés)
 - EDUCBA. (2023). PostgreSQL database vs schema. [educba.com](https://www.educba.com/postgresql-database-vs-schema/)
 
 ---
 
-**Next:** [CREATE, ALTER, DROP](create-alter-drop.md)
+**Siguiente:** [CREATE, ALTER, DROP](create-alter-drop.md)

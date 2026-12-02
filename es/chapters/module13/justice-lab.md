@@ -1,20 +1,20 @@
-# Justice Lab: Auditing the Prairie Lakes Public Library
+# Laboratorio de justicia: auditar la Biblioteca Pública Prairie Lakes
 
-In this lab you're an analyst for the PLPL Board of Trustees. A trustee has asked a simple question: **"Does our library serve every neighborhood equally well?"** You'll answer it with SQL, using everything from joins and aggregates (Module 7) to window functions, `FILTER`, and CTEs.
+En este laboratorio trabajas como analista para el Consejo de Administración (*Board of Trustees*) de la PLPL. Una consejera hizo una pregunta sencilla: **"¿Nuestra biblioteca atiende igual de bien a todos los barrios?"**. La responderás con SQL, usando todo lo que has aprendido, desde las combinaciones y los agregados (módulo 7) hasta las funciones de ventana, `FILTER` y las CTE.
 
-There are six investigations. Each gives you a starting query, the result it produces, and questions to think through. The questions matter more than the queries: data can show a pattern, but deciding what it means, and what to do about it, takes judgment.
+Hay seis investigaciones. Cada una te da una consulta inicial, el resultado que produce y preguntas para reflexionar. Las preguntas importan más que las consultas: los datos pueden mostrar un patrón, pero decidir qué significa, y qué hacer al respecto, requiere criterio.
 
 ```sql
 SET search_path TO library;
 ```
 
 ```{important}
-**A note on what this data can and can't tell you.** PLPL's data is synthetic, but it was built to behave like real library data, and real library systems have found patterns like these. Even so, every result below shows a **pattern**, not a **cause**. Neighborhoods differ in many ways at once: income, internet access, distance to a branch, age, language, work schedules. Part of your job is to say what else could explain what you see.
+**Una nota sobre lo que estos datos pueden y no pueden decirte.** Los datos de la PLPL son sintéticos, pero se construyeron para comportarse como datos reales de bibliotecas, y los sistemas de bibliotecas reales han encontrado patrones como estos. Aun así, cada resultado de abajo muestra un **patrón**, no una **causa**. Los barrios difieren en muchas cosas a la vez: ingreso, acceso a internet, distancia a una sucursal, edad, idioma, horarios de trabajo. Parte de tu trabajo es decir qué más podría explicar lo que ves.
 ```
 
-## Investigation 1: Is the collection shared fairly?
+## Investigación 1: ¿La colección se reparte de manera justa?
 
-A library's collection is its core resource. Where is it?
+La colección de una biblioteca es su recurso central. ¿Dónde está?
 
 ```sql
 SELECT n.name                    AS neighborhood,
@@ -42,16 +42,16 @@ ORDER BY n.median_household_income DESC;
 | Eastgate | 41,900 | 669 | 153 | 0.23 |
 | Southside | 38,700 | 645 | 151 | 0.23 |
 
-**Think about it**
+**Piénsalo**
 
-1. Why does this query use `LEFT JOIN`? What would happen to Harbor Heights and Cedar Park with an inner join, and why would that be dangerous in a report?
-2. Old Town has the Central Library, which serves the whole city. Is it fair to count its items as Old Town's? How would you change the query to leave Central out?
-3. Two neighborhoods have **no branch**. Which one is more worrying, and why? (Look at income *and* at the next investigations.)
-4. We divided by *patrons*, not by *residents*. Why might that make lower-income neighborhoods look better served than they are? (Hint: who doesn't get a library card in the first place?)
+1. ¿Por qué esta consulta usa `LEFT JOIN`? ¿Qué les pasaría a Harbor Heights y Cedar Park con una combinación interna, y por qué eso sería peligroso en un informe?
+2. Old Town tiene la Central Library, que atiende a toda la ciudad. ¿Es justo contar sus ejemplares como de Old Town? ¿Cómo cambiarías la consulta para dejar fuera a Central?
+3. Dos barrios **no tienen sucursal**. ¿Cuál es más preocupante y por qué? (Mira el ingreso *y* las siguientes investigaciones).
+4. Dividimos entre *usuarios*, no entre *residentes*. ¿Por qué eso podría hacer que los barrios de menores ingresos parezcan mejor atendidos de lo que están? (Pista: ¿quién no saca una tarjeta de la biblioteca en primer lugar?)
 
-## Investigation 2: Who waits longest?
+## Investigación 2: ¿Quién espera más?
 
-A small collection means longer waits for popular titles. Let's measure hold wait times by the branch where patrons pick them up.
+Una colección pequeña implica esperas más largas por los títulos populares. Midamos los tiempos de espera de las reservas según la sucursal donde los usuarios las recogen.
 
 ```sql
 SELECT b.name                    AS branch,
@@ -74,7 +74,7 @@ ORDER BY avg_wait_days DESC;
 | Northfield Branch | 138,500 | 11.7 |
 | Central Library | 112,000 | 9.4 |
 
-PostgreSQL can measure how closely two columns move together with `corr()`, the correlation coefficient (from −1 to 1):
+PostgreSQL puede medir qué tanto se mueven juntas dos columnas con `corr()`, el coeficiente de correlación (de −1 a 1):
 
 ```sql
 SELECT round(corr(avg_wait, income)::numeric, 2) AS r
@@ -87,18 +87,18 @@ FROM (
     WHERE h.filled_at IS NOT NULL
     GROUP BY b.branch_id, n.median_household_income
 ) AS per_branch;
--- r = -0.92: the lower the income, the longer the wait
+-- r = -0.92: cuanto menor el ingreso, más larga la espera
 ```
 
-**Think about it**
+**Piénsalo**
 
-5. Patrons at Eastgate and Southside wait about two and a half times as long as patrons at the Central Library. In practical terms, what does a three-week wait mean for a student who needs a book for an assignment due in two weeks?
-6. A correlation of −0.92 across only **six** branches sounds strong. Why should you be cautious about it?
-7. `holds` also has `cancelled_at`. Do patrons at some branches give up waiting more often? Write the query.
+5. Los usuarios de Eastgate y Southside esperan unas dos veces y media lo que esperan los usuarios de Central Library. En términos prácticos, ¿qué significa una espera de tres semanas para un estudiante que necesita un libro para una tarea que entrega en dos semanas?
+6. Una correlación de −0.92 entre solo **seis** sucursales suena fuerte. ¿Por qué deberías tomarla con cautela?
+7. `holds` también tiene `cancelled_at`. ¿Los usuarios de algunas sucursales se cansan de esperar con más frecuencia? Escribe la consulta.
 
-## Investigation 3: Who was locked out by fines?
+## Investigación 3: ¿A quién dejaron fuera las multas?
 
-Before July 1, 2025, PLPL blocked any card with $10 or more in unpaid fines. All unpaid fines were waived that day, so today's data shows no one blocked. To see who *was* blocked, reconstruct what each patron owed on **June 30, 2025**: fines assessed by then and not yet paid by then.
+Antes del 1 de julio de 2025, la PLPL bloqueaba cualquier tarjeta con $10 o más en multas sin pagar. Ese día se perdonaron todas las multas sin pagar, así que los datos de hoy no muestran a nadie bloqueado. Para ver quién *estaba* bloqueado, reconstruye lo que debía cada usuario el **30 de junio de 2025**: las multas impuestas hasta esa fecha y que todavía no se habían pagado para entonces.
 
 ```sql
 WITH owed AS (
@@ -133,9 +133,9 @@ ORDER BY n.median_household_income;
 | Old Town | 112,000 | 294 | 4 | 1.4 |
 | Northfield | 138,500 | 474 | 9 | 1.9 |
 
-Patrons in the three lower-income neighborhoods were roughly **four times as likely** to be blocked as patrons elsewhere. (In 2019, Chicago Public Library found that about 30% of South Side residents had hit its $10 limit, a far starker version of the same pattern.)
+Los usuarios de los tres barrios de menores ingresos tenían aproximadamente **cuatro veces más probabilidades** de estar bloqueados que los usuarios de otros barrios. (En 2019, la Biblioteca Pública de Chicago encontró que cerca del 30% de los residentes del South Side habían llegado a su límite de $10, una versión mucho más marcada del mismo patrón).
 
-Did going fine-free change anything? Compare average loans per month in the year before and the year after:
+¿Eliminar las multas cambió algo? Compara el promedio de préstamos por mes en el año anterior y en el año posterior:
 
 ```sql
 WITH tagged AS (
@@ -160,15 +160,15 @@ GROUP BY income_group;
 | higher-income | 802 | 1043 |
 | lower-income | 590 | 1047 |
 
-**Think about it**
+**Piénsalo**
 
-8. Borrowing rose in **both** groups after July 2025: about 30% for higher-income neighborhoods and 77% for lower-income ones. Why can't you credit the whole increase to going fine-free? What else changed over time? (Hint: look at `items.acquired_on` and `patrons.registered_on`.)
-9. Using the higher-income group as a rough comparison, what's a fairer estimate of the effect of going fine-free? This comparison is called a *difference-in-differences*.
-10. Our "blocked" query assumes patrons were blocked at exactly $10. Real systems often have grace periods or staff overrides. How would that change your confidence in the numbers?
+8. Los préstamos aumentaron en **ambos** grupos después de julio de 2025: cerca de 30% en los barrios de mayores ingresos y 77% en los de menores ingresos. ¿Por qué no puedes atribuir todo el aumento a la eliminación de las multas? ¿Qué más cambió con el tiempo? (Pista: mira `items.acquired_on` y `patrons.registered_on`).
+9. Usando el grupo de mayores ingresos como comparación aproximada, ¿cuál es una estimación más justa del efecto de eliminar las multas? Esta comparación se llama *diferencia en diferencias*.
+10. Nuestra consulta de "bloqueados" supone que los usuarios se bloqueaban exactamente en $10. Los sistemas reales a menudo tienen periodos de gracia o excepciones que autoriza el personal. ¿Cómo cambiaría eso tu confianza en los números?
 
-## Investigation 4: The digital divide at the library
+## Investigación 4: La brecha digital en la biblioteca
 
-Where fewer homes have internet, how hard do the library's public computers work?
+Donde menos hogares tienen internet, ¿cuánto trabajan las computadoras públicas de la biblioteca?
 
 ```sql
 SELECT n.name                 AS neighborhood,
@@ -193,9 +193,9 @@ ORDER BY n.pct_no_home_internet;
 | Eastgate | 27.4 | 24 | 10112 | 421 | 82 |
 | Southside | 31.2 | 26 | 13531 | 520 | 86 |
 
-Each computer at Southside handles more than **four times** as many sessions as one at Northfield, and the sessions are half again as long.
+Cada computadora de Southside atiende más de **cuatro veces** las sesiones que una de Northfield, y las sesiones duran la mitad más.
 
-Now look at what each branch offers:
+Ahora mira lo que ofrece cada sucursal:
 
 ```sql
 SELECT pr.category,
@@ -208,15 +208,15 @@ GROUP BY pr.category
 ORDER BY pr.category;
 ```
 
-**Think about it**
+**Piénsalo**
 
-11. If you had budget for 20 new public computers, how would you use these numbers to decide where they go? What *else* would you want to know?
-12. 22% of sessions are guest passes (`patron_id IS NULL`). Who might use a guest pass instead of a library card? What do we lose by not knowing who they are, and what do they gain?
-13. Digital skills, ESL, and job-help programs run only at lower-income branches, and they draw the biggest crowds. Is it a problem that *higher*-income branches don't offer them? Why or why not?
+11. Si tuvieras presupuesto para 20 computadoras públicas nuevas, ¿cómo usarías estos números para decidir dónde ponerlas? ¿Qué *más* querrías saber?
+12. El 22% de las sesiones son pases de invitado (`patron_id IS NULL`). ¿Quién podría usar un pase de invitado en lugar de una tarjeta de la biblioteca? ¿Qué perdemos al no saber quiénes son, y qué ganan ellos?
+13. Los programas de habilidades digitales, de inglés como segundo idioma y de ayuda para buscar empleo solo se ofrecen en las sucursales de menores ingresos, y son los que más gente atraen. ¿Es un problema que las sucursales de *mayores* ingresos no los ofrezcan? ¿Por qué sí o por qué no?
 
-## Investigation 5: Who fits the schema?
+## Investigación 5: ¿Quién encaja en el esquema?
 
-PLPL's patron table allows one-part names and accented letters. Many systems don't. How many PLPL patrons would a "simple" rule, *two words made only of the letters A–Z*, have rejected?
+La tabla de usuarios de la PLPL permite nombres de una sola parte y letras con acentos. Muchos sistemas no. ¿A cuántos usuarios de la PLPL habría rechazado una regla "simple" de *dos palabras formadas solo por las letras de la A a la Z*?
 
 ```sql
 SELECT count(*) AS patrons,
@@ -232,22 +232,22 @@ FROM patrons;
 | 4000 | 77 | 1649 | 41.2 |
 
 ```sql
--- Who are they?
+-- ¿Quiénes son?
 SELECT display_name
 FROM patrons
 WHERE display_name !~ '^[A-Za-z]+ [A-Za-z]+$'
 LIMIT 20;
 ```
 
-**Think about it**
+**Piénsalo**
 
-14. Four in ten patrons would have been rejected or forced to misspell their own names. Which names fail, and why? (José, Ana Lucía, van der Berg, Hernández López, St. John, O'Brien...)
-15. Rewrite the rule so it accepts every real name in the table. Is *any* rule safe? What would you check instead?
-16. The schema has no `gender` or `race` column. Write a short argument for one side: should PLPL add them?
+14. Cuatro de cada diez usuarios habrían sido rechazados u obligados a escribir mal su propio nombre. ¿Qué nombres fallan y por qué? (José, Ana Lucía, van der Berg, Hernández López, St. John, O'Brien...)
+15. Reescribe la regla para que acepte todos los nombres reales de la tabla. ¿Hay *alguna* regla segura? ¿Qué comprobarías en su lugar?
+16. El esquema no tiene columnas `gender` ni `race`. Escribe un argumento breve a favor de una de las dos posturas: ¿debería agregarlas la PLPL?
 
-## Investigation 6: Changing a harmful label
+## Investigación 6: Cambiar una etiqueta dañina
 
-The subject heading `Immigration` is attached to 60 titles. Suppose a community group asks PLPL to replace an outdated heading with one they consider more accurate and respectful, as the Library of Congress did with "Illegal aliens" in 2021. In a normalized design, the change is one row:
+El encabezamiento de materia `Immigration` está asignado a 60 títulos. Supón que un grupo comunitario le pide a la PLPL que reemplace un encabezamiento obsoleto por uno que considera más exacto y respetuoso, como hizo la Biblioteca del Congreso con "Illegal aliens" en 2021. En un diseño normalizado, el cambio es una sola fila:
 
 ```sql
 BEGIN;
@@ -256,7 +256,7 @@ UPDATE subjects
 SET heading = 'Immigration and emigration'
 WHERE heading = 'Immigration';
 
--- Every linked title now shows the new heading
+-- Todos los títulos vinculados muestran ahora el nuevo encabezamiento
 SELECT t.title, s.heading
 FROM title_subjects AS ts
 JOIN titles   AS t ON t.title_id = ts.title_id
@@ -264,26 +264,26 @@ JOIN subjects AS s ON s.subject_id = ts.subject_id
 WHERE s.heading = 'Immigration and emigration'
 LIMIT 5;
 
-ROLLBACK;   -- undo, since this is only a demonstration
+ROLLBACK;   -- deshacerlo, porque esto es solo una demostración
 ```
 
-**Think about it**
+**Piénsalo**
 
-17. Imagine a design where the heading text was copied into a `subjects` text column on every title. How many rows would you have to change, and what could go wrong?
-18. Should the old heading be kept anywhere, so that patrons searching with the old term still find the books? How would you design that? (Hint: libraries call these *see references*.)
-19. Who should get to decide what a subject heading says?
+17. Imagina un diseño donde el texto del encabezamiento se copiara en una columna de texto `subjects` de cada título. ¿Cuántas filas tendrías que cambiar y qué podría salir mal?
+18. ¿Debería conservarse en algún lugar el encabezamiento anterior, para que los usuarios que buscan con el término viejo sigan encontrando los libros? ¿Cómo lo diseñarías? (Pista: las bibliotecas los llaman *referencias de véase*).
+19. ¿Quién debería poder decidir lo que dice un encabezamiento de materia?
 
-## Your deliverable
+## Tu entregable
 
-Write a **one-page memo to the PLPL Board** answering the trustee's question, "Does our library serve every neighborhood equally well?"
+Escribe un **memorando de una página para el Consejo de la PLPL** que responda la pregunta de la consejera: "¿Nuestra biblioteca atiende igual de bien a todos los barrios?".
 
-- Lead with your answer in two or three sentences.
-- Support it with **three findings**, each anchored to a number from your queries (percentages and ratios, not raw counts; see [Writing Technical Reports](../../appendices/technical-reports.md)).
-- State at least **one limitation** of the data.
-- Make **two recommendations**, and say what data PLPL should collect, or stop collecting, to track progress.
-- Put your SQL in an appendix.
+- Empieza con tu respuesta en dos o tres oraciones.
+- Respáldala con **tres hallazgos**, cada uno anclado en un número de tus consultas (porcentajes y razones, no conteos crudos; consulta [Redactar informes técnicos](../../appendices/technical-reports.md)).
+- Señala al menos **una limitación** de los datos.
+- Haz **dos recomendaciones** y di qué datos debería recoger la PLPL, o dejar de recoger, para dar seguimiento al avance.
+- Pon tu SQL en un apéndice.
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Notice what made this lab possible: PLPL records neighborhoods, keeps fine history, and logs computer sessions. Every one of those choices also has privacy costs (Module 14). Equity analysis needs data; privacy asks us to collect less. Holding both values at once, and making the trade-off on purpose, is a large part of responsible database work.
+Fíjate en lo que hizo posible este laboratorio: la PLPL registra los barrios, conserva el historial de multas y lleva un registro de las sesiones de computadora. Cada una de esas decisiones también tiene costos de privacidad (módulo 14). El análisis de equidad necesita datos; la privacidad nos pide recoger menos. Sostener ambos valores a la vez, y hacer la concesión de manera deliberada, es una parte importante del trabajo responsable con bases de datos.
 ```

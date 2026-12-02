@@ -1,36 +1,36 @@
-# Module 1: Introduction to Databases
+# Módulo 1: Introducción a las bases de datos
 
 ## Descripción general
 
-Welcome! This module introduces the course, explains why databases matter far beyond IT departments, and gets PostgreSQL, DBeaver, and the course database running on your computer.
+¡Bienvenida y bienvenido! Este módulo presenta el curso, explica por qué las bases de datos importan mucho más allá de los departamentos de TI y deja PostgreSQL, DBeaver y la base de datos del curso funcionando en tu computadora.
 
 ## Objetivos de aprendizaje
 
 Al terminar este módulo, podrás:
 
-- Define data, database, and database management system (DBMS)
-- Explain the advantages of a DBMS over files and spreadsheets
-- Describe how databases shape decisions about people, and why design is never neutral
-- Install and connect to PostgreSQL with psql and DBeaver
-- Load the Prairie Lakes Public Library database and run your first queries
+- Definir qué son los datos, una base de datos y un sistema de gestión de bases de datos (SGBD; en inglés, *DBMS*)
+- Explicar las ventajas de un SGBD frente a los archivos y las hojas de cálculo
+- Describir cómo las bases de datos influyen en las decisiones sobre las personas, y por qué el diseño nunca es neutral
+- Instalar PostgreSQL y conectarte a él con psql y DBeaver
+- Cargar la base de datos de la Biblioteca Pública Prairie Lakes y ejecutar tus primeras consultas
 
 ## Temas
 
-1. Course introduction
-2. What is a database?
-3. Why databases matter
-4. Installing PostgreSQL and DBeaver
-5. The course database
+1. Presentación del curso
+2. ¿Qué es una base de datos?
+3. Por qué importan las bases de datos
+4. Instalación de PostgreSQL y DBeaver
+5. La base de datos del curso
 
 ## Lectura obligatoria
 
 Todo lo que necesitas está en este libro:
 
-- [What is a Database?](what-is-database.md)
-- [Why Databases Matter](why-databases-matter.md)
-- [Setting Up PostgreSQL](setup-postgresql.md)
-- [Setting Up DBeaver](setup-dbeaver.md)
-- [The Course Database: Prairie Lakes Public Library](course-database.md)
+- [¿Qué es una base de datos?](what-is-database.md)
+- [Por qué importan las bases de datos](why-databases-matter.md)
+- [Instalar PostgreSQL](setup-postgresql.md)
+- [Instalar DBeaver](setup-dbeaver.md)
+- [La base de datos del curso: Biblioteca Pública Prairie Lakes](course-database.md)
 
 ## El trabajo de este módulo
 
@@ -38,19 +38,19 @@ Todo lo que necesitas está en este libro:
 Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas está en este libro; consulta la [Guía de tareas](../../appendices/assignment-guide.md) para ver qué capítulos usa cada una.
 ```
 
-- **Install** PostgreSQL and DBeaver, and load the course database
-- **Personal Introduction Video**: post in Discussions
-- **Exercise 1**: Basic PostgreSQL Database Setup
-- **Weekly Discussion**
+- **Instalar** PostgreSQL y DBeaver, y cargar la base de datos del curso
+- **Video de presentación personal**: publícalo en Discussions
+- **Ejercicio 1**: Configuración básica de una base de datos PostgreSQL
+- **Foro de discusión semanal**
 
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.
 
-- Rob, P., & Coronel, C. (2020). *Database systems: Design, implementation, & management* (12th ed.), Chapter 1. (On Canvas.)
-- Vidhya, V., Jeyaram, G., & Ishwarya, K. (2016). *Database management systems*, Chapter 1. Alpha Science. [ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/detail.action?docID=5248352)
-- [PostgreSQL documentation](https://www.postgresql.org/docs/current/) and [DBeaver documentation](https://dbeaver.com/docs/dbeaver/)
+- Rob, P., & Coronel, C. (2020). *Database systems: Design, implementation, & management* (12.ª ed.), capítulo 1. (En Canvas).
+- Vidhya, V., Jeyaram, G., & Ishwarya, K. (2016). *Database management systems*, capítulo 1. Alpha Science. [ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/detail.action?docID=5248352)
+- [Documentación de PostgreSQL](https://www.postgresql.org/docs/current/) y [documentación de DBeaver](https://dbeaver.com/docs/dbeaver/) (en inglés)
 
 ---
 
-Begin with [What is a Database?](what-is-database.md).
+Comienza con [¿Qué es una base de datos?](what-is-database.md).

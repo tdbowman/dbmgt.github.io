@@ -1,79 +1,79 @@
-# Writing Technical Reports
+# Redactar informes técnicos
 
-Assignments 1 and 3 ask for a **technical report**. A technical report is not an essay and not a lab notebook. It's a document written for a specific reader who needs to **understand what you found and act on it**, and who doesn't have time to rerun your work.
+Las Tareas 1 y 3 piden un **informe técnico**. Un informe técnico no es un ensayo ni una bitácora de laboratorio. Es un documento escrito para un lector concreto que necesita **entender lo que encontraste y actuar en consecuencia**, y que no tiene tiempo de volver a hacer tu trabajo.
 
-## Know your reader
+## Conoce a tu lector
 
-Before you write anything, answer two questions:
+Antes de escribir cualquier cosa, responde dos preguntas:
 
-1. **Who is reading?** In Assignment 1 it's a library board: smart, busy, and not database experts. In Assignment 3 it's a technical lead who knows SQL and wants proof that your changes helped.
-2. **What will they do with it?** Decide where to spend money? Approve a design? Change a policy?
+1. **¿Quién lo lee?** En la Tarea 1 es el consejo directivo de una biblioteca: personas inteligentes, ocupadas y que no son expertas en bases de datos. En la Tarea 3 es una líder técnica que sabe SQL y quiere pruebas de que tus cambios ayudaron.
+2. **¿Qué hará con él?** ¿Decidir en qué gastar el dinero? ¿Aprobar un diseño? ¿Cambiar una política?
 
-Write for that person. A board member needs "Weekend visits at the Mission branch grew 18% in two years, faster than any other branch," not a screenshot of 40 rows of query output.
+Escribe para esa persona. Un miembro del consejo necesita leer "Las visitas de fin de semana a la sucursal Mission crecieron 18% en dos años, más rápido que en cualquier otra sucursal", no una captura de pantalla con 40 filas de resultados de una consulta.
 
-## Structure
+## Estructura
 
-Use headings. A reader should be able to skim the headings and know the whole story.
+Usa encabezados. Alguien que lea solo los encabezados debería conocer la historia completa.
 
-| Section | What goes in it | Length |
+| Sección | Qué contiene | Extensión |
 |---|---|---|
-| **Title page** | Title, your name, course, date | |
-| **Executive summary** | The 3 to 5 most important findings and what you recommend, in plain language. Write this **last**. | ½ page |
-| **Introduction** | The question or problem, the dataset (source, size, time span), and the scenario | ½ page |
-| **Data and design** | Your ERD, how you normalized (and to which normal form), important type and key choices, and every data-cleaning decision | 1 page + ERD |
-| **Methods** | How you answered each question: the approach, the tables involved, any assumptions | short |
-| **Findings** | One subsection per question: the answer, the evidence (a table or chart), and the SQL in an appendix or code block | most of the report |
-| **Optimization** | What you tuned, with before/after `EXPLAIN ANALYZE` evidence (see [Performance Tuning](../chapters/module08/performance-tuning.md)) | as needed |
-| **Limitations** | What the data can't tell you, and what might be wrong | short |
-| **Recommendations / next steps** | What the reader should do, based on the findings | short |
-| **References** | APA style, for anything you cite | |
-| **Appendix** | Full SQL, extra tables, extra screenshots | |
+| **Portada** | Título, tu nombre, el curso, la fecha | |
+| **Resumen ejecutivo** | Los 3 a 5 hallazgos más importantes y lo que recomiendas, en lenguaje claro. Escríbelo **al final**. | ½ página |
+| **Introducción** | La pregunta o el problema, el conjunto de datos (fuente, tamaño, periodo) y el escenario | ½ página |
+| **Datos y diseño** | Tu diagrama entidad-relación, cómo normalizaste (y hasta qué forma normal), las decisiones importantes de tipos y claves, y cada decisión de limpieza de datos | 1 página + diagrama |
+| **Métodos** | Cómo respondiste cada pregunta: el enfoque, las tablas que intervienen, los supuestos | breve |
+| **Hallazgos** | Una subsección por pregunta: la respuesta, la evidencia (una tabla o una gráfica) y el SQL en un apéndice o bloque de código | la mayor parte del informe |
+| **Optimización** | Lo que ajustaste, con evidencia de `EXPLAIN ANALYZE` antes y después (consulta [Ajuste del rendimiento](../chapters/module08/performance-tuning.md)) | según haga falta |
+| **Limitaciones** | Lo que los datos no pueden decirte y lo que podría estar mal | breve |
+| **Recomendaciones / siguientes pasos** | Lo que debería hacer quien lee, con base en los hallazgos | breve |
+| **Referencias** | En estilo APA, para todo lo que cites | |
+| **Apéndice** | El SQL completo, tablas y capturas de pantalla adicionales | |
 
-## Make numbers meaningful
+## Haz que los números signifiquen algo
 
-Raw counts rarely mean anything to a reader. Give them something to compare against:
+Los conteos crudos rara vez significan algo para quien lee. Dale algo con qué compararlos:
 
-| Weak | Strong |
+| Débil | Fuerte |
 |---|---|
-| "Southside had 15,188 loans." | "Southside handled 23.7% of all loans, more than any other branch, with the smallest collection in the system." |
-| "There were 3,179 fines." | "Fines fell on lower-income neighborhoods: Cedar Park patrons received about 7 times as many fines per patron as Old Town patrons." |
-| "The query is faster now." | "The query dropped from 1.88 ms to 0.09 ms (about 20× faster) after indexing `patron_id`." |
+| "Southside tuvo 15,188 préstamos". | "Southside atendió el 23.7% de todos los préstamos, más que cualquier otra sucursal, con la colección más pequeña del sistema". |
+| "Hubo 3,179 multas". | "Las multas recayeron sobre los barrios de menores ingresos: los usuarios de Cedar Park recibieron unas 7 veces más multas por usuario que los de Old Town". |
+| "La consulta ahora es más rápida". | "La consulta bajó de 1.88 ms a 0.09 ms (unas 20× más rápida) después de indexar `patron_id`". |
 
-**Calculate in SQL, not by hand or in Excel.** Use `count()`, `sum()`, `avg()`, percentages with window functions (`100.0 * count(*) / sum(count(*)) OVER ()`), and `round()`. Your SQL is your evidence: anyone can rerun it and get the same number.
+**Calcula en SQL, no a mano ni en Excel.** Usa `count()`, `sum()`, `avg()`, los porcentajes con funciones de ventana (`100.0 * count(*) / sum(count(*)) OVER ()`) y `round()`. Tu SQL es tu evidencia: cualquiera puede volver a ejecutarlo y obtener el mismo número.
 
-**Anchor every claim to a number.** "Usage increased a lot" invites the question "how much?" Answer it before the reader asks.
+**Ancla cada afirmación en un número.** "El uso aumentó mucho" invita a la pregunta "¿cuánto?". Respóndela antes de que quien lee la haga.
 
-## Show evidence well
+## Muestra bien la evidencia
 
-- **Tables of results**: trim to the rows that matter, give columns readable names (`AS "Loans per patron"`), and round sensibly.
-- **Charts**: one idea per chart; label the axes and units; title it with the finding ("Hold waits are longest at Eastgate and Southside"), not the topic ("Hold waits by branch").
-- **Screenshots**: only when they prove something (a successful import, a plan, a trigger firing). Make sure the text is **readable**: crop tightly and zoom in. A screenshot your reader has to squint at is worse than none.
-- **SQL**: format it consistently, with one clause per line and comments explaining *why*. Put long queries in an appendix and refer to them ("Query 3, Appendix A").
+- **Tablas de resultados**: recórtalas a las filas que importan, dales a las columnas nombres legibles (`AS "Loans per patron"`) y redondea con sensatez.
+- **Gráficas**: una idea por gráfica; etiqueta los ejes y las unidades; ponle como título el hallazgo ("Las esperas de las reservas son más largas en Eastgate y Southside"), no el tema ("Esperas de las reservas por sucursal").
+- **Capturas de pantalla**: solo cuando demuestren algo (una importación exitosa, un plan, un disparador que se activa). Asegúrate de que el texto sea **legible**: recorta de cerca y haz zoom. Una captura que obliga a quien lee a entrecerrar los ojos es peor que ninguna.
+- **SQL**: dale un formato coherente, con una cláusula por línea y comentarios que expliquen el *porqué*. Pon las consultas largas en un apéndice y remite a ellas ("Consulta 3, Apéndice A").
 
-## Write about limitations honestly
+## Escribe con honestidad sobre las limitaciones
 
-Every dataset has gaps. Saying so makes your report **more** credible, not less:
+Todo conjunto de datos tiene vacíos. Decirlo hace que tu informe sea **más** creíble, no menos:
 
-- *Coverage:* "The dataset includes only patrons who registered after 2003."
-- *Definitions:* "A 'visit' is a checkout; people who came in only to use computers aren't counted."
-- *Quality:* "312 records had no branch and were excluded (0.4% of the total)."
-- *Causation:* "Usage rose after the renovation, but other changes happened at the same time, so we can't say the renovation caused the increase."
+- *Cobertura:* "El conjunto de datos incluye solo a los usuarios que se registraron después de 2003".
+- *Definiciones:* "Una 'visita' es un préstamo; no se cuenta a las personas que solo fueron a usar las computadoras".
+- *Calidad:* "312 registros no tenían sucursal y se excluyeron (0.4% del total)".
+- *Causalidad:* "El uso aumentó después de la renovación, pero al mismo tiempo ocurrieron otros cambios, así que no podemos decir que la renovación causó el aumento".
 
-## Checklist before you submit
+## Lista de comprobación antes de entregar
 
-- [ ] The executive summary states findings and recommendations a non-expert can understand.
-- [ ] Every question you posed has an answer with a number.
-- [ ] Percentages, averages, or comparisons accompany raw counts.
-- [ ] Your ERD is included and matches your actual tables.
-- [ ] Every cleaning decision is listed.
-- [ ] Performance claims have before/after evidence.
-- [ ] All SQL runs top to bottom on a **fresh** database (test it!).
-- [ ] Screenshots are readable.
-- [ ] Limitations are stated.
-- [ ] Citations and references follow APA.
+- [ ] El resumen ejecutivo presenta hallazgos y recomendaciones que una persona no experta puede entender.
+- [ ] Cada pregunta que planteaste tiene una respuesta con un número.
+- [ ] Los conteos crudos van acompañados de porcentajes, promedios o comparaciones.
+- [ ] Incluiste tu diagrama entidad-relación y coincide con tus tablas reales.
+- [ ] Enumeraste cada decisión de limpieza.
+- [ ] Las afirmaciones sobre el rendimiento tienen evidencia de antes y después.
+- [ ] Todo el SQL se ejecuta de principio a fin en una base de datos **nueva** (¡pruébalo!).
+- [ ] Las capturas de pantalla son legibles.
+- [ ] Señalaste las limitaciones.
+- [ ] Las citas y las referencias siguen el estilo APA.
 
 ## Lecturas opcionales
 
-- The Institution of Engineering and Technology. *Technical report writing* (guidance PDF). [theiet.org](https://www.theiet.org/media/5182/technical-report-writing.pdf)
+- The Institution of Engineering and Technology. *Technical report writing* (guía en PDF). [theiet.org](https://www.theiet.org/media/5182/technical-report-writing.pdf) (en inglés)
 - American Psychological Association. *APA Style for beginners.* [apastyle.apa.org/beginners](https://apastyle.apa.org/beginners)
-- Knaflic, C. N. (2015). *Storytelling with data: A data visualization guide for business professionals.* Wiley.
+- Knaflic, C. N. (2015). *Storytelling with data: A data visualization guide for business professionals.* Wiley. (Publicado en español como *Storytelling con datos*).

@@ -1,0 +1,237 @@
+### 1 0fcef8dd
+# Glosario
+
+### 2 ce9b5410
+Los términos clave y sus definiciones, tal como se usan en este libro. Están ordenados alfabéticamente según el término en inglés, que aparece entre paréntesis, porque es el que encontrarás en las herramientas, la documentación y los mensajes de error.
+
+### 3 02a97979
+**ACID**
+: Un conjunto de propiedades que garantizan que las transacciones de una base de datos se procesen de manera confiable: **A**tomicidad, **C**onsistencia, a**I**slamiento y **D**urabilidad (por sus siglas en inglés: *Atomicity, Consistency, Isolation, Durability*).
+
+### 4 37e1deb3
+**Atomicidad** (*Atomicity*)
+: La propiedad que garantiza que una transacción se trate como una unidad única e indivisible: o todas las operaciones se completan con éxito, o ninguna.
+
+### 5 bd223674
+**Atributo** (*Attribute*)
+: Una columna de una relación (tabla) que representa una propiedad o característica de una entidad. También se le llama campo.
+
+### 6 51afc80f
+**Forma normal de Boyce-Codd (FNBC)** (*Boyce-Codd Normal Form, BCNF*)
+: Una versión más estricta de la tercera forma normal en la que cada determinante es una clave candidata.
+
+### 7 7f02ae91
+**Clave candidata** (*Candidate Key*)
+: Una columna o combinación de columnas que podría identificar de forma única las filas de una tabla. Una de las claves candidatas se elige como clave primaria.
+
+### 8 d24fb9b6
+**Cardinalidad** (*Cardinality*)
+: El número de elementos de un conjunto; en las bases de datos, suele referirse al número de filas de una tabla o al tipo de relación (1:1, 1:N, M:N).
+
+### 9 88f0725f
+**Expresión de tabla común (CTE)** (*Common Table Expression*)
+: Una subconsulta con nombre que se introduce con `WITH` y sirve para construir una consulta en pasos legibles. Una CTE recursiva (`WITH RECURSIVE`) puede seguir cadenas de relaciones.
+
+### 10 cc7d3bfb
+**Clave compuesta** (*Composite Key*)
+: Una clave primaria formada por dos o más columnas.
+
+### 11 a86d832f
+**Concurrencia** (*Concurrency*)
+: La capacidad de una base de datos de manejar varias transacciones al mismo tiempo.
+
+### 12 07ef6fb6
+**Restricción** (*Constraint*)
+: Una regla que limita los valores que se pueden guardar en una tabla (p. ej., NOT NULL, UNIQUE, CHECK).
+
+### 13 c90089a8
+**Lenguaje de definición de datos (DDL)** (*Data Definition Language*)
+: Los comandos de SQL que se usan para definir y modificar la estructura de una base de datos (CREATE, ALTER, DROP).
+
+### 14 bb36f2cc
+**Lenguaje de manipulación de datos (DML)** (*Data Manipulation Language*)
+: Los comandos de SQL que se usan para consultar y modificar los datos (SELECT, INSERT, UPDATE, DELETE).
+
+### 15 aec3b5b3
+**Minimización de datos** (*Data Minimization*)
+: El principio de privacidad de recoger y conservar solo los datos necesarios para un propósito declarado.
+
+### 16 6fa3bee6
+**Base de datos** (*Database*)
+: Una colección organizada de datos estructurados, que normalmente se almacenan y se consultan de forma electrónica.
+
+### 17 f1281535
+**Sistema de gestión de bases de datos (SGBD)** (*Database Management System, DBMS*)
+: El software que ofrece a los usuarios y a las aplicaciones una interfaz para trabajar con las bases de datos.
+
+### 18 ee23e8a7
+**Desnormalización** (*Denormalization*)
+: El proceso de agregar redundancia a propósito a una base de datos para mejorar el rendimiento de las lecturas.
+
+### 19 22eeac8e
+**Brecha digital** (*Digital Divide*)
+: La distancia entre las personas que tienen acceso confiable a internet, dispositivos y habilidades digitales y las que no.
+
+### 20 8adc073c
+**Desagregación** (*Disaggregation*)
+: Descomponer una cifra general por grupos (por ejemplo, por barrio) para revelar las diferencias que oculta un promedio.
+
+### 21 d418a519
+**Entidad** (*Entity*)
+: Un objeto o concepto del mundo real que se puede identificar de forma distinta; en una base de datos relacional se representa como una tabla.
+
+### 22 fc741ced
+**Diagrama entidad-relación (DER)** (*Entity-Relationship Diagram, ERD*)
+: Una representación visual de las entidades y sus relaciones, que se usa en el diseño de bases de datos.
+
+### 23 4eb59a91
+**EXPLAIN ANALYZE**
+: Un comando de PostgreSQL que ejecuta una consulta e informa el plan que usó y el tiempo que tardó cada paso; la evidencia de las afirmaciones sobre el rendimiento.
+
+### 24 18a52d9f
+**Primera forma normal (1FN)** (*First Normal Form, 1NF*)
+: Una tabla está en 1FN si todas sus columnas contienen valores atómicos, no hay grupos repetidos y cada fila es única.
+
+### 25 60703ed7
+**Clave foránea** (*Foreign Key*)
+: Una columna que hace referencia a la clave primaria de otra tabla y establece una relación entre las tablas.
+
+### 26 49c8eee1
+**Dependencia funcional** (*Functional Dependency*)
+: Una relación en la que un atributo determina de forma única a otro (A → B).
+
+### 27 e9fbfbc5
+**Columna de identidad** (*Identity Column*)
+: Una columna cuyos valores genera PostgreSQL automáticamente (`GENERATED ALWAYS AS IDENTITY`); el reemplazo estándar de `SERIAL`.
+
+### 28 db5e569d
+**Índice** (*Index*)
+: Una estructura de datos que acelera la recuperación de datos de una tabla.
+
+### 29 21052ee8
+**Combinación interna** (*Inner Join*)
+: Una combinación que devuelve solo las filas que tienen coincidencia en ambas tablas.
+
+### 30 d162da63
+**Integridad** (*Integrity*)
+: La exactitud y la coherencia de los datos durante todo su ciclo de vida.
+
+### 31 0c73ac26
+**Combinación** (*Join*)
+: Una operación que une filas de dos o más tablas a partir de columnas relacionadas.
+
+### 32 ad511936
+**Tabla de unión** (*Junction Table*)
+: Una tabla que resuelve una relación de muchos a muchos; contiene claves foráneas hacia las dos tablas relacionadas y, normalmente, una clave primaria compuesta sobre ellas. También se le llama tabla puente o tabla asociativa.
+
+### 33 cfe709f8
+**Vista materializada** (*Materialized View*)
+: Una vista cuyos resultados se guardan como una tabla, lo que hace rápidas las lecturas; hay que actualizarla para que muestre los datos nuevos.
+
+### 34 dc4b4f8a
+**Metadatos** (*Metadata*)
+: Datos sobre los datos: información que describe la estructura, las propiedades y las características de los datos almacenados.
+
+### 35 e0026c82
+**Normalización** (*Normalization*)
+: El proceso de organizar los datos para reducir la redundancia y mejorar su integridad.
+
+### 36 3220f58c
+**Nulo** (*Null*)
+: Una marca especial que indica que un valor no existe o se desconoce.
+
+### 37 c6e7be64
+**Combinación externa** (*Outer Join*)
+: Una combinación que devuelve todas las filas de una o de ambas tablas, con valores NULL donde no hay coincidencia.
+
+### 38 9c47f60d
+**Dependencia parcial** (*Partial Dependency*)
+: Cuando un atributo que no es clave depende solo de una parte de una clave primaria compuesta (viola la 2FN).
+
+### 39 f9313d66
+**Clave primaria** (*Primary Key*)
+: Una columna o combinación de columnas que identifica de forma única cada fila de una tabla.
+
+### 40 9af56380
+**Procedencia** (*Provenance*)
+: El registro de dónde vienen los datos, quién los creó o modificó y cuándo.
+
+### 41 15c8c00a
+**Consulta** (*Query*)
+: Una solicitud de datos a una base de datos, normalmente escrita en SQL.
+
+### 42 fcd415a7
+**Redundancia** (*Redundancy*)
+: La duplicación innecesaria de datos dentro de una base de datos.
+
+### 43 1d7b87c0
+**Relación** (*Relation*)
+: Una tabla de una base de datos relacional, formada por filas (tuplas) y columnas (atributos).
+
+### 44 60865b09
+**Base de datos relacional** (*Relational Database*)
+: Una base de datos organizada según el modelo relacional, en la que los datos se guardan en tablas relacionadas entre sí.
+
+### 45 7a878e3e
+**Seguridad a nivel de fila (RLS)** (*Row-Level Security*)
+: Una función de PostgreSQL que limita, mediante políticas, qué filas puede ver o cambiar un rol.
+
+### 46 eb75c4a4
+**Esquema** (*Schema*)
+: La estructura u organización de una base de datos, incluidas las tablas, las columnas, los tipos de datos y las relaciones.
+
+### 47 d0878459
+**Segunda forma normal (2FN)** (*Second Normal Form, 2NF*)
+: Una tabla está en 2FN si está en 1FN y no tiene dependencias parciales.
+
+### 48 498d4d79
+**SQL** (*Structured Query Language*, lenguaje de consulta estructurado)
+: El lenguaje estándar para administrar y manipular bases de datos relacionales.
+
+### 49 ac83fc4c
+**Tabla de preparación** (*Staging Table*)
+: Una tabla temporal, normalmente con todas sus columnas de texto, que se usa para cargar los datos crudos antes de limpiarlos y pasarlos a las tablas finales.
+
+### 50 7c04f1f0
+**Esquema en estrella** (*Star Schema*)
+: Un diseño de almacén de datos con una tabla de hechos central rodeada de tablas de dimensiones desnormalizadas.
+
+### 51 9a108a31
+**Procedimiento almacenado** (*Stored Procedure*)
+: Código SQL preparado que se puede guardar y reutilizar, y que a menudo acepta parámetros.
+
+### 52 22ebd799
+**Subconsulta** (*Subquery*)
+: Una consulta anidada dentro de otra consulta.
+
+### 53 eccca1ad
+**Clave sustituta** (*Surrogate Key*)
+: Una clave artificial, normalmente un número generado automáticamente, que se usa como clave primaria.
+
+### 54 a714f267
+**Tercera forma normal (3FN)** (*Third Normal Form, 3NF*)
+: Una tabla está en 3FN si está en 2FN y no tiene dependencias transitivas.
+
+### 55 eee41119
+**Transacción** (*Transaction*)
+: Una secuencia de operaciones sobre la base de datos que se trata como una sola unidad lógica de trabajo.
+
+### 56 c790dd0c
+**Dependencia transitiva** (*Transitive Dependency*)
+: Cuando un atributo que no es clave depende de otro atributo que no es clave (viola la 3FN).
+
+### 57 da90afe7
+**Disparador** (*Trigger*)
+: Un procedimiento almacenado que se ejecuta automáticamente en respuesta a ciertos eventos en una tabla.
+
+### 58 d77d8eda
+**Tupla** (*Tuple*)
+: Una fila de una relación (tabla); un solo registro.
+
+### 59 20662f20
+**Vista** (*View*)
+: Una tabla virtual basada en el resultado de una consulta guardada.
+
+### 60 df51fc9b
+**Función de ventana** (*Window Function*)
+: Una función que se calcula sobre un conjunto de filas relacionadas con la fila actual (definido con `OVER`) sin colapsarlas; se usa para clasificaciones, totales acumulados y proporciones de un total.

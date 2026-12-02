@@ -1,18 +1,18 @@
-# Loading, Cleaning, and Exporting Data
+# Cargar, limpiar y exportar datos
 
-Designing a normalized schema is half the job. The other half is getting real data, which is almost always messy, into it without losing or corrupting anything, and then handing your work to someone else. Every exercise and assignment from here on asks you to do this, so this chapter walks through the whole process:
+Diseñar un esquema normalizado es la mitad del trabajo. La otra mitad es meter en él datos reales, que casi siempre están desordenados, sin perder ni corromper nada, y después entregarle tu trabajo a otra persona. Todos los ejercicios y tareas de aquí en adelante te piden hacer esto, así que este capítulo recorre el proceso completo:
 
-1. **Load** the raw file into a *staging table*, exactly as it is.
-2. **Inspect** it with SQL to find the problems.
-3. **Clean** it with SQL.
-4. **Populate** your normalized tables from the cleaned data.
-5. **Export** your schema (without data) to submit.
+1. **Carga** el archivo original en una *tabla de preparación* (*staging table*), tal como está.
+2. **Inspecciónalo** con SQL para encontrar los problemas.
+3. **Límpialo** con SQL.
+4. **Puebla** tus tablas normalizadas con los datos limpios.
+5. **Exporta** tu esquema (sin datos) para entregarlo.
 
-We'll use a deliberately messy file: [`patron_signups_messy.csv`](https://github.com/tdbowman/dbmgt.github.io/raw/main/data/library/patron_signups_messy.csv), 63 rows of new library-card signups typed in by staff at different branches.
+Usaremos un archivo desordenado a propósito: [`patron_signups_messy.csv`](https://github.com/tdbowman/dbmgt.github.io/raw/main/data/library/patron_signups_messy.csv), 63 filas de inscripciones para nuevas tarjetas de la biblioteca capturadas por el personal de distintas sucursales.
 
-## Step 1: Load into a staging table
+## Paso 1: Cargar en una tabla de preparación
 
-A **staging table** is a temporary landing spot whose columns are all `TEXT`. Nothing gets rejected for having the wrong type, so you see the data exactly as it arrived and can clean it with SQL instead of by hand.
+Una **tabla de preparación** es un lugar de llegada temporal cuyas columnas son todas `TEXT`. No se rechaza nada por tener el tipo equivocado, así que ves los datos exactamente como llegaron y puedes limpiarlos con SQL en lugar de a mano.
 
 ```sql
 CREATE SCHEMA IF NOT EXISTS practice;
@@ -31,86 +31,86 @@ CREATE TABLE signups_raw (
 ```
 
 ```{tip}
-Notice the `practice` schema. Keep your experiments out of the `library` schema, because reloading `library_db.sql` deletes and rebuilds `library`.
+Fíjate en el esquema `practice`. Mantén tus experimentos fuera del esquema `library`, porque al volver a cargar `library_db.sql` se borra y se reconstruye `library`.
 ```
 
-Now load the file. There are two ways.
+Ahora carga el archivo. Hay dos maneras.
 
-### Option A: DBeaver's import wizard
+### Opción A: el asistente de importación de DBeaver
 
-1. In the Database Navigator, expand `library_db → Schemas → practice → Tables`, right-click `signups_raw`, and choose **Import Data**.
-2. Choose **CSV** and select the file.
-3. On the **Importer settings** page, check that the delimiter is `,`, the header is **top**, and the quote character is `"`.
-4. On the **Tables mapping** page, make sure each CSV column maps to the right table column, with mapping set to **existing**. Because the target columns are all `TEXT`, DBeaver won't try to guess types.
-5. Click **Proceed**.
+1. En el Database Navigator, despliega `library_db → Schemas → practice → Tables`, haz clic derecho en `signups_raw` y elige **Import Data**.
+2. Elige **CSV** y selecciona el archivo.
+3. En la página **Importer settings**, comprueba que el delimitador sea `,`, que el encabezado (*header*) esté en **top** y que el carácter de comillas sea `"`.
+4. En la página **Tables mapping**, asegúrate de que cada columna del CSV corresponda a la columna correcta de la tabla, con el mapeo en **existing**. Como todas las columnas de destino son `TEXT`, DBeaver no intentará adivinar los tipos.
+5. Haz clic en **Proceed**.
 
 ```{warning}
-If you let DBeaver create a *new* table during import, it guesses column types from the first rows and may choose `VARCHAR(50)`, `INTEGER`, or `BIGINT`. Then a long value or a stray letter further down the file makes the import fail, or a ZIP code like `02134` silently becomes `2134`. Creating the staging table yourself first, with `TEXT` columns, avoids both problems. (Exercise 4's instructions to "remove the limits on VARCHAR" and "change INT to BIGINT" are fixing exactly this.)
+Si dejas que DBeaver cree una tabla *nueva* durante la importación, adivina los tipos de las columnas a partir de las primeras filas y puede elegir `VARCHAR(50)`, `INTEGER` o `BIGINT`. Entonces un valor largo o una letra perdida más abajo en el archivo hace que la importación falle, o un código postal como `02134` se convierte sin aviso en `2134`. Crear tú primero la tabla de preparación, con columnas `TEXT`, evita ambos problemas. (Las instrucciones del Ejercicio 4 de "quitar los límites de VARCHAR" y "cambiar INT por BIGINT" corrigen justamente esto).
 ```
 
-### Option B: `\copy` in psql
+### Opción B: `\copy` en psql
 
 ```text
 \copy practice.signups_raw FROM 'patron_signups_messy.csv' WITH (FORMAT csv, HEADER true)
 ```
 
-`\copy` reads the file from *your* computer. (The similar-looking SQL command `COPY ... FROM` reads from the *server's* disk, which usually isn't what you want.)
+`\copy` lee el archivo desde *tu* computadora. (El comando SQL parecido `COPY ... FROM` lee desde el disco del *servidor*, que normalmente no es lo que quieres).
 
-Either way, confirm the row count matches the file:
+De cualquier manera, confirma que el número de filas coincida con el archivo:
 
 ```sql
 SELECT count(*) FROM signups_raw;   -- 63
 ```
 
-## Step 2: Inspect
+## Paso 2: Inspeccionar
 
-Before changing anything, ask the data questions. Each of these queries finds a different problem in this file.
+Antes de cambiar nada, hazles preguntas a los datos. Cada una de estas consultas encuentra un problema distinto en este archivo.
 
 ```sql
--- How many different ways did staff type the branch name?
+-- ¿De cuántas maneras distintas escribió el personal el nombre de la sucursal?
 SELECT home_branch, count(*)
 FROM signups_raw
 GROUP BY home_branch
 ORDER BY home_branch;
 ```
 
-You'll see `Eastgate Branch`, `EASTGATE BRANCH`, `Eastgate`, and ` Eastgate Branch` (with a leading space). To a database those are four different values.
+Verás `Eastgate Branch`, `EASTGATE BRANCH`, `Eastgate` y ` Eastgate Branch` (con un espacio al principio). Para una base de datos, esos son cuatro valores distintos.
 
 ```sql
--- Which date formats are in use?
+-- ¿Qué formatos de fecha se usan?
 SELECT signup_date FROM signups_raw LIMIT 10;
 ```
 
-Three formats: `2014-04-25`, `12/03/2013`, and `27-Jun-2014`.
+Tres formatos: `2014-04-25`, `12/03/2013` y `27-Jun-2014`.
 
 ```sql
--- Duplicate card numbers?
+-- ¿Números de tarjeta duplicados?
 SELECT card_number, count(*)
 FROM signups_raw
 GROUP BY card_number
 HAVING count(*) > 1;
 
--- Rows with no card number at all?
+-- ¿Filas sin número de tarjeta?
 SELECT * FROM signups_raw WHERE card_number IS NULL OR card_number = '';
 ```
 
 ```sql
--- What happened to these ISBNs?
+-- ¿Qué les pasó a estos ISBN?
 SELECT fav_isbn FROM signups_raw WHERE fav_isbn LIKE '%E+%';
 ```
 
-Values like `9.780034E+12` are what Excel does to a 13-digit number: it converts it to scientific notation and **throws away the last seven digits**. No SQL can recover them. The only fix is to go back to the original source. This is why identifiers such as ISBNs, phone numbers, and card numbers must be stored as text, and why you should be careful about opening a CSV in Excel and saving it again.
+Valores como `9.780034E+12` son lo que Excel le hace a un número de 13 dígitos: lo convierte a notación científica y **desecha los últimos siete dígitos**. Ningún SQL puede recuperarlos. La única solución es volver a la fuente original. Por eso los identificadores como los ISBN, los números de teléfono y los números de tarjeta deben guardarse como texto, y por eso debes tener cuidado al abrir un CSV en Excel y volver a guardarlo.
 
-## Step 3: Clean with SQL
+## Paso 3: Limpiar con SQL
 
-Now write one query that fixes everything you found, and save the result as a new table. The raw table stays untouched, so you can always start over.
+Ahora escribe una consulta que corrija todo lo que encontraste y guarda el resultado como una tabla nueva. La tabla original queda intacta, así que siempre puedes empezar de nuevo.
 
 ```sql
 CREATE TABLE signups_clean AS
-SELECT DISTINCT ON (r.card_number)                       -- keep one row per card
+SELECT DISTINCT ON (r.card_number)                       -- conservar una fila por tarjeta
     r.card_number,
     trim(r.full_name)                                       AS full_name,
-    NULLIF(regexp_replace(r.phone, '[^0-9]', '', 'g'), '')  AS phone_digits,  -- keep digits only
+    NULLIF(regexp_replace(r.phone, '[^0-9]', '', 'g'), '')  AS phone_digits,  -- conservar solo los dígitos
     left(r.zip, 5)                                          AS zip5,          -- 60629-9257 -> 60629
     NULLIF(lower(trim(r.email)), '')                        AS email,
     CASE
@@ -119,7 +119,7 @@ SELECT DISTINCT ON (r.card_number)                       -- keep one row per car
         WHEN r.signup_date ~ '^\d{2}-[A-Za-z]{3}-\d{4}$'   THEN to_date(r.signup_date, 'DD-Mon-YYYY')
     END                                                     AS signup_date,
     b.branch_id,
-    CASE WHEN r.fav_isbn ~ '^\d{13}$' THEN r.fav_isbn END   AS fav_isbn       -- damaged ISBNs -> NULL
+    CASE WHEN r.fav_isbn ~ '^\d{13}$' THEN r.fav_isbn END   AS fav_isbn       -- ISBN dañados -> NULL
 FROM signups_raw AS r
 LEFT JOIN library.branches AS b
        ON lower(b.name) = lower(trim(r.home_branch))
@@ -128,19 +128,19 @@ WHERE r.card_number <> ''
 ORDER BY r.card_number, signup_date;
 ```
 
-A few techniques worth naming:
+Algunas técnicas que vale la pena nombrar:
 
-| Technique | What it does |
+| Técnica | Qué hace |
 |---|---|
-| `trim()`, `lower()` | Remove stray spaces; compare text case-insensitively |
-| `regexp_replace(x, '[^0-9]', '', 'g')` | Delete every character that isn't a digit |
-| `NULLIF(x, '')` | Turn an empty string into a real `NULL` |
-| `CASE WHEN x ~ 'pattern' THEN ...` | Handle each format separately (`~` means "matches this regular expression") |
-| `to_date(text, format)` | Convert text to a `DATE`, using the format you describe |
-| `DISTINCT ON (key) ... ORDER BY key, ...` | Keep the first row for each key, a PostgreSQL way to remove duplicates |
-| Joining to a lookup table | Replace a typed name with the correct foreign key |
+| `trim()`, `lower()` | Quitan espacios sobrantes; permiten comparar texto sin distinguir mayúsculas y minúsculas |
+| `regexp_replace(x, '[^0-9]', '', 'g')` | Borra todos los caracteres que no son dígitos |
+| `NULLIF(x, '')` | Convierte una cadena vacía en un `NULL` real |
+| `CASE WHEN x ~ 'pattern' THEN ...` | Trata cada formato por separado (`~` significa "coincide con esta expresión regular") |
+| `to_date(text, format)` | Convierte texto en `DATE`, usando el formato que describes |
+| `DISTINCT ON (key) ... ORDER BY key, ...` | Conserva la primera fila de cada clave; una manera propia de PostgreSQL de eliminar duplicados |
+| Combinar con una tabla de búsqueda | Reemplaza un nombre escrito a mano por la clave foránea correcta |
 
-Now check your work. Every row should have a branch and a date. The ISBN count will be lower, because we deliberately turned the damaged ones into `NULL`.
+Ahora revisa tu trabajo. Cada fila debería tener una sucursal y una fecha. El conteo de ISBN será menor, porque convertimos a propósito los dañados en `NULL`.
 
 ```sql
 SELECT count(*)            AS rows,
@@ -150,16 +150,16 @@ SELECT count(*)            AS rows,
 FROM signups_clean;
 ```
 
-```{admonition} Document your decisions
+```{admonition} Documenta tus decisiones
 :class: important
-Every cleaning step is a decision: you decided that `Eastgate` means Eastgate Branch, that the first duplicate wins, and that damaged ISBNs become `NULL` instead of being guessed. In your exercise write-ups, **list each decision and why you made it**. A reader can't trust cleaned data without knowing what was changed.
+Cada paso de limpieza es una decisión: decidiste que `Eastgate` significa Eastgate Branch, que gana el primer duplicado y que los ISBN dañados se vuelven `NULL` en lugar de adivinarlos. En los informes de tus ejercicios, **enumera cada decisión y por qué la tomaste**. Nadie puede confiar en datos limpiados sin saber qué se cambió.
 ```
 
-## Step 4: Populate normalized tables
+## Paso 4: Poblar las tablas normalizadas
 
-Your normalized design usually splits one wide staging table into several narrow ones. The pattern is `INSERT INTO ... SELECT ...`, filling **lookup (parent) tables first**, then the tables that reference them.
+Tu diseño normalizado normalmente divide una tabla de preparación ancha en varias tablas angostas. El patrón es `INSERT INTO ... SELECT ...`, llenando **primero las tablas de búsqueda (padre)** y después las tablas que hacen referencia a ellas.
 
-Here's a small example. Suppose your design has a table of phone numbers, because a patron can have more than one:
+Este es un ejemplo pequeño. Supón que tu diseño tiene una tabla de números de teléfono, porque un usuario puede tener más de uno:
 
 ```sql
 CREATE TABLE signup_patrons (
@@ -176,13 +176,13 @@ CREATE TABLE signup_phones (
     PRIMARY KEY (signup_patron_id, phone)
 );
 
--- Parent table first
+-- Primero la tabla padre
 INSERT INTO signup_patrons (card_number, full_name, home_branch_id, signup_date)
 SELECT card_number, full_name, branch_id, signup_date
 FROM signups_clean
 ON CONFLICT (card_number) DO NOTHING;
 
--- Child table second: look up the new id by joining on the natural key
+-- Después la tabla hija: busca el nuevo id combinando por la clave natural
 INSERT INTO signup_phones (signup_patron_id, phone)
 SELECT p.signup_patron_id, c.phone_digits
 FROM signups_clean AS c
@@ -191,81 +191,82 @@ WHERE c.phone_digits IS NOT NULL
 ON CONFLICT DO NOTHING;
 ```
 
-### `ON CONFLICT DO NOTHING` makes loading repeatable
+### `ON CONFLICT DO NOTHING` hace que la carga se pueda repetir
 
-Run the two `INSERT`s above a second time. Nothing changes and nothing fails, because rows that would violate a `UNIQUE` or primary key constraint are skipped. A load script you can safely run more than once is called **idempotent**. When you're building a database step by step, and re-running your script after every fix, this saves a great deal of frustration.
+Ejecuta por segunda vez los dos `INSERT` de arriba. No cambia nada y nada falla, porque se omiten las filas que violarían una restricción `UNIQUE` o de clave primaria. Un script de carga que puedes ejecutar sin riesgo más de una vez se llama **idempotente**. Cuando construyes una base de datos paso a paso y vuelves a ejecutar tu script después de cada corrección, esto te ahorra muchísima frustración.
 
-### The `SELECT DISTINCT` trap
+### La trampa de `SELECT DISTINCT`
 
-A very common mistake when splitting a wide table is something like this:
+Un error muy común al dividir una tabla ancha es algo como esto:
 
 ```sql
--- DON'T: these two lists are built independently
+-- NO HAGAS ESTO: estas dos listas se construyen por separado
 INSERT INTO lookup_names  SELECT DISTINCT full_name FROM signups_clean;
 INSERT INTO lookup_phones SELECT DISTINCT phone_digits FROM signups_clean;
 ```
 
-Each `DISTINCT` list is correct by itself, but nothing records **which name went with which phone**. The connection between the two columns, which was the whole point of the row, is lost. Always carry the key through: build the parent table, then join back to it on a natural key (like `card_number` above) to fill the child table.
+Cada lista `DISTINCT` es correcta por sí sola, pero nada registra **qué nombre iba con qué teléfono**. Se pierde la conexión entre las dos columnas, que era la razón de ser de la fila. Lleva siempre la clave contigo: construye la tabla padre y luego vuelve a combinarla por una clave natural (como `card_number` arriba) para llenar la tabla hija.
 
-## Step 5: Export your schema (no data)
+(step-5-export-your-schema-no-data)=
+## Paso 5: Exportar tu esquema (sin datos)
 
-Most assignments ask you to submit your database **with no data**: just the `CREATE` statements, so someone else can rebuild your design. There are two ways.
+La mayoría de las tareas te piden entregar tu base de datos **sin datos**: solo las sentencias `CREATE`, para que otra persona pueda reconstruir tu diseño. Hay dos maneras.
 
-### With `pg_dump` (recommended)
+### Con `pg_dump` (recomendada)
 
-`pg_dump` comes with PostgreSQL (make sure you installed the Command Line Tools). In a terminal:
+`pg_dump` viene con PostgreSQL (asegúrate de haber instalado las Command Line Tools). En una terminal:
 
 ```bash
 pg_dump -U postgres --schema-only --no-owner -d library_db -n practice -f my_schema.sql
 ```
 
-| Option | Meaning |
+| Opción | Significado |
 |---|---|
-| `--schema-only` | Table definitions, keys, indexes, views, functions, triggers; no rows |
-| `--no-owner` | Leave out `ALTER ... OWNER TO` lines, so the file runs on anyone's computer |
-| `-d library_db` | Which database |
-| `-n practice` | Only this schema (leave it out to export every schema) |
-| `-f my_schema.sql` | The output file |
+| `--schema-only` | Definiciones de tablas, claves, índices, vistas, funciones y disparadores; ninguna fila |
+| `--no-owner` | Omite las líneas `ALTER ... OWNER TO`, para que el archivo funcione en cualquier computadora |
+| `-d library_db` | Qué base de datos |
+| `-n practice` | Solo este esquema (omítelo para exportar todos los esquemas) |
+| `-f my_schema.sql` | El archivo de salida |
 
-### In DBeaver
+### En DBeaver
 
-1. In the Database Navigator, select the schema (or select several tables with Ctrl/Cmd-click).
-2. Right-click and choose **Generate SQL → DDL**.
-3. Check the result, click **Copy**, and paste it into a new `.sql` file.
+1. En el Database Navigator, selecciona el esquema (o selecciona varias tablas con Ctrl/Cmd-clic).
+2. Haz clic derecho y elige **Generate SQL → DDL**.
+3. Revisa el resultado, haz clic en **Copy** y pégalo en un archivo `.sql` nuevo.
 
-### Test your export
+### Prueba tu exportación
 
-Before you submit, prove the file works: create an empty database, run your file in it, and check that every table appears without errors.
+Antes de entregar, comprueba que el archivo funcione: crea una base de datos vacía, ejecuta tu archivo en ella y verifica que todas las tablas aparezcan sin errores.
 
 ```sql
 CREATE DATABASE export_test;
--- connect to export_test, run my_schema.sql, look at the tables, then:
+-- conéctate a export_test, ejecuta my_schema.sql, revisa las tablas y después:
 -- DROP DATABASE export_test;
 ```
 
-If your script fails on a fresh database, it will fail for your instructor too. Try it with the `practice` export above and you'll see a real example:
+Si tu script falla en una base de datos nueva, también le fallará a tu profesor. Pruébalo con la exportación de `practice` de arriba y verás un ejemplo real:
 
 ```text
 ERROR:  schema "library" does not exist
 ```
 
-The `signup_patrons` table has a foreign key to `library.branches`, but we only exported the `practice` schema. The fix is to export every schema your tables depend on (`-n practice -n library`), or to design your assignment database so it's self-contained.
+La tabla `signup_patrons` tiene una clave foránea hacia `library.branches`, pero solo exportamos el esquema `practice`. La solución es exportar todos los esquemas de los que dependen tus tablas (`-n practice -n library`), o diseñar la base de datos de tu tarea para que sea autosuficiente.
 
 ## Comprueba lo que aprendiste
 
-1. Why load into a staging table with all-`TEXT` columns instead of straight into your final tables?
-2. A colleague opened a CSV of ISBNs in Excel and saved it. What might have happened, and how would you detect it with SQL?
-3. Write an `INSERT ... SELECT` that fills a `branches_seen` table with the distinct cleaned branch ids from `signups_clean`, safe to run twice.
-4. Explain to a classmate why `SELECT DISTINCT` on two columns separately breaks a normalized load.
+1. ¿Por qué cargar en una tabla de preparación con todas las columnas `TEXT` en lugar de cargar directamente en tus tablas finales?
+2. Un colega abrió en Excel un CSV de ISBN y lo guardó. ¿Qué pudo haber pasado y cómo lo detectarías con SQL?
+3. Escribe un `INSERT ... SELECT` que llene una tabla `branches_seen` con los id de sucursal limpios y distintos de `signups_clean`, y que se pueda ejecutar dos veces sin problemas.
+4. Explícale a un compañero por qué un `SELECT DISTINCT` sobre dos columnas por separado arruina una carga normalizada.
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Cleaning decisions are not neutral. Our query treats a name as one string, but suppose the import had a required "last name" column: patrons with one name (like *Elif* or *Nakula* in this file) would be rejected, or staff would type something fake to get past the form. The cleaned data would then look tidy and be wrong. When you clean, ask what your rules do to the people who don't fit them.
+Las decisiones de limpieza no son neutrales. Nuestra consulta trata el nombre como una sola cadena, pero supón que la importación tuviera una columna obligatoria de "apellido": los usuarios con un solo nombre (como *Elif* o *Nakula* en este archivo) serían rechazados, o el personal escribiría algo falso para poder pasar el formulario. Los datos limpios se verían ordenados y estarían equivocados. Cuando limpies datos, pregúntate qué les hacen tus reglas a las personas que no encajan en ellas.
 ```
 
 ## Lecturas opcionales
 
-- PostgreSQL Documentation: [COPY](https://www.postgresql.org/docs/current/sql-copy.html) and [psql `\copy`](https://www.postgresql.org/docs/current/app-psql.html#APP-PSQL-META-COMMANDS-COPY)
-- PostgreSQL Documentation: [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
-- PostgreSQL Documentation: [INSERT ... ON CONFLICT](https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT)
+- Documentación de PostgreSQL: [COPY](https://www.postgresql.org/docs/current/sql-copy.html) y [psql `\copy`](https://www.postgresql.org/docs/current/app-psql.html#APP-PSQL-META-COMMANDS-COPY) (en inglés)
+- Documentación de PostgreSQL: [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
+- Documentación de PostgreSQL: [INSERT ... ON CONFLICT](https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT)
 - Broman, K. W., & Woo, K. H. (2018). Data organization in spreadsheets. *The American Statistician, 72*(1), 2–10.

@@ -1,132 +1,132 @@
-# Additional Resources
+# Recursos adicionales
 
-A curated collection of resources to support your database learning journey.
+Una colección seleccionada de recursos para apoyar tu aprendizaje sobre bases de datos. La mayoría están en inglés; donde existe una versión en español, se indica.
 
-## Official Documentation
+## Documentación oficial
 
-- [PostgreSQL Documentation](https://www.postgresql.org/docs/) - The official and comprehensive PostgreSQL docs
-- [PostgreSQL Tutorial](https://www.postgresqltutorial.com/) - Step-by-step PostgreSQL tutorials
-- [DBeaver Documentation](https://dbeaver.com/docs/) - Guide to using the DBeaver database tool
+- [Documentación de PostgreSQL](https://www.postgresql.org/docs/): la documentación oficial y completa de PostgreSQL
+- [PostgreSQL Tutorial](https://www.postgresqltutorial.com/): tutoriales de PostgreSQL paso a paso
+- [Documentación de DBeaver](https://dbeaver.com/docs/): guía de uso de la herramienta DBeaver
 
-## Online Courses & Tutorials
+## Cursos y tutoriales en línea
 
-### Free Resources
+### Recursos gratuitos
 
-- [Khan Academy - Intro to SQL](https://www.khanacademy.org/computing/computer-programming/sql) - Interactive SQL basics
-- [SQLZoo](https://sqlzoo.net/) - Interactive SQL tutorials with exercises
-- [Mode SQL Tutorial](https://mode.com/sql-tutorial/) - Practical SQL for data analysis
-- [W3Schools SQL](https://www.w3schools.com/sql/) - Quick reference and examples
+- [Khan Academy: Intro to SQL](https://www.khanacademy.org/computing/computer-programming/sql): fundamentos de SQL interactivos
+- [SQLZoo](https://sqlzoo.net/): tutoriales interactivos de SQL con ejercicios
+- [Mode SQL Tutorial](https://mode.com/sql-tutorial/): SQL práctico para el análisis de datos
+- [W3Schools SQL](https://www.w3schools.com/sql/): referencia rápida y ejemplos
 
-### Interactive Practice
+### Práctica interactiva
 
-- [SQLBolt](https://sqlbolt.com/) - Learn SQL with interactive exercises
-- [HackerRank SQL](https://www.hackerrank.com/domains/sql) - SQL challenges by difficulty
-- [LeetCode Database](https://leetcode.com/problemset/database/) - SQL problems for interview prep
-- [Exercism SQL Track](https://exercism.org/tracks/sql) - Practice with mentorship
+- [SQLBolt](https://sqlbolt.com/): aprende SQL con ejercicios interactivos
+- [HackerRank SQL](https://www.hackerrank.com/domains/sql): retos de SQL por nivel de dificultad
+- [LeetCode Database](https://leetcode.com/problemset/database/): problemas de SQL para preparar entrevistas
+- [Exercism SQL Track](https://exercism.org/tracks/sql): práctica con mentoría
 
-## Books
+## Libros
 
-### This book is the required reading
+### Este libro es la lectura obligatoria
 
-Everything you need for the course is in this online textbook. The books below are **optional**: read them for another explanation or more depth. Each chapter's *Optional Readings* section points to the relevant parts.
+Todo lo que necesitas para el curso está en este libro en línea. Los libros de abajo son **opcionales**: léelos si quieres otra explicación o más profundidad. La sección *Lecturas opcionales* de cada capítulo señala las partes relevantes.
 
-### Course textbooks used in earlier semesters (optional)
+### Libros de texto usados en semestres anteriores (opcionales)
 
-1. **Rob, P. & Coronel, C.** (2020). *Database Systems: Design, Implementation, & Management*, 12th ed. Course Technology. (Chapter PDFs on Canvas.)
+1. **Rob, P. & Coronel, C.** (2020). *Database Systems: Design, Implementation, & Management*, 12.ª ed. Course Technology. (Los PDF de los capítulos están en Canvas).
 2. **Vidhya, V., Jeyaram, G., & Ishwarya, K.** (2016). *Database management systems*. Alpha Science International. [ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/detail.action?docID=5248352)
 
-### Other Textbooks
-- **Campesato, O.** (2022). Dealing with data pocket primer. Mercury Learning & Information. [Ebook](https://ebookcentral.proquest.com/lib/dom/detail.action?docID=6975918)
+### Otros libros de texto
+- **Campesato, O.** (2022). Dealing with data pocket primer. Mercury Learning & Information. [Libro electrónico](https://ebookcentral.proquest.com/lib/dom/detail.action?docID=6975918)
 - **Garcia-Molina, H., Ullman, J.D., and Widom, J.** (2008). *Database Systems: The Complete Book.* Pearson: New Jersey. [Github](https://github.com/hexanome/Denmark/blob/master/Advanced%20Databases/Prentice.Hall.Database.Systems.The.Complete.Book.2nd.Edition.Jun.2008.pdf) 
-- **Luzanov, P., Rogov, E., and Levshin, I.** (2023). *PostgreSQL: The First Experience*, 9th edition. Postgres Professional: Moscow. [PDF](https://edu.postgrespro.ru/introbook_v9_en.pdf)
-- **Mortati, J., Wang, S., & Smith, J.** (2019). *Information Systems for Business and Beyond, Canadian Edition*. Fanshawe College Pressbooks: London, Ontario. [Ebook](https://opentextbook.site/informationsystems2019/)
-- **Rogov, E.** (2023). PostgreSQL 14 Internals. *Postgres Professional: Moscow*. [PDF](https://edu.postgrespro.com/postgresql_internals-14_en.pdf)
-- **Silberschatz, A., Korth, H.F., and Sudarshan, S.** (2020). *Database System Concepts*, 7th edition. McGraw-Hill. ISBN 0-07-295886-3. [Github](https://github.com/omarhosny206/Database-System-Concepts-7th-edition)  Codex at: [Codex](https://codex.cs.yale.edu/avi/db-book/)
-- **Watt, A.** (2014). *Database Design, 2nd edition*. BCcampus, Victoria, BC. [Ebook](https://opentextbc.ca/dbdesign01/)
+- **Luzanov, P., Rogov, E., and Levshin, I.** (2023). *PostgreSQL: The First Experience*, 9.ª edición. Postgres Professional: Moscú. [PDF](https://edu.postgrespro.ru/introbook_v9_en.pdf)
+- **Mortati, J., Wang, S., & Smith, J.** (2019). *Information Systems for Business and Beyond, Canadian Edition*. Fanshawe College Pressbooks: London, Ontario. [Libro electrónico](https://opentextbook.site/informationsystems2019/)
+- **Rogov, E.** (2023). PostgreSQL 14 Internals. *Postgres Professional: Moscú*. [PDF](https://edu.postgrespro.com/postgresql_internals-14_en.pdf)
+- **Silberschatz, A., Korth, H.F., and Sudarshan, S.** (2020). *Database System Concepts*, 7.ª edición. McGraw-Hill. ISBN 0-07-295886-3. [Github](https://github.com/omarhosny206/Database-System-Concepts-7th-edition)  Codex en: [Codex](https://codex.cs.yale.edu/avi/db-book/)
+- **Watt, A.** (2014). *Database Design, 2nd edition*. BCcampus, Victoria, BC. [Libro electrónico](https://opentextbc.ca/dbdesign01/)
    
-### Data, equity, and justice (Module 13)
+### Datos, equidad y justicia (módulo 13)
 
 - **Bowker, G. C., & Star, S. L.** (1999). *Sorting Things Out: Classification and Its Consequences.* MIT Press.
-- **D'Ignazio, C., & Klein, L. F.** (2020). *Data Feminism.* MIT Press. [Free online](https://data-feminism.mitpress.mit.edu/)
+- **D'Ignazio, C., & Klein, L. F.** (2020). *Data Feminism.* MIT Press. [Gratis en línea](https://data-feminism.mitpress.mit.edu/)
 - **Noble, S. U.** (2018). *Algorithms of Oppression.* NYU Press.
 - **Benjamin, R.** (2019). *Race After Technology.* Polity.
-- **Eubanks, V.** (2018). *Automating Inequality.* St. Martin's Press.
+- **Eubanks, V.** (2018). *Automating Inequality.* St. Martin's Press. (En español: *La automatización de la desigualdad*, Capitán Swing, 2021).
 
-#### Other Resources:
-- **Gomede, E.** (2023, Nov 30). *Understanding Database Normalization: From First to Sixth Normal Forms.* Medium.com. [Medium.com](https://medium.com/@evertongomede/understanding-database-normalization-from-first-to-sixth-normal-forms-76ce75fd63d2)
+#### Otros recursos:
+- **Gomede, E.** (2023, 30 de noviembre). *Understanding Database Normalization: From First to Sixth Normal Forms.* Medium.com. [Medium.com](https://medium.com/@evertongomede/understanding-database-normalization-from-first-to-sixth-normal-forms-76ce75fd63d2)
 
-## Tools & Software
+## Herramientas y software
 
-### Database Management
+### Gestión de bases de datos
 
-| Tool | Description | Link |
+| Herramienta | Descripción | Enlace |
 |------|-------------|------|
-| DBeaver | Universal database tool (free) | [dbeaver.io](https://dbeaver.io/) |
-| pgAdmin | PostgreSQL-specific admin tool | [pgadmin.org](https://www.pgadmin.org/) |
-| DataGrip | JetBrains IDE (paid, student free) | [jetbrains.com/datagrip](https://www.jetbrains.com/datagrip/) |
+| DBeaver | Herramienta universal de bases de datos (gratuita) | [dbeaver.io](https://dbeaver.io/) |
+| pgAdmin | Herramienta de administración específica de PostgreSQL | [pgadmin.org](https://www.pgadmin.org/) |
+| DataGrip | IDE de JetBrains (de pago, gratis para estudiantes) | [jetbrains.com/datagrip](https://www.jetbrains.com/datagrip/) |
 
-### Data Modeling
+### Modelado de datos
 
-| Tool | Description | Link |
+| Herramienta | Descripción | Enlace |
 |------|-------------|------|
-| draw.io | Free diagramming tool | [draw.io](https://draw.io/) |
-| Lucidchart | Online diagramming (education tier) | [lucidchart.com](https://www.lucidchart.com/) |
-| ERDPlus | Free ER diagram tool | [erdplus.com](https://erdplus.com/) |
-| dbdiagram.io | Database diagram tool | [dbdiagram.io](https://dbdiagram.io/) |
+| draw.io | Herramienta gratuita para diagramas | [draw.io](https://draw.io/) |
+| Lucidchart | Diagramas en línea (plan educativo) | [lucidchart.com](https://www.lucidchart.com/) |
+| ERDPlus | Herramienta gratuita para diagramas entidad-relación | [erdplus.com](https://erdplus.com/) |
+| dbdiagram.io | Herramienta para diagramas de bases de datos | [dbdiagram.io](https://dbdiagram.io/) |
 
-### Python Integration
+### Integración con Python
 
-- [psycopg 3](https://www.psycopg.org/psycopg3/) - PostgreSQL adapter for Python (the successor to psycopg2)
-- [SQLAlchemy](https://www.sqlalchemy.org/) - Python SQL toolkit and ORM
-- [Flask-SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/) - Flask integration for SQLAlchemy
-- [pandas](https://pandas.pydata.org/) - Data analysis with SQL integration
+- [psycopg 3](https://www.psycopg.org/psycopg3/): adaptador de PostgreSQL para Python (el sucesor de psycopg2)
+- [SQLAlchemy](https://www.sqlalchemy.org/): conjunto de herramientas SQL y ORM para Python
+- [Flask-SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/): integración de SQLAlchemy con Flask
+- [pandas](https://pandas.pydata.org/): análisis de datos con integración de SQL
 
-## Video Resources
+## Recursos en video
 
-### YouTube Channels
+### Canales de YouTube
 
-- [Socratica - SQL Series](https://www.youtube.com/playlist?list=PLi01XoE8jYojRqM4qGBF1U90Ee1Ecb5tt)
-- [freeCodeCamp SQL Tutorials](https://www.youtube.com/watch?v=HXV3zeQKqGY)
+- [Socratica: SQL Series](https://www.youtube.com/playlist?list=PLi01XoE8jYojRqM4qGBF1U90Ee1Ecb5tt)
+- [Tutoriales de SQL de freeCodeCamp](https://www.youtube.com/watch?v=HXV3zeQKqGY)
 - [CS50 Databases](https://www.youtube.com/watch?v=Wb0DM9I8RDo)
 
-## Community & Help
+## Comunidad y ayuda
 
-### Forums & Q&A
+### Foros y preguntas y respuestas
 
-- [Stack Overflow - SQL Tag](https://stackoverflow.com/questions/tagged/sql)
+- [Stack Overflow: etiqueta SQL](https://stackoverflow.com/questions/tagged/sql) (también existe [Stack Overflow en español](https://es.stackoverflow.com/))
 - [Database Administrators Stack Exchange](https://dba.stackexchange.com/)
-- [r/SQL on Reddit](https://www.reddit.com/r/SQL/)
-- [r/PostgreSQL on Reddit](https://www.reddit.com/r/PostgreSQL/)
+- [r/SQL en Reddit](https://www.reddit.com/r/SQL/)
+- [r/PostgreSQL en Reddit](https://www.reddit.com/r/PostgreSQL/)
 
-### Course Support
+### Apoyo del curso
 
-- **Canvas Discussions** - Post questions and help classmates
-- **Office Hours** - Check the syllabus for times
-- **Email** - For private concerns
+- **Foros de discusión de Canvas**: publica tus preguntas y ayuda a tus compañeros
+- **Horas de oficina**: consulta los horarios en el programa del curso
+- **Correo electrónico**: para asuntos privados
 
-## Cloud Database Platforms
+## Plataformas de bases de datos en la nube
 
-For Module 9 (Cloud Databases):
+Para el módulo 9 (Bases de datos en la nube):
 
-| Provider | Service | Free Tier |
+| Proveedor | Servicio | Nivel gratuito |
 |----------|---------|-----------|
-| AWS | RDS, Aurora | 12 months free tier |
-| Google Cloud | Cloud SQL | $300 credit |
-| Microsoft Azure | Azure SQL | $200 credit |
-| Heroku | Heroku Postgres | Hobby tier free |
-| ElephantSQL | PostgreSQL hosting | Free tier available |
+| AWS | RDS, Aurora | Nivel gratuito de 12 meses |
+| Google Cloud | Cloud SQL | Crédito de $300 |
+| Microsoft Azure | Azure SQL | Crédito de $200 |
+| Heroku | Heroku Postgres | Nivel Hobby gratuito |
+| ElephantSQL | Hospedaje de PostgreSQL | Hay un nivel gratuito |
 
-## Sample Datasets
+## Conjuntos de datos de ejemplo
 
-Practice with real data:
+Practica con datos reales:
 
-- [Kaggle Datasets](https://www.kaggle.com/datasets) - Wide variety of datasets
+- [Kaggle Datasets](https://www.kaggle.com/datasets): una gran variedad de conjuntos de datos
 - [PostgreSQL Sample Databases](https://wiki.postgresql.org/wiki/Sample_Databases)
-- [Data.gov](https://data.gov/) - US Government open data
+- [Data.gov](https://data.gov/): datos abiertos del gobierno de EE. UU.
 - [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/index.php)
 
 ---
 
 ```{tip}
-Remember: The best way to learn databases is through practice! Don't just read—write queries, create schemas, and experiment with data.
+Recuerda: ¡la mejor manera de aprender bases de datos es practicando! No te limites a leer: escribe consultas, crea esquemas y experimenta con los datos.
 ```

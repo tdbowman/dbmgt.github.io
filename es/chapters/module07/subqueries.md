@@ -1,56 +1,56 @@
-# Subqueries and CTEs
+# Subconsultas y CTE
 
-## What is a subquery?
+## ¿Qué es una subconsulta?
 
-A **subquery** is a query inside another query. It lets you use the answer to one question as part of another:
+Una **subconsulta** es una consulta dentro de otra consulta. Te permite usar la respuesta a una pregunta como parte de otra:
 
-> "Which items cost more than **the average item**?"
+> "¿Qué ejemplares cuestan más que **el ejemplar promedio**?"
 
 ```sql
 SET search_path TO library;
 
 SELECT barcode, cost
 FROM items
-WHERE cost > (SELECT avg(cost) FROM items);   -- the subquery runs first and returns one number
+WHERE cost > (SELECT avg(cost) FROM items);   -- la subconsulta se ejecuta primero y devuelve un número
 ```
 
-A subquery always goes in parentheses.
+Una subconsulta siempre va entre paréntesis.
 
-## Three shapes of subquery
+## Tres formas de subconsulta
 
-What a subquery returns decides where you can use it.
+Lo que devuelve una subconsulta decide dónde puedes usarla.
 
-### 1. Scalar: one value
+### 1. Escalar: un solo valor
 
 ```sql
--- The most recent checkout date
+-- La fecha del préstamo más reciente
 SELECT max(checked_out_at) FROM loans;
 ```
 
-Use it anywhere a single value fits, such as a comparison or a `SELECT` column.
+Úsala en cualquier lugar donde quepa un solo valor, como una comparación o una columna del `SELECT`.
 
-### 2. Column: a list of values
+### 2. De columna: una lista de valores
 
 ```sql
--- Branch ids in neighborhoods with median income under $60,000
+-- Los id de las sucursales en barrios con ingreso mediano menor de $60,000
 SELECT b.branch_id
 FROM branches AS b
 JOIN neighborhoods AS n ON n.neighborhood_id = b.neighborhood_id
 WHERE n.median_household_income < 60000;
 ```
 
-Use it with `IN`, `ANY`, or `ALL`.
+Úsala con `IN`, `ANY` o `ALL`.
 
-### 3. Table: rows and columns
+### 3. De tabla: filas y columnas
 
-Use it in `FROM`, as if it were a table. It needs an alias.
+Úsala en `FROM`, como si fuera una tabla. Necesita un alias.
 
-## Where subqueries go
+## Dónde van las subconsultas
 
-### In `WHERE`
+### En `WHERE`
 
 ```sql
--- Patrons whose home branch is in a lower-income neighborhood
+-- Usuarios cuya sucursal principal está en un barrio de menores ingresos
 SELECT display_name
 FROM patrons
 WHERE home_branch_id IN (
@@ -62,10 +62,10 @@ WHERE home_branch_id IN (
 LIMIT 10;
 ```
 
-### In `SELECT`
+### En `SELECT`
 
 ```sql
--- Each branch with its share of all items
+-- Cada sucursal con su proporción del total de ejemplares
 SELECT b.name,
        (SELECT count(*) FROM items AS i WHERE i.branch_id = b.branch_id) AS items,
        round(100.0 * (SELECT count(*) FROM items AS i WHERE i.branch_id = b.branch_id)
@@ -74,32 +74,32 @@ FROM branches AS b
 ORDER BY items DESC;
 ```
 
-### In `FROM` (a derived table)
+### En `FROM` (una tabla derivada)
 
 ```sql
--- Average number of loans per patron, by card status
+-- Promedio de préstamos por usuario, según el estado de la tarjeta
 SELECT p.card_status, round(avg(per_patron.loans), 1) AS avg_loans
 FROM (SELECT patron_id, count(*) AS loans FROM loans GROUP BY patron_id) AS per_patron
 JOIN patrons AS p ON p.patron_id = per_patron.patron_id
 GROUP BY p.card_status;
 ```
 
-### In `HAVING`
+### En `HAVING`
 
 ```sql
--- Branches that ran more programs than the average branch
+-- Sucursales que organizaron más programas que la sucursal promedio
 SELECT branch_id, count(*) AS programs
 FROM programs
 GROUP BY branch_id
 HAVING count(*) > (SELECT count(*)::numeric / count(DISTINCT branch_id) FROM programs);
 ```
 
-## Subquery operators
+## Operadores de subconsulta
 
-### `IN` and `NOT IN`
+### `IN` y `NOT IN`
 
 ```sql
--- Titles that have at least one Spanish-language subject heading attached
+-- Títulos que tienen asignado al menos un encabezamiento de materia en español
 SELECT title
 FROM titles
 WHERE title_id IN (
@@ -112,62 +112,62 @@ LIMIT 10;
 ```
 
 ```{warning}
-**`NOT IN` and `NULL` don't mix.** If the subquery's list contains even one `NULL`, `x NOT IN (list)` is never true, and the query returns **no rows**, with no error. `computer_sessions.patron_id` is `NULL` for guest passes, so this returns nothing:
+**`NOT IN` y `NULL` no se llevan.** Si la lista de la subconsulta contiene aunque sea un `NULL`, `x NOT IN (lista)` nunca es verdadero, y la consulta devuelve **cero filas**, sin ningún error. `computer_sessions.patron_id` es `NULL` en los pases de invitado, así que esto no devuelve nada:
 
 `SELECT count(*) FROM patrons WHERE patron_id NOT IN (SELECT patron_id FROM computer_sessions);`
 
-Use `NOT EXISTS` instead (below), or filter out the `NULL`s inside the subquery.
+Usa `NOT EXISTS` en su lugar (abajo), o filtra los `NULL` dentro de la subconsulta.
 ```
 
-### `EXISTS` and `NOT EXISTS`
+### `EXISTS` y `NOT EXISTS`
 
-`EXISTS` asks "is there at least one matching row?" It doesn't care what the row contains, so people write `SELECT 1`.
+`EXISTS` pregunta "¿hay al menos una fila que coincida?". No le importa qué contiene la fila, por eso se suele escribir `SELECT 1`.
 
 ```sql
--- Patrons who have used a public computer
+-- Usuarios que han usado una computadora pública
 SELECT count(*)
 FROM patrons AS p
 WHERE EXISTS (SELECT 1 FROM computer_sessions AS s WHERE s.patron_id = p.patron_id);
 
--- Patrons who have never used one (NULL-safe, unlike NOT IN)
+-- Usuarios que nunca han usado una (seguro ante NULL, a diferencia de NOT IN)
 SELECT count(*)
 FROM patrons AS p
 WHERE NOT EXISTS (SELECT 1 FROM computer_sessions AS s WHERE s.patron_id = p.patron_id);
 ```
 
-### `ANY` and `ALL`
+### `ANY` y `ALL`
 
 ```sql
--- Items that cost more than ANY item at Southside (more than the cheapest one there)
+-- Ejemplares que cuestan más que ALGÚN ejemplar de Southside (más que el más barato de ahí)
 SELECT count(*) FROM items
 WHERE cost > ANY (SELECT cost FROM items WHERE branch_id = 6);
 
--- Items that cost more than ALL items at Southside (more than the most expensive one)
+-- Ejemplares que cuestan más que TODOS los ejemplares de Southside (más que el más caro)
 SELECT count(*) FROM items
 WHERE cost > ALL (SELECT cost FROM items WHERE branch_id = 6);
 ```
 
-`> ANY` means the same as `> min(...)`, and `> ALL` means the same as `> max(...)`. Many people find `min` and `max` clearer.
+`> ANY` significa lo mismo que `> min(...)`, y `> ALL` lo mismo que `> max(...)`. Mucha gente encuentra más claros `min` y `max`.
 
-## Correlated subqueries
+## Subconsultas correlacionadas
 
-The subqueries so far run once. A **correlated** subquery refers to the outer query, so it runs once *for each outer row*:
+Las subconsultas que hemos visto se ejecutan una vez. Una subconsulta **correlacionada** hace referencia a la consulta externa, así que se ejecuta una vez *por cada fila externa*:
 
 ```sql
--- Each patron's most recent loan date
+-- La fecha del préstamo más reciente de cada usuario
 SELECT p.display_name,
        (SELECT max(l.checked_out_at)
         FROM loans AS l
-        WHERE l.patron_id = p.patron_id) AS last_loan     -- p comes from the outer query
+        WHERE l.patron_id = p.patron_id) AS last_loan     -- p viene de la consulta externa
 FROM patrons AS p
 LIMIT 10;
 ```
 
-Correlated subqueries are easy to write and read, but on large tables they can be very slow: in [Performance Tuning](../module08/performance-tuning.md), rewriting one as a join made a query about 180 times faster. If a query with a correlated subquery is slow, try a `JOIN` with `GROUP BY`, or a window function.
+Las subconsultas correlacionadas son fáciles de escribir y de leer, pero en tablas grandes pueden ser muy lentas: en [Ajuste del rendimiento](../module08/performance-tuning.md), reescribir una como JOIN hizo una consulta unas 180 veces más rápida. Si una consulta con una subconsulta correlacionada es lenta, prueba un `JOIN` con `GROUP BY` o una función de ventana.
 
-## Common table expressions (`WITH`)
+## Expresiones de tabla comunes (`WITH`)
 
-Nesting subqueries inside subqueries quickly gets hard to read. A **common table expression** (CTE) names a subquery up front, so you can build a query in readable steps:
+Anidar subconsultas dentro de subconsultas se vuelve difícil de leer muy rápido. Una **expresión de tabla común** (CTE, por sus siglas en inglés) le pone nombre a una subconsulta desde el principio, para que puedas construir una consulta en pasos legibles:
 
 ```sql
 WITH loans_per_patron AS (
@@ -188,70 +188,70 @@ GROUP BY b.name
 ORDER BY heavy_borrowers DESC;
 ```
 
-Read it top to bottom like a recipe: first count loans per patron, then keep the heavy borrowers, then count them by branch. Each step can be tested on its own. CTEs are used throughout the rest of this book; Module 12 also shows **recursive** CTEs, which can follow chains of relationships.
+Léela de arriba hacia abajo como una receta: primero cuenta los préstamos por usuario, luego conserva a quienes toman muchos préstamos y luego cuéntalos por sucursal. Cada paso se puede probar por separado. Las CTE se usan en el resto del libro; el módulo 12 también muestra las CTE **recursivas**, que pueden seguir cadenas de relaciones.
 
-## Subquery or JOIN?
+## ¿Subconsulta o JOIN?
 
-Many questions can be answered either way:
+Muchas preguntas se pueden responder de las dos maneras:
 
 ```sql
--- Subquery
+-- Subconsulta
 SELECT display_name FROM patrons
 WHERE home_branch_id IN (SELECT branch_id FROM branches WHERE public_computers > 20);
 
--- Join
+-- JOIN
 SELECT p.display_name
 FROM patrons AS p
 JOIN branches AS b ON b.branch_id = p.home_branch_id
 WHERE b.public_computers > 20;
 ```
 
-| Use a subquery or CTE when... | Use a join when... |
+| Usa una subconsulta o CTE cuando... | Usa un JOIN cuando... |
 |---|---|
-| You're filtering by a list or checking existence (`IN`, `EXISTS`) | You need columns from both tables in the output |
-| You need an aggregate first, then a comparison | Performance matters on large tables and the subquery is correlated |
-| Step-by-step logic is easier to read | The relationship is a simple foreign key |
+| Filtras por una lista o compruebas si algo existe (`IN`, `EXISTS`) | Necesitas columnas de ambas tablas en la salida |
+| Necesitas primero un agregado y luego una comparación | El rendimiento importa en tablas grandes y la subconsulta es correlacionada |
+| La lógica paso a paso es más fácil de leer | La relación es una clave foránea sencilla |
 
-PostgreSQL's planner often turns `IN` and `EXISTS` subqueries into joins internally, so for those, choose whichever reads more clearly.
+El planificador de PostgreSQL a menudo convierte internamente las subconsultas con `IN` y `EXISTS` en combinaciones, así que en esos casos elige la forma que se lea más claro.
 
-## Common patterns
+## Patrones comunes
 
-### The row with the maximum value
+### La fila con el valor máximo
 
 ```sql
--- The single most expensive item
+-- El ejemplar más caro
 SELECT barcode, cost FROM items
 WHERE cost = (SELECT max(cost) FROM items);
 ```
 
-### Top N per group
+### Los N primeros de cada grupo
 
 ```sql
--- The most recent program at each branch (PostgreSQL's DISTINCT ON)
+-- El programa más reciente de cada sucursal (DISTINCT ON de PostgreSQL)
 SELECT DISTINCT ON (branch_id) branch_id, title, starts_at
 FROM programs
 ORDER BY branch_id, starts_at DESC;
 ```
 
-For top *N* per group (not just top 1), use `rank()` in a window function; see [Window Functions](window-functions.md).
+Para los *N* primeros de cada grupo (no solo el primero), usa `rank()` en una función de ventana; consulta [Funciones de ventana](window-functions.md).
 
 ## Práctica
 
-1. Find patrons who have placed a hold but never borrowed anything. Write it once with `NOT EXISTS` and once with `LEFT JOIN ... IS NULL`.
-2. Which titles have more copies than the average title?
-3. Using a CTE, find each branch's busiest month for computer sessions.
-4. Show the `NOT IN` trap: count patrons `NOT IN` the patron ids from `computer_sessions`. Then fix it two different ways.
+1. Encuentra a los usuarios que han hecho una reserva pero nunca han tomado nada en préstamo. Escríbelo una vez con `NOT EXISTS` y otra con `LEFT JOIN ... IS NULL`.
+2. ¿Qué títulos tienen más ejemplares que el título promedio?
+3. Con una CTE, encuentra el mes con más sesiones de computadora de cada sucursal.
+4. Muestra la trampa de `NOT IN`: cuenta los usuarios `NOT IN` los id de usuario de `computer_sessions`. Después corrígelo de dos maneras distintas.
 
 ```{admonition} Datos y sociedad
 :class: seealso
-The `NOT IN` trap is a small example of a big pattern: **`NULL`s represent people too.** The `NULL` patron ids in `computer_sessions` are guest-pass users: often people without a library card, and often the people the library most wants to reach. A query that mishandles `NULL` doesn't just return a wrong number; it erases them from the analysis.
+La trampa de `NOT IN` es un ejemplo pequeño de un patrón grande: **los `NULL` también representan personas.** Los id de usuario `NULL` en `computer_sessions` son usuarios con pase de invitado: a menudo personas sin tarjeta de la biblioteca, y a menudo las personas a las que la biblioteca más quiere llegar. Una consulta que maneja mal los `NULL` no solo devuelve un número equivocado; las borra del análisis.
 ```
 
 ## Lecturas opcionales
 
-- PostgreSQL Documentation: [Subquery Expressions](https://www.postgresql.org/docs/current/functions-subquery.html), [WITH Queries (Common Table Expressions)](https://www.postgresql.org/docs/current/queries-with.html)
-- Rob & Coronel, *Database Systems*, Chapter 8, sections on subqueries (on Canvas)
+- Documentación de PostgreSQL: [Subquery Expressions](https://www.postgresql.org/docs/current/functions-subquery.html), [WITH Queries (Common Table Expressions)](https://www.postgresql.org/docs/current/queries-with.html) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 8, secciones sobre subconsultas (en Canvas)
 
 ---
 
-**Next:** [Aggregation](aggregation.md)
+**Siguiente:** [Agregación](aggregation.md)

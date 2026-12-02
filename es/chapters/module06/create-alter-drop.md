@@ -1,6 +1,6 @@
 # CREATE, ALTER, DROP
 
-This chapter builds a small database from scratch, then changes it. Our scenario: PLPL wants to let patrons **register for programs** (storytimes, ESL circles, job-help sessions) and to lend **makerspace equipment** (3D printers, sewing machines, laptops). We'll build it in a `practice` schema next to the course data.
+Este capítulo construye una pequeña base de datos desde cero y después la modifica. Nuestro escenario: la PLPL quiere permitir que los usuarios **se inscriban en programas** (hora del cuento, círculos de conversación de inglés, sesiones de ayuda para buscar empleo) y prestar **equipo del makerspace** (impresoras 3D, máquinas de coser, laptops). Lo construiremos en un esquema `practice`, junto a los datos del curso.
 
 ```sql
 CREATE SCHEMA IF NOT EXISTS practice;
@@ -9,7 +9,7 @@ SET search_path TO practice, library;
 
 ## `CREATE TABLE`
 
-### Syntax
+### Sintaxis
 
 ```sql
 CREATE TABLE table_name (
@@ -19,7 +19,7 @@ CREATE TABLE table_name (
 );
 ```
 
-### A simple table
+### Una tabla sencilla
 
 ```sql
 CREATE TABLE equipment_types (
@@ -30,9 +30,9 @@ CREATE TABLE equipment_types (
 );
 ```
 
-### A table with every kind of constraint
+### Una tabla con todo tipo de restricciones
 
-Column constraints go after the column; table constraints go at the end and can involve several columns. Naming them (`CONSTRAINT name ...`) gives clearer errors.
+Las restricciones de columna van después de la columna; las restricciones de tabla van al final y pueden abarcar varias columnas. Ponerles nombre (`CONSTRAINT nombre ...`) produce errores más claros.
 
 ```sql
 CREATE TABLE equipment (
@@ -54,21 +54,21 @@ CREATE TABLE equipment (
 );
 ```
 
-### A junction table for a many-to-many relationship
+### Una tabla de unión para una relación de muchos a muchos
 
-A patron can register for many programs, and a program has many registrants. That's many-to-many, so it needs a **junction (bridge) table** whose primary key combines both foreign keys:
+Un usuario puede inscribirse en muchos programas, y un programa tiene muchas personas inscritas. Es una relación de muchos a muchos, así que necesita una **tabla de unión (tabla puente)** cuya clave primaria combine las dos claves foráneas:
 
 ```sql
 CREATE TABLE program_registrations (
     program_id     INTEGER     NOT NULL REFERENCES library.programs (program_id) ON DELETE CASCADE,
     patron_id      INTEGER     NOT NULL REFERENCES library.patrons  (patron_id),
     registered_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
-    attended       BOOLEAN,                         -- NULL until the program happens
-    PRIMARY KEY (program_id, patron_id)             -- composite key: one registration per patron per program
+    attended       BOOLEAN,                         -- NULL hasta que se realice el programa
+    PRIMARY KEY (program_id, patron_id)             -- clave compuesta: una inscripción por usuario por programa
 );
 ```
 
-The composite primary key does two jobs: it identifies each row, and it **prevents duplicates**: the same patron can't register for the same program twice.
+La clave primaria compuesta cumple dos funciones: identifica cada fila e **impide los duplicados**: el mismo usuario no puede inscribirse dos veces en el mismo programa.
 
 ### `IF NOT EXISTS`
 
@@ -80,112 +80,112 @@ CREATE TABLE IF NOT EXISTS equipment_types (
 -- NOTICE:  relation "equipment_types" already exists, skipping
 ```
 
-Useful in scripts you run more than once. Note that it *doesn't* check whether the existing table has the same columns.
+Es útil en scripts que ejecutas más de una vez. Ten en cuenta que *no* comprueba si la tabla existente tiene las mismas columnas.
 
-### `CREATE TABLE ... AS`: a table from a query
+### `CREATE TABLE ... AS`: una tabla a partir de una consulta
 
 ```sql
--- A snapshot of 2026 loans for analysis
+-- Una instantánea de los préstamos de 2026 para analizarlos
 CREATE TABLE loans_2026 AS
 SELECT * FROM library.loans
 WHERE checked_out_at >= '2026-01-01';
 
--- Same columns, no rows
+-- Las mismas columnas, ninguna fila
 CREATE TABLE loans_empty AS
 SELECT * FROM library.loans
 WITH NO DATA;
 ```
 
-`CREATE TABLE AS` copies columns and data, but **not** primary keys, foreign keys, indexes, defaults, or identity settings. To copy a table's full structure, use `CREATE TABLE new_table (LIKE old_table INCLUDING ALL);`.
+`CREATE TABLE AS` copia las columnas y los datos, pero **no** las claves primarias, las claves foráneas, los índices, los valores predeterminados ni la configuración de identidad. Para copiar la estructura completa de una tabla, usa `CREATE TABLE new_table (LIKE old_table INCLUDING ALL);`.
 
-## Foreign key actions
+## Acciones de las claves foráneas
 
-What should happen to a registration if its program is deleted? You decide with `ON DELETE` (and, less often, `ON UPDATE`):
+¿Qué debería pasarle a una inscripción si se elimina su programa? Lo decides con `ON DELETE` (y, con menos frecuencia, con `ON UPDATE`):
 
-| Option | When the referenced row is deleted... |
+| Opción | Cuando se elimina la fila referenciada... |
 |--------|----------|
-| `NO ACTION` (the default) | ...the delete fails if anything still refers to it |
-| `RESTRICT` | ...the delete fails, checked immediately (almost the same as `NO ACTION`) |
-| `CASCADE` | ...the referring rows are deleted too |
-| `SET NULL` | ...the foreign key is set to `NULL` |
-| `SET DEFAULT` | ...the foreign key is set to its default |
+| `NO ACTION` (la predeterminada) | ...la eliminación falla si algo todavía hace referencia a ella |
+| `RESTRICT` | ...la eliminación falla, y se comprueba de inmediato (casi igual que `NO ACTION`) |
+| `CASCADE` | ...también se eliminan las filas que hacen referencia |
+| `SET NULL` | ...la clave foránea se pone en `NULL` |
+| `SET DEFAULT` | ...la clave foránea se pone en su valor predeterminado |
 
-Above, deleting a program **cascades** to its registrations (they mean nothing without the program), but deleting a patron who has registrations is **blocked** (the default). Choose deliberately: `CASCADE` on the wrong relationship can silently delete far more than you meant.
+Arriba, eliminar un programa se propaga **en cascada** a sus inscripciones (no significan nada sin el programa), pero eliminar a un usuario que tiene inscripciones queda **bloqueado** (lo predeterminado). Elige de manera deliberada: un `CASCADE` en la relación equivocada puede eliminar sin aviso mucho más de lo que pretendías.
 
 ## `ALTER TABLE`
 
-Real requirements change. `ALTER TABLE` changes a table without losing its data.
+Los requisitos reales cambian. `ALTER TABLE` modifica una tabla sin perder sus datos.
 
 ```sql
--- Add a column (existing rows get NULL, or the default)
+-- Agregar una columna (las filas existentes reciben NULL o el valor predeterminado)
 ALTER TABLE equipment ADD COLUMN serial_number VARCHAR(40);
 ALTER TABLE equipment ADD COLUMN condition_notes TEXT DEFAULT '';
 
--- Remove a column (and its data)
+-- Quitar una columna (y sus datos)
 ALTER TABLE equipment DROP COLUMN condition_notes;
 
--- Rename a column or a table
+-- Cambiar el nombre de una columna o de una tabla
 ALTER TABLE equipment RENAME COLUMN asset_tag TO tag_number;
 ALTER TABLE equipment RENAME TO makerspace_equipment;
 
--- Change a type (PostgreSQL converts existing values; USING says how when it can't guess)
+-- Cambiar un tipo (PostgreSQL convierte los valores existentes; USING indica cómo hacerlo cuando no puede adivinarlo)
 ALTER TABLE makerspace_equipment ALTER COLUMN tag_number TYPE VARCHAR(20);
 ALTER TABLE equipment_types ALTER COLUMN loan_days TYPE INTEGER USING loan_days::integer;
 
--- Require or stop requiring a value
-ALTER TABLE makerspace_equipment ALTER COLUMN cost SET NOT NULL;   -- fails if any row has NULL
+-- Exigir un valor o dejar de exigirlo
+ALTER TABLE makerspace_equipment ALTER COLUMN cost SET NOT NULL;   -- falla si alguna fila tiene NULL
 ALTER TABLE makerspace_equipment ALTER COLUMN cost DROP NOT NULL;
 
--- Set or remove a default
+-- Definir o quitar un valor predeterminado
 ALTER TABLE equipment_types ALTER COLUMN loan_days SET DEFAULT 14;
 ALTER TABLE equipment_types ALTER COLUMN loan_days DROP DEFAULT;
 
--- Add and remove constraints
+-- Agregar y quitar restricciones
 ALTER TABLE makerspace_equipment
     ADD CONSTRAINT chk_purchased_not_future CHECK (purchased_on <= DATE '2027-12-31');
 ALTER TABLE makerspace_equipment
     DROP CONSTRAINT chk_purchased_not_future;
 ```
 
-Adding a constraint checks **every existing row**. If any row breaks the new rule, the `ALTER` fails, which is one more reason to find and fix messy data first.
+Agregar una restricción comprueba **todas las filas existentes**. Si alguna fila viola la nueva regla, el `ALTER` falla, lo cual es una razón más para encontrar y corregir primero los datos desordenados.
 
 ## `DROP TABLE`
 
 ```sql
 DROP TABLE loans_empty;
-DROP TABLE IF EXISTS loans_empty;            -- no error if it's already gone
-DROP TABLE IF EXISTS loans_2026, loans_empty; -- several at once
+DROP TABLE IF EXISTS loans_empty;            -- no da error si ya no existe
+DROP TABLE IF EXISTS loans_2026, loans_empty; -- varias a la vez
 ```
 
-If other objects depend on a table (a foreign key from another table, a view), `DROP` fails. `CASCADE` drops those dependent objects too:
+Si otros objetos dependen de una tabla (una clave foránea de otra tabla, una vista), `DROP` falla. `CASCADE` también elimina esos objetos dependientes:
 
 ```sql
 DROP TABLE equipment_types CASCADE;
 -- NOTICE:  drop cascades to constraint fk_equipment_type on table makerspace_equipment
 ```
 
-Read the `NOTICE` carefully. Here `CASCADE` dropped only the *constraint*, not the other table, but for views it drops the whole view.
+Lee el `NOTICE` con atención. Aquí `CASCADE` eliminó solo la *restricción*, no la otra tabla; pero con las vistas, elimina la vista completa.
 
 ## `TRUNCATE`
 
-`TRUNCATE` removes every row, much faster than `DELETE` on a large table:
+`TRUNCATE` quita todas las filas, mucho más rápido que `DELETE` en una tabla grande:
 
 ```sql
 TRUNCATE TABLE program_registrations;
-TRUNCATE TABLE makerspace_equipment RESTART IDENTITY;   -- also restart ids at 1
+TRUNCATE TABLE makerspace_equipment RESTART IDENTITY;   -- además reinicia los identificadores en 1
 ```
 
 | | `DELETE FROM t` | `TRUNCATE t` |
 |---|---|---|
-| `WHERE` clause | Yes | No, always all rows |
-| Speed on large tables | Slower (row by row) | Fast |
-| Fires row triggers | Yes | No |
-| Can be rolled back | Yes | Yes, in PostgreSQL |
-| Restart identity | No | Optional (`RESTART IDENTITY`) |
+| Cláusula `WHERE` | Sí | No, siempre todas las filas |
+| Velocidad en tablas grandes | Más lento (fila por fila) | Rápido |
+| Activa los disparadores de fila | Sí | No |
+| Se puede revertir | Sí | Sí, en PostgreSQL |
+| Reinicia la identidad | No | Opcional (`RESTART IDENTITY`) |
 
-## Putting it together: a script you can rerun
+## Todo junto: un script que puedes volver a ejecutar
 
-Assignments ask for a script that builds your database from nothing. Make it **rerunnable**: drop first (children before parents), then create (parents before children).
+Las tareas piden un script que construya tu base de datos desde cero. Haz que **se pueda volver a ejecutar**: primero elimina (las hijas antes que las padres) y después crea (las padres antes que las hijas).
 
 ```sql
 -- build_makerspace.sql
@@ -231,24 +231,24 @@ VALUES (1, 1, 'MK-0001', '2025-09-01'),
 COMMIT;
 ```
 
-Wrapping it in `BEGIN ... COMMIT` means a mistake halfway through leaves nothing half-built.
+Envolverlo en `BEGIN ... COMMIT` significa que, si hay un error a la mitad, no queda nada construido a medias.
 
 ## Práctica
 
-1. Add a `max_registrations` column to a copy of `programs`, with a `CHECK` that it's positive.
-2. Create an `equipment_training` junction table recording which patrons have completed training on which equipment types, and on what date. What's its primary key?
-3. Change `equipment.asset_tag` to allow 20 characters. Then try to add `NOT NULL` to a column that has a `NULL` in it, and read the error.
+1. Agrega una columna `max_registrations` a una copia de `programs`, con un `CHECK` que exija que sea positiva.
+2. Crea una tabla de unión `equipment_training` que registre qué usuarios completaron la capacitación en qué tipos de equipo, y en qué fecha. ¿Cuál es su clave primaria?
+3. Cambia `equipment.asset_tag` para que admita 20 caracteres. Después intenta agregar `NOT NULL` a una columna que tenga un `NULL` y lee el error.
 
 ```{admonition} Datos y sociedad
 :class: seealso
-`ON DELETE CASCADE` and `DROP ... CASCADE` are efficient, and they're also how data disappears without anyone noticing. Think about records that matter to people, such as a patron's registration history or proof that a fine was waived: should deleting one row really erase the rest automatically? Sometimes the more responsible design is to mark a row inactive (`retired = true`) rather than delete it.
+`ON DELETE CASCADE` y `DROP ... CASCADE` son eficientes, y también son la forma en que los datos desaparecen sin que nadie se dé cuenta. Piensa en los registros que importan a las personas, como el historial de inscripciones de un usuario o la constancia de que se le perdonó una multa: ¿de verdad eliminar una fila debería borrar todo lo demás de forma automática? A veces el diseño más responsable es marcar una fila como inactiva (`retired = true`) en lugar de eliminarla.
 ```
 
 ## Lecturas opcionales
 
-- PostgreSQL Documentation: [CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html), [Modifying Tables](https://www.postgresql.org/docs/current/ddl-alter.html), [Foreign Keys](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK)
-- PostgreSQL Tutorial: [ALTER TABLE](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-alter-table/) and [Temporary Tables](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-temporary-table/)
+- Documentación de PostgreSQL: [CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html), [Modifying Tables](https://www.postgresql.org/docs/current/ddl-alter.html), [Foreign Keys](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK) (en inglés)
+- PostgreSQL Tutorial: [ALTER TABLE](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-alter-table/) y [Temporary Tables](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-temporary-table/)
 
 ---
 
-**Next:** [DDL Practice - Jupyter Notebook](../../notebooks/06-ddl-practice.ipynb)
+**Siguiente:** [Práctica de DDL: cuaderno de Jupyter](../../notebooks/06-ddl-practice.ipynb)

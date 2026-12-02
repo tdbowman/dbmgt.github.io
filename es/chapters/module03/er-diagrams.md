@@ -1,19 +1,19 @@
-# Drawing ER Diagrams
+# Dibujar diagramas entidad-relación
 
-## ER Diagram Notations
+## Notaciones para diagramas entidad-relación
 
-Several notations exist for ER diagrams. We'll focus on **Crow's Foot notation** because it's:
-- Widely used in industry
-- Supported by most database tools
-- Clear and intuitive once learned
+Existen varias notaciones para los diagramas entidad-relación. Nos centraremos en la **notación de pata de gallo** (*crow's foot*) porque:
+- Se usa mucho en la industria
+- La admiten la mayoría de las herramientas de bases de datos
+- Es clara e intuitiva una vez que la aprendes
 
 ---
 
-## Crow's Foot Notation
+## La notación de pata de gallo
 
-### Entities
+### Entidades
 
-Entities are represented as **rectangles** with the entity name at the top.
+Las entidades se representan con **rectángulos** con el nombre de la entidad en la parte superior.
 
 ```
 ┌─────────────┐
@@ -26,33 +26,33 @@ Entities are represented as **rectangles** with the entity name at the top.
 └─────────────┘
 ```
 
-### Relationships
+### Relaciones
 
-Relationships are shown as **lines** connecting entities, with symbols at each end showing cardinality.
+Las relaciones se muestran como **líneas** que conectan las entidades, con símbolos en cada extremo que indican la cardinalidad.
 
-### Cardinality Symbols
+### Símbolos de cardinalidad
 
-| Symbol | Meaning |
+| Símbolo | Significado |
 |--------|---------|
-| `──────` (single line) | One (and only one) |
-| `──────<` (crow's foot) | Many |
-| `──○───` (circle) | Zero (optional) |
-| `──│───` (vertical bar) | One (mandatory) |
+| `──────` (línea simple) | Uno (y solo uno) |
+| `──────<` (pata de gallo) | Muchos |
+| `──○───` (círculo) | Cero (opcional) |
+| `──│───` (barra vertical) | Uno (obligatorio) |
 
-### Combined Symbols
+### Símbolos combinados
 
-| Notation | Meaning |
+| Notación | Significado |
 |----------|---------|
-| `───│──<` | One or many (1 to N, mandatory) |
-| `───○──<` | Zero or many (0 to N, optional) |
-| `───│──│` | One and only one (1 to 1, mandatory) |
-| `───○──│` | Zero or one (0 to 1, optional) |
+| `───│──<` | Uno o muchos (1 a N, obligatorio) |
+| `───○──<` | Cero o muchos (0 a N, opcional) |
+| `───│──│` | Uno y solo uno (1 a 1, obligatorio) |
+| `───○──│` | Cero o uno (0 a 1, opcional) |
 
 ---
 
-## Reading ER Diagrams
+## Cómo leer los diagramas entidad-relación
 
-Read relationships from **each side**:
+Lee las relaciones desde **cada lado**:
 
 ```
 ┌──────────┐          ┌──────────┐
@@ -60,16 +60,16 @@ Read relationships from **each side**:
 └──────────┘          └──────────┘
 ```
 
-Reading left to right: "A department has zero or many employees"
-Reading right to left: "An employee belongs to one (and only one) department"
+De izquierda a derecha: "Un departamento tiene cero o muchos empleados"
+De derecha a izquierda: "Un empleado pertenece a un (y solo un) departamento"
 
 ---
 
-## Common Relationship Patterns
+## Patrones de relación comunes
 
-### One-to-Many (1:N)
+### Uno a muchos (1:N)
 
-Most common relationship type.
+El tipo de relación más común.
 
 ```
 ┌──────────┐          ┌──────────┐
@@ -77,12 +77,12 @@ Most common relationship type.
 └──────────┘          └──────────┘
 ```
 
-- One customer can have zero or many orders
-- Each order belongs to exactly one customer
+- Un cliente puede tener cero o muchos pedidos
+- Cada pedido pertenece exactamente a un cliente
 
-### One-to-One (1:1)
+### Uno a uno (1:1)
 
-Rare, often indicates entities should be merged.
+Es poco común y a menudo indica que las entidades deberían fusionarse.
 
 ```
 ┌──────────┐          ┌──────────┐
@@ -90,12 +90,12 @@ Rare, often indicates entities should be merged.
 └──────────┘          └──────────┘
 ```
 
-- Each employee has zero or one parking spot
-- Each parking spot belongs to exactly one employee
+- Cada empleado tiene cero o un lugar de estacionamiento
+- Cada lugar de estacionamiento pertenece exactamente a un empleado
 
-### Many-to-Many (M:N)
+### Muchos a muchos (M:N)
 
-Requires a **junction table** in implementation.
+Requiere una **tabla de unión** en la implementación.
 
 ```
 ┌──────────┐          ┌───────────────┐          ┌──────────┐
@@ -108,24 +108,24 @@ Requires a **junction table** in implementation.
                       └───────────────┘
 ```
 
-The junction table (ENROLLMENT):
-- Resolves the M:N relationship
-- Can hold additional attributes (grade, semester)
-- Has foreign keys to both entities
+La tabla de unión (ENROLLMENT, la inscripción):
+- Resuelve la relación M:N
+- Puede contener atributos adicionales (calificación, semestre)
+- Tiene claves foráneas hacia ambas entidades
 
 ---
 
-## Primary and Foreign Keys in Diagrams
+## Claves primarias y foráneas en los diagramas
 
-**Primary Key (PK):** Usually indicated by:
-- Bold text
-- Underline
-- "PK" label
-- Key icon
+**Clave primaria (PK):** normalmente se indica con:
+- Texto en negritas
+- Subrayado
+- La etiqueta "PK"
+- Un ícono de llave
 
-**Foreign Key (FK):** Usually indicated by:
-- "FK" label
-- Different color or style
+**Clave foránea (FK):** normalmente se indica con:
+- La etiqueta "FK"
+- Otro color o estilo
 
 ```
 ┌─────────────────────┐
@@ -140,9 +140,9 @@ The junction table (ENROLLMENT):
 
 ---
 
-## Example: Coffee Shop ER Diagram
+## Ejemplo: diagrama entidad-relación de una cafetería
 
-Let's design a database for our coffee shop:
+Diseñemos una base de datos para nuestra cafetería:
 
 ```
 ┌─────────────┐          ┌─────────────┐
@@ -186,20 +186,20 @@ Let's design a database for our coffee shop:
 
 ---
 
-## A note on the junction table above
+## Una nota sobre la tabla de unión anterior
 
-`TRANS_ITEM` shows two foreign keys but no primary key. In the real table, the pair `(trans_id, product_id)` should be the **composite primary key**, with both columns `NOT NULL`. Otherwise the same product can appear twice on one transaction and totals double-count. Mark composite keys on your diagrams as `PK, FK`.
+`TRANS_ITEM` muestra dos claves foráneas, pero ninguna clave primaria. En la tabla real, el par `(trans_id, product_id)` debería ser la **clave primaria compuesta**, con ambas columnas `NOT NULL`. De lo contrario, el mismo producto puede aparecer dos veces en una transacción y los totales lo cuentan doble. En tus diagramas, marca las claves compuestas como `PK, FK`.
 
-## Worked example: from ERD to PostgreSQL
+## Ejemplo resuelto: del diagrama entidad-relación a PostgreSQL
 
-Exercise 2 asks you to draw an ERD and translate it into a PostgreSQL schema. Here's the process on a slice of the PLPL library: branches own copies of titles, and titles have authors.
+El Ejercicio 2 te pide dibujar un diagrama entidad-relación y traducirlo a un esquema de PostgreSQL. Este es el proceso con una parte de la biblioteca PLPL: las sucursales poseen ejemplares de títulos, y los títulos tienen autores.
 
-**1. The ERD**
+**1. El diagrama entidad-relación**
 
 ```{mermaid}
 erDiagram
-    BRANCH ||--o{ ITEM : "owns"
-    TITLE ||--|{ ITEM : "has copies"
+    BRANCH ||--o{ ITEM : "posee"
+    TITLE ||--|{ ITEM : "tiene ejemplares"
     TITLE ||--o{ TITLE_AUTHOR : ""
     AUTHOR ||--o{ TITLE_AUTHOR : ""
     BRANCH {
@@ -230,21 +230,21 @@ erDiagram
     }
 ```
 
-Read the relationships aloud to check them: *a branch owns zero or many items; each item belongs to exactly one branch. A title has one or more items. Titles and authors are many-to-many, resolved by `TITLE_AUTHOR`.*
+Lee las relaciones en voz alta para comprobarlas: *una sucursal posee cero o muchos ejemplares; cada ejemplar pertenece exactamente a una sucursal. Un título tiene uno o más ejemplares. Los títulos y los autores tienen una relación de muchos a muchos, que resuelve `TITLE_AUTHOR`.*
 
-**2. Translation rules**
+**2. Reglas de traducción**
 
-| ERD | PostgreSQL |
+| Diagrama entidad-relación | PostgreSQL |
 |---|---|
-| Entity | `CREATE TABLE` |
-| Attribute | Column with a data type: identifiers like ISBNs as `VARCHAR`, money as `NUMERIC`, moments as `TIMESTAMPTZ` |
-| Primary key | `GENERATED ALWAYS AS IDENTITY PRIMARY KEY` (surrogate), or a natural key |
-| 1:N relationship | A foreign key column on the **many** side |
-| Mandatory participation | `NOT NULL` on that foreign key |
-| M:N relationship | A junction table with two foreign keys and a composite primary key |
-| Unique attribute | `UNIQUE` |
+| Entidad | `CREATE TABLE` |
+| Atributo | Columna con un tipo de datos: los identificadores como los ISBN, `VARCHAR`; el dinero, `NUMERIC`; los momentos en el tiempo, `TIMESTAMPTZ` |
+| Clave primaria | `GENERATED ALWAYS AS IDENTITY PRIMARY KEY` (sustituta) o una clave natural |
+| Relación 1:N | Una columna de clave foránea en el lado de **muchos** |
+| Participación obligatoria | `NOT NULL` en esa clave foránea |
+| Relación M:N | Una tabla de unión con dos claves foráneas y una clave primaria compuesta |
+| Atributo único | `UNIQUE` |
 
-**3. The schema**
+**3. El esquema**
 
 ```sql
 CREATE SCHEMA IF NOT EXISTS erd_example;
@@ -265,7 +265,7 @@ CREATE TABLE title (
 
 CREATE TABLE item (
     item_id    INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    title_id   INTEGER NOT NULL REFERENCES title (title_id),    -- many side of 1:N, mandatory
+    title_id   INTEGER NOT NULL REFERENCES title (title_id),    -- lado de muchos de una relación 1:N, obligatoria
     branch_id  INTEGER NOT NULL REFERENCES branch (branch_id),
     barcode    VARCHAR(14) NOT NULL UNIQUE
 );
@@ -275,7 +275,7 @@ CREATE TABLE author (
     display_name  VARCHAR(120) NOT NULL
 );
 
-CREATE TABLE title_author (                                      -- resolves M:N
+CREATE TABLE title_author (                                      -- resuelve la relación M:N
     title_id   INTEGER NOT NULL REFERENCES title (title_id),
     author_id  INTEGER NOT NULL REFERENCES author (author_id),
     role       VARCHAR(12) NOT NULL DEFAULT 'author',
@@ -283,82 +283,82 @@ CREATE TABLE title_author (                                      -- resolves M:N
 );
 ```
 
-Parent tables come first, so each foreign key has something to refer to. Compare this with the full PLPL [`schema.sql`](https://github.com/tdbowman/dbmgt.github.io/blob/main/data/library/schema.sql).
+Las tablas padre van primero, para que cada clave foránea tenga a qué hacer referencia. Compara esto con el [`schema.sql`](https://github.com/tdbowman/dbmgt.github.io/blob/main/data/library/schema.sql) completo de la PLPL.
 
-**4. In your write-up**, explain each design choice: why a relationship is 1:N or M:N, why a foreign key is or isn't `NOT NULL`, and why you chose each data type.
+**4. En tu informe**, explica cada decisión de diseño: por qué una relación es 1:N o M:N, por qué una clave foránea es o no es `NOT NULL` y por qué elegiste cada tipo de datos.
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Cardinality is a claim about the world. `TITLE ||--|{ ITEM` says every title has at least one copy, which is true of a physical collection but not of a catalog that also lists items on order or available only by interlibrary loan. `PATRON ||--|| HOME_BRANCH` says every patron belongs to exactly one branch, which doesn't fit someone who works near Central and lives near Southside. Diagram the world you actually serve.
+La cardinalidad es una afirmación sobre el mundo. `TITLE ||--|{ ITEM` dice que cada título tiene al menos un ejemplar, lo cual es cierto en una colección física, pero no en un catálogo que también incluye materiales pedidos o disponibles solo por préstamo interbibliotecario. `PATRON ||--|| HOME_BRANCH` dice que cada usuario pertenece exactamente a una sucursal, lo cual no se ajusta a alguien que trabaja cerca de Central y vive cerca de Southside. Haz el diagrama del mundo al que realmente atiendes.
 ```
 
 ## Lecturas opcionales
 
-- Rob & Coronel, *Database Systems*, Chapter 4, "Entity Relationship (ER) Modeling" (on Canvas)
-- Silberschatz, Korth, & Sudarshan, *Database System Concepts* (7th ed.), Chapter 6, "Database Design Using the E-R Model" (on Canvas)
-- Watt, A. (2014). *Database design* (2nd ed.), Chapter 8, "The Entity Relationship Data Model." [Free online](https://opentextbc.ca/dbdesign01/)
+- Rob & Coronel, *Database Systems*, capítulo 4, "Entity Relationship (ER) Modeling" (en Canvas)
+- Silberschatz, Korth y Sudarshan, *Database System Concepts* (7.ª ed.), capítulo 6, "Database Design Using the E-R Model" (en Canvas)
+- Watt, A. (2014). *Database design* (2.ª ed.), capítulo 8, "The Entity Relationship Data Model". [Gratis en línea](https://opentextbc.ca/dbdesign01/) (en inglés)
 
 ---
 
-## Tools for Creating ER Diagrams
+## Herramientas para crear diagramas entidad-relación
 
-| Tool | Type | Notes |
+| Herramienta | Tipo | Notas |
 |------|------|-------|
-| **DBeaver** | Database tool | Can generate from existing DB |
-| **draw.io** | Free online | Good for learning |
-| **Lucidchart** | Online (freemium) | Professional quality |
-| **MySQL Workbench** | Database tool | MySQL-focused |
-| **pgModeler** | PostgreSQL | Open source |
-| **ERDPlus** | Free online | Education-focused |
+| **DBeaver** | Herramienta de bases de datos | Puede generarlos a partir de una base de datos existente |
+| **draw.io** | Gratuita en línea | Buena para aprender |
+| **Lucidchart** | En línea (freemium) | Calidad profesional |
+| **MySQL Workbench** | Herramienta de bases de datos | Centrada en MySQL |
+| **pgModeler** | PostgreSQL | De código abierto |
+| **ERDPlus** | Gratuita en línea | Pensada para la educación |
 
 ---
 
-## Best Practices
+## Buenas prácticas
 
-1. **Use consistent naming**
-   - Singular entity names (CUSTOMER, not CUSTOMERS)
-   - Lowercase with underscores for attributes
-   - Clear, descriptive names
+1. **Usa nombres coherentes**
+   - Nombres de entidades en singular (CUSTOMER, no CUSTOMERS)
+   - Minúsculas con guiones bajos para los atributos
+   - Nombres claros y descriptivos
 
-2. **Show only essential attributes**
-   - Include PKs and FKs
-   - Key business attributes
-   - Don't clutter with every column
+2. **Muestra solo los atributos esenciales**
+   - Incluye las claves primarias y foráneas
+   - Los atributos clave del negocio
+   - No lo satures con todas las columnas
 
-3. **Arrange logically**
-   - Group related entities
-   - Minimize crossing lines
-   - Flow left-to-right or top-to-bottom
+3. **Organízalo de forma lógica**
+   - Agrupa las entidades relacionadas
+   - Reduce al mínimo las líneas que se cruzan
+   - Que fluya de izquierda a derecha o de arriba hacia abajo
 
-4. **Include a legend**
-   - Explain notation used
-   - Note any conventions
+4. **Incluye una leyenda**
+   - Explica la notación que usas
+   - Anota cualquier convención
 
-5. **Version your diagrams**
-   - Date your diagrams
-   - Track changes over time
+5. **Controla las versiones de tus diagramas**
+   - Ponles fecha
+   - Registra los cambios a lo largo del tiempo
 
 ---
 
-## From ER Diagram to Tables
+## Del diagrama entidad-relación a las tablas
 
-Each entity becomes a table:
-1. Entity name → Table name
-2. Attributes → Columns
-3. Primary key → PRIMARY KEY constraint
-4. Relationships → FOREIGN KEY constraints
-5. M:N relationships → Junction tables
+Cada entidad se convierte en una tabla:
+1. Nombre de la entidad → nombre de la tabla
+2. Atributos → columnas
+3. Clave primaria → restricción PRIMARY KEY
+4. Relaciones → restricciones FOREIGN KEY
+5. Relaciones M:N → tablas de unión
 
 ---
 
 ## Resumen
 
-- ER diagrams visualize database structure
-- Crow's foot notation shows cardinality clearly
-- Entities become tables; relationships become foreign keys
-- Many-to-many needs junction tables
-- Use tools like DBeaver or draw.io
+- Los diagramas entidad-relación visualizan la estructura de una base de datos
+- La notación de pata de gallo muestra la cardinalidad con claridad
+- Las entidades se convierten en tablas; las relaciones, en claves foráneas
+- Las relaciones de muchos a muchos necesitan tablas de unión
+- Usa herramientas como DBeaver o draw.io
 
 ---
 
-**Next Module:** [Normalization](../module04/overview.md)
+**Siguiente módulo:** [Normalización](../module04/overview.md)

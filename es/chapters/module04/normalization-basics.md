@@ -1,130 +1,130 @@
-# Normalization Basics
+# Fundamentos de la normalización
 
-## What is Normalization?
+## ¿Qué es la normalización?
 
-**Normalization** is the process of organizing a database to:
-- Reduce data redundancy (duplicate data)
-- Eliminate anomalies (problems with insert, update, delete)
-- Ensure data integrity
+La **normalización** es el proceso de organizar una base de datos para:
+- Reducir la redundancia de datos (los datos duplicados)
+- Eliminar las anomalías (problemas al insertar, actualizar o eliminar)
+- Garantizar la integridad de los datos
 
-Think of it as organizing a messy closet—everything gets its proper place.
+Piénsalo como ordenar un clóset desordenado: cada cosa encuentra su lugar.
 
 ---
 
-## Why Normalize?
+## ¿Por qué normalizar?
 
-### The Problem: Anomalies
+### El problema: las anomalías
 
-Consider this poorly designed table:
+Observa esta tabla mal diseñada:
 
 | order_id | customer_name | customer_email | product | price | qty |
 |----------|--------------|----------------|---------|-------|-----|
-| 1 | John Smith | john@email.com | Coffee | 3.50 | 2 |
+| 1 | John Smith | john@email.com | Café | 3.50 | 2 |
 | 2 | John Smith | john@email.com | Muffin | 2.50 | 1 |
-| 3 | Jane Doe | jane@email.com | Coffee | 3.50 | 1 |
+| 3 | Jane Doe | jane@email.com | Café | 3.50 | 1 |
 
-**Problems:**
+**Problemas:**
 
-#### Insert Anomaly
-- Can't add a new customer until they place an order
-- Can't add a new product until someone orders it
+#### Anomalía de inserción
+- No puedes agregar un cliente nuevo hasta que haga un pedido
+- No puedes agregar un producto nuevo hasta que alguien lo pida
 
-#### Update Anomaly
-- John changes his email? Must update EVERY row
-- Coffee price changes? Update every row with Coffee
-- Miss one? Inconsistent data!
+#### Anomalía de actualización
+- ¿John cambia su correo? Hay que actualizar TODAS sus filas
+- ¿Cambia el precio del café? Hay que actualizar cada fila que tenga café
+- ¿Se te pasa una? ¡Datos inconsistentes!
 
-#### Delete Anomaly
-- Delete Jane's only order? Lose her customer information entirely
+#### Anomalía de eliminación
+- ¿Eliminas el único pedido de Jane? Pierdes por completo su información de cliente
 
-### The Solution: Normalization
+### La solución: la normalización
 
-Split into separate tables:
+Divide la tabla en tablas separadas:
 
-**Customers:**
+**Customers (clientes):**
 | customer_id | name | email |
 |-------------|------|-------|
 | 1 | John Smith | john@email.com |
 | 2 | Jane Doe | jane@email.com |
 
-**Products:**
+**Products (productos):**
 | product_id | name | price |
 |------------|------|-------|
-| 1 | Coffee | 3.50 |
+| 1 | Café | 3.50 |
 | 2 | Muffin | 2.50 |
 
-**Orders:**
+**Orders (pedidos):**
 | order_id | customer_id | product_id | qty |
 |----------|-------------|------------|-----|
 | 1 | 1 | 1 | 2 |
 | 2 | 1 | 2 | 1 |
 | 3 | 2 | 1 | 1 |
 
-Now:
-- ✅ Add customers without orders
-- ✅ Update email in ONE place
-- ✅ Delete orders without losing customers
+Ahora:
+- ✅ Puedes agregar clientes sin pedidos
+- ✅ El correo se actualiza en UN solo lugar
+- ✅ Puedes eliminar pedidos sin perder clientes
 
 ---
 
-## Functional Dependencies
+## Dependencias funcionales
 
-To understand normalization, we need **functional dependencies**.
+Para entender la normalización necesitamos las **dependencias funcionales**.
 
-### Definition
+### Definición
 
-If knowing the value of A tells you the value of B, then:
-> **A → B** (A functionally determines B)
+Si conocer el valor de A te dice el valor de B, entonces:
+> **A → B** (A determina funcionalmente a B)
 
-### Examples
+### Ejemplos
 
-- **student_id → student_name** (knowing ID gives you name)
-- **employee_id → salary** (each employee has one salary)
-- **order_id, product_id → quantity** (combination determines quantity)
+- **student_id → student_name** (conocer el ID te da el nombre)
+- **employee_id → salary** (cada empleado tiene un solo salario)
+- **order_id, product_id → quantity** (la combinación determina la cantidad)
 
-### Types of Dependencies
+### Tipos de dependencias
 
-**Full Dependency:**
-The entire key is needed.
+**Dependencia completa:**
+Se necesita la clave entera.
 - (order_id, product_id) → quantity ✅
 
-**Partial Dependency:**
-Only part of the key is needed.
+**Dependencia parcial:**
+Solo se necesita una parte de la clave.
 - (order_id, product_id) → customer_name ❌
-- Actually: order_id → customer_name
+- En realidad: order_id → customer_name
 
-**Transitive Dependency:**
-A → B → C (A determines C through B)
+**Dependencia transitiva:**
+A → B → C (A determina a C a través de B)
 - employee_id → dept_id → dept_name
-- Problem: employee_id → dept_name is transitive
+- El problema: employee_id → dept_name es transitiva
 
 ---
 
-## Data Redundancy
+## Redundancia de datos
 
-**Redundancy** = same data stored multiple times
+**Redundancia** = los mismos datos guardados varias veces
 
-### Symptoms of Redundancy
+### Síntomas de la redundancia
 
-- Same value appears in many rows
-- Storage space wasted
-- Updates require changing multiple rows
-- Risk of inconsistency
+- El mismo valor aparece en muchas filas
+- Se desperdicia espacio de almacenamiento
+- Las actualizaciones obligan a cambiar varias filas
+- Hay riesgo de inconsistencia
 
-### Example of Redundancy
+### Un ejemplo de redundancia
 
 | emp_id | emp_name | dept_id | dept_name | dept_location |
 |--------|----------|---------|-----------|---------------|
-| 1 | Alice | 10 | Sales | Building A |
-| 2 | Bob | 10 | Sales | Building A |
-| 3 | Carol | 20 | Marketing | Building B |
-| 4 | Dave | 10 | Sales | Building A |
+| 1 | Alice | 10 | Ventas | Edificio A |
+| 2 | Bob | 10 | Ventas | Edificio A |
+| 3 | Carol | 20 | Mercadotecnia | Edificio B |
+| 4 | Dave | 10 | Ventas | Edificio A |
 
-"Sales" and "Building A" repeated 3 times!
+¡"Ventas" y "Edificio A" se repiten 3 veces!
 
-### After Normalization
+### Después de normalizar
 
-**Employees:**
+**Employees (empleados):**
 | emp_id | emp_name | dept_id |
 |--------|----------|---------|
 | 1 | Alice | 10 |
@@ -132,67 +132,67 @@ A → B → C (A determines C through B)
 | 3 | Carol | 20 |
 | 4 | Dave | 10 |
 
-**Departments:**
+**Departments (departamentos):**
 | dept_id | dept_name | dept_location |
 |---------|-----------|---------------|
-| 10 | Sales | Building A |
-| 20 | Marketing | Building B |
+| 10 | Ventas | Edificio A |
+| 20 | Mercadotecnia | Edificio B |
 
-Now "Sales" and "Building A" stored only once!
+¡Ahora "Ventas" y "Edificio A" se guardan una sola vez!
 
 ---
 
-## The Normal Forms
+## Las formas normales
 
-Normalization proceeds through **normal forms**, each eliminating specific problems:
+La normalización avanza por **formas normales**, y cada una elimina problemas concretos:
 
-| Normal Form | Eliminates |
+| Forma normal | Elimina |
 |-------------|------------|
-| 1NF | Repeating groups, multi-valued columns |
-| 2NF | Partial dependencies |
-| 3NF | Transitive dependencies |
-| BCNF | Remaining anomalies from candidate keys |
+| 1FN (1NF) | Grupos repetidos, columnas con varios valores |
+| 2FN (2NF) | Dependencias parciales |
+| 3FN (3NF) | Dependencias transitivas |
+| FNBC (BCNF) | Las anomalías que quedan por las claves candidatas |
 
-Each form builds on the previous:
-> **1NF → 2NF → 3NF → BCNF**
+Cada forma se apoya en la anterior:
+> **1FN → 2FN → 3FN → FNBC**
 
 ```{tip}
-Most databases aim for **3NF** or **BCNF**. Going further (4NF, 5NF) is rarely necessary.
+La mayoría de las bases de datos apuntan a la **3FN** o a la **FNBC** (forma normal de Boyce-Codd). Ir más allá (4FN, 5FN) rara vez hace falta.
 ```
 
 ---
 
-## When NOT to Normalize
+## Cuándo NO normalizar
 
-Sometimes **denormalization** (adding redundancy back) makes sense:
+A veces la **desnormalización** (volver a agregar redundancia) tiene sentido:
 
-- **Performance:** Joins are expensive; redundancy can speed reads
-- **Reporting:** Flat tables are easier for analysis
-- **Simplicity:** Over-normalization creates too many tables
+- **Rendimiento:** los JOIN son costosos; la redundancia puede acelerar las lecturas
+- **Reportes:** las tablas planas son más fáciles de analizar
+- **Sencillez:** normalizar de más crea demasiadas tablas
 
-The key is understanding the trade-offs:
-- More normalization = Better integrity, slower queries
-- Less normalization = Faster queries, risk of anomalies
+La clave es entender las ventajas y desventajas:
+- Más normalización = mejor integridad, consultas más lentas
+- Menos normalización = consultas más rápidas, riesgo de anomalías
 
 ---
 
 ## Resumen
 
-- Normalization reduces redundancy and anomalies
-- Functional dependencies show how attributes relate
-- Normal forms (1NF → 2NF → 3NF → BCNF) progressively improve design
-- 3NF is the typical target for most databases
+- La normalización reduce la redundancia y las anomalías
+- Las dependencias funcionales muestran cómo se relacionan los atributos
+- Las formas normales (1FN → 2FN → 3FN → FNBC) mejoran el diseño de manera progresiva
+- La 3FN es el objetivo habitual de la mayoría de las bases de datos
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Update anomalies hurt people, not just tables. If a patron's address is copied into every loan record and they move, an update that misses some rows means overdue notices go to the old address, the patron never sees them, and the fines (and a blocked card) follow. Normalization is a data-quality practice, and data quality is a fairness issue.
+Las anomalías de actualización lastiman a personas, no solo a tablas. Si la dirección de un usuario se copia en cada registro de préstamo y se muda, una actualización que no alcance algunas filas hace que los avisos de retraso lleguen a la dirección vieja, el usuario nunca los ve y las multas (y una tarjeta bloqueada) lo siguen. La normalización es una práctica de calidad de los datos, y la calidad de los datos es una cuestión de justicia.
 ```
 
 ## Lecturas opcionales
 
-- Watt, A. (2014). *Database design* (2nd ed.), Chapter 12, "Normalization." [Free online](https://opentextbc.ca/dbdesign01/chapter/chapter-12-normalization/)
-- Rob & Coronel, *Database Systems*, Chapter 6, "Normalization of Database Tables" (on Canvas)
+- Watt, A. (2014). *Database design* (2.ª ed.), capítulo 12, "Normalization". [Gratis en línea](https://opentextbc.ca/dbdesign01/chapter/chapter-12-normalization/) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 6, "Normalization of Database Tables" (en Canvas)
 
 ---
 
-**Next:** [Normal Forms](normal-forms.md)
+**Siguiente:** [Formas normales](normal-forms.md)

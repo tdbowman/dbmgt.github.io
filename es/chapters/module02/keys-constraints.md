@@ -1,31 +1,31 @@
-# Keys and Constraints
+# Claves y restricciones
 
-## Why keys matter
+## Por qué importan las claves
 
-In a relational database, **keys** are how we:
+En una base de datos relacional, las **claves** (*keys*) son la manera de:
 
-- uniquely identify each row,
-- connect tables to each other, and
-- protect the data's integrity.
+- identificar de forma única cada fila,
+- conectar las tablas entre sí, y
+- proteger la integridad de los datos.
 
-Without keys, there's no reliable way to say "*this* patron" or "the branch that owns *this* copy."
+Sin claves, no hay una forma confiable de decir "*este* usuario" o "la sucursal a la que pertenece *este* ejemplar".
 
-The examples use the Prairie Lakes Public Library database from [The Course Database](../module01/course-database.md).
+Los ejemplos usan la base de datos de la Biblioteca Pública Prairie Lakes de [La base de datos del curso](../module01/course-database.md).
 
-## Types of keys
+## Tipos de claves
 
-### Primary key
+### Clave primaria
 
-A **primary key** uniquely identifies each row in a table.
+Una **clave primaria** (*primary key*) identifica de forma única cada fila de una tabla.
 
-**Rules for primary keys:**
+**Reglas para las claves primarias:**
 
-- unique for every row;
-- never `NULL`;
-- rarely, ideally never, changes;
-- one per table (though it may span several columns).
+- es única para cada fila;
+- nunca es `NULL`;
+- cambia rara vez, idealmente nunca;
+- hay una por tabla (aunque puede abarcar varias columnas).
 
-The `branches` table:
+La tabla `branches`:
 
 | **branch_id** | name | public_computers |
 |---:|---|---:|
@@ -34,7 +34,7 @@ The `branches` table:
 | 6 | Southside Branch | 26 |
 
 ```sql
--- (simplified; the full definition is in schema.sql)
+-- (simplificado; la definición completa está en schema.sql)
 CREATE TABLE branches (
     branch_id         INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name              VARCHAR(80) NOT NULL UNIQUE,
@@ -42,9 +42,9 @@ CREATE TABLE branches (
 );
 ```
 
-### Foreign key
+### Clave foránea
 
-A **foreign key** links a row to a row in another table by storing that row's primary key.
+Una **clave foránea** (*foreign key*) vincula una fila con una fila de otra tabla guardando la clave primaria de esa fila.
 
 **branches**
 
@@ -61,10 +61,10 @@ A **foreign key** links a row to a row in another table by storing that row's pr
 | 102 | 30000000000102 | 6 |
 | 103 | 30000000000103 | 6 |
 
-`items.branch_id` is a foreign key referencing `branches.branch_id`: it says which branch owns each copy.
+`items.branch_id` es una clave foránea que hace referencia a `branches.branch_id`: indica qué sucursal posee cada ejemplar.
 
 ```sql
--- (simplified; the full definition is in schema.sql)
+-- (simplificado; la definición completa está en schema.sql)
 CREATE TABLE items (
     item_id    INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     barcode    VARCHAR(14) NOT NULL UNIQUE,
@@ -72,15 +72,15 @@ CREATE TABLE items (
 );
 ```
 
-### Candidate keys
+### Claves candidatas
 
-A **candidate key** is any column, or set of columns, that *could* serve as the primary key: unique and never null. In `patrons`, both `patron_id` and `card_number` are candidate keys. We chose `patron_id` as the primary key and made `card_number` `UNIQUE`, because cards get lost and replaced, and a primary key shouldn't change.
+Una **clave candidata** es cualquier columna, o conjunto de columnas, que *podría* servir como clave primaria: única y nunca nula. En `patrons`, tanto `patron_id` como `card_number` son claves candidatas. Elegimos `patron_id` como clave primaria e hicimos `card_number` `UNIQUE`, porque las tarjetas se pierden y se reponen, y una clave primaria no debería cambiar.
 
-### Composite keys
+### Claves compuestas
 
-A **composite key** uses several columns together. Junction tables (also called bridge tables), which represent many-to-many relationships, almost always have one.
+Una **clave compuesta** usa varias columnas juntas. Las tablas de unión (también llamadas tablas puente), que representan relaciones de muchos a muchos, casi siempre tienen una.
 
-A title can have several subjects, and a subject applies to many titles. `title_subjects` links them:
+Un título puede tener varias materias, y una materia se aplica a muchos títulos. `title_subjects` los vincula:
 
 | **title_id** | **subject_id** |
 |---:|---:|
@@ -88,10 +88,10 @@ A title can have several subjects, and a subject applies to many titles. `title_
 | 14 | 11 |
 | 15 | 3 |
 
-Neither column is unique on its own, but the **pair** is: a title can't have the same subject twice.
+Ninguna de las dos columnas es única por sí sola, pero el **par** sí lo es: un título no puede tener la misma materia dos veces.
 
 ```sql
--- (simplified; the full definition is in schema.sql)
+-- (simplificado; la definición completa está en schema.sql)
 CREATE TABLE title_subjects (
     title_id   INTEGER NOT NULL REFERENCES titles (title_id),
     subject_id INTEGER NOT NULL REFERENCES subjects (subject_id),
@@ -100,54 +100,54 @@ CREATE TABLE title_subjects (
 ```
 
 ```{important}
-**Junction tables: put a composite primary key on both foreign key columns, and make both `NOT NULL`.** A junction table with its own `id` column and no constraint on the pair will happily store the same link twice, and every count you run afterward will be wrong. (A primary key implies `NOT NULL`, but writing it out makes your intent clear.)
+**Tablas de unión: pon una clave primaria compuesta sobre las dos columnas de clave foránea y haz que ambas sean `NOT NULL`.** Una tabla de unión con su propia columna `id` y sin restricción sobre el par guardará tranquilamente el mismo vínculo dos veces, y todos los conteos que hagas después estarán mal. (Una clave primaria implica `NOT NULL`, pero escribirlo deja clara tu intención).
 ```
 
-### Natural vs. surrogate keys
+### Claves naturales frente a claves sustitutas
 
-| | **Natural key** | **Surrogate key** |
+| | **Clave natural** | **Clave sustituta** |
 |---|---|---|
-| What it is | Real-world data that happens to be unique: ISBN, email, card number | A generated value with no meaning: 1, 2, 3... or a UUID |
-| Pros | Already exists; meaningful to people | Never needs to change; reveals nothing |
-| Cons | Can change (people change emails); may be missing (DVDs have no ISBN); may expose private information | An extra column; meaningless to people |
+| Qué es | Datos del mundo real que resultan ser únicos: ISBN, correo electrónico, número de tarjeta | Un valor generado sin significado: 1, 2, 3... o un UUID |
+| Ventajas | Ya existe; tiene significado para las personas | Nunca necesita cambiar; no revela nada |
+| Desventajas | Puede cambiar (la gente cambia de correo); puede faltar (los DVD no tienen ISBN); puede exponer información privada | Una columna más; no significa nada para las personas |
 
-PLPL uses surrogate primary keys everywhere and keeps natural keys as `UNIQUE` columns (`card_number`, `barcode`, `isbn13`). That's the most common pattern, and a good default.
+La PLPL usa claves primarias sustitutas en todas partes y conserva las claves naturales como columnas `UNIQUE` (`card_number`, `barcode`, `isbn13`). Es el patrón más común y un buen punto de partida.
 
 ```{warning}
-Never use a Social Security number or other government ID as a key. It's sensitive, it's a target for theft, and many people don't have one. If you don't need it, don't collect it at all (Module 14).
+Nunca uses un número de Seguro Social (SSN) ni otra identificación oficial como clave. Es información sensible, es blanco de robos y mucha gente no la tiene. Si no la necesitas, no la recojas en absoluto (módulo 14).
 ```
 
-## Integrity rules
+## Reglas de integridad
 
-### Entity integrity
+### Integridad de entidad
 
-Every primary key value is unique and not null, so every row can be identified.
+Cada valor de clave primaria es único y no nulo, así que cada fila se puede identificar.
 
-### Referential integrity
+### Integridad referencial
 
-Every foreign key value matches an existing primary key (or is `NULL`, if allowed). You can't record a loan for patron 99999 if there's no patron 99999.
+Cada valor de clave foránea coincide con una clave primaria existente (o es `NULL`, si se permite). No puedes registrar un préstamo para el usuario 99999 si no existe el usuario 99999.
 
 ```sql
--- Fails: there's no branch 42
+-- Falla: no existe la sucursal 42
 INSERT INTO library.items (title_id, branch_id, barcode, acquired_on)
 VALUES (1, 42, '39999999999999', '2026-11-30');
 -- ERROR:  insert or update on table "items" violates foreign key constraint "items_branch_id_fkey"
 ```
 
-What should happen if someone deletes a branch that items still refer to? You decide when you create the foreign key:
+¿Qué debería pasar si alguien elimina una sucursal a la que todavía hacen referencia algunos ejemplares? Lo decides cuando creas la clave foránea:
 
-| Option | Behavior |
+| Opción | Comportamiento |
 |--------|----------|
-| `NO ACTION` / `RESTRICT` (default) | Refuse the delete |
-| `CASCADE` | Delete the referring rows too |
-| `SET NULL` | Set the foreign key to `NULL` |
-| `SET DEFAULT` | Set it to its default value |
+| `NO ACTION` / `RESTRICT` (predeterminada) | Rechaza la eliminación |
+| `CASCADE` | Elimina también las filas que hacen referencia |
+| `SET NULL` | Pone la clave foránea en `NULL` |
+| `SET DEFAULT` | La pone en su valor predeterminado |
 
-For PLPL, refusing is right: you shouldn't be able to delete a branch while it still owns 900 items. Details are in [Create, Alter, Drop](../module06/create-alter-drop.md).
+Para la PLPL, rechazar es lo correcto: no deberías poder eliminar una sucursal mientras todavía posee 900 ejemplares. Los detalles están en [Crear, modificar y eliminar](../module06/create-alter-drop.md).
 
-### Domain integrity
+### Integridad de dominio
 
-Every value fits its column's **domain**: the data type plus any rules.
+Cada valor se ajusta al **dominio** de su columna: el tipo de datos más las reglas que tenga.
 
 ```sql
 CREATE TABLE loans_demo (
@@ -158,40 +158,40 @@ CREATE TABLE loans_demo (
 );
 ```
 
-| Constraint | Purpose |
+| Restricción | Propósito |
 |------------|---------|
-| `NOT NULL` | A value is required |
-| `UNIQUE` | No duplicates |
-| `CHECK` | A custom rule |
-| `DEFAULT` | A value used when none is given |
+| `NOT NULL` | El valor es obligatorio |
+| `UNIQUE` | No se permiten duplicados |
+| `CHECK` | Una regla personalizada |
+| `DEFAULT` | Un valor que se usa cuando no se proporciona ninguno |
 
 ## Resumen
 
-| Key type | Purpose |
+| Tipo de clave | Propósito |
 |----------|---------|
-| Primary key | Uniquely identifies each row |
-| Foreign key | Links to a row in another table |
-| Candidate key | Could serve as the primary key |
-| Composite key | Several columns together as the key; standard for junction tables |
-| Natural / surrogate | Real-world value vs. generated value |
+| Clave primaria | Identifica de forma única cada fila |
+| Clave foránea | Vincula con una fila de otra tabla |
+| Clave candidata | Podría servir como clave primaria |
+| Clave compuesta | Varias columnas juntas forman la clave; lo habitual en las tablas de unión |
+| Natural / sustituta | Valor del mundo real frente a valor generado |
 
-| Integrity rule | Guarantees |
+| Regla de integridad | Garantiza |
 |------------|---------|
-| Entity | Every row can be identified |
-| Referential | Every link points to something real |
-| Domain | Every value is the right kind |
+| De entidad | Cada fila se puede identificar |
+| Referencial | Cada vínculo apunta a algo que existe |
+| De dominio | Cada valor es del tipo correcto |
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Choosing a natural key is a claim that everyone *has* that value. Make email the patron key, and people without email can't get a card. Make a government ID the key, and people without one, or who are afraid to share it, are shut out. A surrogate key makes no assumptions about the person.
+Elegir una clave natural es afirmar que todo el mundo *tiene* ese valor. Si haces del correo electrónico la clave de los usuarios, las personas sin correo no pueden obtener una tarjeta. Si la clave es una identificación oficial, quedan fuera las personas que no la tienen o que temen compartirla. Una clave sustituta no hace suposiciones sobre la persona.
 ```
 
 ## Lecturas opcionales
 
-- Watt, A. (2014). *Database design* (2nd ed.), Chapter 8, "The Entity Relationship Data Model," and Chapter 9, "Integrity Rules and Constraints." BCcampus. [opentextbc.ca/dbdesign01](https://opentextbc.ca/dbdesign01/)
-- Rob & Coronel, *Database Systems*, Chapter 3, "The Relational Database Model" (on Canvas)
-- Silberschatz, Korth, & Sudarshan, *Database System Concepts* (7th ed.), Chapter 2 (on Canvas)
+- Watt, A. (2014). *Database design* (2.ª ed.), capítulo 8, "The Entity Relationship Data Model", y capítulo 9, "Integrity Rules and Constraints". BCcampus. [opentextbc.ca/dbdesign01](https://opentextbc.ca/dbdesign01/) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 3, "The Relational Database Model" (en Canvas)
+- Silberschatz, Korth y Sudarshan, *Database System Concepts* (7.ª ed.), capítulo 2 (en Canvas)
 
 ---
 
-**Next Module:** [Data & Database Modeling](../module03/overview.md)
+**Siguiente módulo:** [Modelado de datos y bases de datos](../module03/overview.md)

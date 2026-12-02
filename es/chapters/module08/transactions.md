@@ -1,16 +1,16 @@
-# Transactions
+# Transacciones
 
-## What is a transaction?
+## ¿Qué es una transacción?
 
-A **transaction** is a group of changes that must succeed or fail **together**.
+Una **transacción** es un grupo de cambios que deben tener éxito o fallar **juntos**.
 
-Checking out a book that a patron had on hold is several changes:
+Prestar un libro que un usuario tenía reservado implica varios cambios:
 
-1. Record the loan (`INSERT INTO loans`).
-2. Mark the item as on loan (`UPDATE items`).
-3. Mark the patron's hold as filled (`UPDATE holds`).
+1. Registrar el préstamo (`INSERT INTO loans`).
+2. Marcar el ejemplar como prestado (`UPDATE items`).
+3. Marcar como cumplida la reserva del usuario (`UPDATE holds`).
 
-If the system crashes after step 1, the library has a loan for an item that still shows as *available*, and a hold that's still waiting. Someone else might check out the same copy. A transaction guarantees that either all three changes happen, or none do.
+Si el sistema falla después del paso 1, la biblioteca tiene un préstamo de un ejemplar que todavía aparece como *disponible*, y una reserva que sigue esperando. Alguien más podría llevarse el mismo ejemplar. Una transacción garantiza que ocurran los tres cambios o ninguno.
 
 ```sql
 SET search_path TO library;
@@ -18,39 +18,39 @@ SET search_path TO library;
 
 ## ACID
 
-Transactions provide four guarantees, known by the acronym **ACID**:
+Las transacciones ofrecen cuatro garantías, conocidas por las siglas en inglés **ACID**:
 
-| Property | Meaning | In the checkout example |
+| Propiedad | Significado | En el ejemplo del préstamo |
 |---|---|---|
-| **Atomicity** | All or nothing | Loan, item status, and hold change together or not at all |
-| **Consistency** | Every transaction moves the database from one valid state to another; constraints always hold | A loan can't reference a patron who doesn't exist |
-| **Isolation** | Concurrent transactions don't see each other's half-finished work | Two staff members can't both check out the last copy |
-| **Durability** | Once committed, changes survive crashes and power failures | The loan is still there after a reboot |
+| **Atomicidad** (*Atomicity*) | Todo o nada | El préstamo, el estado del ejemplar y la reserva cambian juntos o no cambian |
+| **Consistencia** (*Consistency*) | Cada transacción lleva la base de datos de un estado válido a otro; las restricciones siempre se cumplen | Un préstamo no puede hacer referencia a un usuario que no existe |
+| **Aislamiento** (*Isolation*) | Las transacciones simultáneas no ven el trabajo a medias de las demás | Dos personas del personal no pueden prestar las dos el último ejemplar |
+| **Durabilidad** (*Durability*) | Una vez confirmados, los cambios sobreviven a fallas y cortes de luz | El préstamo sigue ahí después de reiniciar |
 
-## The commands
+## Los comandos
 
-| Command | Does |
+| Comando | Qué hace |
 |---|---|
-| `BEGIN` (or `START TRANSACTION`) | Start a transaction |
-| `COMMIT` | Make all its changes permanent and visible to others |
-| `ROLLBACK` | Undo every change since `BEGIN` |
-| `SAVEPOINT name` | Mark a point you can roll back to |
-| `ROLLBACK TO name` | Undo back to the savepoint, keeping earlier changes |
+| `BEGIN` (o `START TRANSACTION`) | Inicia una transacción |
+| `COMMIT` | Hace permanentes todos sus cambios y los vuelve visibles para los demás |
+| `ROLLBACK` | Deshace todos los cambios desde el `BEGIN` |
+| `SAVEPOINT nombre` | Marca un punto al que puedes regresar |
+| `ROLLBACK TO nombre` | Deshace hasta el punto de guardado, conservando los cambios anteriores |
 
-## A checkout, done right
+## Un préstamo bien hecho
 
 ```sql
 BEGIN;
 
--- 1. Record the loan; RETURNING shows the new loan_id
+-- 1. Registrar el préstamo; RETURNING muestra el nuevo loan_id
 INSERT INTO loans (item_id, patron_id, checkout_branch_id, checked_out_at, due_on)
 VALUES (12, 42, 1, '2026-11-30 15:00', '2026-12-21')
 RETURNING loan_id;
 
--- 2. The item is now out
+-- 2. El ejemplar ahora está prestado
 UPDATE items SET status = 'on_loan' WHERE item_id = 12;
 
--- 3. Fill patron 42's oldest open hold on this title, if there is one
+-- 3. Dar por cumplida la reserva abierta más antigua del usuario 42 para este título, si la hay
 UPDATE holds
 SET filled_at = '2026-11-30 15:00'
 WHERE hold_id = (
@@ -66,27 +66,27 @@ WHERE hold_id = (
 COMMIT;
 ```
 
-Until `COMMIT`, other sessions don't see any of these changes. After it, they see all of them at once.
+Hasta el `COMMIT`, las demás sesiones no ven ninguno de estos cambios. Después, los ven todos a la vez.
 
-## Changing your mind: `ROLLBACK`
+## Cambiar de opinión: `ROLLBACK`
 
 ```sql
 BEGIN;
 
-DELETE FROM programs WHERE category = 'author_talk';   -- oops, meant to delete one program
+DELETE FROM programs WHERE category = 'author_talk';   -- uy, quería eliminar un solo programa
 
-SELECT count(*) FROM programs WHERE category = 'author_talk';   -- 0: they're gone (in this transaction)
+SELECT count(*) FROM programs WHERE category = 'author_talk';   -- 0: ya no están (en esta transacción)
 
 ROLLBACK;
 
-SELECT count(*) FROM programs WHERE category = 'author_talk';   -- all back
+SELECT count(*) FROM programs WHERE category = 'author_talk';   -- todos de vuelta
 ```
 
-This is the safety net described in [Introduction to SQL](../module05/sql-intro.md): when you're about to run a risky `UPDATE` or `DELETE`, start with `BEGIN`, check the result, and only then `COMMIT`.
+Esta es la red de seguridad que se describe en [Introducción a SQL](../module05/sql-intro.md): cuando estés por ejecutar un `UPDATE` o un `DELETE` arriesgado, empieza con `BEGIN`, revisa el resultado y solo entonces haz `COMMIT`.
 
-## Savepoints
+## Puntos de guardado
 
-A savepoint lets you undo part of a transaction:
+Un punto de guardado (*savepoint*) te permite deshacer parte de una transacción:
 
 ```sql
 BEGIN;
@@ -94,103 +94,103 @@ BEGIN;
 UPDATE items SET status = 'withdrawn' WHERE item_id = 20;
 SAVEPOINT after_first;
 
-UPDATE items SET status = 'withdrawn' WHERE item_id = 21;   -- wrong item
-ROLLBACK TO after_first;                                    -- undo just this one
+UPDATE items SET status = 'withdrawn' WHERE item_id = 21;   -- ejemplar equivocado
+ROLLBACK TO after_first;                                    -- deshacer solo este
 
 UPDATE items SET status = 'withdrawn' WHERE item_id = 22;
-COMMIT;                                                     -- items 20 and 22 are withdrawn; 21 is untouched
+COMMIT;                                                     -- los ejemplares 20 y 22 quedan dados de baja; el 21 no se toca
 ```
 
-## When something fails
+## Cuando algo falla
 
-In PostgreSQL, once any statement in a transaction fails, the **whole transaction is aborted**. Every later statement is refused until you end it:
+En PostgreSQL, en cuanto falla cualquier sentencia de una transacción, **toda la transacción queda abortada**. Todas las sentencias posteriores se rechazan hasta que la termines:
 
 ```sql
 BEGIN;
 UPDATE items SET cost = 25.00 WHERE item_id = 1;
-UPDATE items SET cost = -5   WHERE item_id = 2;   -- violates CHECK (cost >= 0)
+UPDATE items SET cost = -5   WHERE item_id = 2;   -- viola CHECK (cost >= 0)
 -- ERROR:  new row for relation "items" violates check constraint "items_cost_check"
 UPDATE items SET cost = 30.00 WHERE item_id = 3;
 -- ERROR:  current transaction is aborted, commands ignored until end of transaction block
 ROLLBACK;
 ```
 
-That's atomicity at work: the first `UPDATE` is undone too. Even if you type `COMMIT`, PostgreSQL performs a rollback.
+Eso es la atomicidad en acción: el primer `UPDATE` también se deshace. Aunque escribas `COMMIT`, PostgreSQL hace un rollback.
 
-## Autocommit: transactions you didn't know you had
+## Autocommit: transacciones que no sabías que tenías
 
-Without `BEGIN`, PostgreSQL runs **each statement as its own transaction** and commits it immediately. This is called **autocommit**, and it's the default in psql and DBeaver.
+Sin `BEGIN`, PostgreSQL ejecuta **cada sentencia como su propia transacción** y la confirma de inmediato. Esto se llama **autocommit** (confirmación automática), y es el comportamiento predeterminado en psql y en DBeaver.
 
-**DBeaver** shows the mode in its main toolbar: **Auto** (autocommit) or **Manual** (you must commit). In manual mode, DBeaver shows **Commit** and **Rollback** buttons, and your changes are invisible to other connections, and lost if you close DBeaver, until you commit.
+**DBeaver** muestra el modo en su barra de herramientas principal: **Auto** (autocommit) o **Manual** (tienes que confirmar tú). En modo manual, DBeaver muestra los botones **Commit** y **Rollback**, y tus cambios son invisibles para las demás conexiones, y se pierden si cierras DBeaver, hasta que los confirmes.
 
 ```{tip}
-**For Exercise 5:** to demonstrate `COMMIT` and `ROLLBACK`, write `BEGIN;` explicitly and run your statements in DBeaver's script mode (Alt+X), or switch the toolbar to **Manual** commit mode. Take screenshots showing the data *before*, *during* (inside the transaction), and *after* a `ROLLBACK`, and the same for a `COMMIT`, then explain what each shows.
+**Para el Ejercicio 5:** para demostrar `COMMIT` y `ROLLBACK`, escribe `BEGIN;` explícitamente y ejecuta tus sentencias en el modo de script de DBeaver (Alt+X), o cambia la barra de herramientas al modo de confirmación **Manual**. Toma capturas de pantalla que muestren los datos *antes*, *durante* (dentro de la transacción) y *después* de un `ROLLBACK`, y lo mismo para un `COMMIT`; luego explica qué muestra cada una.
 ```
 
-## Isolation: when transactions overlap
+## Aislamiento: cuando las transacciones se traslapan
 
-Many people use the database at once. **Isolation levels** control what one transaction can see of another's work:
+Mucha gente usa la base de datos al mismo tiempo. Los **niveles de aislamiento** controlan qué puede ver una transacción del trabajo de otra:
 
-| Level | Prevents | PostgreSQL notes |
+| Nivel | Evita | Notas sobre PostgreSQL |
 |---|---|---|
-| Read Uncommitted | Nothing | In PostgreSQL, behaves exactly like Read Committed |
-| **Read Committed** (default) | Dirty reads | Each statement sees data committed before *that statement* started |
-| Repeatable Read | + non-repeatable reads, phantoms | The whole transaction sees one snapshot |
-| Serializable | + all anomalies | As if transactions ran one at a time; may fail with an error you must retry |
+| Read Uncommitted | Nada | En PostgreSQL se comporta exactamente como Read Committed |
+| **Read Committed** (predeterminado) | Lecturas sucias | Cada sentencia ve los datos confirmados antes de que empezara *esa sentencia* |
+| Repeatable Read | + lecturas no repetibles, fantasmas | Toda la transacción ve una sola instantánea |
+| Serializable | + todas las anomalías | Como si las transacciones se ejecutaran de una en una; puede fallar con un error y tendrás que reintentar |
 
-The anomalies:
+Las anomalías:
 
-- **Dirty read**: seeing another transaction's changes before it commits. PostgreSQL never allows this.
-- **Non-repeatable read**: reading the same row twice in one transaction and getting different values, because someone committed in between.
-- **Phantom read**: running the same query twice and getting new rows the second time.
+- **Lectura sucia** (*dirty read*): ver los cambios de otra transacción antes de que se confirmen. PostgreSQL nunca lo permite.
+- **Lectura no repetible** (*non-repeatable read*): leer la misma fila dos veces en una transacción y obtener valores distintos, porque alguien confirmó un cambio en medio.
+- **Lectura fantasma** (*phantom read*): ejecutar la misma consulta dos veces y obtener filas nuevas la segunda vez.
 
 ```sql
 BEGIN ISOLATION LEVEL REPEATABLE READ;
 SELECT count(*) FROM loans WHERE returned_at IS NULL;
--- ...even if other sessions check items out now, this transaction keeps seeing the same snapshot
+-- ...aunque otras sesiones presten ejemplares ahora, esta transacción sigue viendo la misma instantánea
 SELECT count(*) FROM loans WHERE returned_at IS NULL;
 COMMIT;
 ```
 
-For reports that run several queries and must agree with each other, `REPEATABLE READ` is a good choice. For ordinary work, the default is fine.
+Para los informes que ejecutan varias consultas que deben concordar entre sí, `REPEATABLE READ` es una buena opción. Para el trabajo de todos los días, el nivel predeterminado está bien.
 
-## Locks and deadlocks
+## Bloqueos e interbloqueos
 
-When a transaction updates a row, it **locks** that row until it commits or rolls back. Another transaction that wants to update the same row waits.
+Cuando una transacción actualiza una fila, **bloquea** esa fila hasta que se confirma o se revierte. Otra transacción que quiera actualizar la misma fila espera.
 
-A **deadlock** happens when two transactions each wait for the other:
+Un **interbloqueo** (*deadlock*) ocurre cuando dos transacciones se esperan mutuamente:
 
-| Time | Session A | Session B |
+| Momento | Sesión A | Sesión B |
 |---|---|---|
-| 1 | `BEGIN; UPDATE items SET status='on_loan' WHERE item_id = 1;` (locks item 1) | |
-| 2 | | `BEGIN; UPDATE items SET status='on_loan' WHERE item_id = 2;` (locks item 2) |
-| 3 | `UPDATE items ... WHERE item_id = 2;` waits for B | |
-| 4 | | `UPDATE items ... WHERE item_id = 1;` waits for A: **deadlock** |
+| 1 | `BEGIN; UPDATE items SET status='on_loan' WHERE item_id = 1;` (bloquea el ejemplar 1) | |
+| 2 | | `BEGIN; UPDATE items SET status='on_loan' WHERE item_id = 2;` (bloquea el ejemplar 2) |
+| 3 | `UPDATE items ... WHERE item_id = 2;` espera a B | |
+| 4 | | `UPDATE items ... WHERE item_id = 1;` espera a A: **interbloqueo** |
 
-PostgreSQL detects this within about a second and cancels one of the transactions with `ERROR: deadlock detected`. The other proceeds.
+PostgreSQL lo detecta en más o menos un segundo y cancela una de las transacciones con `ERROR: deadlock detected`. La otra continúa.
 
-**Prevention:** have every transaction lock rows in the same order (for example, always by ascending `item_id`), and keep transactions short.
+**Prevención:** haz que todas las transacciones bloqueen las filas en el mismo orden (por ejemplo, siempre por `item_id` ascendente) y mantén las transacciones cortas.
 
-## Who controls the transaction?
+## ¿Quién controla la transacción?
 
-A transaction belongs to whoever started it: your SQL script, DBeaver, or your Python program. Functions and triggers run *inside* that transaction and must not try to end it. See the "Mistake 2" section in [Triggers](triggers.md): a `COMMIT` inside a procedure called by a trigger causes `invalid transaction termination`.
+Una transacción pertenece a quien la inició: tu script SQL, DBeaver o tu programa en Python. Las funciones y los disparadores se ejecutan *dentro* de esa transacción y no deben intentar terminarla. Consulta la sección "Error 2" de [Disparadores](triggers.md): un `COMMIT` dentro de un procedimiento llamado por un disparador provoca `invalid transaction termination`.
 
 ## Práctica
 
-1. In one transaction, renew loan 500 (add 21 days to `due_on`, add 1 to `renewals`), then roll it back. Show that nothing changed.
-2. Write a "return an item" transaction: set `returned_at` on the open loan and set the item's status to `'available'`. What should happen if there's no open loan?
-3. Open two DBeaver SQL editors in Manual mode. In the first, update a branch's `public_computers` without committing. What does the second editor see? What happens if the second tries to update the same row?
+1. En una transacción, renueva el préstamo 500 (suma 21 días a `due_on` y 1 a `renewals`) y luego reviértela. Demuestra que nada cambió.
+2. Escribe una transacción para "devolver un ejemplar": pon `returned_at` en el préstamo abierto y cambia el estado del ejemplar a `'available'`. ¿Qué debería pasar si no hay un préstamo abierto?
+3. Abre dos editores SQL de DBeaver en modo Manual. En el primero, actualiza el `public_computers` de una sucursal sin confirmar. ¿Qué ve el segundo editor? ¿Qué pasa si el segundo intenta actualizar la misma fila?
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Atomicity protects people as well as data. A half-finished checkout could leave a patron with an item the system says they don't have, which can later turn into a "lost item" charge or a blocked card. When a system's records are wrong, the person on the other side of the desk usually pays for it.
+La atomicidad protege a las personas además de a los datos. Un préstamo hecho a medias podría dejar a un usuario con un ejemplar que el sistema dice que no tiene, lo que después puede convertirse en un cargo por "ejemplar perdido" o en una tarjeta bloqueada. Cuando los registros de un sistema están mal, normalmente lo paga la persona que está del otro lado del mostrador.
 ```
 
 ## Lecturas opcionales
 
-- PostgreSQL Documentation: [Transactions (tutorial)](https://www.postgresql.org/docs/current/tutorial-transactions.html), [Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html), [Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html)
-- Rob & Coronel, *Database Systems*, Chapter 10, "Transaction Management and Concurrency Control" (on Canvas)
+- Documentación de PostgreSQL: [Transactions (tutorial)](https://www.postgresql.org/docs/current/tutorial-transactions.html), [Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html), [Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 10, "Transaction Management and Concurrency Control" (en Canvas)
 
 ---
 
-**Next:** [Stored Procedures and Functions](stored-procedures.md)
+**Siguiente:** [Procedimientos almacenados y funciones](stored-procedures.md)

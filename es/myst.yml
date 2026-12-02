@@ -12,6 +12,9 @@ project:
         - Escuela de Estudios de la Información, Dominican University
   github: https://github.com/tdbowman/dbmgt.github.io
   copyright: "2027 Timothy D. Bowman"
+  exclude:
+    - translations/**
+    - GLOSARIO-TRADUCCION.md
   toc:
     - file: intro.md
     - title: 01 - Primeros pasos

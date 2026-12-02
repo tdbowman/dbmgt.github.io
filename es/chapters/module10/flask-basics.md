@@ -1,16 +1,16 @@
-# Flask Basics
+# Fundamentos de Flask
 
-**Flask** is a lightweight Python web framework. A few lines of Python turn functions into web pages, and with psycopg (previous chapter) those pages can read from and write to PostgreSQL. In this chapter you'll build a small **PLPL catalog**: search titles, see which branches have copies, and place a hold.
+**Flask** es un marco de trabajo (*framework*) web ligero para Python. Unas cuantas líneas de Python convierten funciones en páginas web y, con psycopg (capítulo anterior), esas páginas pueden leer y escribir en PostgreSQL. En este capítulo construirás un pequeño **catálogo de la PLPL**: buscar títulos, ver qué sucursales tienen ejemplares y hacer una reserva.
 
-## Installation
+## Instalación
 
 ```bash
 pip install flask "psycopg[binary]"
 ```
 
-## Hello, library
+## Hola, biblioteca
 
-Save this as `app.py`:
+Guarda esto como `app.py`:
 
 ```python
 from flask import Flask
@@ -25,16 +25,16 @@ if __name__ == "__main__":
     app.run(debug=True)
 ```
 
-Run `python app.py` and visit <http://localhost:5000>.
+Ejecuta `python app.py` y visita <http://localhost:5000>.
 
-`@app.route("/")` connects a **URL** to a **view function**: when a browser asks for `/`, Flask runs `home()` and sends back what it returns. `debug=True` reloads the app when you save changes and shows detailed errors. Never use it on a public server.
+`@app.route("/")` conecta una **URL** con una **función de vista**: cuando un navegador pide `/`, Flask ejecuta `home()` y devuelve lo que esta regresa. `debug=True` recarga la aplicación cuando guardas cambios y muestra errores detallados. Nunca lo uses en un servidor público.
 
-## Routes with variables and methods
+## Rutas con variables y métodos
 
 ```python
 from flask import request
 
-@app.route("/titles/<int:title_id>")          # /titles/42 calls title(42)
+@app.route("/titles/<int:title_id>")          # /titles/42 llama a title(42)
 def title(title_id):
     return f"Title number {title_id}"
 
@@ -43,20 +43,20 @@ def search():
     q = request.args.get("q", "")
     return f"You searched for {q}"
 
-@app.route("/holds", methods=["POST"])         # only accepts form submissions
+@app.route("/holds", methods=["POST"])         # solo acepta envíos de formularios
 def place_hold():
     card = request.form["card_number"]
     return f"Hold requested for card {card}"
 ```
 
-| HTTP method | Used for | CRUD |
+| Método HTTP | Se usa para | CRUD |
 |---|---|---|
-| `GET` | Showing a page (the default) | Read |
-| `POST` | Submitting a form that changes something | Create, Update, Delete |
+| `GET` | Mostrar una página (el predeterminado) | Leer |
+| `POST` | Enviar un formulario que cambia algo | Crear, actualizar, eliminar |
 
-## Templates
+## Plantillas
 
-Building HTML in Python strings gets messy fast. Flask uses **Jinja2 templates**: HTML files with placeholders, kept in a `templates/` folder.
+Construir HTML con cadenas de Python se vuelve un desorden muy rápido. Flask usa **plantillas Jinja2**: archivos HTML con marcadores, guardados en una carpeta `templates/`.
 
 `templates/search.html`:
 
@@ -84,13 +84,13 @@ Building HTML in Python strings gets messy fast. Flask uses **Jinja2 templates**
 </html>
 ```
 
-- `{{ ... }}` inserts a value, **automatically escaped**, so a title containing `<script>` can't run code in the browser.
-- `{% ... %}` is logic: `if`, `for`.
-- Use real `<label>`s on form fields so screen-reader users know what each box is for.
+- `{{ ... }}` inserta un valor, **escapado automáticamente**, para que un título que contenga `<script>` no pueda ejecutar código en el navegador.
+- `{% ... %}` es lógica: `if`, `for`.
+- Usa `<label>` de verdad en los campos de los formularios para que los usuarios de lectores de pantalla sepan para qué sirve cada casilla.
 
-## Connecting to PostgreSQL
+## Conectarse a PostgreSQL
 
-A helper opens a connection for each request (fine for learning; real apps use a **connection pool**, such as `psycopg_pool`):
+Una función auxiliar abre una conexión en cada solicitud (está bien para aprender; las aplicaciones reales usan un **grupo de conexiones**, como `psycopg_pool`):
 
 ```python
 import psycopg
@@ -102,13 +102,13 @@ DSN = "host=localhost dbname=library_db user=postgres options='-c search_path=li
 app = Flask(__name__)
 
 def db():
-    # dict_row lets templates write t.title instead of t[1]
+    # dict_row permite que las plantillas escriban t.title en lugar de t[1]
     return psycopg.connect(DSN, row_factory=dict_row)
 ```
 
-As in the last chapter, the password comes from the `PGPASSWORD` environment variable, not from your code.
+Como en el capítulo anterior, la contraseña sale de la variable de entorno `PGPASSWORD`, no de tu código.
 
-## Read: search and detail pages
+## Leer: páginas de búsqueda y de detalle
 
 ```python
 @app.route("/search")
@@ -123,7 +123,7 @@ def search():
                    WHERE title ILIKE %s
                    ORDER BY title
                    LIMIT 50""",
-                (f"%{q}%",),                 # the wildcards go in the VALUE, not in the SQL
+                (f"%{q}%",),                 # los comodines van en el VALOR, no en el SQL
             ).fetchall()
     return render_template("search.html", q=q, results=results)
 
@@ -133,7 +133,7 @@ def title_detail(title_id):
     with db() as conn:
         t = conn.execute("SELECT * FROM titles WHERE title_id = %s", (title_id,)).fetchone()
         if t is None:
-            abort(404)                        # "Not Found"
+            abort(404)                        # "No encontrado"
         copies = conn.execute(
             """SELECT b.name AS branch,
                       count(*)                                         AS copies,
@@ -184,7 +184,7 @@ def title_detail(title_id):
 </html>
 ```
 
-## Create: placing a hold
+## Crear: hacer una reserva
 
 ```python
 @app.route("/titles/<int:title_id>/holds", methods=["POST"])
@@ -216,11 +216,11 @@ def hold_confirmation(hold_id):
     return f"Your hold is placed. Confirmation number {hold_id}."
 ```
 
-The **POST → redirect → GET** pattern means refreshing the confirmation page doesn't submit the form again and place a second hold.
+El patrón **POST → redirección → GET** significa que recargar la página de confirmación no vuelve a enviar el formulario ni hace una segunda reserva.
 
-## Update and delete
+## Actualizar y eliminar
 
-The pattern is the same: a form `POST`s to a route that runs a parameterized `UPDATE` or `DELETE` and redirects. For example, cancelling a hold:
+El patrón es el mismo: un formulario hace `POST` a una ruta que ejecuta un `UPDATE` o un `DELETE` parametrizado y redirige. Por ejemplo, cancelar una reserva:
 
 ```python
 @app.route("/holds/<int:hold_id>/cancel", methods=["POST"])
@@ -243,11 +243,11 @@ def cancel_hold(hold_id):
     return redirect(url_for("hold_confirmation", hold_id=hold_id))
 ```
 
-Notice the check that the card number matches the hold's patron. Without it, anyone could cancel anyone's hold by guessing numbers.
+Fíjate en la comprobación de que el número de tarjeta coincida con el usuario de la reserva. Sin ella, cualquiera podría cancelar la reserva de cualquier otra persona adivinando números.
 
-## Flask-SQLAlchemy (optional)
+## Flask-SQLAlchemy (opcional)
 
-Many Flask tutorials use the **Flask-SQLAlchemy** extension and its ORM instead of writing SQL. It's the same idea as the SQLAlchemy ORM in the previous chapter:
+Muchos tutoriales de Flask usan la extensión **Flask-SQLAlchemy** y su ORM en lugar de escribir SQL. Es la misma idea que el ORM de SQLAlchemy del capítulo anterior:
 
 ```python
 from flask_sqlalchemy import SQLAlchemy
@@ -262,25 +262,25 @@ class Branch(orm.Model):
     name = orm.Column(orm.String(80))
 ```
 
-Either approach is fine for Assignment 2. Writing SQL directly keeps you close to what you've learned; an ORM saves typing in larger apps.
+Cualquiera de los dos enfoques sirve para la Tarea 2. Escribir SQL directamente te mantiene cerca de lo que has aprendido; un ORM te ahorra escribir en las aplicaciones más grandes.
 
 ## Práctica
 
-1. Add a `/branches` page listing each branch with its number of items and public computers.
-2. On the search page, add a drop-down to filter by format.
-3. Add a "My holds" page: the patron enters their card number and sees their open holds, each with a Cancel button.
+1. Agrega una página `/branches` que liste cada sucursal con su número de ejemplares y de computadoras públicas.
+2. En la página de búsqueda, agrega una lista desplegable para filtrar por formato.
+3. Agrega una página "Mis reservas": el usuario escribe su número de tarjeta y ve sus reservas abiertas, cada una con un botón para cancelarla.
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Small interface choices decide who can use a library's website: labels for screen readers, forms that work on a cheap phone and a slow connection, error messages in plain language (and in Spanish, for a library where 13% of titles are Spanish-language). The database behind the site can be perfect, and the service can still be out of reach. Test your pages the way your least-advantaged patrons will use them.
+Las pequeñas decisiones de interfaz deciden quién puede usar el sitio web de una biblioteca: etiquetas para los lectores de pantalla, formularios que funcionen en un teléfono barato y con una conexión lenta, mensajes de error en lenguaje claro (y en español, en una biblioteca donde el 13% de los títulos están en español). La base de datos detrás del sitio puede ser perfecta y el servicio, aun así, quedar fuera de alcance. Prueba tus páginas como las usarán tus usuarios con menos ventajas.
 ```
 
 ## Lecturas opcionales
 
-- Flask documentation: [Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) and [Tutorial](https://flask.palletsprojects.com/en/stable/tutorial/)
-- DigitalOcean: [How to use a PostgreSQL database in a Flask application](https://www.digitalocean.com/community/tutorials/how-to-use-a-postgresql-database-in-a-flask-application) (uses psycopg2, but the ideas carry over)
+- Documentación de Flask: [Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) y [Tutorial](https://flask.palletsprojects.com/en/stable/tutorial/) (en inglés)
+- DigitalOcean: [How to use a PostgreSQL database in a Flask application](https://www.digitalocean.com/community/tutorials/how-to-use-a-postgresql-database-in-a-flask-application) (usa psycopg2, pero las ideas se aplican igual)
 - W3C Web Accessibility Initiative: [Forms tutorial](https://www.w3.org/WAI/tutorials/forms/)
 
 ---
 
-**Next:** [Flask and PostgreSQL - Jupyter Notebook](../../notebooks/10-flask-postgres.ipynb)
+**Siguiente:** [Flask y PostgreSQL: cuaderno de Jupyter](../../notebooks/10-flask-postgres.ipynb)

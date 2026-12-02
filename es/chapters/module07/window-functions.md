@@ -1,33 +1,33 @@
-# Window Functions
+# Funciones de ventana
 
-`GROUP BY` answers questions like "how many loans did each branch have?" by collapsing many rows into one row per group. But some questions need the detail *and* the summary at the same time:
+`GROUP BY` responde preguntas como "¿cuántos préstamos tuvo cada sucursal?" colapsando muchas filas en una fila por grupo. Pero algunas preguntas necesitan el detalle *y* el resumen al mismo tiempo:
 
-- What were the **top 3** titles at each branch?
-- What is each branch's **share** of all loans?
-- What's the **running total** of loans month by month, and how much did each month **change** from the last?
-- How many days passed between a patron's loan and their **previous** one?
+- ¿Cuáles fueron los **3 títulos más prestados** de cada sucursal?
+- ¿Cuál es la **proporción** de cada sucursal en el total de préstamos?
+- ¿Cuál es el **total acumulado** de préstamos mes a mes, y cuánto **cambió** cada mes respecto del anterior?
+- ¿Cuántos días pasaron entre un préstamo de un usuario y su préstamo **anterior**?
 
-**Window functions** answer these. A window function calculates across a set of rows related to the current row (its *window*), but unlike `GROUP BY`, **every row stays in the result**.
+Las **funciones de ventana** responden estas preguntas. Una función de ventana calcula sobre un conjunto de filas relacionadas con la fila actual (su *ventana*), pero, a diferencia de `GROUP BY`, **todas las filas permanecen en el resultado**.
 
-All examples use the course database:
+Todos los ejemplos usan la base de datos del curso:
 
 ```sql
 SET search_path TO library;
 ```
 
-## The `OVER` clause
+## La cláusula `OVER`
 
-A function becomes a window function when you add `OVER (...)`. Compare:
+Una función se convierte en función de ventana cuando le agregas `OVER (...)`. Compara:
 
 ```sql
--- GROUP BY: one row per branch
+-- GROUP BY: una fila por sucursal
 SELECT checkout_branch_id, count(*) AS loans
 FROM loans
 GROUP BY checkout_branch_id;
 ```
 
 ```sql
--- Window: every loan row stays, and each one also shows its branch's total
+-- Ventana: todas las filas de préstamos se conservan, y cada una también muestra el total de su sucursal
 SELECT loan_id,
        checkout_branch_id,
        count(*) OVER (PARTITION BY checkout_branch_id) AS branch_total
@@ -35,19 +35,19 @@ FROM loans
 LIMIT 5;
 ```
 
-Inside `OVER (...)` there are three optional parts:
+Dentro de `OVER (...)` hay tres partes opcionales:
 
-| Part | What it does | Like... |
+| Parte | Qué hace | Es como... |
 |---|---|---|
-| `PARTITION BY` | Splits rows into groups; the function restarts in each group | `GROUP BY`, but without collapsing |
-| `ORDER BY` | Puts rows in order within each partition | `ORDER BY`, but only for the calculation |
-| Frame (`ROWS BETWEEN ...`) | Which nearby rows to include, e.g. "the previous 2 rows and this one" | A sliding window |
+| `PARTITION BY` | Divide las filas en grupos; la función vuelve a empezar en cada grupo | `GROUP BY`, pero sin colapsar |
+| `ORDER BY` | Ordena las filas dentro de cada partición | `ORDER BY`, pero solo para el cálculo |
+| Marco (`ROWS BETWEEN ...`) | Qué filas cercanas incluir, p. ej. "las 2 filas anteriores y esta" | Una ventana deslizante |
 
-`OVER ()` with nothing inside means "the whole result is one window."
+`OVER ()` sin nada adentro significa "todo el resultado es una sola ventana".
 
-## Percent of total
+## Porcentaje del total
 
-A classic use: each branch's share of all loans. The inner `count(*)` is the ordinary `GROUP BY` count; `sum(count(*)) OVER ()` adds up those counts across all branches.
+Un uso clásico: la proporción de cada sucursal en el total de préstamos. El `count(*)` interno es el conteo normal de `GROUP BY`; `sum(count(*)) OVER ()` suma esos conteos de todas las sucursales.
 
 ```sql
 SELECT b.name,
@@ -67,12 +67,12 @@ ORDER BY loans DESC;
 | ... | | |
 
 ```{tip}
-Percentages like this are exactly what a technical report needs. "Southside handled 15,188 loans" means little on its own; "Southside handled nearly a quarter of all loans in the system" tells the reader something. (Notice the `100.0`: with `100`, PostgreSQL would do integer division and round everything down.)
+Porcentajes como este son exactamente lo que necesita un informe técnico. "Southside atendió 15,188 préstamos" significa poco por sí solo; "Southside atendió casi la cuarta parte de todos los préstamos del sistema" le dice algo a quien lee. (Fíjate en el `100.0`: con `100`, PostgreSQL haría división entera y redondearía todo hacia abajo).
 ```
 
-## Ranking: top N per group
+## Clasificación: los N primeros de cada grupo
 
-"Top 3 per branch" can't be done with `LIMIT`, which limits the whole result, not each group. Rank inside each partition instead, then filter:
+"Los 3 primeros de cada sucursal" no se puede hacer con `LIMIT`, que limita todo el resultado, no cada grupo. En su lugar, clasifica dentro de cada partición y después filtra:
 
 ```sql
 SELECT branch, title, loans, rnk
@@ -91,32 +91,32 @@ WHERE rnk <= 3
 ORDER BY branch, rnk;
 ```
 
-Why the subquery? Window functions are calculated *after* `WHERE`, so you can't write `WHERE rank() ... <= 3` directly. Calculate the rank in an inner query, then filter in the outer one. (A CTE, `WITH ranked AS (...)`, works just as well and is often easier to read.)
+¿Por qué la subconsulta? Las funciones de ventana se calculan *después* del `WHERE`, así que no puedes escribir `WHERE rank() ... <= 3` directamente. Calcula la clasificación en una consulta interna y filtra en la externa. (Una CTE, `WITH ranked AS (...)`, funciona igual de bien y a menudo es más fácil de leer).
 
-There are three ranking functions, which differ only in how they handle ties:
+Hay tres funciones de clasificación, que solo se distinguen en cómo manejan los empates:
 
-| Values | `row_number()` | `rank()` | `dense_rank()` |
+| Valores | `row_number()` | `rank()` | `dense_rank()` |
 |---|---|---|---|
 | 50 | 1 | 1 | 1 |
 | 40 | 2 | 2 | 2 |
 | 40 | 3 | 2 | 2 |
 | 30 | 4 | 4 | 3 |
 
-Use `row_number()` when you need exactly N rows, `rank()` for competition-style ranking (ties share a place and the next place is skipped), and `dense_rank()` when you don't want gaps.
+Usa `row_number()` cuando necesites exactamente N filas, `rank()` para una clasificación tipo competencia (los empates comparten lugar y el siguiente lugar se salta) y `dense_rank()` cuando no quieras huecos.
 
-`ntile(n)` splits rows into `n` roughly equal buckets, which is handy for quartiles:
+`ntile(n)` divide las filas en `n` grupos de tamaño parecido, lo que es útil para los cuartiles:
 
 ```sql
--- Put patrons into four groups by how much they borrow
+-- Poner a los usuarios en cuatro grupos según cuánto toman en préstamo
 SELECT patron_id,
        loans,
        ntile(4) OVER (ORDER BY loans) AS borrowing_quartile
 FROM (SELECT patron_id, count(*) AS loans FROM loans GROUP BY patron_id) AS per_patron;
 ```
 
-## Running totals, change, and moving averages
+## Totales acumulados, cambios y promedios móviles
 
-Add `ORDER BY` inside `OVER` and aggregate functions become *cumulative*. `lag()` looks back at the previous row; `lead()` looks ahead.
+Agrega `ORDER BY` dentro de `OVER` y las funciones de agregación se vuelven *acumulativas*. `lag()` mira la fila anterior; `lead()` mira la siguiente.
 
 ```sql
 SELECT month,
@@ -141,13 +141,13 @@ ORDER BY month;
 | 2024-03-01 | 1291 | 3723 | 57 | 1241 |
 | ... | | | | |
 
-The first month's `change` is `NULL` because there's no previous row for `lag()` to read.
+El `change` del primer mes es `NULL` porque no hay una fila anterior que `lag()` pueda leer.
 
-`ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` is a **frame**: average this month and the two before it. Moving averages smooth out noisy data so trends are easier to see.
+`ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` es un **marco** (*frame*): promedia este mes y los dos anteriores. Los promedios móviles suavizan los datos con mucho ruido para que las tendencias se vean mejor.
 
-## Comparing each row to the one before it, per person
+## Comparar cada fila con la anterior, por persona
 
-`lag()` with `PARTITION BY` compares each row to the previous row *for the same patron*. The `WINDOW` clause lets you name a window once and reuse it:
+`lag()` con `PARTITION BY` compara cada fila con la fila anterior *del mismo usuario*. La cláusula `WINDOW` te permite nombrar una ventana una vez y reutilizarla:
 
 ```sql
 SELECT patron_id,
@@ -159,34 +159,34 @@ WHERE patron_id = 42
 WINDOW w AS (PARTITION BY patron_id ORDER BY checked_out_at);
 ```
 
-## Where window functions go
+## Dónde van las funciones de ventana
 
-Window functions can appear only in the `SELECT` list and `ORDER BY`. The order SQL actually processes a query explains why:
+Las funciones de ventana solo pueden aparecer en la lista del `SELECT` y en el `ORDER BY`. El orden en que SQL procesa realmente una consulta explica por qué:
 
 1. `FROM` / `JOIN`
 2. `WHERE`
-3. `GROUP BY` and aggregates
+3. `GROUP BY` y agregados
 4. `HAVING`
-5. **Window functions**
-6. `SELECT` list output, `DISTINCT`
+5. **Funciones de ventana**
+6. Salida de la lista del `SELECT`, `DISTINCT`
 7. `ORDER BY`, `LIMIT`
 
-That's why you can put a window function *around* an aggregate (`sum(count(*)) OVER ()`), and why filtering on a window function's result needs a subquery or CTE.
+Por eso puedes poner una función de ventana *alrededor* de un agregado (`sum(count(*)) OVER ()`), y por eso filtrar por el resultado de una función de ventana requiere una subconsulta o una CTE.
 
 ## Práctica
 
-1. For each branch, show each month's computer sessions and the branch's running total for the year. (Hint: `PARTITION BY` branch, `ORDER BY` month.)
-2. List the 5 most-borrowed titles in each `audience` (adult, teen, juvenile). Use `dense_rank()`.
-3. For each program category, show each program's attendance and the category's average attendance on the same row. Which programs beat their category average?
-4. Find patrons whose gap between consecutive loans was ever more than a year. What might explain these gaps?
+1. Para cada sucursal, muestra las sesiones de computadora de cada mes y el total acumulado de la sucursal en el año. (Pista: `PARTITION BY` sucursal, `ORDER BY` mes).
+2. Enumera los 5 títulos más prestados de cada `audience` (adult, teen, juvenile). Usa `dense_rank()`.
+3. Para cada categoría de programa, muestra la asistencia de cada programa y la asistencia promedio de la categoría en la misma fila. ¿Qué programas superan el promedio de su categoría?
+4. Encuentra a los usuarios que en algún momento pasaron más de un año entre dos préstamos consecutivos. ¿Qué podría explicar esos huecos?
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Rankings and percentages flatten context. Southside handles nearly a quarter of all loans with the smallest collection in the system. A "top branches by circulation" chart would show Southside as a success story; a chart of hold wait times by branch (try it with `avg()` and `rank()` on the `holds` table) shows the same branch under strain. Which number a report leads with is a choice.
+Las clasificaciones y los porcentajes aplanan el contexto. Southside atiende casi la cuarta parte de todos los préstamos con la colección más pequeña del sistema. Una gráfica de "sucursales con más circulación" mostraría a Southside como un caso de éxito; una gráfica de los tiempos de espera de las reservas por sucursal (pruébalo con `avg()` y `rank()` sobre la tabla `holds`) muestra a la misma sucursal bajo presión. Con qué número abre un informe es una decisión.
 ```
 
 ## Lecturas opcionales
 
-- PostgreSQL Documentation: [Tutorial: Window Functions](https://www.postgresql.org/docs/current/tutorial-window.html)
-- PostgreSQL Documentation: [Window Function Calls](https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS) and [list of window functions](https://www.postgresql.org/docs/current/functions-window.html)
-- Silberschatz, Korth, & Sudarshan, *Database System Concepts* (7th ed.), Section 5.5, "Advanced Aggregation Features"
+- Documentación de PostgreSQL: [Tutorial: Window Functions](https://www.postgresql.org/docs/current/tutorial-window.html) (en inglés)
+- Documentación de PostgreSQL: [Window Function Calls](https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS) y [la lista de funciones de ventana](https://www.postgresql.org/docs/current/functions-window.html)
+- Silberschatz, Korth y Sudarshan, *Database System Concepts* (7.ª ed.), sección 5.5, "Advanced Aggregation Features"

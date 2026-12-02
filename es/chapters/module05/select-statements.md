@@ -1,12 +1,12 @@
-# SELECT Statements
+# Sentencias SELECT
 
-`SELECT` retrieves data from one or more tables. It's the SQL command you'll write most often, and the one this chapter covers in depth. All examples use the PLPL library database:
+`SELECT` recupera datos de una o más tablas. Es el comando de SQL que más vas a escribir, y este capítulo lo trata a fondo. Todos los ejemplos usan la base de datos de la biblioteca PLPL:
 
 ```sql
 SET search_path TO library;
 ```
 
-## Basic syntax
+## Sintaxis básica
 
 ```sql
 SELECT columns
@@ -16,21 +16,21 @@ ORDER BY columns
 LIMIT number;
 ```
 
-Only `SELECT` and `FROM` are required. The clauses must appear in this order.
+Solo `SELECT` y `FROM` son obligatorias. Las cláusulas deben aparecer en este orden.
 
-## Choosing columns
+## Elegir columnas
 
 ```sql
--- Every column (handy for exploring; avoid it in finished queries)
+-- Todas las columnas (útil para explorar; evítalo en las consultas terminadas)
 SELECT * FROM titles;
 
--- Specific columns
+-- Columnas específicas
 SELECT title, publication_year FROM titles;
 ```
 
-### Calculations and aliases
+### Cálculos y alias
 
-You can calculate new values, and name them with `AS`:
+Puedes calcular valores nuevos y ponerles nombre con `AS`:
 
 ```sql
 SELECT title,
@@ -38,22 +38,22 @@ SELECT title,
        2026 - publication_year AS age_in_years
 FROM titles;
 
-SELECT barcode   AS "Item barcode",       -- double quotes allow spaces and capitals
+SELECT barcode   AS "Item barcode",       -- las comillas dobles permiten espacios y mayúsculas
        cost,
        cost * 1.1 AS replacement_estimate
 FROM items;
 ```
 
-## Filtering with `WHERE`
+## Filtrar con `WHERE`
 
-### Comparison operators
+### Operadores de comparación
 
-| Operator | Meaning |
+| Operador | Significado |
 |----------|---------|
-| `=` | Equal to |
-| `<>` or `!=` | Not equal to |
-| `<`, `>` | Less than, greater than |
-| `<=`, `>=` | Less than or equal, greater than or equal |
+| `=` | Igual a |
+| `<>` o `!=` | Distinto de |
+| `<`, `>` | Menor que, mayor que |
+| `<=`, `>=` | Menor o igual que, mayor o igual que |
 
 ```sql
 SELECT title, publication_year FROM titles WHERE publication_year >= 2020;
@@ -64,42 +64,42 @@ SELECT name FROM branches WHERE public_computers <> 16;
 ### `AND`, `OR`, `NOT`
 
 ```sql
--- Both conditions: Spanish-language books
+-- Las dos condiciones: libros en español
 SELECT title FROM titles
 WHERE language_code = 'spa' AND format = 'book';
 
--- Either condition: audiobooks or ebooks
+-- Cualquiera de las dos: audiolibros o libros electrónicos
 SELECT title, format FROM titles
 WHERE format = 'audiobook' OR format = 'ebook';
 
--- Negation
+-- Negación
 SELECT title, audience FROM titles
 WHERE NOT audience = 'adult';
 ```
 
-`AND` is evaluated before `OR`, so **use parentheses** whenever you mix them:
+`AND` se evalúa antes que `OR`, así que **usa paréntesis** siempre que los combines:
 
 ```sql
--- Teen or juvenile titles that are ALSO in Spanish
+-- Títulos juveniles o infantiles que ADEMÁS están en español
 SELECT title, audience FROM titles
 WHERE (audience = 'teen' OR audience = 'juvenile')
   AND language_code = 'spa';
 ```
 
-Without the parentheses, that query would return every teen title in any language, plus Spanish juvenile titles.
+Sin los paréntesis, esa consulta devolvería todos los títulos juveniles en cualquier idioma, más los títulos infantiles en español.
 
-## Special operators
+## Operadores especiales
 
 ### `BETWEEN`
 
 ```sql
--- Published 2000 through 2009 (BETWEEN includes both ends)
+-- Publicados de 2000 a 2009 (BETWEEN incluye los dos extremos)
 SELECT title, publication_year FROM titles
 WHERE publication_year BETWEEN 2000 AND 2009;
 ```
 
 ```{warning}
-With timestamps, `BETWEEN '2026-03-01' AND '2026-03-31'` *misses* almost all of March 31, because `'2026-03-31'` means midnight at the start of that day. For dates and times, use `>= start AND < day_after_end`:
+Con marcas de tiempo, `BETWEEN '2026-03-01' AND '2026-03-31'` *deja fuera* casi todo el 31 de marzo, porque `'2026-03-31'` significa la medianoche al inicio de ese día. Para fechas y horas, usa `>= inicio AND < día_siguiente_al_final`:
 `WHERE checked_out_at >= '2026-03-01' AND checked_out_at < '2026-04-01'`
 ```
 
@@ -110,94 +110,94 @@ SELECT title, format FROM titles
 WHERE format IN ('dvd', 'audiobook', 'hotspot');
 ```
 
-### `LIKE` and `ILIKE` (pattern matching)
+### `LIKE` e `ILIKE` (coincidencia de patrones)
 
-| Pattern | Matches |
+| Patrón | Coincide con |
 |---------|---------|
-| `%` | Any sequence of characters, including none |
-| `_` | Exactly one character |
+| `%` | Cualquier secuencia de caracteres, incluso ninguna |
+| `_` | Exactamente un carácter |
 
 ```sql
-SELECT title FROM titles WHERE title LIKE 'The %';         -- starts with "The "
-SELECT title FROM titles WHERE title LIKE '%: A Novel';    -- ends with ": A Novel"
-SELECT title FROM titles WHERE title LIKE '%River%';       -- contains "River"
-SELECT title FROM titles WHERE title ILIKE '%river%';      -- ILIKE ignores case (PostgreSQL)
+SELECT title FROM titles WHERE title LIKE 'The %';         -- empieza con "The "
+SELECT title FROM titles WHERE title LIKE '%: A Novel';    -- termina en ": A Novel"
+SELECT title FROM titles WHERE title LIKE '%River%';       -- contiene "River"
+SELECT title FROM titles WHERE title ILIKE '%river%';      -- ILIKE no distingue mayúsculas y minúsculas (PostgreSQL)
 ```
 
-`LIKE` matches characters, not meaning: `'%garden%'` finds "Gardening" but `'%gardens%'` doesn't. Module 12 shows full-text search, which does better.
+`LIKE` compara caracteres, no significados: `'%garden%'` encuentra "Gardening", pero `'%gardens%'` no. El módulo 12 muestra la búsqueda de texto completo, que lo hace mejor.
 
-### `IS NULL` and `IS NOT NULL`
+### `IS NULL` e `IS NOT NULL`
 
-`NULL` means **unknown or missing**, not zero and not an empty string. You can't test it with `=`:
+`NULL` significa **desconocido o faltante**, no cero ni cadena vacía. No puedes comprobarlo con `=`:
 
 ```sql
--- Wrong: returns nothing, because NULL = NULL is not true (it's unknown)
+-- Incorrecto: no devuelve nada, porque NULL = NULL no es verdadero (es desconocido)
 SELECT * FROM loans WHERE returned_at = NULL;
 
--- Right: items still checked out
+-- Correcto: ejemplares que siguen prestados
 SELECT loan_id, item_id, due_on FROM loans
 WHERE returned_at IS NULL;
 
--- Patrons who gave an email address
+-- Usuarios que dieron un correo electrónico
 SELECT display_name, email FROM patrons
 WHERE email IS NOT NULL;
 ```
 
-## Sorting with `ORDER BY`
+## Ordenar con `ORDER BY`
 
 ```sql
 SELECT name, public_computers FROM branches
-ORDER BY public_computers DESC;            -- DESC = largest first; ASC (the default) = smallest first
+ORDER BY public_computers DESC;            -- DESC = de mayor a menor; ASC (el predeterminado) = de menor a mayor
 
--- Sort by several columns: newest first, then alphabetically within each year
+-- Ordenar por varias columnas: los más recientes primero y, dentro de cada año, en orden alfabético
 SELECT title, publication_year FROM titles
 ORDER BY publication_year DESC, title;
 
--- You can sort by an alias
+-- Puedes ordenar por un alias
 SELECT title, 2026 - publication_year AS age
 FROM titles
 ORDER BY age;
 ```
 
-Without `ORDER BY`, **the order of rows is not guaranteed**, even if it looks consistent. If order matters, say so.
+Sin `ORDER BY`, **el orden de las filas no está garantizado**, aunque parezca constante. Si el orden importa, pídelo.
 
-`NULL`s sort *last* in ascending order and *first* in descending order. You can override that with `NULLS FIRST` or `NULLS LAST`:
+Los `NULL` quedan *al final* en orden ascendente y *al principio* en orden descendente. Puedes cambiarlo con `NULLS FIRST` o `NULLS LAST`:
 
 ```sql
 SELECT title, publication_year FROM titles
 ORDER BY publication_year DESC NULLS LAST;
 ```
 
-## Limiting results
+## Limitar los resultados
 
 ```sql
--- The 10 most expensive items
+-- Los 10 ejemplares más caros
 SELECT barcode, cost FROM items
 ORDER BY cost DESC
 LIMIT 10;
 
--- The next 10 (rows 11–20), the way a web page shows "page 2"
+-- Los 10 siguientes (filas 11 a 20), como cuando una página web muestra la "página 2"
 SELECT barcode, cost FROM items
 ORDER BY cost DESC
 LIMIT 10 OFFSET 10;
 ```
 
-`LIMIT` without `ORDER BY` gives you *some* 10 rows, not the "top" 10.
+`LIMIT` sin `ORDER BY` te da *unas* 10 filas cualesquiera, no las 10 "primeras".
 
-## Removing duplicates with `DISTINCT`
+## Eliminar duplicados con `DISTINCT`
 
 ```sql
--- Which formats exist?
+-- ¿Qué formatos existen?
 SELECT DISTINCT format FROM titles ORDER BY format;
 
--- Which format/audience combinations exist?
+-- ¿Qué combinaciones de formato y público existen?
 SELECT DISTINCT format, audience FROM titles ORDER BY format, audience;
 ```
 
-## Putting it all together
+## Todo junto
 
 ```sql
--- The 15 newest adult books in Spanish or Polish
+-- Los 15 libros para adultos más recientes en español o en polaco
 SELECT title,
        language_code,
        publication_year
@@ -210,52 +210,52 @@ ORDER BY publication_year DESC, title
 LIMIT 15;
 ```
 
-## The order SQL runs a query
+## El orden en que SQL ejecuta una consulta
 
-You *write* `SELECT` first, but PostgreSQL *processes* the clauses in a different order:
+Tú *escribes* `SELECT` primero, pero PostgreSQL *procesa* las cláusulas en otro orden:
 
-| Step | Clause | What happens |
+| Paso | Cláusula | Qué sucede |
 |---:|---|---|
-| 1 | `FROM` (and `JOIN`) | Pick the table(s) |
-| 2 | `WHERE` | Keep only matching rows |
-| 3 | `GROUP BY` | Form groups (Module 7) |
-| 4 | `HAVING` | Keep only matching groups |
-| 5 | `SELECT` | Compute the output columns and aliases |
-| 6 | `DISTINCT` | Remove duplicates |
-| 7 | `ORDER BY` | Sort |
-| 8 | `LIMIT` / `OFFSET` | Cut down the result |
+| 1 | `FROM` (y `JOIN`) | Se eligen las tablas |
+| 2 | `WHERE` | Se conservan solo las filas que cumplen la condición |
+| 3 | `GROUP BY` | Se forman los grupos (módulo 7) |
+| 4 | `HAVING` | Se conservan solo los grupos que cumplen la condición |
+| 5 | `SELECT` | Se calculan las columnas de salida y los alias |
+| 6 | `DISTINCT` | Se eliminan los duplicados |
+| 7 | `ORDER BY` | Se ordena |
+| 8 | `LIMIT` / `OFFSET` | Se recorta el resultado |
 
-This explains a common error: you **can't** use a `SELECT` alias in `WHERE` (step 2 happens before the alias exists in step 5), but you **can** use it in `ORDER BY` (step 7).
+Esto explica un error común: **no puedes** usar un alias del `SELECT` en el `WHERE` (el paso 2 ocurre antes de que el alias exista en el paso 5), pero **sí puedes** usarlo en `ORDER BY` (paso 7).
 
 ```sql
 -- Error: column "age" does not exist
 SELECT title, 2026 - publication_year AS age FROM titles WHERE age < 5;
 
--- Works: repeat the expression
+-- Funciona: repite la expresión
 SELECT title, 2026 - publication_year AS age FROM titles WHERE 2026 - publication_year < 5;
 ```
 
 ## Práctica
 
-Write a query for each. Try them before checking the [interactive notebook](sql-practice.ipynb).
+Escribe una consulta para cada inciso. Inténtalo antes de revisar el [cuaderno interactivo](sql-practice.ipynb).
 
-1. All branches, alphabetically, with their opening dates.
-2. Patrons whose `card_status` is `'expired'`, showing display name and registration date.
-3. Titles with "Map" anywhere in the title, ignoring case.
-4. The 5 oldest items still in the collection (`status` not `'withdrawn'`), by `acquired_on`.
-5. Programs in the `'esl'` category with attendance over 20, newest first.
-6. Every distinct `language_code` in `titles`.
+1. Todas las sucursales, en orden alfabético, con sus fechas de apertura.
+2. Los usuarios cuyo `card_status` es `'expired'`, con su nombre para mostrar y su fecha de registro.
+3. Los títulos que contienen "Map" en cualquier parte, sin distinguir mayúsculas y minúsculas.
+4. Los 5 ejemplares más antiguos que siguen en la colección (`status` distinto de `'withdrawn'`), según `acquired_on`.
+5. Los programas de la categoría `'esl'` con asistencia mayor que 20, los más recientes primero.
+6. Cada `language_code` distinto de `titles`.
 
 ```{admonition} Datos y sociedad
 :class: seealso
-`WHERE email IS NOT NULL` looks like a harmless filter. But if a library sends its survey only to patrons with an email address, it silently leaves out the 16% of PLPL patrons without one, who are likely to be the patrons with the least internet access. Every `WHERE` clause decides who is in your results. Ask who it leaves out.
+`WHERE email IS NOT NULL` parece un filtro inofensivo. Pero si una biblioteca envía su encuesta solo a los usuarios con correo electrónico, deja fuera sin decirlo al 16% de los usuarios de la PLPL que no tienen uno, que probablemente son los que menos acceso a internet tienen. Cada cláusula `WHERE` decide quién aparece en tus resultados. Pregúntate a quién deja fuera.
 ```
 
 ## Lecturas opcionales
 
-- PostgreSQL Documentation: [Querying a Table](https://www.postgresql.org/docs/current/tutorial-select.html), [SELECT](https://www.postgresql.org/docs/current/sql-select.html), [Pattern Matching](https://www.postgresql.org/docs/current/functions-matching.html)
-- Rob & Coronel, *Database Systems*, Chapter 7, sections on `SELECT` (on Canvas)
+- Documentación de PostgreSQL: [Querying a Table](https://www.postgresql.org/docs/current/tutorial-select.html), [SELECT](https://www.postgresql.org/docs/current/sql-select.html), [Pattern Matching](https://www.postgresql.org/docs/current/functions-matching.html) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 7, secciones sobre `SELECT` (en Canvas)
 
 ---
 
-**Next:** [SQL Practice - Jupyter Notebook](sql-practice.ipynb)
+**Siguiente:** [Práctica de SQL: cuaderno de Jupyter](sql-practice.ipynb)

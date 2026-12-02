@@ -1,102 +1,102 @@
-# Module 7: Advanced SQL I
+# Módulo 7: SQL avanzado I
 
 ## Descripción general
 
-Real questions cross tables and summarize data. This module covers joins, subqueries and common table expressions, aggregation with GROUP BY and FILTER, and window functions for rankings, running totals, and shares of a whole.
+Las preguntas reales cruzan varias tablas y resumen los datos. Este módulo trata las combinaciones (JOIN), las subconsultas y las expresiones de tabla comunes (CTE), la agregación con GROUP BY y FILTER, y las funciones de ventana para clasificaciones, totales acumulados y proporciones de un total.
 
-## Watch: Who Disappears in a JOIN?
+## Video: ¿Quién desaparece en un JOIN?
 
 :::{iframe} https://tdbowman.github.io/dbmgt.github.io/videos/es-module07-joins.html
 :width: 100%
 :label: module07-joins-animation
 
-**Module 7 animation (0:52).** An inner join quietly drops rows with no match; a left join keeps them, and shows who is missing. Pause anytime.
+**Animación del módulo 7 (0:53).** Un INNER JOIN descarta sin avisar las filas que no tienen coincidencia; un LEFT JOIN las conserva y muestra quién falta. Puedes pausarla cuando quieras.
 :::
 
 :::{dropdown} Versión en texto de la animación
-**Two tables**
+**Dos tablas**
 
-- Eight neighborhoods, six branches. Which neighborhood does each branch serve?
+- Ocho barrios, seis sucursales. ¿A qué barrio atiende cada sucursal?
 
 **INNER JOIN**
 
-- An INNER JOIN keeps only rows that have a match on both sides. Six rows come back.
+- Un INNER JOIN conserva solo las filas que tienen coincidencia en ambos lados. Se devuelven seis filas.
 
-**Who's missing?**
+**¿Quién falta?**
 
-- Cedar Park and Harbor Heights have no branch, so they simply vanished. A report built on this query would never mention them.
+- Cedar Park y Harbor Heights no tienen sucursal, así que simplemente desaparecieron. Un informe basado en esta consulta nunca los mencionaría.
 
 **LEFT JOIN**
 
-- A LEFT JOIN keeps every row from the left table. Where there's no match, the branch columns come back NULL.
+- Un LEFT JOIN conserva todas las filas de la tabla de la izquierda. Donde no hay coincidencia, las columnas de la sucursal vuelven como NULL.
 
-**Find the gaps**
+**Encuentra los huecos**
 
-- Add WHERE b.branch_id IS NULL and the query returns exactly the neighborhoods without a library.
+- Agrega WHERE b.branch_id IS NULL y la consulta devuelve exactamente los barrios sin biblioteca.
 
-**Key idea:** INNER JOIN shows who matched. LEFT JOIN shows who didn't. When the rows with no match are part of the story, use a LEFT JOIN and look closely at the NULLs.
+**Idea clave:** INNER JOIN muestra quién coincidió. LEFT JOIN muestra quién no. Cuando las filas sin coincidencia son parte de la historia, usa un LEFT JOIN y mira con atención los NULL.
 :::
 
-## Watch: GROUP BY Collapses, OVER Keeps
+## Video: GROUP BY resume, OVER conserva
 
 :::{iframe} https://tdbowman.github.io/dbmgt.github.io/videos/es-module07-window-functions.html
 :width: 100%
 :label: module07-window-functions-animation
 
-**Module 7 animation (0:56).** Window functions add totals, shares, and rankings to every row without collapsing them. Pause anytime.
+**Animación del módulo 7 (1:02).** Las funciones de ventana agregan totales, proporciones y clasificaciones a cada fila sin colapsarlas. Puedes pausarla cuando quieras.
 :::
 
 :::{dropdown} Versión en texto de la animación
 **GROUP BY**
 
-- GROUP BY turns 64,000 loans into one row per branch.
+- GROUP BY convierte 64,000 préstamos en una fila por sucursal.
 
-**Compared to what?**
+**¿Comparado con qué?**
 
-- Southside handled 15,188 loans. Is that a lot? A reader can't tell without knowing the total.
+- Southside atendió 15,188 préstamos. ¿Es mucho? Quien lee no puede saberlo sin conocer el total.
 
 **OVER ()**
 
-- A window function calculates across rows without collapsing them. OVER () means the whole result is one window, so every row gets the total.
+- Una función de ventana calcula a través de las filas sin colapsarlas. OVER () significa que todo el resultado es una sola ventana, así que cada fila recibe el total.
 
-**Shares**
+**Proporciones**
 
-- Divide by the window total and every branch gets its share: Southside handled 23.7% of all loans, more than any other branch.
+- Divide entre el total de la ventana y cada sucursal obtiene su proporción: Southside atendió el 23.7% de todos los préstamos, más que cualquier otra sucursal.
 
-**Rankings**
+**Clasificaciones**
 
-- Put ORDER BY inside OVER to rank rows. Add PARTITION BY to restart the ranking within each group, such as top titles per branch.
+- Pon ORDER BY dentro de OVER para clasificar las filas. Agrega PARTITION BY para reiniciar la clasificación dentro de cada grupo, por ejemplo, los títulos más prestados de cada sucursal.
 
-**Key idea:** GROUP BY summarizes. Window functions add context to every row. Use OVER () for totals and shares, ORDER BY for rankings and running totals, and PARTITION BY to start over in each group.
+**Idea clave:** GROUP BY resume. Las funciones de ventana agregan contexto a cada fila. Usa OVER () para totales y proporciones, ORDER BY para clasificaciones y totales acumulados, y PARTITION BY para empezar de nuevo en cada grupo.
 :::
 
 ## Objetivos de aprendizaje
 
 Al terminar este módulo, podrás:
 
-- Write INNER, LEFT, FULL, CROSS, and self-joins, and know when each is needed
-- Use subqueries and CTEs, and avoid the NOT IN / NULL trap
-- Summarize data with aggregates, GROUP BY, HAVING, and FILTER
-- Compute rankings, running totals, and percentages with window functions
-- Disaggregate results to reveal differences between groups
+- Escribir combinaciones INNER, LEFT, FULL, CROSS y autocombinaciones (*self-joins*), y saber cuándo se necesita cada una
+- Usar subconsultas y CTE, y evitar la trampa de NOT IN con NULL
+- Resumir datos con funciones de agregación, GROUP BY, HAVING y FILTER
+- Calcular clasificaciones, totales acumulados y porcentajes con funciones de ventana
+- Desagregar los resultados para revelar diferencias entre grupos
 
 ## Temas
 
-1. Joins
-2. Subqueries and CTEs
-3. Aggregation
-4. Window functions
-5. Practice notebook
+1. Combinaciones (JOIN)
+2. Subconsultas y CTE
+3. Agregación
+4. Funciones de ventana
+5. Cuaderno de práctica
 
 ## Lectura obligatoria
 
 Todo lo que necesitas está en este libro:
 
-- [SQL JOINs](joins.md)
-- [Subqueries and CTEs](subqueries.md)
-- [Aggregation](aggregation.md)
-- [Window Functions](window-functions.md)
-- [Hands-On: JOINs, Subqueries, and Aggregation (notebook)](../../notebooks/07-joins-subqueries.ipynb)
+- [Combinaciones en SQL (JOIN)](joins.md)
+- [Subconsultas y CTE](subqueries.md)
+- [Agregación](aggregation.md)
+- [Funciones de ventana](window-functions.md)
+- [Práctica: JOIN, subconsultas y agregación (cuaderno)](../../notebooks/07-joins-subqueries.ipynb)
 
 ## El trabajo de este módulo
 
@@ -104,20 +104,20 @@ Todo lo que necesitas está en este libro:
 Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas está en este libro; consulta la [Guía de tareas](../../appendices/assignment-guide.md) para ver qué capítulos usa cada una.
 ```
 
-- **Exercise 4** due
-- Continue **Assignment 1**
-- Begin **Exercise 5**: Advanced Table Operations in PostgreSQL
-- **Weekly Discussion**
+- Entrega del **Ejercicio 4**
+- Continúa la **Tarea 1**
+- Comienza el **Ejercicio 5**: Operaciones avanzadas con tablas en PostgreSQL
+- **Foro de discusión semanal**
 
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.
 
-- Rob & Coronel, Chapter 8, "Advanced SQL." (On Canvas.)
-- Silberschatz et al., Chapter 5, "Advanced SQL." (On Canvas.)
-- [PostgreSQL Tutorial](https://www.postgresqltutorial.com/)
-- [PostgreSQL: Window Functions tutorial](https://www.postgresql.org/docs/current/tutorial-window.html)
+- Rob & Coronel, capítulo 8, "Advanced SQL". (En Canvas).
+- Silberschatz et al., capítulo 5, "Advanced SQL". (En Canvas).
+- [PostgreSQL Tutorial](https://www.postgresqltutorial.com/) (en inglés)
+- [PostgreSQL: tutorial de Window Functions](https://www.postgresql.org/docs/current/tutorial-window.html) (en inglés)
 
 ---
 
-Begin with [SQL JOINs](joins.md).
+Comienza con [Combinaciones en SQL (JOIN)](joins.md).

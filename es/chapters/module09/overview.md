@@ -1,29 +1,29 @@
-# Module 9: Cloud Databases
+# Módulo 9: Bases de datos en la nube
 
 ## Descripción general
 
-Many databases no longer run on a server in the building. This module looks at cloud database services, their benefits and costs, how to connect to them securely, and what moving data to the cloud means for control and privacy.
+Muchas bases de datos ya no se ejecutan en un servidor dentro del edificio. Este módulo examina los servicios de bases de datos en la nube, sus beneficios y costos, cómo conectarse a ellos de forma segura y qué significa trasladar datos a la nube en términos de control y privacidad.
 
 ## Objetivos de aprendizaje
 
 Al terminar este módulo, podrás:
 
-- Compare self-managed, managed (DBaaS), and serverless databases
-- Identify major cloud PostgreSQL services
-- Connect to a cloud database securely
-- Weigh cost, control, and privacy in a move to the cloud
+- Comparar las bases de datos autoadministradas, administradas (DBaaS) y sin servidor (*serverless*)
+- Identificar los principales servicios de PostgreSQL en la nube
+- Conectarte de forma segura a una base de datos en la nube
+- Sopesar el costo, el control y la privacidad al trasladarse a la nube
 
 ## Temas
 
-1. Why cloud databases
-2. Providers and services
-3. Security, cost, and migration
+1. Por qué usar bases de datos en la nube
+2. Proveedores y servicios
+3. Seguridad, costo y migración
 
 ## Lectura obligatoria
 
 Todo lo que necesitas está en este libro:
 
-- [Cloud Databases](cloud-databases.md)
+- [Bases de datos en la nube](cloud-databases.md)
 
 ## El trabajo de este módulo
 
@@ -31,17 +31,17 @@ Todo lo que necesitas está en este libro:
 Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas está en este libro; consulta la [Guía de tareas](../../appendices/assignment-guide.md) para ver qué capítulos usa cada una.
 ```
 
-- **Exercise 5** due
-- Begin **Assignment 2**: Planning a Web Interface with PostgreSQL
-- **Weekly Discussion**
+- Entrega del **Ejercicio 5**
+- Comienza la **Tarea 2**: Planificación de una interfaz web con PostgreSQL
+- **Foro de discusión semanal**
 
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.
 
-- Rob & Coronel, Chapter 15, "Database Connectivity and Web Technologies." (On Canvas.)
-- WeAreBrain. [Cloud-based vs traditional databases: Which one should you choose?](https://wearebrain.com/blog/cloud-based-vs-traditional-databases-comparison)
+- Rob & Coronel, capítulo 15, "Database Connectivity and Web Technologies". (En Canvas).
+- WeAreBrain. [Cloud-based vs traditional databases: Which one should you choose?](https://wearebrain.com/blog/cloud-based-vs-traditional-databases-comparison) (en inglés)
 
 ---
 
-Begin with [Cloud Databases](cloud-databases.md).
+Comienza con [Bases de datos en la nube](cloud-databases.md).

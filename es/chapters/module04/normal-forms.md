@@ -1,8 +1,8 @@
-# Normal Forms
+# Formas normales
 
 ## Descripción general
 
-Normal forms are a series of tests for database tables. Each form eliminates specific types of redundancy.
+Las formas normales son una serie de pruebas para las tablas de una base de datos. Cada forma elimina un tipo concreto de redundancia.
 
 ```
 Unnormalized → 1NF → 2NF → 3NF → BCNF
@@ -13,77 +13,77 @@ Unnormalized → 1NF → 2NF → 3NF → BCNF
 
 ---
 
-## First Normal Form (1NF)
+## Primera forma normal (1FN)
 
-### Rule
-> Each cell contains only **atomic** (indivisible) values, and each record is unique.
+### Regla
+> Cada celda contiene solo valores **atómicos** (indivisibles), y cada registro es único.
 
-### Violations of 1NF
+### Violaciones de la 1FN
 
-**Multi-valued attributes:**
+**Atributos multivaluados:**
 | order_id | products |
 |----------|----------|
-| 1 | Coffee, Muffin, Scone |
+| 1 | Café, Muffin, Scone |
 
-**Repeating groups:**
+**Grupos repetidos:**
 | student_id | course1 | grade1 | course2 | grade2 |
 |------------|---------|--------|---------|--------|
-| 101 | Math | A | English | B |
+| 101 | Matemáticas | A | Inglés | B |
 
-### Converting to 1NF
+### Cómo llevar a la 1FN
 
-**Multi-valued → separate rows:**
+**Multivaluado → filas separadas:**
 | order_id | product |
 |----------|---------|
-| 1 | Coffee |
+| 1 | Café |
 | 1 | Muffin |
 | 1 | Scone |
 
-**Repeating groups → separate table:**
+**Grupos repetidos → tabla separada:**
 
-**Students:**
+**Students (estudiantes):**
 | student_id | name |
 |------------|------|
 | 101 | Alice |
 
-**Enrollments:**
+**Enrollments (inscripciones):**
 | student_id | course | grade |
 |------------|--------|-------|
-| 101 | Math | A |
-| 101 | English | B |
+| 101 | Matemáticas | A |
+| 101 | Inglés | B |
 
-### 1NF Checklist
-- ✅ All columns have atomic values
-- ✅ No repeating groups
-- ✅ Each row is unique (has a primary key)
+### Lista de comprobación de la 1FN
+- ✅ Todas las columnas tienen valores atómicos
+- ✅ No hay grupos repetidos
+- ✅ Cada fila es única (tiene clave primaria)
 
 ---
 
-## Second Normal Form (2NF)
+## Segunda forma normal (2FN)
 
-### Rule
-> Must be in 1NF AND have no **partial dependencies**.
+### Regla
+> Debe estar en 1FN Y no tener **dependencias parciales**.
 
-A partial dependency exists when a non-key column depends on only PART of a composite primary key.
+Existe una dependencia parcial cuando una columna que no es clave depende solo de UNA PARTE de una clave primaria compuesta.
 
-### When Does 2NF Apply?
-Only relevant when you have a **composite primary key** (multiple columns).
+### ¿Cuándo se aplica la 2FN?
+Solo importa cuando tienes una **clave primaria compuesta** (de varias columnas).
 
-### Example Violation
+### Ejemplo de violación
 
 **OrderItems** (PK: order_id, product_id)
 
 | order_id | product_id | quantity | **product_name** | **product_price** |
 |----------|------------|----------|------------------|-------------------|
-| 1 | 101 | 2 | Coffee | 3.50 |
+| 1 | 101 | 2 | Café | 3.50 |
 | 1 | 102 | 1 | Muffin | 2.50 |
-| 2 | 101 | 1 | Coffee | 3.50 |
+| 2 | 101 | 1 | Café | 3.50 |
 
-**Problem:**
-- product_name depends only on product_id, not the full PK
-- product_price depends only on product_id
+**Problema:**
+- product_name depende solo de product_id, no de toda la clave primaria
+- product_price depende solo de product_id
 
-### Converting to 2NF
+### Cómo llevar a la 2FN
 
 **OrderItems:**
 | order_id | product_id | quantity |
@@ -95,40 +95,40 @@ Only relevant when you have a **composite primary key** (multiple columns).
 **Products:**
 | product_id | product_name | product_price |
 |------------|--------------|---------------|
-| 101 | Coffee | 3.50 |
+| 101 | Café | 3.50 |
 | 102 | Muffin | 2.50 |
 
-### 2NF Checklist
-- ✅ Is in 1NF
-- ✅ All non-key columns depend on the ENTIRE primary key
-- ✅ (Only matters with composite keys)
+### Lista de comprobación de la 2FN
+- ✅ Está en 1FN
+- ✅ Todas las columnas que no son clave dependen de TODA la clave primaria
+- ✅ (Solo importa con claves compuestas)
 
 ---
 
-## Third Normal Form (3NF)
+## Tercera forma normal (3FN)
 
-### Rule
-> Must be in 2NF AND have no **transitive dependencies**.
+### Regla
+> Debe estar en 2FN Y no tener **dependencias transitivas**.
 
-A transitive dependency: A → B → C where A is the PK, and C depends on B rather than directly on A.
+Una dependencia transitiva es A → B → C, donde A es la clave primaria y C depende de B en lugar de depender directamente de A.
 
-### Example Violation
+### Ejemplo de violación
 
 **Employees** (PK: emp_id)
 
 | emp_id | emp_name | dept_id | **dept_name** | **dept_location** |
 |--------|----------|---------|---------------|-------------------|
-| 1 | Alice | 10 | Sales | Building A |
-| 2 | Bob | 10 | Sales | Building A |
-| 3 | Carol | 20 | Marketing | Building B |
+| 1 | Alice | 10 | Ventas | Edificio A |
+| 2 | Bob | 10 | Ventas | Edificio A |
+| 3 | Carol | 20 | Mercadotecnia | Edificio B |
 
-**Problem:**
-- emp_id → dept_id → dept_name (transitive!)
-- emp_id → dept_id → dept_location (transitive!)
+**Problema:**
+- emp_id → dept_id → dept_name (¡transitiva!)
+- emp_id → dept_id → dept_location (¡transitiva!)
 
-dept_name and dept_location depend on dept_id, not directly on emp_id.
+dept_name y dept_location dependen de dept_id, no directamente de emp_id.
 
-### Converting to 3NF
+### Cómo llevar a la 3FN
 
 **Employees:**
 | emp_id | emp_name | dept_id |
@@ -137,58 +137,58 @@ dept_name and dept_location depend on dept_id, not directly on emp_id.
 | 2 | Bob | 10 |
 | 3 | Carol | 20 |
 
-**Departments:**
+**Departments (departamentos):**
 | dept_id | dept_name | dept_location |
 |---------|-----------|---------------|
-| 10 | Sales | Building A |
-| 20 | Marketing | Building B |
+| 10 | Ventas | Edificio A |
+| 20 | Mercadotecnia | Edificio B |
 
-### 3NF Checklist
-- ✅ Is in 2NF
-- ✅ No non-key column depends on another non-key column
-- ✅ All non-key columns depend DIRECTLY on the primary key
+### Lista de comprobación de la 3FN
+- ✅ Está en 2FN
+- ✅ Ninguna columna que no es clave depende de otra columna que no es clave
+- ✅ Todas las columnas que no son clave dependen DIRECTAMENTE de la clave primaria
 
 ```{tip}
-**Memory aid for 3NF:** "Every non-key attribute must provide a fact about the key, the whole key, and nothing but the key."
+**Regla mnemotécnica para la 3FN:** "Cada atributo que no es clave debe decir algo sobre la clave, sobre toda la clave y sobre nada más que la clave".
 ```
 
 ---
 
-## Boyce-Codd Normal Form (BCNF)
+## Forma normal de Boyce-Codd (FNBC)
 
-### Rule
-> For every functional dependency A → B, A must be a **superkey**.
+### Regla
+> Para cada dependencia funcional A → B, A debe ser una **superclave**.
 
-BCNF is stricter than 3NF. It handles edge cases with multiple candidate keys.
+La FNBC es más estricta que la 3FN. Resuelve casos especiales con varias claves candidatas.
 
-### When Does BCNF Matter?
+### ¿Cuándo importa la FNBC?
 
-When you have:
-- Multiple candidate keys
-- Overlapping candidate keys
-- Determinants that aren't candidate keys
+Cuando tienes:
+- Varias claves candidatas
+- Claves candidatas que se traslapan
+- Determinantes que no son claves candidatas
 
-### Example Violation
+### Ejemplo de violación
 
 **CourseInstructors**
 
 | student | course | instructor |
 |---------|--------|------------|
-| Alice | Database | Dr. Smith |
-| Bob | Database | Dr. Smith |
+| Alice | Bases de datos | Dr. Smith |
+| Bob | Bases de datos | Dr. Smith |
 | Alice | Python | Dr. Jones |
 | Carol | Python | Dr. Brown |
 
-**Constraints:**
-- Each student takes each course once
-- Each instructor teaches only ONE course
-- Courses can have multiple instructors
+**Restricciones:**
+- Cada estudiante toma cada curso una vez
+- Cada instructor imparte UN solo curso
+- Un curso puede tener varios instructores
 
-**Candidate keys:** (student, course) and (student, instructor)
+**Claves candidatas:** (student, course) y (student, instructor)
 
-**Problem:** instructor → course, but instructor is not a superkey
+**Problema:** instructor → course, pero instructor no es una superclave
 
-### Converting to BCNF
+### Cómo llevar a la FNBC
 
 **StudentInstructors:**
 | student | instructor |
@@ -201,74 +201,74 @@ When you have:
 **InstructorCourses:**
 | instructor | course |
 |------------|--------|
-| Dr. Smith | Database |
+| Dr. Smith | Bases de datos |
 | Dr. Jones | Python |
 | Dr. Brown | Python |
 
-### BCNF vs 3NF
+### FNBC frente a 3FN
 
-| Aspect | 3NF | BCNF |
+| Aspecto | 3FN | FNBC |
 |--------|-----|------|
-| Strictness | Less strict | More strict |
-| Preserves all dependencies | Always | Sometimes not |
-| Practical use | Most common | When needed |
+| Rigor | Menos estricta | Más estricta |
+| Conserva todas las dependencias | Siempre | A veces no |
+| Uso práctico | La más común | Cuando hace falta |
 
 ---
 
-## Summary Table
+## Tabla resumen
 
-| NF | Rule | Eliminates |
+| FN | Regla | Elimina |
 |----|------|------------|
-| **1NF** | Atomic values, unique rows | Repeating groups |
-| **2NF** | 1NF + no partial dependencies | Partial key dependencies |
-| **3NF** | 2NF + no transitive dependencies | Non-key dependencies |
-| **BCNF** | Every determinant is a superkey | Remaining anomalies |
+| **1FN** | Valores atómicos, filas únicas | Grupos repetidos |
+| **2FN** | 1FN + sin dependencias parciales | Dependencias de una parte de la clave |
+| **3FN** | 2FN + sin dependencias transitivas | Dependencias entre columnas que no son clave |
+| **FNBC** | Cada determinante es una superclave | Las anomalías restantes |
 
 ---
 
-## Practical Normalization Steps
+## Pasos prácticos para normalizar
 
-1. **Start with all data in one table** (unnormalized)
-2. **Apply 1NF:** Remove multi-valued and repeating groups
-3. **Identify all functional dependencies**
-4. **Apply 2NF:** Remove partial dependencies (create new tables)
-5. **Apply 3NF:** Remove transitive dependencies (create new tables)
-6. **Check BCNF:** If issues remain with candidate keys, decompose further
+1. **Empieza con todos los datos en una tabla** (sin normalizar)
+2. **Aplica la 1FN:** elimina los valores múltiples y los grupos repetidos
+3. **Identifica todas las dependencias funcionales**
+4. **Aplica la 2FN:** elimina las dependencias parciales (crea tablas nuevas)
+5. **Aplica la 3FN:** elimina las dependencias transitivas (crea tablas nuevas)
+6. **Comprueba la FNBC:** si quedan problemas con las claves candidatas, descompón más
 
 ---
 
-## Quick Decision Guide
+## Guía rápida de decisión
 
 ```
-Is data atomic? ─No→ Fix for 1NF
+¿Los datos son atómicos? ─No→ Corrige para la 1FN
         │
-       Yes
+       Sí
         ↓
-Composite PK with partial dependencies? ─Yes→ Fix for 2NF
-        │
-       No
-        ↓
-Transitive dependencies? ─Yes→ Fix for 3NF
+¿Clave primaria compuesta con dependencias parciales? ─Sí→ Corrige para la 2FN
         │
        No
         ↓
-Determinants that aren't superkeys? ─Yes→ Fix for BCNF
+¿Dependencias transitivas? ─Sí→ Corrige para la 3FN
         │
        No
         ↓
-     Done! ✓
+¿Determinantes que no son superclaves? ─Sí→ Corrige para la FNBC
+        │
+       No
+        ↓
+     ¡Listo! ✓
 ```
 
 ```{admonition} Datos y sociedad
 :class: seealso
-In [Module 13](../module13/databases-justice.md) you'll see the payoff of 3NF in a real controversy: because PLPL stores subject headings once, in their own table, replacing an outdated or harmful heading is a one-row change that every linked title picks up immediately. In a denormalized catalog, the same change means editing thousands of records, and some always get missed.
+En el [módulo 13](../module13/databases-justice.md) verás la recompensa de la 3FN en una controversia real: como la PLPL guarda los encabezamientos de materia una sola vez, en su propia tabla, reemplazar un encabezamiento obsoleto o dañino es un cambio de una sola fila que todos los títulos vinculados reflejan de inmediato. En un catálogo desnormalizado, el mismo cambio implica editar miles de registros, y siempre se escapa alguno.
 ```
 
 ## Lecturas opcionales
 
-- Gomede, E. (2023, Nov 30). Understanding database normalization: From first to sixth normal forms. *Medium.* (On Canvas.)
-- Silberschatz, Korth, & Sudarshan, *Database System Concepts* (7th ed.), Chapter 7, "Relational Database Design" (on Canvas)
+- Gomede, E. (2023, 30 de noviembre). Understanding database normalization: From first to sixth normal forms. *Medium*. (En Canvas).
+- Silberschatz, Korth y Sudarshan, *Database System Concepts* (7.ª ed.), capítulo 7, "Relational Database Design" (en Canvas)
 
 ---
 
-**Next:** [Loading, Cleaning, and Exporting Data](loading-data.md)
+**Siguiente:** [Cargar, limpiar y exportar datos](loading-data.md)

@@ -13,6 +13,8 @@ project:
   copyright: "2027 Timothy D. Bowman"
   bibliography:
     - references.bib
+  exclude:
+    - es/**
   toc:
     - file: intro.md
     - title: 01 - Getting Started
@@ -107,6 +109,9 @@ project:
         - file: appendices/resources.md
 site:
   template: book-theme
+  nav:
+    - title: Español
+      url: https://tdbowman.github.io/dbmgt.github.io/es/
   options:
     favicon: images/favicon.ico
     logo: images/logo.png

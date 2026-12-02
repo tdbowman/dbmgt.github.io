@@ -1,21 +1,21 @@
-# Performance Tuning: Measure, Change, Measure Again
+# Ajuste del rendimiento: medir, cambiar, volver a medir
 
-"I added an index, so the query is faster now" is a claim. "`EXPLAIN ANALYZE` showed the query taking 1.9 ms with a sequential scan, and 0.09 ms with an index scan after I added the index" is **evidence**. Assignments 1 and 3 ask for evidence. This chapter shows you how to produce it.
+"Agregué un índice, así que la consulta ahora es más rápida" es una afirmación. "`EXPLAIN ANALYZE` mostró que la consulta tardaba 1.9 ms con un recorrido secuencial, y 0.09 ms con un recorrido por índice después de agregar el índice" es **evidencia**. Las Tareas 1 y 3 piden evidencia. Este capítulo te muestra cómo producirla.
 
-The method is always the same:
+El método es siempre el mismo:
 
-1. **Measure** the query as it is now.
-2. **Read the plan** to find out *why* it's slow.
-3. **Change one thing**: add an index, rewrite the query, partition the table.
-4. **Measure again**, and compare.
+1. **Mide** la consulta tal como está.
+2. **Lee el plan** para averiguar *por qué* es lenta.
+3. **Cambia una sola cosa**: agrega un índice, reescribe la consulta, particiona la tabla.
+4. **Vuelve a medir** y compara.
 
 ```sql
 SET search_path TO library;
 ```
 
-## `EXPLAIN` and `EXPLAIN ANALYZE`
+## `EXPLAIN` y `EXPLAIN ANALYZE`
 
-`EXPLAIN` shows the **plan**: the steps PostgreSQL intends to take to run your query. `EXPLAIN ANALYZE` actually **runs** the query and reports what really happened, including the time each step took.
+`EXPLAIN` muestra el **plan**: los pasos que PostgreSQL piensa seguir para ejecutar tu consulta. `EXPLAIN ANALYZE` **ejecuta** realmente la consulta e informa lo que pasó de verdad, incluido el tiempo que tardó cada paso.
 
 ```sql
 EXPLAIN ANALYZE
@@ -32,45 +32,45 @@ WHERE patron_id = 42;
  Execution Time: 1.876 ms
 ```
 
-How to read it:
+Cómo leerlo:
 
-| Part | Meaning |
+| Parte | Significado |
 |---|---|
-| `Seq Scan on computer_sessions` | The step: read the whole table, row by row |
-| `cost=0.00..875.14` | PostgreSQL's *estimate* of the work, in arbitrary units (startup..total). Useful for comparing plans, not as a time |
-| `rows=9` (in the `cost` part) | How many rows it *expected* |
-| `actual time=0.061..1.811` | Milliseconds to the first row..to the last row |
-| `rows=15` (in the `actual` part) | How many rows it *actually* returned |
-| `Rows Removed by Filter: 44476` | It read 44,491 rows to keep 15. **This is the red flag.** |
-| `Execution Time` | Total time to run the query. This is the number to report |
+| `Seq Scan on computer_sessions` | El paso: leer toda la tabla, fila por fila |
+| `cost=0.00..875.14` | La *estimación* del trabajo que hace PostgreSQL, en unidades arbitrarias (inicio..total). Sirve para comparar planes, no como tiempo |
+| `rows=9` (en la parte `cost`) | Cuántas filas *esperaba* |
+| `actual time=0.061..1.811` | Milisegundos hasta la primera fila..hasta la última fila |
+| `rows=15` (en la parte `actual`) | Cuántas filas devolvió *en realidad* |
+| `Rows Removed by Filter: 44476` | Leyó 44,491 filas para quedarse con 15. **Esta es la señal de alarma.** |
+| `Execution Time` | El tiempo total de ejecución de la consulta. Este es el número que debes reportar |
 
-Plans are trees: indented steps run first and feed their results up to the step above them. Read from the most-indented line outward.
+Los planes son árboles: los pasos con más sangría se ejecutan primero y pasan sus resultados al paso de arriba. Lee desde la línea con más sangría hacia afuera.
 
 ```{warning}
-`EXPLAIN ANALYZE` really runs the statement. On an `UPDATE` or `DELETE`, it really changes data. Wrap it in a transaction you roll back:
+`EXPLAIN ANALYZE` realmente ejecuta la sentencia. En un `UPDATE` o un `DELETE`, realmente cambia los datos. Envuélvelo en una transacción que reviertas:
 
 `BEGIN; EXPLAIN ANALYZE DELETE FROM ...; ROLLBACK;`
 ```
 
-### Common plan steps
+### Pasos comunes de un plan
 
-| Step | What it means | Usually... |
+| Paso | Qué significa | Normalmente... |
 |---|---|---|
-| **Seq Scan** | Read every row in the table | Fine for small tables or when you need most rows; a problem when you need a few rows from a big table |
-| **Index Scan** | Use an index to find rows, then read them from the table | Good when you need a small fraction of rows |
-| **Index Only Scan** | Everything needed is in the index; the table isn't touched | Very fast |
-| **Bitmap Index / Heap Scan** | Use an index to collect matching locations, then read them in disk order | Good for a medium number of rows |
-| **Nested Loop** | For each row on one side, look up matches on the other | Fast when one side is small and the other side is indexed |
-| **Hash Join** | Build a hash table from one side, probe it with the other | Good for joining large sets with `=` |
-| **Sort**, **HashAggregate** | Sorting for `ORDER BY`; grouping for `GROUP BY` | Watch for sorts that spill to disk on large data |
+| **Seq Scan** | Leer todas las filas de la tabla | Está bien en tablas pequeñas o cuando necesitas la mayoría de las filas; es un problema cuando necesitas unas pocas filas de una tabla grande |
+| **Index Scan** | Usar un índice para encontrar las filas y luego leerlas de la tabla | Bueno cuando necesitas una fracción pequeña de las filas |
+| **Index Only Scan** | Todo lo necesario está en el índice; no se toca la tabla | Muy rápido |
+| **Bitmap Index / Heap Scan** | Usar un índice para reunir las ubicaciones que coinciden y luego leerlas en el orden del disco | Bueno para una cantidad media de filas |
+| **Nested Loop** | Por cada fila de un lado, buscar las coincidencias en el otro | Rápido cuando un lado es pequeño y el otro está indexado |
+| **Hash Join** | Construir una tabla hash con un lado y sondearla con el otro | Bueno para combinar conjuntos grandes con `=` |
+| **Sort**, **HashAggregate** | Ordenar para `ORDER BY`; agrupar para `GROUP BY` | Cuidado con los ordenamientos que se desbordan al disco con muchos datos |
 
-## Fix 1: Add an index
+## Solución 1: agregar un índice
 
-The plan above reads 44,491 rows to find 15. That's the job of an index:
+El plan anterior lee 44,491 filas para encontrar 15. Ese es el trabajo de un índice:
 
 ```sql
 CREATE INDEX idx_sessions_patron ON computer_sessions (patron_id);
-ANALYZE computer_sessions;   -- refresh the statistics the planner uses
+ANALYZE computer_sessions;   -- actualizar las estadísticas que usa el planificador
 
 EXPLAIN ANALYZE
 SELECT started_at, minutes
@@ -87,23 +87,23 @@ WHERE patron_id = 42;
  Execution Time: 0.092 ms
 ```
 
-**Result:** from 1.88 ms (sequential scan of 44,491 rows) to 0.09 ms (index lookup of 15 rows), about 20 times faster. The estimated cost dropped from 875 to 36. That sentence, with those numbers, is what belongs in your report.
+**Resultado:** de 1.88 ms (recorrido secuencial de 44,491 filas) a 0.09 ms (búsqueda por índice de 15 filas), unas 20 veces más rápido. El costo estimado bajó de 875 a 36. Esa oración, con esos números, es lo que va en tu informe.
 
-## Fix 2: Write the query so the index can be used
+## Solución 2: escribir la consulta para que pueda usar el índice
 
-An index on `checked_out_at` stores timestamps in order. Wrapping the column in a function hides it from the index:
+Un índice sobre `checked_out_at` guarda las marcas de tiempo en orden. Envolver la columna en una función la oculta del índice:
 
 ```sql
 CREATE INDEX idx_loans_checked_out ON loans (checked_out_at);
 
--- Can't use the index: date() must be calculated for every row first
+-- No puede usar el índice: primero hay que calcular date() para cada fila
 EXPLAIN ANALYZE
 SELECT count(*) FROM loans
 WHERE date(checked_out_at) = DATE '2026-03-14';
 --  Seq Scan on loans ... Rows Removed by Filter: 63934
 --  Execution Time: 5.035 ms
 
--- Same question, written as a range on the bare column: uses the index
+-- La misma pregunta, escrita como un rango sobre la columna sin modificar: usa el índice
 EXPLAIN ANALYZE
 SELECT count(*) FROM loans
 WHERE checked_out_at >= DATE '2026-03-14'
@@ -112,11 +112,11 @@ WHERE checked_out_at >= DATE '2026-03-14'
 --  Execution Time: 0.062 ms
 ```
 
-The index existed in both cases. Only the second query could use it, and it ran about 80 times faster. Other patterns that hide a column from its index: `lower(email) = ...` (fix: an index on `lower(email)`), `LIKE '%term'` with a leading wildcard, and comparing a column to a value of a different type.
+El índice existía en ambos casos. Solo la segunda consulta pudo usarlo, y se ejecutó unas 80 veces más rápido. Otros patrones que ocultan una columna de su índice: `lower(email) = ...` (solución: un índice sobre `lower(email)`), `LIKE '%término'` con un comodín al principio, y comparar una columna con un valor de otro tipo.
 
-## Fix 3: Rewrite a slow query
+## Solución 3: reescribir una consulta lenta
 
-Indexes aren't the only tool. This query asks "how many holds does each patron have?" with a **correlated subquery**, one that runs once for every row of the outer query:
+Los índices no son la única herramienta. Esta consulta pregunta "¿cuántas reservas tiene cada usuario?" con una **subconsulta correlacionada**, que se ejecuta una vez por cada fila de la consulta externa:
 
 ```sql
 EXPLAIN ANALYZE
@@ -136,7 +136,7 @@ FROM patrons AS p;
  Execution Time: 924.534 ms
 ```
 
-`loops=4000` is the clue: the entire `holds` table was scanned 4,000 times. Rewritten as one join and one `GROUP BY`, the work is done once:
+`loops=4000` es la pista: toda la tabla `holds` se recorrió 4,000 veces. Reescrita como un JOIN y un `GROUP BY`, el trabajo se hace una sola vez:
 
 ```sql
 EXPLAIN ANALYZE
@@ -148,11 +148,11 @@ GROUP BY p.patron_id;
 --  Execution Time: 5.152 ms
 ```
 
-From 925 ms to 5.2 ms, about 180 times faster, and the results are identical. (An index on `holds.patron_id` would also rescue the first version. Try it, and compare all three timings.)
+De 925 ms a 5.2 ms, unas 180 veces más rápido, y los resultados son idénticos. (Un índice sobre `holds.patron_id` también salvaría la primera versión. Pruébalo y compara los tres tiempos).
 
-## Fix 4: Partition a large table
+## Solución 4: particionar una tabla grande
 
-**Partitioning** splits one large table into smaller physical pieces, while queries still see one table. When a query's `WHERE` clause covers only some partitions, PostgreSQL skips the others entirely; this is called **partition pruning**. Partitioning by date is the most common choice, because most questions are about recent data and old data can be archived a whole partition at a time.
+El **particionamiento** divide una tabla grande en piezas físicas más pequeñas, mientras que las consultas siguen viendo una sola tabla. Cuando la cláusula `WHERE` de una consulta abarca solo algunas particiones, PostgreSQL se salta por completo las demás; esto se llama **poda de particiones** (*partition pruning*). Particionar por fecha es lo más común, porque la mayoría de las preguntas son sobre datos recientes y los datos viejos se pueden archivar de una partición a la vez.
 
 ```sql
 CREATE TABLE sessions_by_year (
@@ -161,7 +161,7 @@ CREATE TABLE sessions_by_year (
     patron_id   INTEGER,
     started_at  TIMESTAMPTZ NOT NULL,
     minutes     SMALLINT    NOT NULL,
-    PRIMARY KEY (session_id, started_at)     -- must include the partition key
+    PRIMARY KEY (session_id, started_at)     -- debe incluir la clave de partición
 ) PARTITION BY RANGE (started_at);
 
 CREATE TABLE sessions_2024 PARTITION OF sessions_by_year
@@ -188,71 +188,71 @@ GROUP BY branch_id;
          Filter: ((started_at >= ...) AND (started_at < ...))
 ```
 
-Only `sessions_2026` was read; the 2024 and 2025 partitions were pruned. With 44,000 rows the time saved is tiny. With 44 million rows, partitioning is often what keeps a system usable.
+Solo se leyó `sessions_2026`; las particiones de 2024 y 2025 se podaron. Con 44,000 filas, el tiempo que se ahorra es mínimo. Con 44 millones de filas, el particionamiento suele ser lo que mantiene usable un sistema.
 
 ```{note}
-Partitioning has costs: the primary key must include the partition column, you must create new partitions before data for them arrives (or add a `DEFAULT` partition), and queries that *don't* filter on the partition key may get slower. Don't partition a table just because you can. Partition when a table is very large and most queries filter on the same column.
+El particionamiento tiene costos: la clave primaria debe incluir la columna de partición, tienes que crear las particiones nuevas antes de que lleguen sus datos (o agregar una partición `DEFAULT`), y las consultas que *no* filtran por la clave de partición pueden volverse más lentas. No particiones una tabla solo porque puedes. Particiona cuando una tabla es muy grande y la mayoría de las consultas filtran por la misma columna.
 ```
 
-## Making changes faster too (the "C, U, D" in CRUD)
+## Acelerar también los cambios (la "C", la "U" y la "D" de CRUD)
 
-Assignment 3 asks you to optimize your CRUD queries, not just your `SELECT`s:
+La Tarea 3 te pide optimizar tus consultas CRUD, no solo tus `SELECT`:
 
-- **Batch inserts.** One `INSERT ... VALUES (...), (...), (...)` with 1,000 rows, or `COPY`, is far faster than 1,000 separate `INSERT`s.
-- **Wrap many changes in one transaction.** Each `COMMIT` has to wait for the disk; one `COMMIT` for 1,000 changes is much faster than 1,000 commits.
-- **Make `UPDATE` and `DELETE` find their rows quickly.** `UPDATE loans SET ... WHERE patron_id = 42` needs an index on `patron_id` just like a `SELECT` does. Check with `BEGIN; EXPLAIN ANALYZE UPDATE ...; ROLLBACK;`.
-- **Remember indexes slow writes.** If you added five indexes to speed up reads, measure your inserts before and after too, and report the trade-off.
+- **Inserciones por lotes.** Un solo `INSERT ... VALUES (...), (...), (...)` con 1,000 filas, o `COPY`, es muchísimo más rápido que 1,000 `INSERT` separados.
+- **Agrupa muchos cambios en una sola transacción.** Cada `COMMIT` tiene que esperar al disco; un `COMMIT` para 1,000 cambios es mucho más rápido que 1,000 confirmaciones.
+- **Haz que `UPDATE` y `DELETE` encuentren rápido sus filas.** `UPDATE loans SET ... WHERE patron_id = 42` necesita un índice sobre `patron_id`, igual que un `SELECT`. Compruébalo con `BEGIN; EXPLAIN ANALYZE UPDATE ...; ROLLBACK;`.
+- **Recuerda que los índices hacen más lentas las escrituras.** Si agregaste cinco índices para acelerar las lecturas, mide también tus inserciones antes y después, y reporta el costo.
 
-## Keeping statistics current: `ANALYZE` and `VACUUM`
+## Mantener al día las estadísticas: `ANALYZE` y `VACUUM`
 
-The planner chooses between plans using **statistics** about your data: row counts, common values, how values are distributed. If you load a lot of data and immediately run queries, those statistics may be stale and the planner may choose badly. Run:
+El planificador elige entre los planes usando **estadísticas** sobre tus datos: conteos de filas, valores comunes, cómo se distribuyen los valores. Si cargas muchos datos y ejecutas consultas de inmediato, esas estadísticas pueden estar desactualizadas y el planificador puede elegir mal. Ejecuta:
 
 ```sql
-ANALYZE loans;          -- refresh statistics for one table
-ANALYZE;                -- ...or for the whole database
+ANALYZE loans;          -- actualizar las estadísticas de una tabla
+ANALYZE;                -- ...o de toda la base de datos
 ```
 
-When rows are updated or deleted, PostgreSQL keeps the old versions until they're cleaned up. `VACUUM` reclaims that space. The **autovacuum** background process does both jobs automatically, so you rarely need to run them by hand, except right after a big load or a big delete. (`VACUUM FULL` rewrites the whole table and locks it while it works; don't use it casually.)
+Cuando se actualizan o eliminan filas, PostgreSQL conserva las versiones viejas hasta que se limpian. `VACUUM` recupera ese espacio. El proceso de fondo **autovacuum** hace ambos trabajos automáticamente, así que rara vez necesitas ejecutarlos a mano, salvo justo después de una carga grande o de una eliminación grande. (`VACUUM FULL` reescribe toda la tabla y la bloquea mientras trabaja; no lo uses a la ligera).
 
-## Reporting your results
+## Reportar tus resultados
 
-For each optimization, your technical report should include:
+Para cada optimización, tu informe técnico debe incluir:
 
-1. **The query** (the SQL).
-2. **The problem**: the relevant lines of the "before" plan and what they reveal ("sequential scan removed 44,476 rows to return 15").
-3. **The change** you made, and why you expected it to help.
-4. **The "after" plan** and timing.
-5. **The comparison**: before vs. after, as numbers and as a ratio ("1.88 ms to 0.09 ms, about 20× faster").
-6. **The trade-off**, if any (slower inserts, more disk space, a summary that can be out of date).
+1. **La consulta** (el SQL).
+2. **El problema**: las líneas relevantes del plan "antes" y lo que revelan ("el recorrido secuencial descartó 44,476 filas para devolver 15").
+3. **El cambio** que hiciste y por qué esperabas que ayudara.
+4. **El plan "después"** y su tiempo.
+5. **La comparación**: antes y después, en números y como razón ("de 1.88 ms a 0.09 ms, unas 20× más rápido").
+6. **El costo**, si lo hay (inserciones más lentas, más espacio en disco, un resumen que puede quedar desactualizado).
 
 ```{tip}
-Timings vary from run to run, and the first run is often slower because data isn't in memory yet. Run each query **three times** and report the middle value (the median). Say which version of PostgreSQL and what kind of computer you used.
+Los tiempos varían de una ejecución a otra, y la primera suele ser más lenta porque los datos todavía no están en memoria. Ejecuta cada consulta **tres veces** y reporta el valor de en medio (la mediana). Indica qué versión de PostgreSQL y qué tipo de computadora usaste.
 ```
 
-A compact way to present the evidence:
+Una manera compacta de presentar la evidencia:
 
-| Query | Change | Before | After | Speed-up |
+| Consulta | Cambio | Antes | Después | Aceleración |
 |---|---|---:|---:|---:|
-| Sessions for one patron | Index on `computer_sessions(patron_id)` | 1.88 ms | 0.09 ms | ~20× |
-| Loans on one day | Rewrote `date(col) =` as a range | 5.04 ms | 0.06 ms | ~80× |
-| Holds per patron | Correlated subquery → `LEFT JOIN` + `GROUP BY` | 924.5 ms | 5.2 ms | ~180× |
+| Sesiones de un usuario | Índice sobre `computer_sessions(patron_id)` | 1.88 ms | 0.09 ms | ~20× |
+| Préstamos de un día | Reescribí `date(col) =` como un rango | 5.04 ms | 0.06 ms | ~80× |
+| Reservas por usuario | Subconsulta correlacionada → `LEFT JOIN` + `GROUP BY` | 924.5 ms | 5.2 ms | ~180× |
 
-See the [Technical Reports](../../appendices/technical-reports.md) appendix for how to write up the rest.
+Consulta el apéndice [Informes técnicos](../../appendices/technical-reports.md) para saber cómo redactar el resto.
 
 ## Práctica
 
-1. Run `EXPLAIN ANALYZE` on: all holds placed by patron 100. Add an index on `holds(patron_id)`, `ANALYZE`, and measure again. Report both numbers.
-2. Find a query in your Exercise 5 work that filters with a function around a column. Rewrite it so an index can be used, and prove it with `EXPLAIN ANALYZE`.
-3. Create a composite index on `loans (patron_id, checked_out_at)`. Show a query that benefits from it, and one that filters only on `checked_out_at` and doesn't.
+1. Ejecuta `EXPLAIN ANALYZE` sobre: todas las reservas hechas por el usuario 100. Agrega un índice sobre `holds(patron_id)`, ejecuta `ANALYZE` y vuelve a medir. Reporta ambos números.
+2. Busca en tu trabajo del Ejercicio 5 una consulta que filtre con una función alrededor de una columna. Reescríbela para que se pueda usar un índice y demuéstralo con `EXPLAIN ANALYZE`.
+3. Crea un índice compuesto sobre `loans (patron_id, checked_out_at)`. Muestra una consulta que se beneficie de él y otra que filtre solo por `checked_out_at` y no se beneficie.
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Performance is an equity issue too. A catalog search that takes eight seconds on a fast home connection may time out entirely on a library's busiest public computer, or on a phone with a weak signal, and those are often the users with no other option. "Fast enough" depends on who you test with.
+El rendimiento también es una cuestión de equidad. Una búsqueda en el catálogo que tarda ocho segundos con una conexión rápida en casa puede agotar el tiempo de espera en la computadora pública más usada de la biblioteca, o en un teléfono con poca señal, y esos suelen ser los usuarios que no tienen otra opción. "Suficientemente rápido" depende de con quién lo pruebes.
 ```
 
 ## Lecturas opcionales
 
-- PostgreSQL Documentation: [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)
-- PostgreSQL Documentation: [Table Partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html)
-- PostgreSQL Documentation: [Populating a Database](https://www.postgresql.org/docs/current/populate.html) (fast loading)
-- Rogov, E. (2023). *PostgreSQL 14 Internals*, Part IV, "Query Execution." Postgres Professional. Free PDF at [postgrespro.com](https://edu.postgrespro.com/postgresql_internals-14_en.pdf)
+- Documentación de PostgreSQL: [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) (en inglés)
+- Documentación de PostgreSQL: [Table Partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html)
+- Documentación de PostgreSQL: [Populating a Database](https://www.postgresql.org/docs/current/populate.html) (carga rápida)
+- Rogov, E. (2023). *PostgreSQL 14 Internals*, parte IV, "Query Execution". Postgres Professional. PDF gratuito en [postgrespro.com](https://edu.postgrespro.com/postgresql_internals-14_en.pdf) (en inglés)

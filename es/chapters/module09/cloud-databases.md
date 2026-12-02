@@ -1,91 +1,91 @@
-# Cloud Databases
+# Bases de datos en la nube
 
-## Why Cloud Databases?
+## ¿Por qué bases de datos en la nube?
 
-Traditional on-premises databases require:
-- Hardware purchase and maintenance
-- Software installation and updates
-- Backup management
-- Disaster recovery planning
-- Scaling for growth
+Las bases de datos tradicionales en las instalaciones propias (*on-premises*) requieren:
+- Comprar y mantener el hardware
+- Instalar y actualizar el software
+- Administrar los respaldos
+- Planificar la recuperación ante desastres
+- Escalar para el crecimiento
 
-**Cloud databases** handle all this for you.
+Las **bases de datos en la nube** se encargan de todo esto por ti.
 
 ---
 
-## Benefits of Cloud Databases
+## Beneficios de las bases de datos en la nube
 
-| Benefit | Description |
+| Beneficio | Descripción |
 |---------|-------------|
-| **No Hardware** | Provider manages servers |
-| **Scalability** | Grow/shrink on demand |
-| **High Availability** | Automatic replication |
-| **Backup & Recovery** | Automated backups |
-| **Pay-per-Use** | Pay only for what you use |
-| **Global Reach** | Deploy anywhere in the world |
+| **Sin hardware** | El proveedor administra los servidores |
+| **Escalabilidad** | Crecen o se reducen según la demanda |
+| **Alta disponibilidad** | Replicación automática |
+| **Respaldo y recuperación** | Respaldos automatizados |
+| **Pago por uso** | Pagas solo lo que usas |
+| **Alcance global** | Puedes desplegarlas en cualquier parte del mundo |
 
 ---
 
-## Major Cloud Database Providers
+## Principales proveedores de bases de datos en la nube
 
 ### Amazon Web Services (AWS)
 
 **Amazon RDS (Relational Database Service)**
-- Supports PostgreSQL, MySQL, SQL Server, Oracle
-- Automatic backups and updates
-- Multi-AZ deployment for high availability
+- Admite PostgreSQL, MySQL, SQL Server y Oracle
+- Respaldos y actualizaciones automáticos
+- Despliegue Multi-AZ para alta disponibilidad
 
 **Amazon Aurora**
-- MySQL and PostgreSQL compatible
-- 5x faster than standard MySQL
-- Auto-scaling storage
+- Compatible con MySQL y PostgreSQL
+- 5 veces más rápido que MySQL estándar
+- Almacenamiento que escala automáticamente
 
 ### Google Cloud Platform (GCP)
 
 **Cloud SQL**
-- Supports PostgreSQL, MySQL, SQL Server
-- Easy migration from on-premises
-- Automatic replication
+- Admite PostgreSQL, MySQL y SQL Server
+- Migración sencilla desde las instalaciones propias
+- Replicación automática
 
 **Cloud Spanner**
-- Globally distributed
-- Horizontally scalable
-- Strong consistency
+- Distribuida globalmente
+- Escalable horizontalmente
+- Consistencia fuerte
 
 ### Microsoft Azure
 
 **Azure SQL Database**
-- SQL Server compatible
-- Built-in AI optimization
-- Serverless option
+- Compatible con SQL Server
+- Optimización integrada con IA
+- Opción sin servidor
 
 **Azure Database for PostgreSQL**
-- Managed PostgreSQL
-- Flexible server options
+- PostgreSQL administrado
+- Opciones de servidor flexibles
 
 ---
 
-## Database as a Service (DBaaS)
+## Base de datos como servicio (DBaaS)
 
-Cloud databases are often called **DBaaS**—the provider manages:
+A las bases de datos en la nube a menudo se les llama **DBaaS** (*Database as a Service*); el proveedor administra:
 
-| Provider Manages | You Manage |
+| El proveedor administra | Tú administras |
 |------------------|------------|
-| Hardware | Schema design |
-| Operating system | Data |
-| Database software | Queries |
-| Backups | Security policies |
-| Updates | Application code |
-| Monitoring | Access control |
+| El hardware | El diseño del esquema |
+| El sistema operativo | Los datos |
+| El software de la base de datos | Las consultas |
+| Los respaldos | Las políticas de seguridad |
+| Las actualizaciones | El código de la aplicación |
+| La supervisión | El control de acceso |
 
 ---
 
-## Connecting to Cloud Databases
+## Conectarse a bases de datos en la nube
 
-Connection is similar to local databases, but over the internet:
+La conexión es parecida a la de las bases de datos locales, pero a través de internet:
 
 ```python
-# Example: Connecting to AWS RDS PostgreSQL
+# Ejemplo: conectarse a PostgreSQL en AWS RDS
 import psycopg2
 
 conn = psycopg2.connect(
@@ -97,84 +97,84 @@ conn = psycopg2.connect(
 )
 ```
 
-### Security Considerations
+### Consideraciones de seguridad
 
-- Use **SSL/TLS** for encrypted connections
-- Configure **firewall rules** (Security Groups, IP allowlists)
-- Use **strong passwords** or IAM authentication
-- Enable **audit logging**
+- Usa **SSL/TLS** para cifrar las conexiones
+- Configura **reglas de firewall** (Security Groups, listas de IP permitidas)
+- Usa **contraseñas robustas** o autenticación IAM
+- Activa los **registros de auditoría**
 
 ---
 
-## Cost Considerations
+## Consideraciones de costo
 
-Cloud database pricing typically includes:
+El precio de las bases de datos en la nube normalmente incluye:
 
-| Component | Description |
+| Componente | Descripción |
 |-----------|-------------|
-| **Instance hours** | Compute time |
-| **Storage** | GB per month |
-| **I/O** | Read/write operations |
-| **Backup storage** | Beyond included amount |
-| **Data transfer** | Outbound traffic |
+| **Horas de instancia** | Tiempo de cómputo |
+| **Almacenamiento** | GB por mes |
+| **E/S** | Operaciones de lectura y escritura |
+| **Almacenamiento de respaldos** | Lo que exceda la cantidad incluida |
+| **Transferencia de datos** | Tráfico de salida |
 
-### Cost Optimization Tips
+### Consejos para optimizar el costo
 
-1. **Right-size instances** - Don't over-provision
-2. **Use reserved instances** - Commit for discounts
-3. **Auto-pause** - Stop when not in use
-4. **Monitor usage** - Track and adjust
-
----
-
-## Migration Strategies
-
-### Lift and Shift
-Move existing database as-is to the cloud.
-- Fastest approach
-- Minimal changes required
-
-### Re-platform
-Make minor optimizations during migration.
-- Use managed services
-- Update connection strings
-
-### Re-architect
-Redesign for cloud-native features.
-- Microservices architecture
-- Serverless databases
-- Most effort, most benefit
+1. **Elige el tamaño adecuado de las instancias**: no aprovisiones de más
+2. **Usa instancias reservadas**: comprométete a cambio de descuentos
+3. **Pausa automática**: detenlas cuando no se usen
+4. **Supervisa el uso**: dale seguimiento y ajusta
 
 ---
 
-## Hybrid Approaches
+## Estrategias de migración
 
-Many organizations use a **hybrid** model:
-- Critical data on-premises
-- Development/testing in cloud
-- Disaster recovery in cloud
-- New applications cloud-native
+### Trasladar sin cambios (*lift and shift*)
+Mover la base de datos existente tal como está a la nube.
+- El enfoque más rápido
+- Requiere cambios mínimos
+
+### Cambiar de plataforma (*re-platform*)
+Hacer optimizaciones menores durante la migración.
+- Usar servicios administrados
+- Actualizar las cadenas de conexión
+
+### Rediseñar (*re-architect*)
+Rediseñar para aprovechar las funciones propias de la nube.
+- Arquitectura de microservicios
+- Bases de datos sin servidor
+- El mayor esfuerzo y el mayor beneficio
+
+---
+
+## Enfoques híbridos
+
+Muchas organizaciones usan un modelo **híbrido**:
+- Los datos críticos en las instalaciones propias
+- El desarrollo y las pruebas en la nube
+- La recuperación ante desastres en la nube
+- Las aplicaciones nuevas, nativas de la nube
 
 ---
 
 ## Resumen
 
-- Cloud databases eliminate infrastructure management
-- Major providers: AWS, Google Cloud, Azure
-- Benefits: scalability, availability, cost efficiency
-- Consider security, compliance, and cost factors
-- Migration can be gradual or all-at-once
+- Las bases de datos en la nube eliminan la administración de la infraestructura
+- Proveedores principales: AWS, Google Cloud, Azure
+- Beneficios: escalabilidad, disponibilidad, eficiencia de costos
+- Considera la seguridad, el cumplimiento normativo y los factores de costo
+- La migración puede ser gradual o de una sola vez
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Moving a library's patron database to the cloud moves it into someone else's building, sometimes in another state or country, under a contract the patrons never see. Questions to ask any vendor: Where is the data stored? Who at the company can read it? What happens to it if the contract ends? Will they tell us if law enforcement requests it? (Module 14 covers Illinois's Library Records Confidentiality Act.)
+Trasladar la base de datos de usuarios de una biblioteca a la nube la lleva al edificio de otra organización, a veces en otro estado o país, bajo un contrato que los usuarios nunca ven. Preguntas para cualquier proveedor: ¿Dónde se guardan los datos? ¿Quién en la empresa puede leerlos? ¿Qué pasa con ellos si termina el contrato? ¿Nos avisarán si las autoridades los solicitan? (El módulo 14 trata la Ley de Confidencialidad de los Registros de Bibliotecas de Illinois).
 ```
 
 ## Lecturas opcionales
 
-- Rob & Coronel, *Database Systems*, Chapter 15, "Database Connectivity and Web Technologies" (on Canvas)
-- WeAreBrain. [Cloud-based vs traditional databases: Which one should you choose?](https://wearebrain.com/blog/cloud-based-vs-traditional-databases-comparison)
+- Rob & Coronel, *Database Systems*, capítulo 15, "Database Connectivity and Web Technologies" (en Canvas)
+- WeAreBrain. [Cloud-based vs traditional databases: Which one should you choose?](https://wearebrain.com/blog/cloud-based-vs-traditional-databases-comparison) (en inglés)
 
 ---
 
-**Next Module:** [Python & PostgreSQL Integration](../module10/overview.md)
+**Siguiente módulo:** [Integración de Python y PostgreSQL](../module10/overview.md)

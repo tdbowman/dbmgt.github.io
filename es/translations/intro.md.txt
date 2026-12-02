@@ -4,10 +4,11 @@
 ### 2 5831b2d8
 Te damos la bienvenida a **Introducción a la Gestión de Bases de Datos**, un libro de texto interactivo en línea para los cursos INF 251 / IM 751 / LIS 751 de la Escuela de Estudios de la Información (School of Information Studies).
 
-```{admonition} Edición en español
-:class: note
-Esta es la edición en español del libro. El código SQL, los nombres de las tablas y columnas y los datos de ejemplo son idénticos a los de la [edición en inglés](https://tdbowman.github.io/dbmgt.github.io/), así que puedes trabajar con cualquiera de las dos. Esta traducción está en revisión; si encuentras un error, avísale a tu profesor.
-```
+### 3 a93caf13
+Edición en español
+
+### 4 6b534e36
+Esta es la edición en español del libro. El código SQL, los nombres de las tablas y columnas y los datos de ejemplo son idénticos a los de la [edición en inglés](https://tdbowman.github.io/dbmgt.github.io/), así que puedes trabajar con cualquiera de las dos o pasar de una a otra. Esta traducción está en revisión; si encuentras un error o algo que no se entiende, avísale a tu profesor.
 
 ### 3 5f740dc0
 Información del curso

@@ -1,40 +1,40 @@
-# Entity-Relationship Modeling
+# Modelado entidad-relación
 
-## What is ER Modeling?
+## ¿Qué es el modelado entidad-relación?
 
-**Entity-Relationship (ER) modeling** is a technique for designing databases visually before implementation. It helps you:
+El **modelado entidad-relación (ER)** es una técnica para diseñar bases de datos de forma visual antes de implementarlas. Te ayuda a:
 
-- Understand the data requirements
-- Identify entities and their relationships
-- Communicate designs with stakeholders
-- Avoid costly redesigns later
+- Entender qué datos se necesitan
+- Identificar las entidades y sus relaciones
+- Comunicar el diseño a las personas interesadas
+- Evitar rediseños costosos más adelante
 
-Think of it as creating a blueprint before building a house.
+Piénsalo como hacer el plano antes de construir una casa.
 
 ---
 
-## Core Concepts
+## Conceptos básicos
 
-### Entities
+### Entidades
 
-An **entity** is a "thing" we want to store data about.
+Una **entidad** es una "cosa" sobre la que queremos guardar datos.
 
-**Examples:**
-- Customer
-- Product
-- Order
-- Employee
-- Store
+**Ejemplos:**
+- Cliente
+- Producto
+- Pedido
+- Empleado
+- Tienda
 
-**Entity Instance:** A specific occurrence of an entity
-- Entity: Customer
-- Instance: "John Smith, customer #1234"
+**Instancia de una entidad:** un caso concreto de una entidad
+- Entidad: Cliente
+- Instancia: "John Smith, cliente n.º 1234"
 
-### Attributes
+### Atributos
 
-**Attributes** are properties that describe an entity.
+Los **atributos** son las propiedades que describen una entidad.
 
-**Example - Customer Entity:**
+**Ejemplo: la entidad Cliente (Customer):**
 - customer_id
 - first_name
 - last_name
@@ -42,179 +42,179 @@ An **entity** is a "thing" we want to store data about.
 - phone
 - address
 
-#### Types of Attributes
+#### Tipos de atributos
 
-| Type | Description | Example |
+| Tipo | Descripción | Ejemplo |
 |------|-------------|---------|
-| **Simple** | Cannot be divided | first_name |
-| **Composite** | Can be divided into parts | address → street, city, state, zip |
-| **Derived** | Calculated from other attributes | age (from birthdate) |
-| **Multivalued** | Can have multiple values | phone_numbers |
+| **Simple** | No se puede dividir | first_name |
+| **Compuesto** | Se puede dividir en partes | address → street, city, state, zip |
+| **Derivado** | Se calcula a partir de otros atributos | la edad (a partir de la fecha de nacimiento) |
+| **Multivaluado** | Puede tener varios valores | phone_numbers |
 
 ```{note}
-In relational databases, we typically avoid multivalued attributes by creating separate tables.
+En las bases de datos relacionales, normalmente evitamos los atributos multivaluados creando tablas separadas.
 ```
 
-### Relationships
+### Relaciones
 
-A **relationship** shows how entities are connected.
+Una **relación** muestra cómo se conectan las entidades.
 
-**Examples:**
-- Customer **places** Order
-- Employee **works in** Department
-- Product **belongs to** Category
+**Ejemplos:**
+- Un cliente **hace** un pedido
+- Un empleado **trabaja en** un departamento
+- Un producto **pertenece a** una categoría
 
-#### Relationship Degree
+#### Grado de una relación
 
-| Degree | Entities Involved | Example |
+| Grado | Entidades que participan | Ejemplo |
 |--------|-------------------|---------|
-| Unary | 1 (self-referencing) | Employee **manages** Employee |
-| Binary | 2 | Customer **places** Order |
-| Ternary | 3 | Doctor **prescribes** Medicine **to** Patient |
+| Unaria | 1 (autorreferencial) | Un empleado **supervisa** a otro empleado |
+| Binaria | 2 | Un cliente **hace** un pedido |
+| Ternaria | 3 | Un médico **receta** un medicamento **a** un paciente |
 
-Most relationships are binary.
+La mayoría de las relaciones son binarias.
 
 ---
 
-## Cardinality
+## Cardinalidad
 
-**Cardinality** defines how many instances of one entity relate to another.
+La **cardinalidad** define con cuántas instancias de una entidad se relaciona cada instancia de otra.
 
-### One-to-One (1:1)
+### Uno a uno (1:1)
 
-One instance of A relates to exactly one instance of B.
+Una instancia de A se relaciona exactamente con una instancia de B.
 
-**Example:** Each employee has one parking spot; each parking spot belongs to one employee.
+**Ejemplo:** cada empleado tiene un lugar de estacionamiento; cada lugar de estacionamiento pertenece a un empleado.
 
 ```
 [Employee] 1 -------- 1 [ParkingSpot]
 ```
 
-### One-to-Many (1:N)
+### Uno a muchos (1:N)
 
-One instance of A relates to many instances of B.
+Una instancia de A se relaciona con muchas instancias de B.
 
-**Example:** One department has many employees; each employee belongs to one department.
+**Ejemplo:** un departamento tiene muchos empleados; cada empleado pertenece a un departamento.
 
 ```
 [Department] 1 -------- N [Employee]
 ```
 
-### Many-to-Many (M:N)
+### Muchos a muchos (M:N)
 
-Many instances of A relate to many instances of B.
+Muchas instancias de A se relacionan con muchas instancias de B.
 
-**Example:** Students enroll in many courses; courses have many students.
+**Ejemplo:** cada estudiante se inscribe en muchos cursos; cada curso tiene muchos estudiantes.
 
 ```
 [Student] M -------- N [Course]
 ```
 
 ```{important}
-Many-to-many relationships require a **junction table** (also called bridge table or associative entity) when implemented in a database.
+Las relaciones de muchos a muchos requieren una **tabla de unión** (también llamada tabla puente o entidad asociativa) cuando se implementan en una base de datos.
 ```
 
 ---
 
-## Participation
+## Participación
 
-**Participation** defines whether all instances must participate in a relationship.
+La **participación** define si todas las instancias deben participar en una relación.
 
-### Total Participation (Mandatory)
+### Participación total (obligatoria)
 
-Every instance MUST participate in the relationship.
+Cada instancia DEBE participar en la relación.
 
-**Example:** Every order must have a customer.
+**Ejemplo:** cada pedido debe tener un cliente.
 
-### Partial Participation (Optional)
+### Participación parcial (opcional)
 
-Instances MAY participate in the relationship.
+Las instancias PUEDEN participar en la relación.
 
-**Example:** An employee may or may not manage other employees.
-
----
-
-## Identifying vs. Non-Identifying Relationships
-
-### Identifying Relationship
-
-The child entity's existence depends on the parent. The parent's key becomes part of the child's primary key.
-
-**Example:** Order and OrderItem
-- An OrderItem cannot exist without an Order
-- OrderItem's PK might be (order_id, line_number)
-
-### Non-Identifying Relationship
-
-The child entity can exist independently. The parent's key is just a foreign key.
-
-**Example:** Employee and Department
-- An employee references a department
-- But employee_id alone identifies the employee
+**Ejemplo:** un empleado puede supervisar o no a otros empleados.
 
 ---
 
-## Steps for ER Modeling
+## Relaciones identificadoras y no identificadoras
 
-1. **Identify Entities**
-   - What "things" do we need to track?
-   - Look for nouns in requirements
+### Relación identificadora
 
-2. **Identify Attributes**
-   - What do we need to know about each entity?
-   - Determine the primary key
+La existencia de la entidad hija depende de la entidad padre. La clave del padre pasa a formar parte de la clave primaria del hijo.
 
-3. **Identify Relationships**
-   - How are entities connected?
-   - Look for verbs in requirements
+**Ejemplo:** Order y OrderItem (pedido y línea del pedido)
+- Un OrderItem no puede existir sin un Order
+- La clave primaria de OrderItem podría ser (order_id, line_number)
 
-4. **Determine Cardinality**
-   - How many of each?
-   - 1:1, 1:N, or M:N?
+### Relación no identificadora
 
-5. **Determine Participation**
-   - Is participation required or optional?
+La entidad hija puede existir de forma independiente. La clave del padre es solo una clave foránea.
 
-6. **Draw the Diagram**
-   - Use standard notation
-   - Review with stakeholders
+**Ejemplo:** Employee y Department (empleado y departamento)
+- Un empleado hace referencia a un departamento
+- Pero employee_id por sí solo identifica al empleado
 
 ---
 
-## Example: Coffee Shop
+## Pasos para el modelado entidad-relación
 
-**Business Requirements:**
-- We have multiple stores in different cities
-- Each store has employees who work there
-- Employees have a home store but may work at others
-- We sell products organized into categories
-- Customers make purchases (transactions)
-- Some customers have loyalty cards
+1. **Identifica las entidades**
+   - ¿Qué "cosas" necesitamos registrar?
+   - Busca los sustantivos en los requisitos
 
-**Entities Identified:**
-- Store
-- Employee
-- Product
-- Category
-- Customer
-- Transaction
+2. **Identifica los atributos**
+   - ¿Qué necesitamos saber de cada entidad?
+   - Determina la clave primaria
 
-**Relationships:**
-- Store **employs** Employee (1:N)
-- Product **belongs to** Category (N:1)
-- Customer **makes** Transaction (1:N)
-- Transaction **includes** Product (M:N → needs junction table)
+3. **Identifica las relaciones**
+   - ¿Cómo se conectan las entidades?
+   - Busca los verbos en los requisitos
+
+4. **Determina la cardinalidad**
+   - ¿Cuántos de cada uno?
+   - ¿1:1, 1:N o M:N?
+
+5. **Determina la participación**
+   - ¿La participación es obligatoria u opcional?
+
+6. **Dibuja el diagrama**
+   - Usa una notación estándar
+   - Revísalo con las personas interesadas
+
+---
+
+## Ejemplo: una cafetería
+
+**Requisitos del negocio:**
+- Tenemos varias tiendas en distintas ciudades
+- Cada tienda tiene empleados que trabajan en ella
+- Los empleados tienen una tienda base, pero pueden trabajar en otras
+- Vendemos productos organizados en categorías
+- Los clientes hacen compras (transacciones)
+- Algunos clientes tienen tarjeta de lealtad
+
+**Entidades identificadas:**
+- Tienda (Store)
+- Empleado (Employee)
+- Producto (Product)
+- Categoría (Category)
+- Cliente (Customer)
+- Transacción (Transaction)
+
+**Relaciones:**
+- Una tienda **emplea** a empleados (1:N)
+- Un producto **pertenece a** una categoría (N:1)
+- Un cliente **hace** transacciones (1:N)
+- Una transacción **incluye** productos (M:N → necesita una tabla de unión)
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Choosing entities is choosing what the system can see. A library that models PATRON but not HOUSEHOLD can't offer family cards; one that models only BOOKs can't track the Wi-Fi hotspots and laptops many patrons depend on. Before drawing boxes, ask who will use the system and whose needs the boxes leave out.
+Elegir las entidades es elegir lo que el sistema puede ver. Una biblioteca que modela PATRON pero no HOUSEHOLD (hogar) no puede ofrecer tarjetas familiares; una que solo modela BOOK no puede registrar los puntos de acceso Wi-Fi y las laptops de las que dependen muchos usuarios. Antes de dibujar los recuadros, pregúntate quién usará el sistema y qué necesidades dejan fuera esos recuadros.
 ```
 
 ## Lecturas opcionales
 
-- Rob & Coronel, *Database Systems*, Chapter 4, "Entity Relationship (ER) Modeling" (on Canvas)
-- Vidhya, Jeyaram, & Ishwarya, *Database Management Systems*, Chapter 2, "Data Models" ([ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/reader.action?docID=5248352&ppg=10#ppg=36))
+- Rob & Coronel, *Database Systems*, capítulo 4, "Entity Relationship (ER) Modeling" (en Canvas)
+- Vidhya, Jeyaram e Ishwarya, *Database Management Systems*, capítulo 2, "Data Models" ([ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/reader.action?docID=5248352&ppg=10#ppg=36))
 
 ---
 
-**Next:** [Drawing ER Diagrams](er-diagrams.md)
+**Siguiente:** [Dibujar diagramas entidad-relación](er-diagrams.md)

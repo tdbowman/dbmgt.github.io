@@ -11,11 +11,15 @@ For every video this writes:
   videos/<name>.html  a small player page (the book shows it in an iframe)
   scripts/video_embeds/<name>.md   the embed block (player + text version) for the chapter page
 
+Spanish edition:  python3 scripts/make_videos.py --es   writes videos/es-<name>.* from
+scripts/video_storyboards_es.py and records durations in videos/es-durations.json.
+
 Run from the repository root:  python3 scripts/make_videos.py [name ...]
 Needs Pillow, numpy, ffmpeg, and the Inter and DejaVu Sans Mono fonts.
 """
 import math
 import re
+import json
 import shutil
 import subprocess
 import sys
@@ -337,7 +341,7 @@ def render_step(video, step, progress):
     d.rectangle((0, 0, P(W * progress), P(6)), fill=GOLD)
     if step.get("key"):
         x = 160
-        spaced(d, (x, 335), f"KEY IDEA · MODULE {video['module']}", font("bold", 30), GOLD, 5)
+        spaced(d, (x, 335), f"{UI['key']} · {UI['module']} {video['module']}", font("bold", 30), GOLD, 5)
         y = 400
         for line in wrap(d, step["key"], font("bold", 78), 1560):
             d.text((P(x), P(y)), line, font=font("bold", 78), fill=TEXT)
@@ -348,7 +352,7 @@ def render_step(video, step, progress):
             y += 56
         return img.resize((W, H), Image.LANCZOS)
     # header
-    x = spaced(d, (80, 58), f"MODULE {video['module']}", font("bold", 28), GOLD, 5)
+    x = spaced(d, (80, 58), f"{UI['module']} {video['module']}", font("bold", 28), GOLD, 5)
     d.text((P(x + 22), P(50)), video["title"], font=font("semibold", 40), fill=TEXT)
     pill = step.get("pill", "")
     if pill:
@@ -429,9 +433,9 @@ def build(name, video, tmp):
 
 
 def player_html(name, video, seconds):
-    t = f"Module {video['module']} animation: {video['title']}"
+    t = f"{UI['animation']} {video['module']}: {video['title']}"
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{UI['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -443,9 +447,9 @@ def player_html(name, video, seconds):
 </head>
 <body>
 <video controls preload="metadata" playsinline poster="{name}.jpg"
-       aria-label="{t}. A text version is on the textbook page below the video.">
+       aria-label="{t}. {UI['aria']}">
   <source src="{name}.mp4" type="video/mp4">
-  Your browser can't play this video. <a href="{name}.mp4">Download it</a> instead.
+  {UI['fallback'].format(name=name)}
 </video>
 </body>
 </html>
@@ -479,9 +483,30 @@ def embed_block(name, video, seconds):
 """
 
 
+UI_TEXT = {
+    "en": {"lang": "en", "module": "MODULE", "key": "KEY IDEA", "animation": "Module",
+           "aria": "A text version is on the textbook page below the video.",
+           "fallback": 'Your browser can\'t play this video. <a href="{name}.mp4">Download it</a> instead.'},
+    "es": {"lang": "es", "module": "MÓDULO", "key": "IDEA CLAVE", "animation": "Animación del módulo",
+           "aria": "Hay una versión en texto en la página del libro, debajo del video.",
+           "fallback": 'Tu navegador no puede reproducir este video. <a href="{name}.mp4">Descárgalo</a>.'},
+}
+UI = UI_TEXT["en"]
+
+
 def main():
+    global VIDEOS, UI
     OUT.mkdir(exist_ok=True)
-    names = sys.argv[1:] or list(VIDEOS)
+    args = sys.argv[1:]
+    lang = "es" if "--es" in args else "en"
+    args = [a for a in args if a != "--es"]
+    if lang == "es":
+        from video_storyboards_es import spanish_videos
+        VIDEOS, UI = spanish_videos(), UI_TEXT["es"]
+        args = [a if a.startswith("es-") else "es-" + a for a in args]
+    names = args or list(VIDEOS)
+    durations_file = OUT / "es-durations.json"
+    durations = json.loads(durations_file.read_text()) if durations_file.exists() else {}
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         for name in names:
@@ -490,7 +515,11 @@ def main():
             secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                          str(OUT / f"{name}.mp4")], capture_output=True, text=True).stdout)
             (OUT / f"{name}.html").write_text(player_html(name, video, secs))
-            (Path("scripts/video_embeds") / f"{name}.md").write_text(embed_block(name, video, secs))
+            if lang == "en":
+                (Path("scripts/video_embeds") / f"{name}.md").write_text(embed_block(name, video, secs))
+            else:   # the Spanish embeds live in the translated overview pages; i18n.py fills in these durations
+                durations[name] = round(secs)
+                durations_file.write_text(json.dumps(durations, indent=1, sort_keys=True) + "\n")
             print(f"{name}: {secs:.1f} s")
 
 

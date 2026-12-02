@@ -1,116 +1,116 @@
-# Module 8: Advanced SQL II
+# Módulo 8: SQL avanzado II
 
 ## Descripción general
 
-This module covers the features that make a database fast, safe, and self-maintaining: views and materialized views, indexes and performance tuning with evidence, transactions, stored procedures, triggers, and custom data types. Take it slowly; Exercise 5 and Assignments 1 and 3 depend on it.
+Este módulo trata las funciones que hacen que una base de datos sea rápida, segura y capaz de mantenerse a sí misma: vistas y vistas materializadas, índices y ajuste del rendimiento basado en evidencia, transacciones, procedimientos almacenados, disparadores y tipos de datos personalizados. Tómatelo con calma; el Ejercicio 5 y las Tareas 1 y 3 dependen de él.
 
-## Watch: All or Nothing
+## Video: Todo o nada
 
 :::{iframe} https://tdbowman.github.io/dbmgt.github.io/videos/es-module08-transactions.html
 :width: 100%
 :label: module08-transactions-animation
 
-**Module 8 animation (1:14).** A checkout is three changes that must succeed or fail together. Watch a transaction commit, then watch one roll back. Pause anytime.
+**Animación del módulo 8 (1:18).** Un préstamo consiste en tres cambios que deben tener éxito o fallar juntos. Observa cómo se confirma una transacción y luego cómo se revierte otra. Puedes pausarla cuando quieras.
 :::
 
 :::{dropdown} Versión en texto de la animación
-**Three changes**
+**Tres cambios**
 
-- Checking out a book someone had on hold takes three changes: record the loan, mark the item as out, and fill the hold. All three must happen, or none.
+- Prestar un libro que alguien tenía reservado requiere tres cambios: registrar el préstamo, marcar el ejemplar como prestado y dar por cumplida la reserva. Deben ocurrir los tres, o ninguno.
 
-**Step 1**
+**Paso 1**
 
-- BEGIN starts a transaction. The new loan row exists, but only inside this transaction. Nobody else can see it yet.
+- BEGIN inicia una transacción. La nueva fila de préstamo existe, pero solo dentro de esta transacción. Nadie más puede verla todavía.
 
-**Step 2**
+**Paso 2**
 
-- The item is marked as on loan, still inside the same transaction.
+- El ejemplar se marca como prestado, todavía dentro de la misma transacción.
 
-**Step 3**
+**Paso 3**
 
-- The patron's hold is marked as filled.
+- La reserva del usuario se marca como cumplida.
 
 **COMMIT**
 
-- COMMIT makes all three changes permanent and visible to everyone at the same moment.
+- COMMIT hace permanentes los tres cambios y los vuelve visibles para todos en el mismo instante.
 
-**What if it fails?**
+**¿Y si falla?**
 
-- Now run it again, but suppose the power fails after step 2. The loan and the item have changed. The hold has not.
+- Ahora ejecútalo de nuevo, pero supón que se va la luz después del paso 2. El préstamo y el ejemplar cambiaron. La reserva no.
 
 **ROLLBACK**
 
-- The transaction never committed, so PostgreSQL undoes all of it: no loan, the item is still available, the hold still waits. Never half done.
+- La transacción nunca se confirmó, así que PostgreSQL la deshace por completo: no hay préstamo, el ejemplar sigue disponible y la reserva sigue esperando. Nunca queda a medias.
 
-**Key idea:** A transaction is all or nothing. BEGIN, make the changes, then COMMIT to keep them all or ROLLBACK to undo them all. Atomicity protects the data, and the patron at the desk.
+**Idea clave:** una transacción es todo o nada. BEGIN, haz los cambios y luego COMMIT para conservarlos todos o ROLLBACK para deshacerlos todos. La atomicidad protege los datos, y a la persona que está en el mostrador.
 :::
 
-## Watch: Finding 15 Rows in 44,491
+## Video: Encontrar 15 filas entre 44,491
 
 :::{iframe} https://tdbowman.github.io/dbmgt.github.io/videos/es-module08-indexes.html
 :width: 100%
 :label: module08-indexes-animation
 
-**Module 8 animation (1:11).** Why a sequential scan is slow, how an index helps, and how to prove it with EXPLAIN ANALYZE. Pause anytime.
+**Animación del módulo 8 (1:18).** Por qué un recorrido secuencial es lento, cómo ayuda un índice y cómo demostrarlo con EXPLAIN ANALYZE. Puedes pausarla cuando quieras.
 :::
 
 :::{dropdown} Versión en texto de la animación
-**The question**
+**La pregunta**
 
-- Patron 42's public-computer sessions are somewhere in a table of 44,491 rows. Each dot stands for about 90 rows.
+- Las sesiones en computadoras públicas del usuario 42 están en algún lugar de una tabla de 44,491 filas. Cada punto representa unas 90 filas.
 
-**Sequential scan**
+**Recorrido secuencial**
 
-- With no index on patron_id, PostgreSQL has to read the table from start to finish, checking every row.
-- It read 44,491 rows to keep 15. EXPLAIN ANALYZE shows the evidence: 44,476 rows removed by the filter, 1.88 milliseconds.
+- Sin un índice en patron_id, PostgreSQL tiene que leer la tabla de principio a fin y revisar cada fila.
+- Leyó 44,491 filas para quedarse con 15. EXPLAIN ANALYZE muestra la evidencia: 44,476 filas descartadas por el filtro, 1.88 milisegundos.
 
-**Create an index**
+**Crear un índice**
 
-- An index is a sorted lookup list of patron_id values, each pointing to where its rows live, like the index at the back of a book.
+- Un índice es una lista de búsqueda ordenada de los valores de patron_id, cada uno con un apuntador a dónde viven sus filas, como el índice al final de un libro.
 
-**Index scan**
+**Recorrido por índice**
 
-- Now PostgreSQL looks up 42 in the index and jumps straight to those 15 rows. 1.88 milliseconds becomes 0.09: about 20 times faster.
+- Ahora PostgreSQL busca el 42 en el índice y salta directamente a esas 15 filas. 1.88 milisegundos se convierten en 0.09: unas 20 veces más rápido.
 
-**The trade-off**
+**El costo**
 
-- Indexes aren't free. Index the columns your queries filter, join, and sort on, then measure, and report both sides of the trade.
+- Los índices no son gratis. Indexa las columnas por las que tus consultas filtran, combinan y ordenan; después mide, y reporta los dos lados de la balanza.
 
-**Key idea:** Indexes trade a little write speed for much faster reads. Add one when a query reads many rows to keep a few, then prove it helped with EXPLAIN ANALYZE, before and after.
+**Idea clave:** los índices sacrifican un poco de velocidad de escritura a cambio de lecturas mucho más rápidas. Agrega uno cuando una consulta lea muchas filas para quedarse con pocas, y demuestra que ayudó con EXPLAIN ANALYZE, antes y después.
 :::
 
 ## Objetivos de aprendizaje
 
 Al terminar este módulo, podrás:
 
-- Create views and materialized views, and refresh them
-- Choose indexes and prove their effect with EXPLAIN ANALYZE
-- Rewrite slow queries and partition large tables
-- Use BEGIN, COMMIT, ROLLBACK, and savepoints
-- Write functions, procedures, and triggers, avoiding the common mistakes
-- Create ENUM, DOMAIN, and composite types
+- Crear vistas y vistas materializadas, y actualizarlas
+- Elegir índices y demostrar su efecto con EXPLAIN ANALYZE
+- Reescribir consultas lentas y particionar tablas grandes
+- Usar BEGIN, COMMIT, ROLLBACK y puntos de guardado
+- Escribir funciones, procedimientos y disparadores, evitando los errores comunes
+- Crear tipos ENUM, DOMAIN y compuestos
 
 ## Temas
 
-1. Views, materialized views, and indexes
-2. Performance tuning
-3. Transactions
-4. Stored procedures and functions
-5. Triggers
-6. Custom data types
-7. Practice notebook
+1. Vistas, vistas materializadas e índices
+2. Ajuste del rendimiento
+3. Transacciones
+4. Procedimientos almacenados y funciones
+5. Disparadores
+6. Tipos de datos personalizados
+7. Cuaderno de práctica
 
 ## Lectura obligatoria
 
 Todo lo que necesitas está en este libro:
 
-- [Views, Materialized Views, and Indexes](views-indexes.md)
-- [Performance Tuning: Measure, Change, Measure Again](performance-tuning.md)
-- [Transactions](transactions.md)
-- [Stored Procedures and Functions](stored-procedures.md)
-- [Triggers](triggers.md)
-- [Custom Data Types](custom-types.md)
-- [Hands-On: Advanced SQL Practice (notebook)](../../notebooks/08-advanced-practice.ipynb)
+- [Vistas, vistas materializadas e índices](views-indexes.md)
+- [Ajuste del rendimiento: medir, cambiar, volver a medir](performance-tuning.md)
+- [Transacciones](transactions.md)
+- [Procedimientos almacenados y funciones](stored-procedures.md)
+- [Disparadores](triggers.md)
+- [Tipos de datos personalizados](custom-types.md)
+- [Práctica: SQL avanzado (cuaderno)](../../notebooks/08-advanced-practice.ipynb)
 
 ## El trabajo de este módulo
 
@@ -118,20 +118,20 @@ Todo lo que necesitas está en este libro:
 Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas está en este libro; consulta la [Guía de tareas](../../appendices/assignment-guide.md) para ver qué capítulos usa cada una.
 ```
 
-- **Assignment 1** due
-- Continue **Exercise 5**
-- **Weekly Discussion**
+- Entrega de la **Tarea 1**
+- Continúa el **Ejercicio 5**
+- **Foro de discusión semanal**
 
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.
 
-- Rob & Coronel, Chapter 8, "Advanced SQL," and Chapter 10, "Transaction Management and Concurrency Control." (On Canvas.)
-- Silberschatz et al., Chapter 5, "Advanced SQL." (On Canvas.)
-- Prakash, J. (2023). Indexing in Postgres. *Geek Culture.* (On Canvas.)
-- [PostgreSQL: Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)
-- Rogov, E. (2023). [*PostgreSQL 14 internals*](https://edu.postgrespro.com/postgresql_internals-14_en.pdf). Postgres Professional. (Advanced.)
+- Rob & Coronel, capítulo 8, "Advanced SQL", y capítulo 10, "Transaction Management and Concurrency Control". (En Canvas).
+- Silberschatz et al., capítulo 5, "Advanced SQL". (En Canvas).
+- Prakash, J. (2023). Indexing in Postgres. *Geek Culture*. (En Canvas).
+- [PostgreSQL: Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) (en inglés)
+- Rogov, E. (2023). [*PostgreSQL 14 internals*](https://edu.postgrespro.com/postgresql_internals-14_en.pdf). Postgres Professional. (Avanzado; en inglés).
 
 ---
 
-Begin with [Views, Materialized Views, and Indexes](views-indexes.md).
+Comienza con [Vistas, vistas materializadas e índices](views-indexes.md).

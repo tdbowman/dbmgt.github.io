@@ -1,97 +1,97 @@
-# Assignment Guide
+# Guía de tareas
 
-Everything you need for each exercise and assignment is in this book. This page tells you where. Full instructions, due dates, and rubrics are on Canvas.
+Todo lo que necesitas para cada ejercicio y cada tarea está en este libro. Esta página te dice dónde. Las instrucciones completas, las fechas de entrega y las rúbricas están en Canvas.
 
-## Exercises
+## Ejercicios
 
-### Exercise 1: Basic PostgreSQL Database Setup
-*Install PostgreSQL and DBeaver; create a table, insert rows, select them; write up your experience.*
+### Ejercicio 1: Configuración básica de una base de datos PostgreSQL
+*Instala PostgreSQL y DBeaver; crea una tabla, inserta filas, selecciónalas; escribe sobre tu experiencia.*
 
-| You need to... | Read |
+| Necesitas... | Lee |
 |---|---|
-| Install PostgreSQL | [Setting Up PostgreSQL](../chapters/module01/setup-postgresql.md) |
-| Install DBeaver and connect | [Setting Up DBeaver](../chapters/module01/setup-dbeaver.md) |
-| Create a table, insert, select | [Introduction to SQL](../chapters/module05/sql-intro.md) (first sections), [The Course Database](../chapters/module01/course-database.md) |
+| Instalar PostgreSQL | [Instalar PostgreSQL](../chapters/module01/setup-postgresql.md) |
+| Instalar DBeaver y conectarte | [Instalar DBeaver](../chapters/module01/setup-dbeaver.md) |
+| Crear una tabla, insertar, seleccionar | [Introducción a SQL](../chapters/module05/sql-intro.md) (primeras secciones), [La base de datos del curso](../chapters/module01/course-database.md) |
 
-### Exercise 2: Designing ER Diagrams for PostgreSQL
-*Build a crow's-foot ERD for the movies scenario; translate it into a PostgreSQL schema.*
+### Ejercicio 2: Diseño de diagramas entidad-relación para PostgreSQL
+*Construye un diagrama entidad-relación con notación de pata de gallo para el escenario de las películas; tradúcelo a un esquema de PostgreSQL.*
 
-| You need to... | Read |
+| Necesitas... | Lee |
 |---|---|
-| Identify entities, attributes, relationships | [ER Modeling](../chapters/module03/er-modeling.md) |
-| Draw crow's-foot notation and cardinality | [ER Diagrams and Notation](../chapters/module03/er-diagrams.md) |
-| Choose keys and many-to-many junction tables | [Keys and Constraints](../chapters/module02/keys-constraints.md) |
-| Choose PostgreSQL data types | [DDL Basics](../chapters/module06/ddl-basics.md) |
-| Describe creating a schema | [The Course Database](../chapters/module01/course-database.md) (schemas), [Create, Alter, Drop](../chapters/module06/create-alter-drop.md) |
+| Identificar entidades, atributos y relaciones | [Modelado entidad-relación](../chapters/module03/er-modeling.md) |
+| Dibujar con la notación de pata de gallo y la cardinalidad | [Dibujar diagramas entidad-relación](../chapters/module03/er-diagrams.md) |
+| Elegir las claves y las tablas de unión de muchos a muchos | [Claves y restricciones](../chapters/module02/keys-constraints.md) |
+| Elegir los tipos de datos de PostgreSQL | [Fundamentos del DDL](../chapters/module06/ddl-basics.md) |
+| Describir cómo se crea un esquema | [La base de datos del curso](../chapters/module01/course-database.md) (esquemas), [CREATE, ALTER, DROP](../chapters/module06/create-alter-drop.md) |
 
-### Exercise 3: Normalization in PostgreSQL
-*Normalize the hospital/therapist data to 3NF; create the tables; load sample rows; export the schema.*
+### Ejercicio 3: Normalización en PostgreSQL
+*Normaliza los datos del hospital y los terapeutas hasta la 3FN; crea las tablas; carga filas de ejemplo; exporta el esquema.*
 
-| You need to... | Read |
+| Necesitas... | Lee |
 |---|---|
-| Find functional dependencies; reach 3NF | [Normalization Basics](../chapters/module04/normalization-basics.md), [Normal Forms](../chapters/module04/normal-forms.md) |
-| Load the CSVs and fill normalized tables | [Loading, Cleaning, and Exporting Data](../chapters/module04/loading-data.md) |
-| Export the database with no data | [Loading, Cleaning, and Exporting Data](../chapters/module04/loading-data.md#step-5-export-your-schema-no-data) |
+| Encontrar las dependencias funcionales; llegar a la 3FN | [Fundamentos de la normalización](../chapters/module04/normalization-basics.md), [Formas normales](../chapters/module04/normal-forms.md) |
+| Cargar los CSV y llenar las tablas normalizadas | [Cargar, limpiar y exportar datos](../chapters/module04/loading-data.md) |
+| Exportar la base de datos sin datos | [Cargar, limpiar y exportar datos](../chapters/module04/loading-data.md#step-5-export-your-schema-no-data) |
 
-### Exercise 4: SQL Query Writing in PostgreSQL
-*Clean and import the Goodreads data; build a 3NF design; CRUD; joins; GROUP BY, ORDER BY, LIMIT.*
+### Ejercicio 4: Escritura de consultas SQL en PostgreSQL
+*Limpia e importa los datos de Goodreads; construye un diseño en 3FN; CRUD; combinaciones; GROUP BY, ORDER BY, LIMIT.*
 
-| You need to... | Read |
+| Necesitas... | Lee |
 |---|---|
-| Fix shifted rows, import with the right types | [Loading, Cleaning, and Exporting Data](../chapters/module04/loading-data.md) |
-| `INSERT`, `UPDATE`, `DELETE` | [Introduction to SQL](../chapters/module05/sql-intro.md), [Create, Alter, Drop](../chapters/module06/create-alter-drop.md) |
-| `SELECT`, `WHERE`, `ORDER BY`, `LIMIT` | [SELECT Statements](../chapters/module05/select-statements.md) |
-| `INNER JOIN`, `LEFT JOIN` | [Joins](../chapters/module07/joins.md) |
-| `GROUP BY` and aggregates | [Aggregation](../chapters/module07/aggregation.md) |
+| Corregir filas desplazadas, importar con los tipos correctos | [Cargar, limpiar y exportar datos](../chapters/module04/loading-data.md) |
+| `INSERT`, `UPDATE`, `DELETE` | [Introducción a SQL](../chapters/module05/sql-intro.md), [CREATE, ALTER, DROP](../chapters/module06/create-alter-drop.md) |
+| `SELECT`, `WHERE`, `ORDER BY`, `LIMIT` | [Sentencias SELECT](../chapters/module05/select-statements.md) |
+| `INNER JOIN`, `LEFT JOIN` | [Combinaciones (JOIN)](../chapters/module07/joins.md) |
+| `GROUP BY` y agregados | [Agregación](../chapters/module07/aggregation.md) |
 
-### Exercise 5: Advanced Table Operations in PostgreSQL
-*Your own dataset (500+ rows); 3NF; indexes with justification; a trigger; a stored procedure; COMMIT and ROLLBACK.*
+### Ejercicio 5: Operaciones avanzadas con tablas en PostgreSQL
+*Tu propio conjunto de datos (más de 500 filas); 3FN; índices justificados; un disparador; un procedimiento almacenado; COMMIT y ROLLBACK.*
 
-| You need to... | Read |
+| Necesitas... | Lee |
 |---|---|
-| Find, clean, and load your dataset | [Loading, Cleaning, and Exporting Data](../chapters/module04/loading-data.md) |
-| Junction tables, PKs, FKs | [Keys and Constraints](../chapters/module02/keys-constraints.md) |
-| Choose and justify indexes | [Views, Materialized Views, and Indexes](../chapters/module08/views-indexes.md), [Performance Tuning](../chapters/module08/performance-tuning.md) |
-| Write a trigger | [Triggers](../chapters/module08/triggers.md) |
-| Write a stored procedure | [Stored Procedures and Functions](../chapters/module08/stored-procedures.md) |
-| `BEGIN`, `COMMIT`, `ROLLBACK` | [Transactions](../chapters/module08/transactions.md) |
+| Encontrar, limpiar y cargar tu conjunto de datos | [Cargar, limpiar y exportar datos](../chapters/module04/loading-data.md) |
+| Tablas de unión, claves primarias y foráneas | [Claves y restricciones](../chapters/module02/keys-constraints.md) |
+| Elegir y justificar los índices | [Vistas, vistas materializadas e índices](../chapters/module08/views-indexes.md), [Ajuste del rendimiento](../chapters/module08/performance-tuning.md) |
+| Escribir un disparador | [Disparadores](../chapters/module08/triggers.md) |
+| Escribir un procedimiento almacenado | [Procedimientos almacenados y funciones](../chapters/module08/stored-procedures.md) |
+| `BEGIN`, `COMMIT`, `ROLLBACK` | [Transacciones](../chapters/module08/transactions.md) |
 
-## Assignments
+## Tareas
 
-### Assignment 1: SQL Data Manipulation and Querying
-*SF Public Library usage data; 3NF ERD; database; 4+ questions answered with JOINs, operators, and aggregates; optimized; technical report.*
+### Tarea 1: Manipulación y consulta de datos con SQL
+*Datos de uso de la Biblioteca Pública de San Francisco; diagrama entidad-relación en 3FN; base de datos; al menos 4 preguntas respondidas con JOIN, operadores y agregados; optimización; informe técnico.*
 
-| You need to... | Read |
+| Necesitas... | Lee |
 |---|---|
-| Load and clean a large real dataset | [Loading, Cleaning, and Exporting Data](../chapters/module04/loading-data.md) |
-| Design to 3NF | Module 3 and Module 4 chapters |
-| Joins, aggregates, percentages, trends over time | [Joins](../chapters/module07/joins.md), [Aggregation](../chapters/module07/aggregation.md), [Window Functions](../chapters/module07/window-functions.md) |
-| Optimize and prove it | [Performance Tuning](../chapters/module08/performance-tuning.md) |
-| Write the report | [Writing Technical Reports](technical-reports.md) |
+| Cargar y limpiar un conjunto de datos real y grande | [Cargar, limpiar y exportar datos](../chapters/module04/loading-data.md) |
+| Diseñar en 3FN | Los capítulos de los módulos 3 y 4 |
+| Combinaciones, agregados, porcentajes, tendencias en el tiempo | [Combinaciones (JOIN)](../chapters/module07/joins.md), [Agregación](../chapters/module07/aggregation.md), [Funciones de ventana](../chapters/module07/window-functions.md) |
+| Optimizar y demostrarlo | [Ajuste del rendimiento](../chapters/module08/performance-tuning.md) |
+| Redactar el informe | [Redactar informes técnicos](technical-reports.md) |
 
-### Assignment 2: Planning a Web Interface with PostgreSQL
-*Plan a database-backed site: data needs, 3NF ERD, one SQL example of each CRUD operation, interface description, concerns.*
+### Tarea 2: Planificación de una interfaz web con PostgreSQL
+*Planifica un sitio respaldado por una base de datos: necesidades de datos, diagrama entidad-relación en 3FN, un ejemplo de SQL de cada operación CRUD, descripción de la interfaz, riesgos y preocupaciones.*
 
-| You need to... | Read |
+| Necesitas... | Lee |
 |---|---|
-| CRUD SQL | [Introduction to SQL](../chapters/module05/sql-intro.md), [Create, Alter, Drop](../chapters/module06/create-alter-drop.md) |
-| How a web app talks to PostgreSQL | [Python and PostgreSQL](../chapters/module10/python-postgresql.md), [Flask Basics](../chapters/module10/flask-basics.md) |
-| Plan the application | [Web-based Application Project](../chapters/module11/web-app-project.md) |
-| Store passwords and personal data safely | [Database Security and Privacy](../chapters/module14/security-privacy.md) |
-| Think about who your design includes or excludes | [Databases, Equity, and Justice](../chapters/module13/databases-justice.md) |
+| SQL para CRUD | [Introducción a SQL](../chapters/module05/sql-intro.md), [CREATE, ALTER, DROP](../chapters/module06/create-alter-drop.md) |
+| Cómo se comunica una aplicación web con PostgreSQL | [Python y PostgreSQL](../chapters/module10/python-postgresql.md), [Fundamentos de Flask](../chapters/module10/flask-basics.md) |
+| Planificar la aplicación | [Planificar una aplicación web](../chapters/module11/web-app-project.md) |
+| Guardar contraseñas y datos personales de forma segura | [Seguridad y privacidad de las bases de datos](../chapters/module14/security-privacy.md) |
+| Pensar a quién incluye o excluye tu diseño | [Bases de datos, equidad y justicia](../chapters/module13/databases-justice.md) |
 
-### Assignment 3: Advanced Database Features and Performance Tuning
-*Your own dataset with a many-to-many relationship; a view, a window function, a custom data type; tune two operations; technical report.*
+### Tarea 3: Funciones avanzadas de bases de datos y ajuste del rendimiento
+*Tu propio conjunto de datos con una relación de muchos a muchos; una vista, una función de ventana, un tipo de datos personalizado; ajusta dos operaciones; informe técnico.*
 
-| You need to... | Read |
+| Necesitas... | Lee |
 |---|---|
-| A bridge (junction) table | [Keys and Constraints](../chapters/module02/keys-constraints.md), [ER Diagrams and Notation](../chapters/module03/er-diagrams.md) |
-| Views and materialized views | [Views, Materialized Views, and Indexes](../chapters/module08/views-indexes.md) |
-| Window functions | [Window Functions](../chapters/module07/window-functions.md) |
-| Custom data types | [Custom Data Types](../chapters/module08/custom-types.md) |
-| Tune the database and CRUD queries, with evidence | [Performance Tuning](../chapters/module08/performance-tuning.md) |
-| Write the report, with APA citations | [Writing Technical Reports](technical-reports.md) |
+| Una tabla puente (de unión) | [Claves y restricciones](../chapters/module02/keys-constraints.md), [Dibujar diagramas entidad-relación](../chapters/module03/er-diagrams.md) |
+| Vistas y vistas materializadas | [Vistas, vistas materializadas e índices](../chapters/module08/views-indexes.md) |
+| Funciones de ventana | [Funciones de ventana](../chapters/module07/window-functions.md) |
+| Tipos de datos personalizados | [Tipos de datos personalizados](../chapters/module08/custom-types.md) |
+| Ajustar la base de datos y las consultas CRUD, con evidencia | [Ajuste del rendimiento](../chapters/module08/performance-tuning.md) |
+| Redactar el informe, con citas en APA | [Redactar informes técnicos](technical-reports.md) |
 
-## Personal Reflections
+## Reflexiones personales
 
-Your reflections respond to **this book's chapters** and your own practice. Any chapter's *Check your understanding* questions or *Data & Society* boxes make good starting points.
+Tus reflexiones responden a **los capítulos de este libro** y a tu propia práctica. Las preguntas de *Comprueba lo que aprendiste* o los recuadros de *Datos y sociedad* de cualquier capítulo son buenos puntos de partida.

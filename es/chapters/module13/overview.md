@@ -1,77 +1,77 @@
-# Module 13: Databases, Equity, and Justice
+# Módulo 13: Bases de datos, equidad y justicia
 
 ## Descripción general
 
-All semester you've been building the skills to design, query, and tune databases. This module asks what those databases do **to and for people**. We look at how schema choices decide who gets counted, how the digital divide shapes who appears in data, how bias enters data and algorithms, how databases can spread or stop misinformation, and how policies written as queries can sort people unequally. Then you'll put your SQL to work auditing the Prairie Lakes Public Library for equity.
+Todo el semestre has desarrollado las habilidades para diseñar, consultar y ajustar bases de datos. Este módulo pregunta qué les hacen esas bases de datos **a las personas y por ellas**. Veremos cómo las decisiones del esquema deciden quién cuenta, cómo la brecha digital determina quién aparece en los datos, cómo entra el sesgo en los datos y en los algoritmos, cómo las bases de datos pueden propagar o frenar la desinformación, y cómo las políticas escritas como consultas pueden clasificar a las personas de manera desigual. Después pondrás tu SQL a trabajar para auditar la equidad en la Biblioteca Pública Prairie Lakes.
 
-## Watch: The Average Hides the Gap
+## Video: El promedio oculta la brecha
 
 :::{iframe} https://tdbowman.github.io/dbmgt.github.io/videos/es-module13-averages.html
 :width: 100%
 :label: module13-averages-animation
 
-**Module 13 animation (0:56).** One system-wide number looks fine; broken down by branch, it reveals who waits longest. Pause anytime.
+**Animación del módulo 13 (0:57).** Un solo número para todo el sistema se ve bien; desglosado por sucursal, revela quién espera más. Puedes pausarla cuando quieras.
 :::
 
 :::{dropdown} Versión en texto de la animación
-**One number**
+**Un solo número**
 
-- Across the whole system, a hold takes about 18 days to fill. That sounds acceptable.
+- En todo el sistema, una reserva tarda unos 18 días en cumplirse. Suena aceptable.
 
-**GROUP BY branch**
+**GROUP BY sucursal**
 
-- Break the same number down by pickup branch and the picture changes.
+- Desglosa el mismo número por sucursal de recogida y la imagen cambia.
 
-**Who waits**
+**Quién espera**
 
-- Patrons at Eastgate and Southside wait more than three weeks: about two and a half times as long as patrons at the Central Library.
+- Los usuarios de Eastgate y Southside esperan más de tres semanas: unas dos veces y media lo que esperan los usuarios de Central Library.
 
-**Add context**
+**Agrega contexto**
 
-- These two branches serve the lowest-income neighborhoods, and they have the smallest collections in the system.
+- Estas dos sucursales atienden a los barrios de menores ingresos y tienen las colecciones más pequeñas del sistema.
 
-**Pattern, not proof**
+**Un patrón, no una prueba**
 
-- This shows a pattern, not its cause. Collection size, demand, and distance all play a part. But a gap you never measure is a gap you never fix.
+- Esto muestra un patrón, no su causa. El tamaño de la colección, la demanda y la distancia influyen. Pero una brecha que nunca mides es una brecha que nunca corriges.
 
-**Key idea:** Disaggregate. Averages hide who is left out. GROUP BY is an equity tool: break every important measure down by the groups you serve, and look at who is at the bottom.
+**Idea clave:** desagrega. Los promedios ocultan a quién se deja fuera. GROUP BY es una herramienta de equidad: desglosa cada medida importante por los grupos a los que atiendes y mira quién queda al fondo.
 :::
 
 ## Objetivos de aprendizaje
 
 Al terminar este módulo, podrás:
 
-- Explain how schema design (types, constraints, categories, required fields) can include or exclude people
-- Describe the digital divide and how it affects both access to systems and representation in data
-- Identify sources of bias in data (historical bias, representation bias, proxies, aggregation)
-- Connect data provenance, quality, and auditing to information literacy and misinformation
-- Use SQL (`GROUP BY`, `FILTER`, CTEs, `corr()`) to measure whether a service reaches groups equally
-- Distinguish a pattern in data from its cause, and state the limitations of an analysis
-- Apply a design-for-justice checklist to your own database designs
+- Explicar cómo el diseño del esquema (tipos, restricciones, categorías, campos obligatorios) puede incluir o excluir a las personas
+- Describir la brecha digital y cómo afecta tanto el acceso a los sistemas como la representación en los datos
+- Identificar las fuentes de sesgo en los datos (sesgo histórico, sesgo de representación, variables sustitutas, agregación)
+- Relacionar la procedencia, la calidad y la auditoría de los datos con la alfabetización informacional y la desinformación
+- Usar SQL (`GROUP BY`, `FILTER`, CTE, `corr()`) para medir si un servicio llega por igual a distintos grupos
+- Distinguir un patrón en los datos de su causa, y señalar las limitaciones de un análisis
+- Aplicar una lista de comprobación de diseño para la justicia a tus propios diseños de bases de datos
 
 ## Temas
 
-1. **Who gets counted, and how**: names, identity categories, subject headings
-2. **The digital divide**
-3. **Bias in data and algorithms**
-4. **Misinformation and information literacy**
-5. **Policies that sort people**: the library-fines case
-6. **Justice Lab**: six SQL investigations of PLPL
+1. **Quién cuenta y cómo**: nombres, categorías de identidad, encabezamientos de materia
+2. **La brecha digital**
+3. **El sesgo en los datos y en los algoritmos**
+4. **La desinformación y la alfabetización informacional**
+5. **Las políticas que clasifican a las personas**: el caso de las multas de las bibliotecas
+6. **Laboratorio de justicia**: seis investigaciones con SQL sobre la PLPL
 
-## Assignments This Week
+## Las tareas de esta semana
 
-- **Read** [Databases, Equity, and Justice](databases-justice.md)
-- **Complete** the [Justice Lab](justice-lab.md) and write the one-page memo to the PLPL Board
-- **Discussion**: Bring one form, website, or system you've used that didn't fit you or someone you know. What database design choice was behind it, and how would you change it?
+- **Lee** [Bases de datos, equidad y justicia](databases-justice.md)
+- **Completa** el [Laboratorio de justicia](justice-lab.md) y escribe el memorando de una página para el consejo directivo de la PLPL
+- **Foro de discusión**: trae un formulario, un sitio web o un sistema que hayas usado y que no se ajustara a ti o a alguien que conoces. ¿Qué decisión de diseño de la base de datos había detrás y cómo la cambiarías?
 
-## What's Next?
+## ¿Qué sigue?
 
-Module 14 covers security and privacy: protecting the data we've decided to keep, and deciding what not to keep at all.
+El módulo 14 trata la seguridad y la privacidad: proteger los datos que hemos decidido conservar y decidir qué no conservar en absoluto.
 
 ## Lecturas opcionales
 
-The chapter ends with a full list. If you read only one, read Chapter 1 of D'Ignazio and Klein's *Data Feminism* (free online). If you watch one thing, watch *Change the Subject* (2019, 54 minutes), about Dartmouth students and librarians who challenged a Library of Congress subject heading.
+El capítulo termina con una lista completa. Si solo lees una cosa, lee el capítulo 1 de *Data Feminism* de D'Ignazio y Klein (gratis en línea; en inglés). Si solo ves una cosa, ve *Change the Subject* (2019, 54 minutos), sobre estudiantes y bibliotecarios de Dartmouth que cuestionaron un encabezamiento de materia de la Biblioteca del Congreso.
 
 ---
 
-Begin with [Databases, Equity, and Justice](databases-justice.md).
+Comienza con [Bases de datos, equidad y justicia](databases-justice.md).

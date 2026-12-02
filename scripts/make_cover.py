@@ -71,7 +71,18 @@ def emblem(draw, cx, cy, scale):
     draw.polygon([(dx, dy - d), (dx + d, dy), (dx, dy + d), (dx - d, dy)], fill=GOLD)
 
 
-def cover():
+TEXT = {
+    "en": dict(top2="DOMINICAN · SCHOOL OF INFORMATION STUDIES", tagline="DATA, DESIGN, AND SOCIETY",
+               title=["DATABASE", "MANAGEMENT"], edition=None, term="SPRING 2027",
+               bottom="MODELING  ·  SQL  ·  APPLICATIONS  ·  SOCIETY", out="cover.jpg"),
+    "es": dict(top2="DOMINICAN · ESCUELA DE ESTUDIOS DE LA INFORMACIÓN", tagline="DATOS, DISEÑO Y SOCIEDAD",
+               title=["GESTIÓN DE", "BASES DE DATOS"], edition="EDICIÓN EN ESPAÑOL", term="PRIMAVERA 2027",
+               bottom="MODELADO  ·  SQL  ·  APLICACIONES  ·  SOCIEDAD", out="cover_es.jpg"),
+}
+
+
+def cover(lang="en"):
+    t = TEXT[lang]
     img = Image.new("RGB", (W, H), BLUE)
     d = ImageDraw.Draw(img)
     band_top, band_bot = 443 * S, 1057 * S
@@ -81,23 +92,28 @@ def cover():
     cx = W / 2
 
     spaced(d, cx, 188 * S, "INF 251 · IM 751 · LIS 751", mono(27), CREAM, 9)
-    spaced(d, cx, 246 * S, "DOMINICAN · SCHOOL OF INFORMATION STUDIES", mono(13), CREAM, 5)
+    spaced(d, cx, 246 * S, t["top2"], mono(13), CREAM, 5 if lang == "en" else 3)
 
-    spaced(d, cx, 562 * S, "DATA, DESIGN, AND SOCIETY", mono(15), BLUE, 6)
-    for i, line in enumerate(["DATABASE", "MANAGEMENT"]):
-        f = gill(100)
+    spaced(d, cx, 562 * S, t["tagline"], mono(15), BLUE, 6)
+    size = 100
+    while max(d.textlength(line, font=gill(size)) for line in t["title"]) > 840 * S:
+        size -= 2                                   # shrink longer titles to fit the band
+    for i, line in enumerate(t["title"]):
+        f = gill(size)
         w = d.textlength(line, font=f)
-        d.text((cx - w / 2, (628 + i * 100) * S), line, font=f, fill=INK)
+        d.text((cx - w / 2, (628 + (100 - size) / 2 + i * 100) * S), line, font=f, fill=INK)
     d.rectangle((cx - 130 * S, 864 * S, cx + 130 * S, 868 * S), fill=BLUE)
     spaced(d, cx, 908 * S, "TIMOTHY D. BOWMAN", gill(30), INK, 6)
+    if t["edition"]:
+        spaced(d, cx, 975 * S, t["edition"], mono(15), BLUE, 6)
 
-    spaced(d, cx, 1110 * S, "SPRING 2027", mono(20), CREAM, 8)
+    spaced(d, cx, 1110 * S, t["term"], mono(20), CREAM, 8)
     d.ellipse((cx - 95 * S, 1165 * S, cx + 95 * S, 1407 * S), fill=CREAM)
     emblem(d, cx, 1286 * S, 0.62)
-    spaced(d, cx, 1436 * S, "MODELING  ·  SQL  ·  APPLICATIONS  ·  SOCIETY", mono(12), CREAM, 4)
+    spaced(d, cx, 1436 * S, t["bottom"], mono(12), CREAM, 4)
 
     img = img.resize((1000, 1500), Image.LANCZOS)
-    img.save(OUT / "cover.jpg", quality=92, progressive=True)
+    img.save(OUT / t["out"], quality=92, progressive=True)
 
 
 def logo():
@@ -113,6 +129,7 @@ def logo():
 
 
 if __name__ == "__main__":
-    cover()
+    cover("en")
+    cover("es")
     logo()
-    print("wrote images/cover.jpg, images/logo.png, images/favicon.ico")
+    print("wrote images/cover.jpg, images/cover_es.jpg, images/logo.png, images/favicon.ico")

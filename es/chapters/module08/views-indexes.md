@@ -1,24 +1,24 @@
-# Views, Materialized Views, and Indexes
+# Vistas, vistas materializadas e índices
 
-This chapter covers three tools that change how you *use* your tables without changing what's stored in them:
+Este capítulo trata tres herramientas que cambian la forma en que *usas* tus tablas sin cambiar lo que se guarda en ellas:
 
-- A **view** saves a query under a name, so you can use it like a table.
-- A **materialized view** saves a query's *results*, so reading them is fast.
-- An **index** is a lookup structure that helps PostgreSQL find rows without reading the whole table.
+- Una **vista** guarda una consulta con un nombre, para que puedas usarla como una tabla.
+- Una **vista materializada** guarda los *resultados* de una consulta, para que leerlos sea rápido.
+- Un **índice** es una estructura de búsqueda que ayuda a PostgreSQL a encontrar filas sin leer toda la tabla.
 
 ```sql
 SET search_path TO library;
 ```
 
 ```{note}
-**About "today."** The PLPL data ends on **November 30, 2026**. When a query needs today's date (to find overdue items, say), this book uses `DATE '2026-11-30'` instead of `CURRENT_DATE`, so your results match the book whenever you run them. In a live system you would use `CURRENT_DATE`.
+**Sobre "hoy".** Los datos de la PLPL terminan el **30 de noviembre de 2026**. Cuando una consulta necesita la fecha de hoy (por ejemplo, para encontrar los ejemplares con retraso), este libro usa `DATE '2026-11-30'` en lugar de `CURRENT_DATE`, para que tus resultados coincidan con los del libro sin importar cuándo los ejecutes. En un sistema real usarías `CURRENT_DATE`.
 ```
 
-## Views
+## Vistas
 
-A **view** is a named, stored `SELECT`. It holds no data of its own: every time you query the view, PostgreSQL runs the underlying query.
+Una **vista** es un `SELECT` guardado con un nombre. No contiene datos propios: cada vez que consultas la vista, PostgreSQL ejecuta la consulta en la que se basa.
 
-Library staff constantly need to see what's checked out right now. That takes a four-table join, which nobody wants to retype:
+El personal de la biblioteca necesita ver constantemente qué está prestado en este momento. Eso requiere combinar cuatro tablas, y nadie quiere volver a escribirlo cada vez:
 
 ```sql
 CREATE VIEW current_loans AS
@@ -38,10 +38,10 @@ JOIN branches AS b ON b.branch_id = l.checkout_branch_id
 WHERE l.returned_at IS NULL;
 ```
 
-Now the view works like a table:
+Ahora la vista funciona como una tabla:
 
 ```sql
--- Overdue items by branch
+-- Ejemplares con retraso por sucursal
 SELECT branch, count(*) AS overdue
 FROM current_loans
 WHERE days_overdue > 0
@@ -49,30 +49,30 @@ GROUP BY branch
 ORDER BY overdue DESC;
 ```
 
-### Why use views?
+### ¿Para qué usar vistas?
 
-| Purpose | Example |
+| Propósito | Ejemplo |
 |---|---|
-| **Simplify** | Hide a complicated join behind one name, like `current_loans` |
-| **Consistency** | Everyone uses the same definition of "overdue" or "active patron" |
-| **Security** | Give some users access to a view that leaves out sensitive columns |
-| **Stability** | Change the underlying tables while keeping the view's columns the same, so reports don't break |
+| **Simplificar** | Ocultar una combinación complicada detrás de un nombre, como `current_loans` |
+| **Coherencia** | Que todos usen la misma definición de "con retraso" o de "usuario activo" |
+| **Seguridad** | Dar a algunos usuarios acceso a una vista que omite las columnas sensibles |
+| **Estabilidad** | Cambiar las tablas de fondo manteniendo iguales las columnas de la vista, para que los informes no se rompan |
 
-The security use matters a great deal in a library. A volunteer scheduling programs needs to know who a patron is, but not their phone number, email, or birth year:
+El uso para la seguridad importa muchísimo en una biblioteca. Un voluntario que programa actividades necesita saber quién es un usuario, pero no su número de teléfono, su correo ni su año de nacimiento:
 
 ```sql
 CREATE VIEW patron_directory AS
 SELECT patron_id, display_name, home_branch_id, card_status
 FROM patrons;
 
--- In Module 14 you'll learn to grant access to the view but not the table:
+-- En el módulo 14 aprenderás a dar acceso a la vista, pero no a la tabla:
 -- GRANT SELECT ON patron_directory TO volunteer_role;
 ```
 
-### Changing and dropping views
+### Modificar y eliminar vistas
 
 ```sql
--- Change the definition (you can add columns at the end, but not remove or rename them)
+-- Cambiar la definición (puedes agregar columnas al final, pero no quitarlas ni cambiarles el nombre)
 CREATE OR REPLACE VIEW patron_directory AS
 SELECT patron_id, display_name, home_branch_id, card_status, registered_on
 FROM patrons;
@@ -80,9 +80,9 @@ FROM patrons;
 DROP VIEW IF EXISTS patron_directory;
 ```
 
-### Updatable views and `WITH CHECK OPTION`
+### Vistas actualizables y `WITH CHECK OPTION`
 
-A simple view (one table, no `GROUP BY`, `DISTINCT`, aggregates, or set operations) is automatically **updatable**: an `UPDATE` on the view changes the underlying table. Add `WITH CHECK OPTION` and PostgreSQL refuses any change that would make the row fall outside the view:
+Una vista sencilla (una sola tabla, sin `GROUP BY`, `DISTINCT`, agregados ni operaciones de conjuntos) es **actualizable** automáticamente: un `UPDATE` sobre la vista cambia la tabla de fondo. Agrega `WITH CHECK OPTION` y PostgreSQL rechaza cualquier cambio que haga que la fila quede fuera de la vista:
 
 ```sql
 CREATE VIEW blocked_patrons AS
@@ -91,16 +91,16 @@ FROM patrons
 WHERE card_status = 'blocked'
 WITH CHECK OPTION;
 
--- This fails: the row would no longer be 'blocked', so it would vanish from the view
+-- Esto falla: la fila dejaría de estar 'blocked', así que desaparecería de la vista
 UPDATE blocked_patrons
 SET card_status = 'active'
 WHERE patron_id = (SELECT min(patron_id) FROM blocked_patrons);
 -- ERROR:  new row violates check option for view "blocked_patrons"
 ```
 
-## Materialized views
+## Vistas materializadas
 
-A regular view re-runs its query every time. If that query scans 64,000 loans and the report is opened a hundred times a day, the work gets repeated a hundred times. A **materialized view** runs the query once and **stores the results** like a table.
+Una vista normal vuelve a ejecutar su consulta cada vez. Si esa consulta recorre 64,000 préstamos y el informe se abre cien veces al día, el trabajo se repite cien veces. Una **vista materializada** ejecuta la consulta una vez y **guarda los resultados** como una tabla.
 
 ```sql
 CREATE MATERIALIZED VIEW branch_monthly_stats AS
@@ -115,7 +115,7 @@ JOIN branches AS b ON b.branch_id = l.checkout_branch_id
 GROUP BY b.branch_id, b.name, month;
 ```
 
-The 64,000 loans are summarized into a couple of hundred rows. Dashboards and reports read the summary instead:
+Los 64,000 préstamos se resumen en un par de cientos de filas. Los tableros y los informes leen el resumen:
 
 ```sql
 SELECT branch, sum(loans) AS loans_2026
@@ -125,17 +125,17 @@ GROUP BY branch
 ORDER BY loans_2026 DESC;
 ```
 
-On our test machine, `EXPLAIN ANALYZE` (next chapter) showed this query taking **0.08 ms** against the materialized view and **10.2 ms** against the `loans` table: over 100 times faster. On a real library system with millions of loans, the difference is between a report that loads instantly and one that times out.
+En nuestra máquina de prueba, `EXPLAIN ANALYZE` (siguiente capítulo) mostró que esta consulta tardaba **0.08 ms** sobre la vista materializada y **10.2 ms** sobre la tabla `loans`: más de 100 veces más rápido. En un sistema de bibliotecas real con millones de préstamos, la diferencia es entre un informe que se carga al instante y uno que agota el tiempo de espera.
 
-### The catch: refreshing
+### El inconveniente: la actualización
 
-A materialized view is a snapshot. New loans don't appear until you **refresh** it:
+Una vista materializada es una instantánea. Los préstamos nuevos no aparecen hasta que la **actualizas** (*refresh*):
 
 ```sql
 REFRESH MATERIALIZED VIEW branch_monthly_stats;
 ```
 
-A plain refresh locks the view, so nobody can read it until the refresh finishes. If the view has a **unique index**, you can refresh it without blocking readers:
+Una actualización simple bloquea la vista, así que nadie puede leerla hasta que termina. Si la vista tiene un **índice único**, puedes actualizarla sin bloquear a quienes la leen:
 
 ```sql
 CREATE UNIQUE INDEX ON branch_monthly_stats (branch_id, month);
@@ -143,69 +143,69 @@ CREATE UNIQUE INDEX ON branch_monthly_stats (branch_id, month);
 REFRESH MATERIALIZED VIEW CONCURRENTLY branch_monthly_stats;
 ```
 
-Libraries typically refresh summary views overnight, or with a scheduled job every hour.
+Las bibliotecas suelen actualizar las vistas de resumen durante la noche, o con una tarea programada cada hora.
 
-### View or materialized view?
+### ¿Vista o vista materializada?
 
-| | View | Materialized view |
+| | Vista | Vista materializada |
 |---|---|---|
-| Stores data? | No, just the query | Yes, the results |
-| Always current? | Yes | Only as of the last refresh |
-| Speed | Same as running the query | Fast, like reading a small table |
-| Can be indexed? | No | Yes |
-| Best for | Simplifying, security, consistency | Expensive summaries that are read often and can be a little out of date |
+| ¿Guarda datos? | No, solo la consulta | Sí, los resultados |
+| ¿Siempre al día? | Sí | Solo hasta la última actualización |
+| Velocidad | Igual que ejecutar la consulta | Rápida, como leer una tabla pequeña |
+| ¿Se puede indexar? | No | Sí |
+| Ideal para | Simplificar, seguridad, coherencia | Resúmenes costosos que se leen a menudo y pueden estar un poco desactualizados |
 
 ```{admonition} Datos y sociedad
 :class: seealso
-A materialized view is a decision about **when** the truth gets updated. If a patron pays a fine at 10 a.m. but the "blocked cards" summary refreshes at midnight, a staff member reading the summary at noon will still see the patron as blocked. Whenever you cache data, ask who is affected by the delay.
+Una vista materializada es una decisión sobre **cuándo** se actualiza la verdad. Si un usuario paga una multa a las 10 a. m., pero el resumen de "tarjetas bloqueadas" se actualiza a medianoche, una persona del personal que lea el resumen al mediodía seguirá viendo al usuario como bloqueado. Siempre que guardes datos en caché, pregúntate a quién afecta el retraso.
 ```
 
-## Indexes
+## Índices
 
-Without an index, finding all loans for patron 42 means reading every one of the 64,000 rows (a **sequential scan**). An **index** works like the index at the back of a book: a sorted list of values with pointers to where each row lives, so PostgreSQL can jump straight to the matching rows.
+Sin un índice, encontrar todos los préstamos del usuario 42 implica leer cada una de las 64,000 filas (un **recorrido secuencial**, *sequential scan*). Un **índice** funciona como el índice al final de un libro: una lista ordenada de valores con apuntadores a dónde vive cada fila, para que PostgreSQL pueda saltar directamente a las filas que coinciden.
 
 ```sql
--- Single column
+-- Una sola columna
 CREATE INDEX idx_loans_checked_out_at ON loans (checked_out_at);
 
--- Multiple columns: helps queries that filter on patron_id, or on patron_id AND checked_out_at
+-- Varias columnas: ayuda a las consultas que filtran por patron_id, o por patron_id Y checked_out_at
 CREATE INDEX idx_loans_patron_date ON loans (patron_id, checked_out_at);
 
--- Unique index: also enforces that no two rows share the value
+-- Índice único: además garantiza que no haya dos filas con el mismo valor
 CREATE UNIQUE INDEX idx_items_barcode ON items (barcode);
 ```
 
-### What PostgreSQL indexes for you, and what it doesn't
+### Qué indexa PostgreSQL por ti y qué no
 
-- **Primary keys and `UNIQUE` constraints**: indexed automatically.
-- **Foreign keys: NOT indexed automatically.** This surprises many people. If you join or filter on a foreign key column (and you almost always do), create the index yourself. Look at the end of [`schema.sql`](https://github.com/tdbowman/dbmgt.github.io/blob/main/data/library/schema.sql): that's what those `CREATE INDEX` lines are for.
+- **Las claves primarias y las restricciones `UNIQUE`**: se indexan automáticamente.
+- **Las claves foráneas: NO se indexan automáticamente.** Esto sorprende a mucha gente. Si combinas o filtras por una columna de clave foránea (y casi siempre lo haces), crea tú el índice. Mira el final de [`schema.sql`](https://github.com/tdbowman/dbmgt.github.io/blob/main/data/library/schema.sql): para eso están esas líneas `CREATE INDEX`.
 
-### When to index
+### Cuándo indexar
 
-**Good candidates:** foreign key columns; columns you filter on in `WHERE`; columns you join on; columns you sort by, especially with `LIMIT`.
+**Buenas candidatas:** las columnas de clave foránea; las columnas por las que filtras en `WHERE`; las columnas por las que combinas; las columnas por las que ordenas, sobre todo con `LIMIT`.
 
-**Poor candidates:** very small tables (reading them is already fast); columns with only a few distinct values, like `card_status`, unless you're looking for a rare one; columns you write to constantly but rarely search.
+**Malas candidatas:** las tablas muy pequeñas (leerlas ya es rápido); las columnas con pocos valores distintos, como `card_status`, a menos que busques uno poco frecuente; las columnas en las que escribes constantemente, pero por las que rara vez buscas.
 
-### Every index has a cost
+### Todo índice tiene un costo
 
-| Benefit | Cost |
+| Beneficio | Costo |
 |---|---|
-| Faster `SELECT`, `WHERE`, `JOIN`, `ORDER BY` | Slower `INSERT`, `UPDATE`, `DELETE` (every index must be updated too) |
-| Can enforce uniqueness | Takes disk space |
+| `SELECT`, `WHERE`, `JOIN` y `ORDER BY` más rápidos | `INSERT`, `UPDATE` y `DELETE` más lentos (también hay que actualizar cada índice) |
+| Puede garantizar la unicidad | Ocupa espacio en disco |
 
-So don't index everything. Index what your queries need, then **measure**. The next chapter, [Performance Tuning](performance-tuning.md), shows you how to prove an index helped with `EXPLAIN ANALYZE`, which is exactly the evidence Assignments 1 and 3 ask for.
+Así que no lo indexes todo. Indexa lo que tus consultas necesitan y después **mide**. El siguiente capítulo, [Ajuste del rendimiento](performance-tuning.md), te muestra cómo demostrar con `EXPLAIN ANALYZE` que un índice ayudó, que es exactamente la evidencia que piden las Tareas 1 y 3.
 
-### Index types
+### Tipos de índice
 
-| Type | Use for |
+| Tipo | Úsalo para |
 |---|---|
-| **B-tree** (default) | Equality and ranges: `=`, `<`, `>`, `BETWEEN`, `ORDER BY` |
-| **Hash** | Equality only |
-| **GIN** | Values that contain many parts: arrays, `JSONB`, full-text search (Module 12) |
-| **GiST** | Geometric and spatial data, ranges |
-| **BRIN** | Very large tables whose rows are stored in roughly sorted order, like a log by date |
+| **B-tree** (predeterminado) | Igualdad y rangos: `=`, `<`, `>`, `BETWEEN`, `ORDER BY` |
+| **Hash** | Solo igualdad |
+| **GIN** | Valores que contienen muchas partes: arreglos, `JSONB`, búsqueda de texto completo (módulo 12) |
+| **GiST** | Datos geométricos y espaciales, rangos |
+| **BRIN** | Tablas muy grandes cuyas filas se guardan más o menos en orden, como un registro por fecha |
 
-### Seeing and removing indexes
+### Ver y quitar índices
 
 ```sql
 SELECT indexname, indexdef
@@ -217,12 +217,12 @@ DROP INDEX IF EXISTS idx_loans_checked_out_at;
 
 ## Práctica
 
-1. Create a view `overdue_by_patron` showing each patron with at least one overdue item, how many items, and the oldest due date.
-2. Create a materialized view of computer sessions per branch per month (total sessions and total minutes), give it a unique index, and refresh it concurrently.
-3. Which of these would you index, and why? `patrons.email`, `patrons.card_status`, `holds.patron_id`, `programs.category`.
+1. Crea una vista `overdue_by_patron` que muestre a cada usuario con al menos un ejemplar con retraso, cuántos ejemplares y la fecha de vencimiento más antigua.
+2. Crea una vista materializada de las sesiones de computadora por sucursal y por mes (total de sesiones y total de minutos), dale un índice único y actualízala de forma concurrente.
+3. ¿Cuáles de estas columnas indexarías y por qué? `patrons.email`, `patrons.card_status`, `holds.patron_id`, `programs.category`.
 
 ## Lecturas opcionales
 
-- PostgreSQL Documentation: [CREATE VIEW](https://www.postgresql.org/docs/current/sql-createview.html), [Materialized Views](https://www.postgresql.org/docs/current/rules-materializedviews.html), [Indexes](https://www.postgresql.org/docs/current/indexes.html)
-- Prakash, J. (2023). Indexing in Postgres: What is indexing? *Geek Culture* (Medium). (On Canvas.)
-- Rob & Coronel, *Database Systems*, Chapter 8 (Advanced SQL), sections on views (on Canvas)
+- Documentación de PostgreSQL: [CREATE VIEW](https://www.postgresql.org/docs/current/sql-createview.html), [Materialized Views](https://www.postgresql.org/docs/current/rules-materializedviews.html), [Indexes](https://www.postgresql.org/docs/current/indexes.html) (en inglés)
+- Prakash, J. (2023). Indexing in Postgres: What is indexing? *Geek Culture* (Medium). (En Canvas).
+- Rob & Coronel, *Database Systems*, capítulo 8 (Advanced SQL), secciones sobre vistas (en Canvas)

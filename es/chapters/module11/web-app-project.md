@@ -1,42 +1,42 @@
-# Planning a Database-Backed Web Application
+# Planificar una aplicación web respaldada por una base de datos
 
-Assignment 2 asks you to **plan** a web site or application that runs on PostgreSQL: what data it needs, a 3NF ERD, SQL for each CRUD operation, a description of the interface, and your concerns. This chapter walks through a complete example plan, in the same order, so you can see what each part looks like. Your own project can be anything (e-commerce, music, art, a club, a small business); the process is the same.
+La Tarea 2 te pide **planificar** un sitio o una aplicación web que funcione con PostgreSQL: qué datos necesita, un diagrama entidad-relación en 3FN, el SQL de cada operación CRUD, una descripción de la interfaz y tus preocupaciones. Este capítulo recorre un plan de ejemplo completo, en el mismo orden, para que veas cómo se ve cada parte. Tu propio proyecto puede ser cualquier cosa (comercio electrónico, música, arte, un club, un pequeño negocio); el proceso es el mismo.
 
-**The example: a makerspace equipment booking app for PLPL.** Patrons reserve 3D printers, sewing machines, and laptops at their branch; staff check equipment out and back in.
+**El ejemplo: una aplicación para reservar el equipo del makerspace de la PLPL.** Los usuarios reservan impresoras 3D, máquinas de coser y laptops en su sucursal; el personal presta el equipo y registra su devolución.
 
-## Step 1: Goals and users
+## Paso 1: Objetivos y usuarios
 
-Start with people, not tables. Who uses the app, and what must each of them be able to do?
+Empieza por las personas, no por las tablas. ¿Quién usa la aplicación y qué debe poder hacer cada quien?
 
-| User | Needs to... |
+| Usuario | Necesita... |
 |---|---|
-| **Patron** | Browse equipment at a branch; see when it's free; book a time slot; cancel a booking; see their bookings |
-| **Staff** | See today's bookings; check equipment out and in; record required training; mark equipment out of service |
-| **Manager** | See usage by branch and equipment type; spot equipment that's never used |
+| **Usuario de la biblioteca** | Explorar el equipo de una sucursal; ver cuándo está libre; reservar un horario; cancelar una reserva; ver sus reservas |
+| **Personal** | Ver las reservas del día; prestar el equipo y registrar su devolución; registrar la capacitación obligatoria; marcar el equipo como fuera de servicio |
+| **Gerente** | Ver el uso por sucursal y por tipo de equipo; detectar el equipo que nunca se usa |
 
-Write each need as a short **user story**: *"As a patron, I want to see which sewing machines are free on Saturday so I can book one."* Every story will need data, and that tells you what to store.
+Escribe cada necesidad como una breve **historia de usuario**: *"Como usuario, quiero ver qué máquinas de coser están libres el sábado para poder reservar una"*. Cada historia necesitará datos, y eso te dice qué guardar.
 
-## Step 2: What the data must contain
+## Paso 2: Lo que deben contener los datos
 
-List the facts the app needs, story by story:
+Enumera los datos que necesita la aplicación, historia por historia:
 
-- **Equipment**: type (3D printer...), which branch, an asset tag, status (in service or not), whether training is required.
-- **Patrons**: already in `library.patrons`, so reuse them rather than duplicating names and cards.
-- **Bookings**: who, which piece of equipment, start and end time, status (booked, checked out, returned, cancelled, no-show).
-- **Training**: which patrons are trained on which equipment types, and when.
+- **Equipo**: tipo (impresora 3D...), qué sucursal, una etiqueta de inventario, estado (en servicio o no), si requiere capacitación.
+- **Usuarios**: ya están en `library.patrons`, así que reutilízalos en lugar de duplicar nombres y tarjetas.
+- **Reservas**: quién, qué equipo, hora de inicio y de fin, estado (reservada, prestada, devuelta, cancelada, no se presentó).
+- **Capacitación**: qué usuarios están capacitados en qué tipos de equipo, y cuándo.
 
-And, just as important, what you will **not** store. The app doesn't need patrons' addresses, birth dates, or what they made with the 3D printer.
+E igual de importante: lo que **no** vas a guardar. La aplicación no necesita las direcciones de los usuarios, sus fechas de nacimiento ni lo que hicieron con la impresora 3D.
 
-## Step 3: The ERD (3NF)
+## Paso 3: El diagrama entidad-relación (3FN)
 
 ```{mermaid}
 erDiagram
-    BRANCHES ||--o{ EQUIPMENT : "houses"
-    EQUIPMENT_TYPES ||--o{ EQUIPMENT : "classifies"
-    EQUIPMENT ||--o{ BOOKINGS : "is reserved in"
-    PATRONS ||--o{ BOOKINGS : "makes"
-    PATRONS ||--o{ TRAININGS : "completes"
-    EQUIPMENT_TYPES ||--o{ TRAININGS : "requires"
+    BRANCHES ||--o{ EQUIPMENT : "alberga"
+    EQUIPMENT_TYPES ||--o{ EQUIPMENT : "clasifica"
+    EQUIPMENT ||--o{ BOOKINGS : "se reserva en"
+    PATRONS ||--o{ BOOKINGS : "hace"
+    PATRONS ||--o{ TRAININGS : "completa"
+    EQUIPMENT_TYPES ||--o{ TRAININGS : "requiere"
     EQUIPMENT_TYPES {
         int equipment_type_id PK
         varchar name UK
@@ -64,13 +64,13 @@ erDiagram
     }
 ```
 
-Design notes, the kind your write-up should include:
+Notas de diseño, del tipo que debe incluir tu informe:
 
-- `trainings` is a **junction table** (patrons ↔ equipment types, many-to-many) with a composite primary key.
-- `requires_training` and `max_hours` belong to the **type**, not to each machine; storing them on `equipment` would repeat them and break 3NF.
-- `during` uses a **range type** so an exclusion constraint can prevent double-booking (see [Custom Data Types](../module08/custom-types.md#range-types-a-built-in-bonus)).
+- `trainings` es una **tabla de unión** (usuarios ↔ tipos de equipo, muchos a muchos) con una clave primaria compuesta.
+- `requires_training` y `max_hours` pertenecen al **tipo**, no a cada máquina; guardarlos en `equipment` los repetiría y violaría la 3FN.
+- `during` usa un **tipo de rango** para que una restricción de exclusión pueda impedir las reservas dobles (consulta [Tipos de datos personalizados](../module08/custom-types.md#range-types-a-built-in-bonus)).
 
-## Step 4: The schema
+## Paso 4: El esquema
 
 ```sql
 CREATE SCHEMA IF NOT EXISTS makerspace;
@@ -119,13 +119,13 @@ INSERT INTO equipment (equipment_type_id, branch_id, asset_tag)
 VALUES (1, 1, 'MK-0001'), (2, 6, 'MK-0002'), (2, 6, 'MK-0003'), (3, 3, 'MK-0004');
 ```
 
-## Step 5: One example of each CRUD operation
+## Paso 5: Un ejemplo de cada operación CRUD
 
-For each operation, say what the user does, which tables are involved, and show the SQL.
+Para cada operación, di qué hace el usuario, qué tablas intervienen y muestra el SQL.
 
-### Create: a patron books a sewing machine
+### Crear: un usuario reserva una máquina de coser
 
-*The patron picks a machine and a time on the booking page and clicks **Book**.* Tables: `bookings` (insert), checked against `equipment_types` and `trainings`.
+*El usuario elige una máquina y un horario en la página de reservas y hace clic en **Reservar**.* Tablas: `bookings` (inserción), verificada contra `equipment_types` y `trainings`.
 
 ```sql
 INSERT INTO bookings (equipment_id, patron_id, during)
@@ -133,7 +133,7 @@ VALUES (2, 42, '[2027-02-13 10:00, 2027-02-13 12:00)')
 RETURNING booking_id;
 ```
 
-If someone else already has that machine at an overlapping time, the exclusion constraint refuses it, and the app shows "That time is taken; try another slot":
+Si otra persona ya tiene esa máquina en un horario que se traslapa, la restricción de exclusión lo rechaza, y la aplicación muestra "Ese horario está ocupado; prueba otro":
 
 ```sql
 INSERT INTO bookings (equipment_id, patron_id, during)
@@ -141,9 +141,9 @@ VALUES (2, 77, '[2027-02-13 11:00, 2027-02-13 13:00)');
 -- ERROR:  conflicting key value violates exclusion constraint "bookings_equipment_id_during_excl"
 ```
 
-### Read: what's free at a branch on Saturday morning
+### Leer: qué está libre en una sucursal el sábado en la mañana
 
-*The patron chooses a branch and a time window.* Tables: `equipment`, `equipment_types`, `bookings`.
+*El usuario elige una sucursal y un intervalo de tiempo.* Tablas: `equipment`, `equipment_types`, `bookings`.
 
 ```sql
 SELECT e.asset_tag, t.name AS equipment_type
@@ -160,9 +160,9 @@ WHERE e.branch_id = 6
 ORDER BY t.name, e.asset_tag;
 ```
 
-### Update: staff check equipment out
+### Actualizar: el personal presta el equipo
 
-*At the desk, staff scan the asset tag and click **Check out**.*
+*En el mostrador, el personal escanea la etiqueta de inventario y hace clic en **Prestar**.*
 
 ```sql
 UPDATE bookings
@@ -171,9 +171,9 @@ WHERE booking_id = 1 AND status = 'booked'
 RETURNING booking_id, status;
 ```
 
-### Delete (or not): cancelling a booking
+### Eliminar (o no): cancelar una reserva
 
-*The patron clicks **Cancel** on their bookings page.* Rather than deleting the row, we mark it cancelled. The time slot frees up (the exclusion constraint ignores cancelled bookings) and the library can still count cancellations.
+*El usuario hace clic en **Cancelar** en su página de reservas.* En lugar de eliminar la fila, la marcamos como cancelada. El horario queda libre (la restricción de exclusión ignora las reservas canceladas) y la biblioteca puede seguir contando las cancelaciones.
 
 ```sql
 UPDATE bookings
@@ -181,52 +181,52 @@ SET status = 'cancelled'
 WHERE booking_id = 1 AND patron_id = 42 AND status = 'booked';
 ```
 
-Real deletes are for data you've decided not to keep, for example, a retention rule removing bookings older than a year:
+Las eliminaciones reales son para los datos que decidiste no conservar; por ejemplo, una regla de retención que borra las reservas de hace más de un año:
 
 ```sql
 DELETE FROM bookings
 WHERE upper(during) < TIMESTAMPTZ '2027-02-01' - INTERVAL '1 year';
 ```
 
-## Step 6: The interface
+## Paso 6: La interfaz
 
-Describe each screen in a sentence or two and how it maps to the SQL above. Sketches (even photos of paper drawings) help.
+Describe cada pantalla en una o dos oraciones y cómo se relaciona con el SQL de arriba. Los bocetos (incluso fotos de dibujos en papel) ayudan.
 
-| Screen | Shows | Actions | SQL |
+| Pantalla | Muestra | Acciones | SQL |
 |---|---|---|---|
-| **Find equipment** | Branch and date pickers; list of free equipment | Book | Read query; Create |
-| **My bookings** | Patron's upcoming bookings | Cancel | Read (by `patron_id`); Update (cancel) |
-| **Desk view** (staff) | Today's bookings at this branch | Check out / Check in / No-show | Update `status` |
-| **Usage report** (manager) | Bookings per type per branch per month | Export | Aggregate query |
+| **Buscar equipo** | Selectores de sucursal y fecha; lista del equipo libre | Reservar | Consulta de lectura; Crear |
+| **Mis reservas** | Las próximas reservas del usuario | Cancelar | Leer (por `patron_id`); Actualizar (cancelar) |
+| **Vista del mostrador** (personal) | Las reservas del día en esta sucursal | Prestar / Registrar devolución / No se presentó | Actualizar `status` |
+| **Informe de uso** (gerente) | Reservas por tipo, por sucursal y por mes | Exportar | Consulta de agregación |
 
-For the **login**, describe the form (card number and PIN), and remember that PINs and passwords are stored only as **salted hashes** (see [Security and Privacy](../module14/security-privacy.md#passwords-hash-dont-encrypt)), and that the form submits over HTTPS.
+Para el **inicio de sesión**, describe el formulario (número de tarjeta y NIP) y recuerda que los NIP y las contraseñas solo se guardan como **hashes con sal** (consulta [Seguridad y privacidad](../module14/security-privacy.md#passwords-hash-dont-encrypt)), y que el formulario se envía por HTTPS.
 
-## Step 7: Concerns
+## Paso 7: Riesgos y preocupaciones
 
-Your plan should close with what could go wrong. For this app:
+Tu plan debe cerrar con lo que podría salir mal. Para esta aplicación:
 
-- **Security**: every query is parameterized; patrons can only see and cancel their own bookings (check `patron_id` in every `UPDATE`); staff pages require a staff role; the app connects to PostgreSQL as a limited role, not as `postgres`.
-- **Privacy**: bookings reveal when a patron is at the library and what they're working on. Keep only what's needed, and purge old bookings by policy (the Illinois Library Records Confidentiality Act likely covers this data).
-- **Data integrity**: double bookings are prevented by the database itself, not just the app; training requirements could be enforced by a trigger.
-- **Accessibility and equity**: the booking page must work on phones and with screen readers. Patrons without internet need a way to book at the desk. If 3D printers sit only at Central Library, is that fair to Southside patrons?
-- **Performance**: indexes on `bookings(patron_id)` and the exclusion constraint's index keep lookups fast as bookings accumulate.
+- **Seguridad**: todas las consultas están parametrizadas; los usuarios solo pueden ver y cancelar sus propias reservas (revisa `patron_id` en cada `UPDATE`); las páginas del personal requieren un rol de personal; la aplicación se conecta a PostgreSQL con un rol limitado, no como `postgres`.
+- **Privacidad**: las reservas revelan cuándo está un usuario en la biblioteca y en qué está trabajando. Conserva solo lo necesario y depura las reservas antiguas según una política (es probable que la Ley de Confidencialidad de los Registros de Bibliotecas de Illinois proteja estos datos).
+- **Integridad de los datos**: la propia base de datos impide las reservas dobles, no solo la aplicación; los requisitos de capacitación podrían hacerse cumplir con un disparador.
+- **Accesibilidad y equidad**: la página de reservas debe funcionar en teléfonos y con lectores de pantalla. Las personas sin internet necesitan una forma de reservar en el mostrador. Si las impresoras 3D solo están en Central Library, ¿es justo para los usuarios de Southside?
+- **Rendimiento**: los índices en `bookings(patron_id)` y el índice de la restricción de exclusión mantienen rápidas las búsquedas a medida que se acumulan las reservas.
 
-## Your Assignment 2 plan: checklist
+## Tu plan para la Tarea 2: lista de comprobación
 
-- [ ] Goals and users, with a few user stories
-- [ ] The data your app needs, and what it deliberately won't collect
-- [ ] A 3NF ERD with keys, cardinality, and at least one junction table if your design calls for one
-- [ ] At least one SQL example of each CRUD operation, each with the user action, the tables involved, and the change it makes
-- [ ] A description (and sketch) of the interface
-- [ ] Concerns: security, privacy, integrity, accessibility, equity
+- [ ] Objetivos y usuarios, con algunas historias de usuario
+- [ ] Los datos que necesita tu aplicación, y los que deliberadamente no recogerá
+- [ ] Un diagrama entidad-relación en 3FN con claves, cardinalidad y al menos una tabla de unión si tu diseño la necesita
+- [ ] Al menos un ejemplo de SQL de cada operación CRUD, cada uno con la acción del usuario, las tablas que intervienen y el cambio que produce
+- [ ] Una descripción (y un boceto) de la interfaz
+- [ ] Riesgos y preocupaciones: seguridad, privacidad, integridad, accesibilidad, equidad
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Notice that cancelling a booking *updates* a status instead of deleting the row. That choice keeps useful history (how often are bookings cancelled, and by whom?), and it also keeps personal data longer. Most design decisions in a web app are trade-offs like this one. Name them in your plan, and say why you chose what you did.
+Fíjate en que cancelar una reserva *actualiza* un estado en lugar de eliminar la fila. Esa decisión conserva un historial útil (¿con qué frecuencia se cancelan las reservas, y quién las cancela?), y también conserva los datos personales por más tiempo. La mayoría de las decisiones de diseño de una aplicación web son concesiones como esta. Nómbralas en tu plan y explica por qué elegiste lo que elegiste.
 ```
 
 ## Lecturas opcionales
 
-- Rob & Coronel, *Database Systems*, Chapter 15, "Database Connectivity and Web Technologies" (on Canvas)
-- Nielsen Norman Group. [User stories](https://www.nngroup.com/articles/user-stories/) and other articles on planning user-centered interfaces
-- W3C Web Accessibility Initiative. [Introduction to Web Accessibility](https://www.w3.org/WAI/fundamentals/accessibility-intro/)
+- Rob & Coronel, *Database Systems*, capítulo 15, "Database Connectivity and Web Technologies" (en Canvas)
+- Nielsen Norman Group. [User stories](https://www.nngroup.com/articles/user-stories/) y otros artículos sobre la planificación de interfaces centradas en el usuario (en inglés)
+- W3C Web Accessibility Initiative. [Introducción a la accesibilidad web](https://www.w3.org/WAI/fundamentals/accessibility-intro/es)

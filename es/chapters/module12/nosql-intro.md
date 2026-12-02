@@ -1,26 +1,26 @@
-# Introduction to NoSQL
+# Introducción a NoSQL
 
-## What is NoSQL?
+## ¿Qué es NoSQL?
 
-**NoSQL** stands for "Not Only SQL"—databases that don't use the traditional relational model.
+**NoSQL** significa "Not Only SQL" ("no solo SQL"): bases de datos que no usan el modelo relacional tradicional.
 
-### Why NoSQL?
+### ¿Por qué NoSQL?
 
-Relational databases struggle with:
-- Massive scale (billions of records)
-- Unstructured/semi-structured data
-- Rapid schema changes
-- High-velocity data (IoT, real-time)
+A las bases de datos relacionales les cuesta trabajo:
+- La escala masiva (miles de millones de registros)
+- Los datos no estructurados o semiestructurados
+- Los cambios rápidos de esquema
+- Los datos de alta velocidad (IoT, tiempo real)
 
 ---
 
-## Types of NoSQL Databases
+## Tipos de bases de datos NoSQL
 
-### 1. Document Databases
+### 1. Bases de datos de documentos
 
-Store data as **documents** (usually JSON).
+Guardan los datos como **documentos** (normalmente JSON).
 
-**Example:** MongoDB
+**Ejemplo:** MongoDB
 
 ```json
 {
@@ -34,36 +34,36 @@ Store data as **documents** (usually JSON).
 }
 ```
 
-**Use Cases:**
-- Content management
-- User profiles
-- Product catalogs
+**Casos de uso:**
+- Gestión de contenidos
+- Perfiles de usuario
+- Catálogos de productos
 
-**Popular Options:** MongoDB, CouchDB, Amazon DocumentDB
+**Opciones populares:** MongoDB, CouchDB, Amazon DocumentDB
 
-### 2. Key-Value Stores
+### 2. Almacenes clave-valor
 
-Simplest model—just keys and values.
+El modelo más sencillo: solo claves y valores.
 
-**Example:** Redis
+**Ejemplo:** Redis
 
 ```
 user:1001 → {"name": "Alice", "email": "alice@email.com"}
 session:abc123 → {"user_id": 1001, "expires": "2024-01-15"}
 ```
 
-**Use Cases:**
-- Caching
-- Session storage
-- Shopping carts
+**Casos de uso:**
+- Caché
+- Almacenamiento de sesiones
+- Carritos de compra
 
-**Popular Options:** Redis, Amazon DynamoDB, Memcached
+**Opciones populares:** Redis, Amazon DynamoDB, Memcached
 
-### 3. Column-Family Stores
+### 3. Almacenes de familias de columnas
 
-Data organized by columns, not rows.
+Los datos se organizan por columnas, no por filas.
 
-**Example:** Cassandra
+**Ejemplo:** Cassandra
 
 ```
 Row Key: user_1001
@@ -73,18 +73,18 @@ Row Key: user_1001
   metrics:last_active = "2024-01-15"
 ```
 
-**Use Cases:**
-- Time-series data
-- Analytics
-- IoT sensor data
+**Casos de uso:**
+- Series de tiempo
+- Analítica
+- Datos de sensores de IoT
 
-**Popular Options:** Apache Cassandra, HBase, ScyllaDB
+**Opciones populares:** Apache Cassandra, HBase, ScyllaDB
 
-### 4. Graph Databases
+### 4. Bases de datos de grafos
 
-Store entities and their **relationships**.
+Guardan entidades y sus **relaciones**.
 
-**Example:** Neo4j
+**Ejemplo:** Neo4j
 
 ```
 (Alice)-[:FRIENDS_WITH]->(Bob)
@@ -92,63 +92,63 @@ Store entities and their **relationships**.
 (Bob)-[:REVIEWED]->(Product1)
 ```
 
-**Use Cases:**
-- Social networks
-- Recommendation engines
-- Fraud detection
+**Casos de uso:**
+- Redes sociales
+- Motores de recomendación
+- Detección de fraudes
 
-**Popular Options:** Neo4j, Amazon Neptune, ArangoDB
+**Opciones populares:** Neo4j, Amazon Neptune, ArangoDB
 
 ---
 
-## SQL vs NoSQL Comparison
+## Comparación entre SQL y NoSQL
 
-| Aspect | SQL (Relational) | NoSQL |
+| Aspecto | SQL (relacional) | NoSQL |
 |--------|------------------|-------|
-| Schema | Fixed, predefined | Flexible, dynamic |
-| Scaling | Vertical (bigger server) | Horizontal (more servers) |
-| Relationships | Excellent (JOINs) | Limited or different |
-| ACID | Full support | Varies (often eventual consistency) |
-| Query Language | SQL | Varies by database |
-| Best For | Complex queries, transactions | Scale, flexibility |
+| Esquema | Fijo, predefinido | Flexible, dinámico |
+| Escalamiento | Vertical (un servidor más grande) | Horizontal (más servidores) |
+| Relaciones | Excelentes (JOIN) | Limitadas o distintas |
+| ACID | Soporte completo | Varía (a menudo consistencia eventual) |
+| Lenguaje de consulta | SQL | Varía según la base de datos |
+| Ideal para | Consultas complejas, transacciones | Escala, flexibilidad |
 
 ---
 
-## CAP Theorem
+## El teorema CAP
 
-Distributed databases can only guarantee 2 of 3:
+Las bases de datos distribuidas solo pueden garantizar 2 de 3:
 
-- **Consistency** - All nodes see the same data
-- **Availability** - System always responds
-- **Partition Tolerance** - Works despite network issues
+- **Consistencia** (*Consistency*): todos los nodos ven los mismos datos
+- **Disponibilidad** (*Availability*): el sistema siempre responde
+- **Tolerancia a particiones** (*Partition tolerance*): funciona a pesar de los problemas de red
 
-| Database Type | Typically Prioritizes |
+| Tipo de base de datos | Normalmente prioriza |
 |---------------|----------------------|
-| Relational | Consistency + Availability |
-| Many NoSQL | Availability + Partition Tolerance |
+| Relacional | Consistencia + disponibilidad |
+| Muchas NoSQL | Disponibilidad + tolerancia a particiones |
 
 ---
 
-## When to Use NoSQL
+## Cuándo usar NoSQL
 
-**Good fit:**
-- Rapidly changing requirements
-- Massive scale needed
-- Unstructured or varied data
-- High write throughput
-- Geographic distribution
+**Encaja bien con:**
+- Requisitos que cambian rápidamente
+- La necesidad de una escala masiva
+- Datos no estructurados o variados
+- Un alto volumen de escrituras
+- La distribución geográfica
 
-**Not ideal:**
-- Complex transactions
-- Complex reporting/analytics
-- Strong consistency required
-- Small to medium data volume
+**No es lo ideal para:**
+- Transacciones complejas
+- Informes y analítica complejos
+- Cuando se requiere consistencia fuerte
+- Volúmenes de datos pequeños o medianos
 
 ---
 
-## MongoDB Example
+## Ejemplo con MongoDB
 
-**Connecting:**
+**Conectarse:**
 ```python
 from pymongo import MongoClient
 
@@ -157,7 +157,7 @@ db = client["coffee_shop"]
 customers = db["customers"]
 ```
 
-**Insert:**
+**Insertar:**
 ```python
 customer = {
     "name": "Alice Smith",
@@ -167,12 +167,12 @@ customer = {
 customers.insert_one(customer)
 ```
 
-**Query:**
+**Consultar:**
 ```python
-# Find one
+# Encontrar uno
 alice = customers.find_one({"email": "alice@email.com"})
 
-# Find many
+# Encontrar varios
 loyal_customers = customers.find({"loyalty_points": {"$gte": 100}})
 ```
 
@@ -180,28 +180,28 @@ loyal_customers = customers.find({"loyalty_points": {"$gte": 100}})
 
 ## Resumen
 
-| Type | Model | Example | Use Case |
+| Tipo | Modelo | Ejemplo | Caso de uso |
 |------|-------|---------|----------|
-| Document | JSON documents | MongoDB | Flexible content |
-| Key-Value | Key → Value | Redis | Caching |
-| Column-Family | Column groups | Cassandra | Time-series |
-| Graph | Nodes + Edges | Neo4j | Relationships |
+| De documentos | Documentos JSON | MongoDB | Contenido flexible |
+| Clave-valor | Clave → valor | Redis | Caché |
+| Familias de columnas | Grupos de columnas | Cassandra | Series de tiempo |
+| De grafos | Nodos + aristas | Neo4j | Relaciones |
 
-**Choose based on:**
-- Data structure
-- Query patterns
-- Scale requirements
-- Consistency needs
+**Elige según:**
+- La estructura de los datos
+- Los patrones de consulta
+- Los requisitos de escala
+- Las necesidades de consistencia
 
 ```{admonition} Datos y sociedad
 :class: seealso
-"Schema-less" databases still have a schema: it's just in the application code instead of the database, where fewer people can see or check it. Flexible documents make it easy to start collecting a new field about people without anyone deciding whether you should. Design review matters as much with NoSQL as with SQL.
+Las bases de datos "sin esquema" igual tienen un esquema: solo que está en el código de la aplicación en lugar de en la base de datos, donde menos personas pueden verlo o revisarlo. Los documentos flexibles hacen que sea fácil empezar a recoger un dato nuevo sobre las personas sin que nadie decida si se debería. La revisión del diseño importa tanto con NoSQL como con SQL.
 ```
 
 ## Lecturas opcionales
 
-- Rob & Coronel, *Database Systems*, Chapter 14, "Big Data and NoSQL" (on Canvas)
+- Rob & Coronel, *Database Systems*, capítulo 14, "Big Data and NoSQL" (en Canvas)
 
 ---
 
-**Next:** [Beyond One Server and Beyond Tables](other-database-types.md)
+**Siguiente:** [Más allá de un servidor y más allá de las tablas](other-database-types.md)

@@ -1,22 +1,22 @@
-# Custom Data Types
+# Tipos de datos personalizados
 
-PostgreSQL's built-in types (`INTEGER`, `VARCHAR`, `DATE`, `NUMERIC`, `BOOLEAN`, `JSONB`...) cover most needs. But sometimes you want a type that says more about your data: "an ISBN," "a U.S. ZIP code," "an item's condition," "a mailing address." PostgreSQL lets you define your own. Assignment 3 asks you to create at least one.
+Los tipos integrados de PostgreSQL (`INTEGER`, `VARCHAR`, `DATE`, `NUMERIC`, `BOOLEAN`, `JSONB`...) cubren la mayoría de las necesidades. Pero a veces quieres un tipo que diga más sobre tus datos: "un ISBN", "un código postal de EE. UU.", "el estado de conservación de un ejemplar", "una dirección postal". PostgreSQL te permite definir los tuyos. La Tarea 3 te pide crear al menos uno.
 
-There are three kinds you'll use most:
+Hay tres clases que usarás más:
 
-| Kind | What it is | Example |
+| Clase | Qué es | Ejemplo |
 |---|---|---|
-| **ENUM** | A fixed, ordered list of allowed labels | `item_condition`: new, good, worn, damaged |
-| **DOMAIN** | An existing type plus rules (constraints) | `us_zip`: `VARCHAR(5)` containing exactly five digits |
-| **Composite** | Several fields bundled into one value | `postal_address`: street, city, state, zip |
+| **ENUM** | Una lista fija y ordenada de etiquetas permitidas | `item_condition`: new, good, worn, damaged |
+| **DOMAIN** | Un tipo existente más unas reglas (restricciones) | `us_zip`: `VARCHAR(5)` con exactamente cinco dígitos |
+| **Compuesto** | Varios campos agrupados en un solo valor | `postal_address`: calle, ciudad, estado, código postal |
 
 ```sql
 SET search_path TO library;
 ```
 
-## ENUM types
+## Tipos ENUM
 
-An **enumerated type** allows only the labels you list, in the order you list them.
+Un **tipo enumerado** solo permite las etiquetas que enumeras, en el orden en que las enumeras.
 
 ```sql
 CREATE TYPE item_condition AS ENUM ('new', 'good', 'worn', 'damaged');
@@ -34,16 +34,16 @@ VALUES (1, '2026-11-01', 'good'),
        (3, '2026-11-02', 'worn');
 ```
 
-Because the labels have an order, comparisons and sorting follow it, not the alphabet:
+Como las etiquetas tienen un orden, las comparaciones y el ordenamiento lo siguen, no el orden alfabético:
 
 ```sql
--- Everything in 'worn' condition or worse
+-- Todo lo que está en estado 'worn' o peor
 SELECT * FROM item_inspections
 WHERE condition >= 'worn'
 ORDER BY condition;
 ```
 
-Anything not on the list is rejected:
+Lo que no está en la lista se rechaza:
 
 ```sql
 INSERT INTO item_inspections (item_id, inspected_on, condition)
@@ -51,7 +51,7 @@ VALUES (4, '2026-11-02', 'excellent');
 -- ERROR:  invalid input value for enum item_condition: "excellent"
 ```
 
-You can add labels later, but not easily remove or rename them:
+Puedes agregar etiquetas después, pero no es fácil quitarlas ni cambiarles el nombre:
 
 ```sql
 ALTER TYPE item_condition ADD VALUE 'missing pages' AFTER 'worn';
@@ -60,45 +60,45 @@ SELECT enum_range(NULL::item_condition);
 ```
 
 ```{note}
-If you run `ADD VALUE` inside a transaction, you can't use the new label until that transaction is committed.
+Si ejecutas `ADD VALUE` dentro de una transacción, no puedes usar la nueva etiqueta hasta que esa transacción se confirme.
 ```
 
-### ENUM, `CHECK`, or lookup table?
+### ¿ENUM, `CHECK` o tabla de búsqueda?
 
-The PLPL schema stores `card_status` as `VARCHAR` with `CHECK (card_status IN ('active', 'expired', 'blocked'))`. That could have been an ENUM, or a separate `card_statuses` table with a foreign key. How to choose:
+El esquema de la PLPL guarda `card_status` como `VARCHAR` con `CHECK (card_status IN ('active', 'expired', 'blocked'))`. Podría haber sido un ENUM, o una tabla aparte `card_statuses` con una clave foránea. Cómo elegir:
 
-| Use... | When... |
+| Usa... | Cuando... |
 |---|---|
-| **ENUM** | The list is short, stable, and has a natural order; you won't need to remove values |
-| **`CHECK (... IN (...))`** | The list is short and stable, and you want it easy to change |
-| **Lookup table + foreign key** | The list changes, needs extra information (a description, an "active" flag), or is managed by non-programmers through an interface |
+| **ENUM** | La lista es corta, estable y tiene un orden natural; no necesitarás quitar valores |
+| **`CHECK (... IN (...))`** | La lista es corta y estable, y quieres que sea fácil de cambiar |
+| **Tabla de búsqueda + clave foránea** | La lista cambia, necesita información adicional (una descripción, una marca de "activo") o la administran personas que no programan a través de una interfaz |
 
-## DOMAIN types
+## Tipos DOMAIN
 
-A **domain** is an existing type with constraints attached. Define a rule once, then use it in every table that needs it.
+Un **dominio** es un tipo existente con restricciones añadidas. Defines una regla una vez y la usas en todas las tablas que la necesiten.
 
 ```sql
 CREATE DOMAIN isbn13_text AS VARCHAR(13)
-    CHECK (VALUE ~ '^97[89][0-9]{10}$');     -- 978 or 979, then 10 more digits
+    CHECK (VALUE ~ '^97[89][0-9]{10}$');     -- 978 o 979, y luego 10 dígitos más
 
 CREATE DOMAIN us_zip AS VARCHAR(5)
     CHECK (VALUE ~ '^[0-9]{5}$');
 
-SELECT '9780306406157'::isbn13_text, '60629'::us_zip;   -- fine
+SELECT '9780306406157'::isbn13_text, '60629'::us_zip;   -- bien
 SELECT '6062'::us_zip;
 -- ERROR:  value for domain us_zip violates check constraint "us_zip_check"
 ```
 
-Now any table can use `us_zip` as a column type and get the rule for free. If the rule changes, you change it in one place. Domains are a natural fit for the identifiers this course keeps warning you to store as text: ISBNs, ZIP codes, phone numbers, card numbers.
+Ahora cualquier tabla puede usar `us_zip` como tipo de columna y obtener la regla gratis. Si la regla cambia, la cambias en un solo lugar. Los dominios encajan de forma natural con los identificadores que este curso insiste en que guardes como texto: ISBN, códigos postales, números de teléfono, números de tarjeta.
 
 ```{admonition} Datos y sociedad
 :class: seealso
-A domain is a rule about what a *valid* value looks like, and every rule excludes someone. `us_zip` rejects Canadian postal codes and every international address. A phone domain that demands ten U.S. digits rejects a patron with a Mexican cell phone. Before you write the rule, ask who your patrons actually are.
+Un dominio es una regla sobre cómo es un valor *válido*, y toda regla excluye a alguien. `us_zip` rechaza los códigos postales canadienses y todas las direcciones internacionales. Un dominio de teléfono que exige diez dígitos de EE. UU. rechaza a un usuario con un celular mexicano. Antes de escribir la regla, pregúntate quiénes son en realidad tus usuarios.
 ```
 
-## Composite types
+## Tipos compuestos
 
-A **composite type** groups several fields into one value, like a small row. It's useful when the same group of fields appears in several places:
+Un **tipo compuesto** agrupa varios campos en un solo valor, como una fila pequeña. Es útil cuando el mismo grupo de campos aparece en varios lugares:
 
 ```sql
 CREATE TYPE postal_address AS (
@@ -120,7 +120,7 @@ VALUES ('Lakeshore Book Supply',
         ROW('120 Wacker Dr', 'Chicago', 'IL', '60606'),
         ROW('77 Dock St',    'Gary',    'IN', '46402'));
 
--- Note the parentheses needed to reach a field
+-- Fíjate en los paréntesis que hacen falta para llegar a un campo
 SELECT name,
        (billing_address).city  AS billing_city,
        (shipping_address).state AS ships_to_state
@@ -128,12 +128,12 @@ FROM vendors;
 ```
 
 ```{warning}
-Composite columns pack several values into one column, which sits uneasily with First Normal Form and makes those fields harder to index and constrain. Use them sparingly. A composite type is most useful as the **return type of a function**, as below, or for a value that really is one unit, such as a pair of coordinates.
+Las columnas compuestas meten varios valores en una sola columna, lo que no se lleva bien con la primera forma normal y hace más difícil indexar y restringir esos campos. Úsalas con moderación. Un tipo compuesto es más útil como **tipo de retorno de una función**, como abajo, o para un valor que realmente es una unidad, como un par de coordenadas.
 ```
 
-### Composite results from functions
+### Resultados compuestos de funciones
 
-Functions often return several columns. `RETURNS TABLE (...)` defines the composite shape inline:
+Las funciones a menudo devuelven varias columnas. `RETURNS TABLE (...)` define la forma compuesta en la misma línea:
 
 ```sql
 CREATE FUNCTION branch_summary(p_branch_id integer)
@@ -156,9 +156,10 @@ SELECT * FROM branch_summary(6);
 |---|---:|---:|
 | Southside Branch | 151 | 7049 |
 
-## Range types (a built-in bonus)
+(range-types-a-built-in-bonus)=
+## Tipos de rango (un extra integrado)
 
-PostgreSQL also has built-in **range** types, such as `daterange` and `tstzrange`, which store a start and an end as one value. Combined with an **exclusion constraint**, they can prevent overlapping bookings, something that's very hard to do with ordinary constraints:
+PostgreSQL también tiene tipos de **rango** integrados, como `daterange` y `tstzrange`, que guardan un inicio y un fin como un solo valor. Combinados con una **restricción de exclusión**, pueden impedir reservaciones que se traslapen, algo muy difícil de lograr con restricciones normales:
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS btree_gist;
@@ -168,7 +169,7 @@ CREATE TABLE room_bookings (
     branch_id  INTEGER NOT NULL REFERENCES branches(branch_id),
     room       VARCHAR(40) NOT NULL,
     during     TSTZRANGE NOT NULL,
-    EXCLUDE USING gist (branch_id WITH =, room WITH =, during WITH &&)   -- && means "overlaps"
+    EXCLUDE USING gist (branch_id WITH =, room WITH =, during WITH &&)   -- && significa "se traslapa"
 );
 
 INSERT INTO room_bookings (branch_id, room, during)
@@ -179,10 +180,10 @@ VALUES (6, 'Community Room', '[2027-02-10 11:00, 2027-02-10 13:00)');
 -- ERROR:  conflicting key value violates exclusion constraint
 ```
 
-## Managing types
+## Administrar los tipos
 
 ```sql
--- List your custom types
+-- Listar tus tipos personalizados
 SELECT t.typname,
        CASE t.typtype WHEN 'e' THEN 'enum' WHEN 'd' THEN 'domain' ELSE 'composite' END AS kind
 FROM pg_type AS t
@@ -193,25 +194,25 @@ WHERE t.typnamespace = 'library'::regnamespace
 DROP DOMAIN IF EXISTS us_zip;
 ```
 
-You can't drop a type while a column still uses it:
+No puedes eliminar un tipo mientras una columna todavía lo use:
 
 ```sql
 DROP TYPE item_condition;
 -- ERROR:  cannot drop type item_condition because other objects depend on it
--- Drop or change the column first, or use DROP TYPE item_condition CASCADE
--- (which drops the column too!).
+-- Primero elimina o cambia la columna, o usa DROP TYPE item_condition CASCADE
+-- (¡que también elimina la columna!).
 ```
 
-## For Assignment 3
+## Para la Tarea 3
 
-Pick a custom type that **solves a problem in your scenario**, and explain the problem. "I made an ENUM because the assignment required it" earns less than "Staff kept typing condition notes inconsistently ('ok', 'Good', 'gd'); an ENUM limits them to four agreed values that also sort from best to worst." Show the type definition, a table that uses it, and evidence that it rejects a bad value.
+Elige un tipo personalizado que **resuelva un problema de tu escenario** y explica el problema. "Hice un ENUM porque la tarea lo pedía" vale menos que "El personal escribía las notas de estado de forma inconsistente ('ok', 'Good', 'gd'); un ENUM las limita a cuatro valores acordados que además se ordenan del mejor al peor". Muestra la definición del tipo, una tabla que lo use y la evidencia de que rechaza un valor incorrecto.
 
 ## Práctica
 
-1. Create a domain `card_number_text` for PLPL card numbers (14 digits starting with `2`). Check that every existing `patrons.card_number` passes.
-2. Create an ENUM for program age groups (`'all_ages'`, `'children'`, `'teens'`, `'adults'`, `'seniors'`). Would a lookup table be better here? Why?
-3. Use `room_bookings` to book three non-overlapping events and one overlapping one. Then write a query listing bookings for one day using the `@>` ("contains") operator.
+1. Crea un dominio `card_number_text` para los números de tarjeta de la PLPL (14 dígitos que empiezan con `2`). Comprueba que todos los `patrons.card_number` existentes lo cumplan.
+2. Crea un ENUM para los grupos de edad de los programas (`'all_ages'`, `'children'`, `'teens'`, `'adults'`, `'seniors'`). ¿Sería mejor aquí una tabla de búsqueda? ¿Por qué?
+3. Usa `room_bookings` para reservar tres eventos que no se traslapen y uno que sí. Después escribe una consulta que liste las reservaciones de un día usando el operador `@>` ("contiene").
 
 ## Lecturas opcionales
 
-- PostgreSQL Documentation: [Enumerated Types](https://www.postgresql.org/docs/current/datatype-enum.html), [CREATE DOMAIN](https://www.postgresql.org/docs/current/sql-createdomain.html), [Composite Types](https://www.postgresql.org/docs/current/rowtypes.html), [Range Types](https://www.postgresql.org/docs/current/rangetypes.html)
+- Documentación de PostgreSQL: [Enumerated Types](https://www.postgresql.org/docs/current/datatype-enum.html), [CREATE DOMAIN](https://www.postgresql.org/docs/current/sql-createdomain.html), [Composite Types](https://www.postgresql.org/docs/current/rowtypes.html), [Range Types](https://www.postgresql.org/docs/current/rangetypes.html) (en inglés)

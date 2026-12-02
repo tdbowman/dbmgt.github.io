@@ -1,103 +1,103 @@
-# The Course Database: Prairie Lakes Public Library
+# La base de datos del curso: Biblioteca Pública Prairie Lakes
 
-Most examples in this book use one database: the **Prairie Lakes Public Library (PLPL)**, a fictional library system with six branches serving eight neighborhoods. Using one database all semester means you can stop learning a new dataset every week and concentrate on the ideas. By Module 13 you will know this library's data well enough to ask hard questions about who it serves well and who it doesn't.
+La mayoría de los ejemplos de este libro usan una sola base de datos: la de la **Biblioteca Pública Prairie Lakes (PLPL)**, un sistema de bibliotecas ficticio con seis sucursales que atienden a ocho barrios. Usar una sola base de datos todo el semestre significa que no tienes que aprender un conjunto de datos nuevo cada semana y puedes concentrarte en las ideas. Para el módulo 13 conocerás tan bien los datos de esta biblioteca que podrás hacer preguntas difíciles sobre a quién atiende bien y a quién no.
 
 ```{note}
-PLPL is fictional and its data is synthetic: no real person is in it. But the patterns in the data are modeled on things real library systems have seen, and some of them are there on purpose for you to find.
+La PLPL es ficticia y sus datos son sintéticos: ninguna persona real aparece en ellos. Pero los patrones de los datos se inspiran en situaciones que han vivido sistemas de bibliotecas reales, y algunos están ahí a propósito para que los encuentres.
 ```
 
-## What's in it
+## Qué contiene
 
-| Table | Rows | What one row is |
+| Tabla | Filas | Qué es una fila |
 |---|---:|---|
-| `neighborhoods` | 8 | A neighborhood the library serves, with its median household income and the share of households without home internet |
-| `branches` | 6 | A library building |
-| `patrons` | 4,000 | A library cardholder |
-| `titles` | 900 | A work: a book, ebook, audiobook, DVD, or Wi-Fi hotspot |
-| `authors` | 520 | A creator (author, editor, translator, narrator...) |
-| `title_authors` | 1,280 | Links titles to authors (many-to-many) |
-| `subjects` | 30 | A subject heading |
-| `title_subjects` | 2,091 | Links titles to subjects (many-to-many) |
-| `items` | 2,220 | One physical or licensed copy of a title, owned by a branch |
-| `loans` | 64,000 | One checkout of one item by one patron |
-| `holds` | 7,000 | A patron's request to borrow a title when a copy is free |
-| `fines` | 3,179 | An overdue fine (PLPL went fine-free on July 1, 2025) |
-| `programs` | 510 | A library event: storytime, ESL, job help... |
-| `computer_sessions` | 44,491 | One session on a public computer |
+| `neighborhoods` | 8 | Un barrio al que atiende la biblioteca, con el ingreso mediano de sus hogares y el porcentaje de hogares sin internet en casa |
+| `branches` | 6 | Un edificio de la biblioteca (una sucursal) |
+| `patrons` | 4,000 | Una persona con tarjeta de la biblioteca (un usuario) |
+| `titles` | 900 | Una obra: un libro, libro electrónico, audiolibro, DVD o punto de acceso Wi-Fi portátil |
+| `authors` | 520 | Un creador (autor, editor, traductor, narrador...) |
+| `title_authors` | 1,280 | Vincula títulos con autores (muchos a muchos) |
+| `subjects` | 30 | Un encabezamiento de materia |
+| `title_subjects` | 2,091 | Vincula títulos con materias (muchos a muchos) |
+| `items` | 2,220 | Un ejemplar físico o con licencia de un título, propiedad de una sucursal |
+| `loans` | 64,000 | Un préstamo de un ejemplar a un usuario |
+| `holds` | 7,000 | La solicitud de un usuario para tomar en préstamo un título cuando haya un ejemplar libre (una reserva) |
+| `fines` | 3,179 | Una multa por retraso (la PLPL eliminó las multas el 1 de julio de 2025) |
+| `programs` | 510 | Un evento de la biblioteca: hora del cuento, inglés como segundo idioma, ayuda para buscar empleo... |
+| `computer_sessions` | 44,491 | Una sesión en una computadora pública |
 
-The activity data runs from January 2024 through November 2026.
+Los datos de actividad van de enero de 2024 a noviembre de 2026.
 
-Here is how the main tables relate. Don't worry if the notation is new; you will learn to read and draw diagrams like this in [Module 3](../module03/er-diagrams.md).
+Así se relacionan las tablas principales. No te preocupes si la notación es nueva; aprenderás a leer y dibujar diagramas como este en el [módulo 3](../module03/er-diagrams.md).
 
 ```{mermaid}
 erDiagram
-    NEIGHBORHOODS ||--o{ BRANCHES : "has"
-    NEIGHBORHOODS ||--o{ PATRONS : "is home to"
-    BRANCHES ||--o{ PATRONS : "is home branch of"
-    BRANCHES ||--o{ ITEMS : "owns"
-    TITLES ||--o{ ITEMS : "has copies"
+    NEIGHBORHOODS ||--o{ BRANCHES : "tiene"
+    NEIGHBORHOODS ||--o{ PATRONS : "es hogar de"
+    BRANCHES ||--o{ PATRONS : "es sucursal principal de"
+    BRANCHES ||--o{ ITEMS : "posee"
+    TITLES ||--o{ ITEMS : "tiene ejemplares"
     TITLES ||--o{ TITLE_AUTHORS : ""
     AUTHORS ||--o{ TITLE_AUTHORS : ""
     TITLES ||--o{ TITLE_SUBJECTS : ""
     SUBJECTS ||--o{ TITLE_SUBJECTS : ""
-    ITEMS ||--o{ LOANS : "is borrowed in"
-    PATRONS ||--o{ LOANS : "borrows"
-    LOANS ||--o{ FINES : "may incur"
-    PATRONS ||--o{ HOLDS : "places"
-    TITLES ||--o{ HOLDS : "is requested in"
-    BRANCHES ||--o{ PROGRAMS : "hosts"
-    BRANCHES ||--o{ COMPUTER_SESSIONS : "provides"
-    PATRONS |o--o{ COMPUTER_SESSIONS : "uses"
+    ITEMS ||--o{ LOANS : "se presta en"
+    PATRONS ||--o{ LOANS : "toma en préstamo"
+    LOANS ||--o{ FINES : "puede generar"
+    PATRONS ||--o{ HOLDS : "hace"
+    TITLES ||--o{ HOLDS : "se solicita en"
+    BRANCHES ||--o{ PROGRAMS : "organiza"
+    BRANCHES ||--o{ COMPUTER_SESSIONS : "ofrece"
+    PATRONS |o--o{ COMPUTER_SESSIONS : "usa"
 ```
 
-## Loading it
+## Cómo cargarla
 
-All the tables live in a **schema** (a named folder inside a database) called `library`. You need one file:
+Todas las tablas están en un **esquema** (una carpeta con nombre dentro de una base de datos) llamado `library`. Necesitas un solo archivo:
 
-- **[`library_db.sql`](https://github.com/tdbowman/dbmgt.github.io/raw/main/data/library/library_db.sql)** (about 10 MB): creates the schema and all tables, then loads the data.
+- **[`library_db.sql`](https://github.com/tdbowman/dbmgt.github.io/raw/main/data/library/library_db.sql)** (unos 10 MB): crea el esquema y todas las tablas, y luego carga los datos.
 
-If you want to read the table definitions without scrolling past the data, open [`schema.sql`](https://github.com/tdbowman/dbmgt.github.io/blob/main/data/library/schema.sql). Every table is also available as a CSV file in [`data/library/csv`](https://github.com/tdbowman/dbmgt.github.io/tree/main/data/library/csv) for practicing imports.
+Si quieres leer las definiciones de las tablas sin desplazarte por todos los datos, abre [`schema.sql`](https://github.com/tdbowman/dbmgt.github.io/blob/main/data/library/schema.sql). Cada tabla también está disponible como archivo CSV en [`data/library/csv`](https://github.com/tdbowman/dbmgt.github.io/tree/main/data/library/csv) para practicar importaciones.
 
-### In DBeaver
+### En DBeaver
 
-1. Create a database named `library_db` (right-click **Databases → Create New Database**) if you didn't in the previous chapter.
-2. Select `library_db`, then **File → Open File...** and choose `library_db.sql`.
-3. Click **Execute SQL Script** (the button with the page and green arrow, or **Alt+X**). Don't use **Execute SQL Statement** (Ctrl+Enter); that runs only the statement under your cursor.
-4. When it finishes, right-click `library_db` and choose **Refresh**. You should see a `library` schema with 14 tables.
+1. Crea una base de datos llamada `library_db` (clic derecho en **Databases → Create New Database**) si no lo hiciste en el capítulo anterior.
+2. Selecciona `library_db` y luego **File → Open File...** y elige `library_db.sql`.
+3. Haz clic en **Execute SQL Script** (el botón con una hoja y una flecha verde, o **Alt+X**). No uses **Execute SQL Statement** (Ctrl+Enter); ese solo ejecuta la sentencia donde está el cursor.
+4. Cuando termine, haz clic derecho en `library_db` y elige **Refresh**. Deberías ver un esquema `library` con 14 tablas.
 
-### In psql
+### En psql
 
 ```bash
 psql -U postgres -d library_db -f library_db.sql
 ```
 
-### Check that it worked
+### Comprobar que funcionó
 
 ```sql
 SET search_path TO library;
 
-SELECT count(*) FROM loans;   -- should be 64000
+SELECT count(*) FROM loans;   -- debería ser 64000
 ```
 
 ```{tip}
-`SET search_path TO library;` tells PostgreSQL to look in the `library` schema first, so you can write `loans` instead of `library.loans`. It lasts until you disconnect. In DBeaver you can instead pick the `library` schema from the drop-down in the SQL editor's toolbar.
+`SET search_path TO library;` le indica a PostgreSQL que busque primero en el esquema `library`, para que puedas escribir `loans` en lugar de `library.loans`. Dura hasta que te desconectes. En DBeaver, en cambio, puedes elegir el esquema `library` en la lista desplegable de la barra de herramientas del editor SQL.
 ```
 
-Running the file again is safe: it starts with `DROP SCHEMA IF EXISTS library CASCADE`, which deletes the old copy and rebuilds it. That also means **any changes you made to the `library` tables are lost when you reload**. When an exercise asks you to change things, work in your own schema or database.
+Ejecutar el archivo otra vez no causa problemas: empieza con `DROP SCHEMA IF EXISTS library CASCADE`, que borra la copia anterior y la reconstruye. Eso también significa que **cualquier cambio que hayas hecho en las tablas de `library` se pierde al volver a cargarla**. Cuando un ejercicio te pida modificar cosas, trabaja en tu propio esquema o base de datos.
 
-## A first look
+## Un primer vistazo
 
-Try these now. You'll learn exactly how they work in Modules 5 and 7; for now, just read them, run them, and notice how close SQL is to English.
+Prueba estas consultas ahora. En los módulos 5 y 7 aprenderás exactamente cómo funcionan; por ahora, solo léelas, ejecútalas y fíjate en lo parecido que es SQL al inglés.
 
 ```sql
--- Which branches are there, and how many public computers does each have?
+-- ¿Qué sucursales hay y cuántas computadoras públicas tiene cada una?
 SELECT name, public_computers
 FROM branches
 ORDER BY public_computers DESC;
 ```
 
 ```sql
--- How many items does each branch own?
+-- ¿Cuántos ejemplares tiene cada sucursal?
 SELECT b.name, count(*) AS items
 FROM items AS i
 JOIN branches AS b ON b.branch_id = i.branch_id
@@ -106,7 +106,7 @@ ORDER BY items DESC;
 ```
 
 ```sql
--- How many neighborhoods have no branch at all?
+-- ¿Cuántos barrios no tienen ninguna sucursal?
 SELECT n.name
 FROM neighborhoods AS n
 WHERE NOT EXISTS (SELECT 1 FROM branches AS b WHERE b.neighborhood_id = n.neighborhood_id);
@@ -114,16 +114,16 @@ WHERE NOT EXISTS (SELECT 1 FROM branches AS b WHERE b.neighborhood_id = n.neighb
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Compare the second query's results with each neighborhood's income and internet access (`SELECT * FROM neighborhoods;`). Is the collection spread evenly across the city? Hold on to that question. You'll have the SQL to answer it properly by Module 7, and we'll take it up in Module 13.
+Compara los resultados de la segunda consulta con el ingreso y el acceso a internet de cada barrio (`SELECT * FROM neighborhoods;`). ¿La colección está repartida de manera equitativa en la ciudad? Guarda esa pregunta. Para el módulo 7 tendrás el SQL necesario para responderla bien, y la retomaremos en el módulo 13.
 ```
 
-## Design decisions you can see already
+## Decisiones de diseño que ya puedes ver
 
-The schema makes some choices on purpose, and later chapters explain them:
+El esquema toma algunas decisiones a propósito, y los capítulos siguientes las explican:
 
-- **Phone numbers, ZIP codes, ISBNs, and card numbers are text (`VARCHAR`), not numbers.** They're identifiers, not quantities. You never add two phone numbers, and a ZIP code like `02134` would lose its leading zero if stored as an integer. (Module 2)
-- **IDs use `GENERATED ALWAYS AS IDENTITY`**, the modern replacement for `SERIAL`. (Module 6)
-- **Titles and items are separate tables.** A title is the work; an item is one copy on a shelf. One title, many items. (Modules 3 and 4)
-- **Authors and titles are linked through a junction table**, `title_authors`, because one title can have several authors and one author can write many titles. (Module 3)
-- **Patrons have `given_name`, `family_name`, and a required `display_name`**, and the first two may be empty. Not everyone's name is "first name, last name". (Module 13)
-- **The library doesn't record patrons' gender or race.** What a system *doesn't* collect is a design decision too. (Module 13)
+- **Los números de teléfono, los códigos postales, los ISBN y los números de tarjeta son texto (`VARCHAR`), no números.** Son identificadores, no cantidades. Nunca sumas dos números de teléfono, y un código postal como `02134` perdería su cero inicial si se guardara como entero. (Módulo 2)
+- **Los ID usan `GENERATED ALWAYS AS IDENTITY`**, el reemplazo moderno de `SERIAL`. (Módulo 6)
+- **Los títulos y los ejemplares son tablas separadas.** Un título es la obra; un ejemplar es una copia en un estante. Un título, muchos ejemplares. (Módulos 3 y 4)
+- **Los autores y los títulos se vinculan mediante una tabla de unión**, `title_authors`, porque un título puede tener varios autores y un autor puede escribir muchos títulos. (Módulo 3)
+- **Los usuarios tienen `given_name`, `family_name` y un `display_name` obligatorio**, y los dos primeros pueden estar vacíos. No todos los nombres siguen el formato "nombre, apellido". (Módulo 13)
+- **La biblioteca no registra el género ni la raza de sus usuarios.** Lo que un sistema *no* recoge también es una decisión de diseño. (Módulo 13)

@@ -1,30 +1,30 @@
-# Stored Procedures and Functions
+# Procedimientos almacenados y funciones
 
-## What are they?
+## ¿Qué son?
 
-**Functions** and **stored procedures** are named blocks of code stored *in* the database. Instead of every application re-implementing "renew a loan" or "how many items does this patron have out?", you write the logic once in the database and call it by name.
+Las **funciones** y los **procedimientos almacenados** son bloques de código con nombre que se guardan *dentro* de la base de datos. En lugar de que cada aplicación vuelva a implementar "renovar un préstamo" o "¿cuántos ejemplares tiene prestados este usuario?", escribes la lógica una vez en la base de datos y la llamas por su nombre.
 
-| | Function | Procedure |
+| | Función | Procedimiento |
 |---------|----------|-----------|
-| Created with | `CREATE FUNCTION` | `CREATE PROCEDURE` |
-| Called with | `SELECT my_function(...)`, or anywhere an expression fits | `CALL my_procedure(...)` |
-| Returns | A value, a row, or a set of rows (required) | Nothing (it can use `OUT` parameters) |
-| Can `COMMIT` / `ROLLBACK` inside? | No | Yes, but only when called at the top level, not from a trigger or function |
-| Typical use | Calculations, lookups, reusable queries, trigger functions | Multi-step operations: "process a return," "run the nightly cleanup" |
+| Se crea con | `CREATE FUNCTION` | `CREATE PROCEDURE` |
+| Se llama con | `SELECT mi_funcion(...)`, o en cualquier lugar donde quepa una expresión | `CALL mi_procedimiento(...)` |
+| Devuelve | Un valor, una fila o un conjunto de filas (obligatorio) | Nada (puede usar parámetros `OUT`) |
+| ¿Puede hacer `COMMIT` / `ROLLBACK` adentro? | No | Sí, pero solo cuando se llama en el nivel superior, no desde un disparador ni desde una función |
+| Uso típico | Cálculos, búsquedas, consultas reutilizables, funciones de disparador | Operaciones de varios pasos: "procesar una devolución", "ejecutar la limpieza nocturna" |
 
-Most are written in **PL/pgSQL**, PostgreSQL's procedural language, which adds variables, `IF`, loops, and error handling to SQL. Simple functions can be written in plain SQL.
+La mayoría se escriben en **PL/pgSQL**, el lenguaje procedimental de PostgreSQL, que agrega a SQL variables, `IF`, ciclos y manejo de errores. Las funciones sencillas se pueden escribir en SQL puro.
 
 ```sql
 SET search_path TO library;
 ```
 
 ```{tip}
-Run this chapter's examples in a `BEGIN; ... ROLLBACK;` block, or in your `practice` schema, so you can experiment freely.
+Ejecuta los ejemplos de este capítulo en un bloque `BEGIN; ... ROLLBACK;` o en tu esquema `practice`, para que puedas experimentar con libertad.
 ```
 
-## Functions
+## Funciones
 
-### Structure
+### Estructura
 
 ```sql
 CREATE OR REPLACE FUNCTION function_name(parameter_name type, ...)
@@ -34,18 +34,18 @@ AS $$
 DECLARE
     -- variables
 BEGIN
-    -- statements
+    -- sentencias
     RETURN value;
 END;
 $$;
 ```
 
-The `$$ ... $$` marks the start and end of the function's code, so you don't have to escape the quotes inside it.
+Los `$$ ... $$` marcan el principio y el final del código de la función, para que no tengas que escapar las comillas que hay adentro.
 
-### A simple function
+### Una función sencilla
 
 ```sql
--- How many items does a patron have checked out right now?
+-- ¿Cuántos ejemplares tiene prestados un usuario en este momento?
 CREATE OR REPLACE FUNCTION items_out(p_patron_id integer)
 RETURNS integer
 LANGUAGE plpgsql
@@ -62,7 +62,7 @@ $$;
 
 SELECT items_out(42);
 
--- Functions work anywhere an expression does
+-- Las funciones sirven en cualquier lugar donde sirve una expresión
 SELECT display_name, items_out(patron_id) AS out_now
 FROM patrons
 WHERE home_branch_id = 6
@@ -70,18 +70,18 @@ ORDER BY out_now DESC
 LIMIT 5;
 ```
 
-Prefixing parameters with `p_` avoids confusing them with column names, a common source of bugs.
+Anteponer `p_` a los parámetros evita confundirlos con los nombres de las columnas, una fuente común de errores.
 
-### Defaults and plain-SQL functions
+### Valores predeterminados y funciones en SQL puro
 
-A function that's just one query can be written in SQL, which is shorter and lets the planner optimize it:
+Una función que es solo una consulta se puede escribir en SQL, lo que es más corto y permite que el planificador la optimice:
 
 ```sql
--- Loan period in days for a format, with a default for anything unexpected
+-- Periodo de préstamo en días para un formato, con un valor predeterminado para cualquier caso inesperado
 CREATE OR REPLACE FUNCTION loan_days(p_format text, p_default integer DEFAULT 21)
 RETURNS integer
 LANGUAGE sql
-IMMUTABLE                -- same input always gives the same output
+IMMUTABLE                -- la misma entrada siempre da la misma salida
 AS $$
     SELECT CASE p_format
                WHEN 'dvd'     THEN 7
@@ -93,10 +93,10 @@ $$;
 SELECT loan_days('dvd'), loan_days('book'), loan_days('book', 28);
 ```
 
-### Returning a table
+### Devolver una tabla
 
 ```sql
--- A patron's current loans
+-- Los préstamos actuales de un usuario
 CREATE OR REPLACE FUNCTION patron_current_loans(p_patron_id integer)
 RETURNS TABLE (title text, due_on date, days_overdue integer)
 LANGUAGE sql
@@ -112,9 +112,9 @@ $$;
 SELECT * FROM patron_current_loans(42);
 ```
 
-## Procedures
+## Procedimientos
 
-A procedure performs an action. This one renews a loan, enforcing PLPL's rules:
+Un procedimiento realiza una acción. Este renueva un préstamo y hace cumplir las reglas de la PLPL:
 
 ```sql
 CREATE OR REPLACE PROCEDURE renew_loan(p_loan_id integer)
@@ -153,7 +153,7 @@ $$;
 ```
 
 ```sql
--- Find an open loan that nobody is waiting for, then renew it
+-- Encontrar un préstamo abierto por el que nadie esté esperando y luego renovarlo
 SELECT l.loan_id, l.due_on, l.renewals
 FROM loans AS l
 JOIN items AS i ON i.item_id = l.item_id
@@ -169,11 +169,11 @@ CALL renew_loan(<that loan_id>);
 -- NOTICE:  Loan ... renewed
 ```
 
-The rules live in one place. A web app, a self-checkout kiosk, and a staff tool can all `CALL renew_loan(...)`, and none of them can skip a check.
+Las reglas viven en un solo lugar. Una aplicación web, un quiosco de autopréstamo y una herramienta para el personal pueden hacer `CALL renew_loan(...)`, y ninguno puede saltarse una comprobación.
 
-### Transaction control in procedures
+### Control de transacciones en los procedimientos
 
-A procedure **can** `COMMIT` partway through, which is useful for long batch jobs that should save progress as they go:
+Un procedimiento **puede** hacer `COMMIT` a la mitad, lo cual es útil en los trabajos por lotes largos que deben ir guardando su avance:
 
 ```sql
 CREATE OR REPLACE PROCEDURE expire_inactive_cards()
@@ -190,15 +190,15 @@ BEGIN
           AND NOT EXISTS (SELECT 1 FROM loans AS l
                           WHERE l.patron_id = p.patron_id
                             AND l.checked_out_at >= DATE '2026-11-30' - INTERVAL '3 years');
-        COMMIT;      -- save each branch's work before moving to the next
+        COMMIT;      -- guardar el trabajo de cada sucursal antes de pasar a la siguiente
     END LOOP;
 END;
 $$;
 ```
 
-But it can do this **only when you `CALL` it directly** (not inside your own `BEGIN ... COMMIT` block, and never from a trigger or function). Otherwise you get `invalid transaction termination`. When in doubt, leave transaction control to the caller; see [Triggers](triggers.md#mistake-2-commit-inside-a-trigger-or-a-procedure-a-trigger-calls).
+Pero solo puede hacerlo **cuando lo llamas directamente con `CALL`** (no dentro de tu propio bloque `BEGIN ... COMMIT`, y nunca desde un disparador o una función). Si no, obtienes `invalid transaction termination`. Si tienes dudas, deja el control de la transacción a quien hace la llamada; consulta [Disparadores](triggers.md#mistake-2-commit-inside-a-trigger-or-a-procedure-a-trigger-calls).
 
-## PL/pgSQL building blocks
+## Piezas básicas de PL/pgSQL
 
 ### Variables
 
@@ -210,9 +210,9 @@ DECLARE
     v_due     loans.due_on%TYPE;      -- same type as a column
 ```
 
-Put a query's result into variables with `SELECT ... INTO`. After it, `FOUND` is true if a row was found.
+Guarda el resultado de una consulta en variables con `SELECT ... INTO`. Después, `FOUND` es verdadero si se encontró una fila.
 
-### `IF` and `CASE`
+### `IF` y `CASE`
 
 ```text
 IF v_count = 0 THEN
@@ -230,7 +230,7 @@ CASE v_format
 END CASE;
 ```
 
-### Loops
+### Ciclos
 
 ```text
 FOR i IN 1..10 LOOP ... END LOOP;
@@ -242,9 +242,9 @@ END LOOP;
 WHILE v_remaining > 0 LOOP ... END LOOP;
 ```
 
-Before you write a loop, ask whether one SQL statement could do the job. `UPDATE ... WHERE` on 1,000 rows is far faster than a loop that updates them one at a time.
+Antes de escribir un ciclo, pregúntate si una sola sentencia SQL podría hacer el trabajo. Un `UPDATE ... WHERE` sobre 1,000 filas es muchísimo más rápido que un ciclo que las actualiza de una en una.
 
-### Errors and messages
+### Errores y mensajes
 
 ```text
 RAISE NOTICE 'Processed % rows', v_count;         -- informational message
@@ -260,43 +260,43 @@ EXCEPTION
 END;
 ```
 
-## Managing functions and procedures
+## Administrar funciones y procedimientos
 
 ```sql
--- List your functions and procedures
+-- Listar tus funciones y procedimientos
 SELECT p.proname AS name,
        CASE p.prokind WHEN 'f' THEN 'function' WHEN 'p' THEN 'procedure' END AS kind
 FROM pg_proc AS p
 WHERE p.pronamespace = 'library'::regnamespace
 ORDER BY name;
 
--- See the code: in psql, \sf items_out   (in DBeaver: open it under Schemas → library → Functions)
+-- Ver el código: en psql, \sf items_out   (en DBeaver: ábrelo en Schemas → library → Functions)
 
--- Remove them (include the parameter types if several share a name)
+-- Eliminarlos (incluye los tipos de los parámetros si varios comparten nombre)
 DROP FUNCTION IF EXISTS items_out(integer);
 DROP PROCEDURE IF EXISTS renew_loan(integer);
 ```
 
-## For Exercise 5
+## Para el Ejercicio 5
 
-Pick a stored procedure that does a real job for the user group in your scenario, and explain: what the user needs, which rules it enforces, how you tested it (show both a successful call and one that's correctly refused), and why the logic belongs in the database rather than in an application.
+Elige un procedimiento almacenado que haga un trabajo real para el grupo de usuarios de tu escenario y explica: qué necesitan los usuarios, qué reglas hace cumplir, cómo lo probaste (muestra una llamada exitosa y una que se rechaza correctamente) y por qué la lógica debe estar en la base de datos y no en una aplicación.
 
 ## Práctica
 
-1. Write a function `branch_items(p_branch_id)` that returns the number of items a branch owns.
-2. Write a procedure `return_item(p_loan_id)` that sets `returned_at` and makes the item `'available'`, refusing loans that are already returned.
-3. Change `renew_loan` so the renewal period depends on the format (use `loan_days()`).
+1. Escribe una función `branch_items(p_branch_id)` que devuelva el número de ejemplares que posee una sucursal.
+2. Escribe un procedimiento `return_item(p_loan_id)` que ponga `returned_at` y deje el ejemplar como `'available'`, y que rechace los préstamos que ya se devolvieron.
+3. Modifica `renew_loan` para que el periodo de renovación dependa del formato (usa `loan_days()`).
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Putting rules like "no renewal if someone is waiting" into the database makes them consistent: every patron gets the same treatment. It also makes them invisible: patrons and front-line staff may never see the rule, only the refusal. Good systems pair enforced rules with clear messages ("Another patron is waiting for this title") and a way for staff to make humane exceptions.
+Poner reglas como "no se renueva si alguien está esperando" dentro de la base de datos las hace coherentes: todos los usuarios reciben el mismo trato. También las hace invisibles: es posible que los usuarios y el personal de atención nunca vean la regla, solo el rechazo. Los buenos sistemas acompañan las reglas que hacen cumplir con mensajes claros (por ejemplo, "Otro usuario está esperando este título") y con una forma de que el personal haga excepciones con sentido humano.
 ```
 
 ## Lecturas opcionales
 
-- PostgreSQL Documentation: [PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql.html), [CREATE FUNCTION](https://www.postgresql.org/docs/current/sql-createfunction.html), [CREATE PROCEDURE](https://www.postgresql.org/docs/current/sql-createprocedure.html)
-- Rob & Coronel, *Database Systems*, Chapter 8, sections on procedural SQL (on Canvas)
+- Documentación de PostgreSQL: [PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql.html), [CREATE FUNCTION](https://www.postgresql.org/docs/current/sql-createfunction.html), [CREATE PROCEDURE](https://www.postgresql.org/docs/current/sql-createprocedure.html) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 8, secciones sobre SQL procedimental (en Canvas)
 
 ---
 
-**Next:** [Triggers](triggers.md)
+**Siguiente:** [Disparadores](triggers.md)

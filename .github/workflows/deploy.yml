@@ -28,6 +28,18 @@ jobs:
           BASE_URL: /dbmgt.github.io
         run: myst build --html
 
+      # Spanish edition, published at /es/. Its pages are generated from the
+      # English pages plus es/translations/ (see scripts/i18n.py), so they're
+      # rebuilt here to make sure they match the English source exactly.
+      - name: Build the Spanish edition
+        env:
+          BASE_URL: /dbmgt.github.io/es
+        run: |
+          python3 scripts/i18n.py build
+          python3 scripts/i18n.py status | tail -1
+          cd es && myst build --html
+          cp -r _build/html ../_build/html/es
+
       # Chapter animations (rendered by scripts/make_videos.py).
       # MyST only publishes files that pages reference, and its own video
       # embed has no play/pause controls, so each video gets a small player

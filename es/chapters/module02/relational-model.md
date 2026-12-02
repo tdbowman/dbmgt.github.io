@@ -1,14 +1,14 @@
-# The Relational Model
+# El modelo relacional
 
-## Where it came from
+## De dónde viene
 
-In 1970, Edgar F. Codd, a mathematician at IBM, published "A Relational Model of Data for Large Shared Data Banks." At the time, programs found data by following pointers through complicated file structures. If the structure changed, the programs broke. Codd's idea was to store data in simple **tables** and let people ask for what they want by describing it, leaving the system to work out how to find it.
+En 1970, Edgar F. Codd, un matemático de IBM, publicó "A Relational Model of Data for Large Shared Data Banks" ("Un modelo relacional de datos para grandes bancos de datos compartidos"). En aquella época, los programas encontraban los datos siguiendo punteros a través de estructuras de archivos complicadas. Si la estructura cambiaba, los programas dejaban de funcionar. La idea de Codd fue guardar los datos en **tablas** sencillas y dejar que las personas pidieran lo que querían describiéndolo, mientras el sistema se encargaba de averiguar cómo encontrarlo.
 
-More than fifty years later, that idea still runs most of the world's data: banks, airlines, hospitals, Canvas, and nearly every library catalog. PostgreSQL, Oracle, SQL Server, MySQL, and SQLite are all relational database management systems (RDBMSs).
+Más de cincuenta años después, esa idea sigue sosteniendo la mayor parte de los datos del mundo: bancos, aerolíneas, hospitales, Canvas y casi todos los catálogos de bibliotecas. PostgreSQL, Oracle, SQL Server, MySQL y SQLite son sistemas de gestión de bases de datos relacionales (SGBDR; en inglés, *RDBMS*).
 
-## Tables, rows, and columns
+## Tablas, filas y columnas
 
-A **relation** is what most people call a **table**: rows and columns of data about one kind of thing. Here's part of PLPL's `branches` table:
+Una **relación** es lo que la mayoría de la gente llama una **tabla**: filas y columnas de datos sobre un tipo de cosa. Esta es parte de la tabla `branches` de la PLPL:
 
 | branch_id | name | neighborhood_id | opened_on | public_computers |
 |---:|---|---:|---|---:|
@@ -17,35 +17,35 @@ A **relation** is what most people call a **table**: rows and columns of data ab
 | 3 | Riverbend Branch | 3 | 1974-06-01 | 18 |
 | 6 | Southside Branch | 6 | 1969-11-08 | 26 |
 
-- Each **row** (formally, a **tuple**) describes one branch.
-- Each **column** (an **attribute**) is one property every branch has.
-- Each column has a **domain**: the set of values allowed in it. `public_computers` holds non-negative whole numbers; `opened_on` holds dates.
+- Cada **fila** (formalmente, una **tupla**) describe una sucursal.
+- Cada **columna** (un **atributo**) es una propiedad que tienen todas las sucursales.
+- Cada columna tiene un **dominio**: el conjunto de valores permitidos en ella. `public_computers` contiene números enteros no negativos; `opened_on` contiene fechas.
 
-| Everyday term | Formal term | In PLPL |
+| Término cotidiano | Término formal | En la PLPL |
 |---|---|---|
-| Table | Relation | `branches` |
-| Row, record | Tuple | Southside Branch's row |
-| Column, field | Attribute | `public_computers` |
-| Column's type and rules | Domain | `SMALLINT`, `CHECK (public_computers >= 0)` |
-| Number of columns | Degree | `branches` has degree 6 |
-| Number of rows | Cardinality | `branches` has cardinality 6 |
+| Tabla | Relación | `branches` |
+| Fila, registro | Tupla | La fila de Southside Branch |
+| Columna, campo | Atributo | `public_computers` |
+| Tipo y reglas de la columna | Dominio | `SMALLINT`, `CHECK (public_computers >= 0)` |
+| Número de columnas | Grado | `branches` tiene grado 6 |
+| Número de filas | Cardinalidad | `branches` tiene cardinalidad 6 |
 
-## Properties of a relation
+## Propiedades de una relación
 
-A table is a proper relation only if:
+Una tabla es una relación propiamente dicha solo si:
 
-1. **Every row is unique.** No two rows are identical; a **primary key** guarantees it (next chapter).
-2. **Order doesn't matter.** Rows and columns have no meaningful order. If you need an order, ask for it with `ORDER BY`.
-3. **Every cell holds one value.** No lists like `"Fiction; Mystery; Poetry"` in a single cell. That's the rule behind First Normal Form (Module 4).
-4. **Every column has a unique name**, and every value in a column comes from that column's domain.
+1. **Cada fila es única.** No hay dos filas idénticas; una **clave primaria** lo garantiza (siguiente capítulo).
+2. **El orden no importa.** Las filas y las columnas no tienen un orden con significado. Si necesitas un orden, pídelo con `ORDER BY`.
+3. **Cada celda contiene un solo valor.** Nada de listas como `"Fiction; Mystery; Poetry"` en una sola celda. Esa es la regla detrás de la primera forma normal (módulo 4).
+4. **Cada columna tiene un nombre único**, y cada valor de una columna pertenece al dominio de esa columna.
 
-A spreadsheet looks like a table but follows none of these rules: it can have duplicate rows, meaningful row order, merged cells, lists in a cell, and a column that's numbers in some rows and notes in others. That freedom is exactly why spreadsheets break down as data grows.
+Una hoja de cálculo parece una tabla, pero no sigue ninguna de estas reglas: puede tener filas duplicadas, un orden de filas con significado, celdas combinadas, listas dentro de una celda y una columna que tiene números en algunas filas y notas en otras. Esa libertad es justamente la razón por la que las hojas de cálculo se vuelven inmanejables cuando los datos crecen.
 
-## One fact, one place
+## Un dato, un lugar
 
-The relational model's central design idea is that each fact is stored **once**, in the table it belongs to, and tables are connected by **keys**.
+La idea central de diseño del modelo relacional es que cada dato se guarda **una vez**, en la tabla a la que pertenece, y que las tablas se conectan mediante **claves**.
 
-A loan doesn't copy the patron's name or the book's title. It stores ids that point to them:
+Un préstamo no copia el nombre del usuario ni el título del libro. Guarda identificadores que apuntan a ellos:
 
 **loans**
 
@@ -54,63 +54,63 @@ A loan doesn't copy the patron's name or the book's title. It stores ids that po
 | 1 | 1011 | 2976 | 2024-01-02 10:00 |
 | 2 | 1601 | 3067 | 2024-01-02 10:08 |
 
-`patron_id` points to a row in `patrons`; `item_id` points to a row in `items`, which in turn points to `titles` and `branches`. If a patron changes their name, it changes in one row, and every loan reflects it immediately. Copying the name into each loan would mean updating hundreds of rows, and missing one leaves the database contradicting itself.
+`patron_id` apunta a una fila de `patrons`; `item_id` apunta a una fila de `items`, que a su vez apunta a `titles` y a `branches`. Si un usuario cambia de nombre, el cambio se hace en una fila, y todos sus préstamos lo reflejan de inmediato. Copiar el nombre en cada préstamo obligaría a actualizar cientos de filas, y si se te pasara una, la base de datos se contradiría.
 
-This is what makes relational databases trustworthy, and it's why you'll spend Modules 3 and 4 learning to design tables this way.
+Esto es lo que hace confiables a las bases de datos relacionales, y es la razón por la que pasarás los módulos 3 y 4 aprendiendo a diseñar tablas de esta manera.
 
-## Schema vs. instance
+## Esquema frente a instancia
 
-- The **schema** is the structure: table names, columns, types, keys, and rules. It changes rarely. ([`schema.sql`](https://github.com/tdbowman/dbmgt.github.io/blob/main/data/library/schema.sql) is PLPL's schema.)
-- An **instance** (or *state*) is the data in the tables at a given moment. It changes constantly: every checkout changes the instance.
+- El **esquema** es la estructura: nombres de tablas, columnas, tipos, claves y reglas. Cambia rara vez. ([`schema.sql`](https://github.com/tdbowman/dbmgt.github.io/blob/main/data/library/schema.sql) es el esquema de la PLPL).
+- Una **instancia** (o *estado*) son los datos que hay en las tablas en un momento dado. Cambia constantemente: cada préstamo cambia la instancia.
 
-## Missing values: `NULL`
+## Valores faltantes: `NULL`
 
-Sometimes a value is unknown or doesn't apply: a loan that hasn't been returned has no `returned_at`; a patron may not give an email. The relational model represents this with **`NULL`**, a marker meaning *no value here*.
+A veces un valor se desconoce o no aplica: un préstamo que no se ha devuelto no tiene `returned_at`; un usuario puede no dar su correo electrónico. El modelo relacional representa esto con **`NULL`**, una marca que significa *aquí no hay valor*.
 
-`NULL` is not zero and not an empty string. Comparisons with `NULL` are neither true nor false but **unknown**, which surprises everyone at first: `NULL = NULL` isn't true. You'll learn to handle it with `IS NULL` in Module 5.
+`NULL` no es cero ni una cadena vacía. Las comparaciones con `NULL` no son ni verdaderas ni falsas, sino **desconocidas**, lo cual sorprende a todo el mundo al principio: `NULL = NULL` no es verdadero. En el módulo 5 aprenderás a manejarlo con `IS NULL`.
 
-## Operations on relations
+## Operaciones sobre relaciones
 
-Codd defined a small set of operations (**relational algebra**) that take tables in and produce tables out. SQL is built on them:
+Codd definió un pequeño conjunto de operaciones (el **álgebra relacional**) que reciben tablas y producen tablas. SQL se construye sobre ellas:
 
-| Operation | What it does | In SQL |
+| Operación | Qué hace | En SQL |
 |---|---|---|
-| **Selection** (σ) | Keep only rows that meet a condition | `WHERE public_computers > 20` |
-| **Projection** (π) | Keep only some columns | `SELECT name, opened_on` |
-| **Join** (⋈) | Combine rows from two tables that match | `JOIN branches ON ...` |
-| **Union, intersection, difference** | Combine or compare two results | `UNION`, `INTERSECT`, `EXCEPT` |
+| **Selección** (σ) | Conserva solo las filas que cumplen una condición | `WHERE public_computers > 20` |
+| **Proyección** (π) | Conserva solo algunas columnas | `SELECT name, opened_on` |
+| **Combinación** (*join*, ⋈) | Une las filas de dos tablas que coinciden | `JOIN branches ON ...` |
+| **Unión, intersección, diferencia** | Combinan o comparan dos resultados | `UNION`, `INTERSECT`, `EXCEPT` |
 
-Because every operation returns a table, you can feed one result into the next. That's why SQL queries can be built up in layers.
+Como cada operación devuelve una tabla, puedes usar un resultado como entrada del siguiente. Por eso las consultas SQL se pueden construir por capas.
 
-## Why relational databases still matter
+## Por qué las bases de datos relacionales siguen importando
 
-- **Integrity**: keys and constraints let the database itself refuse bad data.
-- **Flexibility**: you can ask questions nobody planned for, because the data isn't locked into one program's structure.
-- **Independence**: you can add an index or reorganize storage without changing the queries.
-- **Concurrency and safety**: many people can work at once, and transactions keep changes all-or-nothing (Module 8).
-- **A shared language**: SQL works, with small differences, across nearly every relational product.
+- **Integridad**: las claves y las restricciones permiten que la propia base de datos rechace los datos incorrectos.
+- **Flexibilidad**: puedes hacer preguntas que nadie había previsto, porque los datos no están atrapados en la estructura de un solo programa.
+- **Independencia**: puedes agregar un índice o reorganizar el almacenamiento sin cambiar las consultas.
+- **Concurrencia y seguridad**: muchas personas pueden trabajar a la vez, y las transacciones hacen que los cambios se apliquen por completo o no se apliquen (módulo 8).
+- **Un lenguaje común**: SQL funciona, con pequeñas diferencias, en casi todos los productos relacionales.
 
-Other kinds of databases (document, graph, vector) solve problems relational databases handle poorly; you'll meet them in Module 12. But most of the world's important data, including nearly every library's, still lives in tables.
+Otros tipos de bases de datos (de documentos, de grafos, vectoriales) resuelven problemas que las bases de datos relacionales manejan mal; los conocerás en el módulo 12. Pero la mayoría de los datos importantes del mundo, incluidos los de casi todas las bibliotecas, siguen viviendo en tablas.
 
 ## Comprueba lo que aprendiste
 
-1. In PLPL's `items` table, what is a tuple? An attribute? What's the domain of `status`?
-2. Give two reasons a library catalog in a spreadsheet would break down as the collection grows.
-3. Why does `loans` store `patron_id` instead of the patron's name?
-4. What's the difference between a schema and an instance? Which one does a checkout change?
+1. En la tabla `items` de la PLPL, ¿qué es una tupla? ¿Y un atributo? ¿Cuál es el dominio de `status`?
+2. Da dos razones por las que un catálogo de biblioteca en una hoja de cálculo se volvería inmanejable a medida que crece la colección.
+3. ¿Por qué `loans` guarda `patron_id` en lugar del nombre del usuario?
+4. ¿Cuál es la diferencia entre un esquema y una instancia? ¿Cuál de los dos cambia con un préstamo?
 
 ```{admonition} Datos y sociedad
 :class: seealso
-"Every cell holds one value" sounds like a technical rule, but it forces decisions about people. Does a patron have *one* phone number? *One* home neighborhood? *One* preferred language? Whenever a design assumes one value, ask who has more than one, and whether the design should store them in a separate table instead.
+"Cada celda contiene un solo valor" suena a regla técnica, pero obliga a tomar decisiones sobre las personas. ¿Un usuario tiene *un* número de teléfono? ¿*Un* barrio de residencia? ¿*Un* idioma preferido? Siempre que un diseño suponga un solo valor, pregúntate quién tiene más de uno y si el diseño debería guardarlos en una tabla aparte.
 ```
 
 ## Lecturas opcionales
 
-- Codd, E. F. (1970). A relational model of data for large shared data banks. *Communications of the ACM, 13*(6), 377–387. (The original paper, which is surprisingly readable.)
-- Watt, A. (2014). *Database design* (2nd ed.), Chapter 7, "The Relational Data Model." BCcampus. [Free online](https://opentextbc.ca/dbdesign01/chapter/chapter-7-the-relational-data-model/)
-- Rob & Coronel, *Database Systems*, Chapter 3, "The Relational Database Model" (on Canvas)
-- Silberschatz, Korth, & Sudarshan, *Database System Concepts* (7th ed.), Chapter 2 (on Canvas)
+- Codd, E. F. (1970). A relational model of data for large shared data banks. *Communications of the ACM, 13*(6), 377–387. (El artículo original, que se lee con sorprendente facilidad; en inglés).
+- Watt, A. (2014). *Database design* (2.ª ed.), capítulo 7, "The Relational Data Model". BCcampus. [Gratis en línea](https://opentextbc.ca/dbdesign01/chapter/chapter-7-the-relational-data-model/) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 3, "The Relational Database Model" (en Canvas)
+- Silberschatz, Korth y Sudarshan, *Database System Concepts* (7.ª ed.), capítulo 2 (en Canvas)
 
 ---
 
-**Next:** [Keys and Constraints](keys-constraints.md)
+**Siguiente:** [Claves y restricciones](keys-constraints.md)

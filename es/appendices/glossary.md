@@ -1,177 +1,177 @@
-# Glossary
+# Glosario
 
-Key terms and definitions used throughout this textbook.
+Los términos clave y sus definiciones, tal como se usan en este libro. Están ordenados alfabéticamente según el término en inglés, que aparece entre paréntesis, porque es el que encontrarás en las herramientas, la documentación y los mensajes de error.
 
 **ACID**
-: A set of properties that guarantee database transactions are processed reliably: **A**tomicity, **C**onsistency, **I**solation, **D**urability.
+: Un conjunto de propiedades que garantizan que las transacciones de una base de datos se procesen de manera confiable: **A**tomicidad, **C**onsistencia, a**I**slamiento y **D**urabilidad (por sus siglas en inglés: *Atomicity, Consistency, Isolation, Durability*).
 
-**Atomicity**
-: The property that ensures a transaction is treated as a single, indivisible unit—either all operations complete successfully, or none do.
+**Atomicidad** (*Atomicity*)
+: La propiedad que garantiza que una transacción se trate como una unidad única e indivisible: o todas las operaciones se completan con éxito, o ninguna.
 
-**Attribute**
-: A column in a relation (table) that represents a property or characteristic of an entity. Also called a field.
+**Atributo** (*Attribute*)
+: Una columna de una relación (tabla) que representa una propiedad o característica de una entidad. También se le llama campo.
 
-**Boyce-Codd Normal Form (BCNF)**
-: A stricter version of Third Normal Form where every determinant is a candidate key.
+**Forma normal de Boyce-Codd (FNBC)** (*Boyce-Codd Normal Form, BCNF*)
+: Una versión más estricta de la tercera forma normal en la que cada determinante es una clave candidata.
 
-**Candidate Key**
-: A column or combination of columns that could uniquely identify rows in a table. One candidate key is chosen as the primary key.
+**Clave candidata** (*Candidate Key*)
+: Una columna o combinación de columnas que podría identificar de forma única las filas de una tabla. Una de las claves candidatas se elige como clave primaria.
 
-**Cardinality**
-: The number of elements in a set; in databases, often refers to the number of rows in a table or the nature of relationships (1:1, 1:M, M:N).
+**Cardinalidad** (*Cardinality*)
+: El número de elementos de un conjunto; en las bases de datos, suele referirse al número de filas de una tabla o al tipo de relación (1:1, 1:N, M:N).
 
-**Common Table Expression (CTE)**
-: A named subquery introduced with `WITH`, used to build a query in readable steps. A recursive CTE (`WITH RECURSIVE`) can follow chains of relationships.
+**Expresión de tabla común (CTE)** (*Common Table Expression*)
+: Una subconsulta con nombre que se introduce con `WITH` y sirve para construir una consulta en pasos legibles. Una CTE recursiva (`WITH RECURSIVE`) puede seguir cadenas de relaciones.
 
-**Composite Key**
-: A primary key consisting of two or more columns.
+**Clave compuesta** (*Composite Key*)
+: Una clave primaria formada por dos o más columnas.
 
-**Concurrency**
-: The ability of a database to handle multiple transactions simultaneously.
+**Concurrencia** (*Concurrency*)
+: La capacidad de una base de datos de manejar varias transacciones al mismo tiempo.
 
-**Constraint**
-: A rule that restricts the values that can be stored in a table (e.g., NOT NULL, UNIQUE, CHECK).
+**Restricción** (*Constraint*)
+: Una regla que limita los valores que se pueden guardar en una tabla (p. ej., NOT NULL, UNIQUE, CHECK).
 
-**Data Definition Language (DDL)**
-: SQL commands used to define and modify database structure (CREATE, ALTER, DROP).
+**Lenguaje de definición de datos (DDL)** (*Data Definition Language*)
+: Los comandos de SQL que se usan para definir y modificar la estructura de una base de datos (CREATE, ALTER, DROP).
 
-**Data Manipulation Language (DML)**
-: SQL commands used to query and modify data (SELECT, INSERT, UPDATE, DELETE).
+**Lenguaje de manipulación de datos (DML)** (*Data Manipulation Language*)
+: Los comandos de SQL que se usan para consultar y modificar los datos (SELECT, INSERT, UPDATE, DELETE).
 
-**Data Minimization**
-: The privacy principle of collecting and keeping only the data needed for a stated purpose.
+**Minimización de datos** (*Data Minimization*)
+: El principio de privacidad de recoger y conservar solo los datos necesarios para un propósito declarado.
 
-**Database**
-: An organized collection of structured data, typically stored and accessed electronically.
+**Base de datos** (*Database*)
+: Una colección organizada de datos estructurados, que normalmente se almacenan y se consultan de forma electrónica.
 
-**Database Management System (DBMS)**
-: Software that provides an interface for users and applications to interact with databases.
+**Sistema de gestión de bases de datos (SGBD)** (*Database Management System, DBMS*)
+: El software que ofrece a los usuarios y a las aplicaciones una interfaz para trabajar con las bases de datos.
 
-**Denormalization**
-: The process of intentionally adding redundancy to a database to improve read performance.
+**Desnormalización** (*Denormalization*)
+: El proceso de agregar redundancia a propósito a una base de datos para mejorar el rendimiento de las lecturas.
 
-**Digital Divide**
-: The gap between people who have reliable internet access, devices, and digital skills and those who don't.
+**Brecha digital** (*Digital Divide*)
+: La distancia entre las personas que tienen acceso confiable a internet, dispositivos y habilidades digitales y las que no.
 
-**Disaggregation**
-: Breaking an overall figure down by group (for example, by neighborhood) to reveal differences an average hides.
+**Desagregación** (*Disaggregation*)
+: Descomponer una cifra general por grupos (por ejemplo, por barrio) para revelar las diferencias que oculta un promedio.
 
-**Entity**
-: A real-world object or concept that can be distinctly identified; represented as a table in a relational database.
+**Entidad** (*Entity*)
+: Un objeto o concepto del mundo real que se puede identificar de forma distinta; en una base de datos relacional se representa como una tabla.
 
-**Entity-Relationship Diagram (ERD)**
-: A visual representation of entities and their relationships, used in database design.
+**Diagrama entidad-relación (DER)** (*Entity-Relationship Diagram, ERD*)
+: Una representación visual de las entidades y sus relaciones, que se usa en el diseño de bases de datos.
 
 **EXPLAIN ANALYZE**
-: A PostgreSQL command that runs a query and reports the plan it used and the time each step took; the evidence for performance claims.
+: Un comando de PostgreSQL que ejecuta una consulta e informa el plan que usó y el tiempo que tardó cada paso; la evidencia de las afirmaciones sobre el rendimiento.
 
-**First Normal Form (1NF)**
-: A table is in 1NF if all columns contain atomic values, there are no repeating groups, and each row is unique.
+**Primera forma normal (1FN)** (*First Normal Form, 1NF*)
+: Una tabla está en 1FN si todas sus columnas contienen valores atómicos, no hay grupos repetidos y cada fila es única.
 
-**Foreign Key**
-: A column that references the primary key of another table, establishing a relationship between tables.
+**Clave foránea** (*Foreign Key*)
+: Una columna que hace referencia a la clave primaria de otra tabla y establece una relación entre las tablas.
 
-**Functional Dependency**
-: A relationship where one attribute uniquely determines another (A → B).
+**Dependencia funcional** (*Functional Dependency*)
+: Una relación en la que un atributo determina de forma única a otro (A → B).
 
-**Identity Column**
-: A column whose values PostgreSQL generates automatically (`GENERATED ALWAYS AS IDENTITY`); the standard replacement for `SERIAL`.
+**Columna de identidad** (*Identity Column*)
+: Una columna cuyos valores genera PostgreSQL automáticamente (`GENERATED ALWAYS AS IDENTITY`); el reemplazo estándar de `SERIAL`.
 
-**Index**
-: A data structure that improves the speed of data retrieval operations on a database table.
+**Índice** (*Index*)
+: Una estructura de datos que acelera la recuperación de datos de una tabla.
 
-**Inner Join**
-: A join that returns only rows where there is a match in both tables.
+**Combinación interna** (*Inner Join*)
+: Una combinación que devuelve solo las filas que tienen coincidencia en ambas tablas.
 
-**Integrity**
-: The accuracy and consistency of data throughout its lifecycle.
+**Integridad** (*Integrity*)
+: La exactitud y la coherencia de los datos durante todo su ciclo de vida.
 
-**Join**
-: An operation that combines rows from two or more tables based on related columns.
+**Combinación** (*Join*)
+: Una operación que une filas de dos o más tablas a partir de columnas relacionadas.
 
-**Junction Table**
-: A table that resolves a many-to-many relationship, holding foreign keys to both related tables and usually a composite primary key on them. Also called a bridge or associative table.
+**Tabla de unión** (*Junction Table*)
+: Una tabla que resuelve una relación de muchos a muchos; contiene claves foráneas hacia las dos tablas relacionadas y, normalmente, una clave primaria compuesta sobre ellas. También se le llama tabla puente o tabla asociativa.
 
-**Materialized View**
-: A view whose results are stored like a table, making reads fast; it must be refreshed to show new data.
+**Vista materializada** (*Materialized View*)
+: Una vista cuyos resultados se guardan como una tabla, lo que hace rápidas las lecturas; hay que actualizarla para que muestre los datos nuevos.
 
-**Metadata**
-: Data about data—information that describes the structure, properties, and characteristics of the stored data.
+**Metadatos** (*Metadata*)
+: Datos sobre los datos: información que describe la estructura, las propiedades y las características de los datos almacenados.
 
-**Normalization**
-: The process of organizing data to reduce redundancy and improve data integrity.
+**Normalización** (*Normalization*)
+: El proceso de organizar los datos para reducir la redundancia y mejorar su integridad.
 
-**Null**
-: A special marker indicating that a data value does not exist or is unknown.
+**Nulo** (*Null*)
+: Una marca especial que indica que un valor no existe o se desconoce.
 
-**Outer Join**
-: A join that returns all rows from one or both tables, with NULL values where there is no match.
+**Combinación externa** (*Outer Join*)
+: Una combinación que devuelve todas las filas de una o de ambas tablas, con valores NULL donde no hay coincidencia.
 
-**Partial Dependency**
-: When a non-key attribute depends on only part of a composite primary key (violates 2NF).
+**Dependencia parcial** (*Partial Dependency*)
+: Cuando un atributo que no es clave depende solo de una parte de una clave primaria compuesta (viola la 2FN).
 
-**Primary Key**
-: A column or combination of columns that uniquely identifies each row in a table.
+**Clave primaria** (*Primary Key*)
+: Una columna o combinación de columnas que identifica de forma única cada fila de una tabla.
 
-**Provenance**
-: The record of where data came from, who created or changed it, and when.
+**Procedencia** (*Provenance*)
+: El registro de dónde vienen los datos, quién los creó o modificó y cuándo.
 
-**Query**
-: A request for data from a database, typically written in SQL.
+**Consulta** (*Query*)
+: Una solicitud de datos a una base de datos, normalmente escrita en SQL.
 
-**Redundancy**
-: Unnecessary duplication of data within a database.
+**Redundancia** (*Redundancy*)
+: La duplicación innecesaria de datos dentro de una base de datos.
 
-**Relation**
-: A table in a relational database, consisting of rows (tuples) and columns (attributes).
+**Relación** (*Relation*)
+: Una tabla de una base de datos relacional, formada por filas (tuplas) y columnas (atributos).
 
-**Relational Database**
-: A database organized according to the relational model, where data is stored in tables with relationships between them.
+**Base de datos relacional** (*Relational Database*)
+: Una base de datos organizada según el modelo relacional, en la que los datos se guardan en tablas relacionadas entre sí.
 
-**Row-Level Security (RLS)**
-: A PostgreSQL feature that limits which rows a role can see or change, using policies.
+**Seguridad a nivel de fila (RLS)** (*Row-Level Security*)
+: Una función de PostgreSQL que limita, mediante políticas, qué filas puede ver o cambiar un rol.
 
-**Schema**
-: The structure or organization of a database, including tables, columns, data types, and relationships.
+**Esquema** (*Schema*)
+: La estructura u organización de una base de datos, incluidas las tablas, las columnas, los tipos de datos y las relaciones.
 
-**Second Normal Form (2NF)**
-: A table is in 2NF if it is in 1NF and has no partial dependencies.
+**Segunda forma normal (2FN)** (*Second Normal Form, 2NF*)
+: Una tabla está en 2FN si está en 1FN y no tiene dependencias parciales.
 
-**SQL (Structured Query Language)**
-: The standard programming language for managing and manipulating relational databases.
+**SQL** (*Structured Query Language*, lenguaje de consulta estructurado)
+: El lenguaje estándar para administrar y manipular bases de datos relacionales.
 
-**Staging Table**
-: A temporary table, usually with all-text columns, used to load raw data before cleaning it and moving it into the final tables.
+**Tabla de preparación** (*Staging Table*)
+: Una tabla temporal, normalmente con todas sus columnas de texto, que se usa para cargar los datos crudos antes de limpiarlos y pasarlos a las tablas finales.
 
-**Star Schema**
-: A data-warehouse design with a central fact table surrounded by denormalized dimension tables.
+**Esquema en estrella** (*Star Schema*)
+: Un diseño de almacén de datos con una tabla de hechos central rodeada de tablas de dimensiones desnormalizadas.
 
-**Stored Procedure**
-: A prepared SQL code that can be saved and reused, often accepting parameters.
+**Procedimiento almacenado** (*Stored Procedure*)
+: Código SQL preparado que se puede guardar y reutilizar, y que a menudo acepta parámetros.
 
-**Subquery**
-: A query nested inside another query.
+**Subconsulta** (*Subquery*)
+: Una consulta anidada dentro de otra consulta.
 
-**Surrogate Key**
-: An artificial key, typically an auto-generated number, used as a primary key.
+**Clave sustituta** (*Surrogate Key*)
+: Una clave artificial, normalmente un número generado automáticamente, que se usa como clave primaria.
 
-**Third Normal Form (3NF)**
-: A table is in 3NF if it is in 2NF and has no transitive dependencies.
+**Tercera forma normal (3FN)** (*Third Normal Form, 3NF*)
+: Una tabla está en 3FN si está en 2FN y no tiene dependencias transitivas.
 
-**Transaction**
-: A sequence of database operations that are treated as a single logical unit of work.
+**Transacción** (*Transaction*)
+: Una secuencia de operaciones sobre la base de datos que se trata como una sola unidad lógica de trabajo.
 
-**Transitive Dependency**
-: When a non-key attribute depends on another non-key attribute (violates 3NF).
+**Dependencia transitiva** (*Transitive Dependency*)
+: Cuando un atributo que no es clave depende de otro atributo que no es clave (viola la 3FN).
 
-**Trigger**
-: A stored procedure that automatically executes in response to certain events on a table.
+**Disparador** (*Trigger*)
+: Un procedimiento almacenado que se ejecuta automáticamente en respuesta a ciertos eventos en una tabla.
 
-**Tuple**
-: A row in a relation (table); a single record.
+**Tupla** (*Tuple*)
+: Una fila de una relación (tabla); un solo registro.
 
-**View**
-: A virtual table based on the result of a stored query.
+**Vista** (*View*)
+: Una tabla virtual basada en el resultado de una consulta guardada.
 
-**Window Function**
-: A function computed across a set of rows related to the current row (defined with `OVER`) without collapsing them, used for rankings, running totals, and shares of a total.
+**Función de ventana** (*Window Function*)
+: Una función que se calcula sobre un conjunto de filas relacionadas con la fila actual (definido con `OVER`) sin colapsarlas; se usa para clasificaciones, totales acumulados y proporciones de un total.

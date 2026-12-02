@@ -1,7 +1,7 @@
 # Introducción a la Gestión de Bases de Datos
 
 ```{image} images/cover.jpg
-:alt: Database Management by Timothy D. Bowman. INF 251 / IM 751 / LIS 751, Spring 2027
+:alt: Gestión de Bases de Datos, de Timothy D. Bowman. INF 251 / IM 751 / LIS 751, primavera de 2027. Edición en español
 :width: 340px
 :align: center
 ```
@@ -10,13 +10,13 @@ Te damos la bienvenida a **Introducción a la Gestión de Bases de Datos**, un l
 
 ```{admonition} Edición en español
 :class: note
-Esta es la edición en español del libro. El código SQL, los nombres de las tablas y columnas y los datos de ejemplo son idénticos a los de la [edición en inglés](https://tdbowman.github.io/dbmgt.github.io/), así que puedes trabajar con cualquiera de las dos. Esta traducción está en revisión; si encuentras un error, avísale a tu profesor.
+Esta es la edición en español del libro. El código SQL, los nombres de las tablas y columnas y los datos de ejemplo son idénticos a los de la [edición en inglés](https://tdbowman.github.io/dbmgt.github.io/), así que puedes trabajar con cualquiera de las dos o pasar de una a otra. Esta traducción está en revisión; si encuentras un error o algo que no se entiende, avísale a tu profesor.
 ```
 
 ```{admonition} Información del curso
 :class: tip
-**Profesor:** Dr. Timothy D. Bowman
-**Semestre:** primavera de 2027
+**Profesor:** Dr. Timothy D. Bowman  
+**Semestre:** primavera de 2027  
 **Modalidad:** híbrida (en línea y sesiones presenciales)
 ```
 

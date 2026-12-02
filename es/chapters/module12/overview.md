@@ -1,33 +1,33 @@
-# Module 12: Beyond the Relational Database
+# Módulo 12: Más allá de la base de datos relacional
 
 ## Descripción general
 
-Relational databases aren't the only kind. This module surveys NoSQL families, distributed databases, document, full-text, graph, and vector search inside PostgreSQL, and data warehouses for business intelligence.
+Las bases de datos relacionales no son el único tipo. Este módulo repasa las familias NoSQL, las bases de datos distribuidas, la búsqueda de documentos, de texto completo, de grafos y vectorial dentro de PostgreSQL, y los almacenes de datos para la inteligencia de negocios.
 
 ## Objetivos de aprendizaje
 
 Al terminar este módulo, podrás:
 
-- Compare document, key-value, column-family, and graph databases
-- Explain replication, sharding, and the CAP theorem
-- Store and query JSONB documents
-- Build full-text search and recursive graph queries
-- Explain embeddings, vector databases, and retrieval-augmented generation
-- Design a star schema and write OLAP queries with ROLLUP and CUBE
+- Comparar las bases de datos de documentos, clave-valor, de familias de columnas y de grafos
+- Explicar la replicación, el particionamiento horizontal (*sharding*) y el teorema CAP
+- Guardar y consultar documentos JSONB
+- Construir búsquedas de texto completo y consultas recursivas sobre grafos
+- Explicar los *embeddings*, las bases de datos vectoriales y la generación aumentada por recuperación
+- Diseñar un esquema en estrella y escribir consultas OLAP con ROLLUP y CUBE
 
 ## Temas
 
 1. NoSQL
-2. Distributed databases and non-relational features in PostgreSQL
-3. Business intelligence and data warehousing
+2. Bases de datos distribuidas y funciones no relacionales en PostgreSQL
+3. Inteligencia de negocios y almacenes de datos
 
 ## Lectura obligatoria
 
 Todo lo que necesitas está en este libro:
 
-- [Introduction to NoSQL](nosql-intro.md)
-- [Beyond One Server and Beyond Tables](other-database-types.md)
-- [Business Intelligence and Data Warehousing](business-intelligence.md)
+- [Introducción a NoSQL](nosql-intro.md)
+- [Más allá de un servidor y más allá de las tablas](other-database-types.md)
+- [Inteligencia de negocios y almacenes de datos](business-intelligence.md)
 
 ## El trabajo de este módulo
 
@@ -35,18 +35,18 @@ Todo lo que necesitas está en este libro:
 Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas está en este libro; consulta la [Guía de tareas](../../appendices/assignment-guide.md) para ver qué capítulos usa cada una.
 ```
 
-- Continue **Assignment 3**
-- **Weekly Discussion**
+- Continúa la **Tarea 3**
+- **Foro de discusión semanal**
 
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.
 
-- Rob & Coronel, Chapter 12, "Distributed Database Management Systems"; Chapter 13, "Business Intelligence and Data Warehouses"; Chapter 14, "Big Data and NoSQL." (On Canvas.)
-- Garcia-Molina et al., Chapter 20, "Parallel and Distributed Databases." (On Canvas.)
-- Microsoft. (2024, March 18). [What is a vector database?](https://learn.microsoft.com/en-us/semantic-kernel/memories/vector-db)
-- The New Stack. (2023, May 12). [Vector databases: Long-term memory for artificial intelligence](https://thenewstack.io/vector-databases-long-term-memory-for-artificial-intelligence/)
+- Rob & Coronel, capítulo 12, "Distributed Database Management Systems"; capítulo 13, "Business Intelligence and Data Warehouses"; capítulo 14, "Big Data and NoSQL". (En Canvas).
+- Garcia-Molina et al., capítulo 20, "Parallel and Distributed Databases". (En Canvas).
+- Microsoft. (2024, 18 de marzo). [What is a vector database?](https://learn.microsoft.com/en-us/semantic-kernel/memories/vector-db) (en inglés)
+- The New Stack. (2023, 12 de mayo). [Vector databases: Long-term memory for artificial intelligence](https://thenewstack.io/vector-databases-long-term-memory-for-artificial-intelligence/)
 
 ---
 
-Begin with [Introduction to NoSQL](nosql-intro.md).
+Comienza con [Introducción a NoSQL](nosql-intro.md).

@@ -1,92 +1,92 @@
-# Setting Up PostgreSQL
+# Instalar PostgreSQL
 
-## What is PostgreSQL?
+## ¿Qué es PostgreSQL?
 
-PostgreSQL (often called "Postgres") is a powerful, open-source relational database management system. It's used by companies like Apple, Netflix, Spotify, and Instagram.
+PostgreSQL (a menudo llamado "Postgres") es un sistema de gestión de bases de datos relacionales potente y de código abierto. Lo usan empresas como Apple, Netflix, Spotify e Instagram.
 
-### Why PostgreSQL?
+### ¿Por qué PostgreSQL?
 
-- **Free and Open Source** - No licensing fees
-- **Standards Compliant** - Follows SQL standards closely
-- **Feature Rich** - Supports advanced features like JSON, full-text search, and GIS
-- **Reliable** - Over 30 years of development
-- **Widely Used** - Skills transfer to any job
+- **Gratuito y de código abierto**: no hay que pagar licencias
+- **Apegado a los estándares**: sigue muy de cerca los estándares de SQL
+- **Lleno de funciones**: admite funciones avanzadas como JSON, búsqueda de texto completo y SIG
+- **Confiable**: más de 30 años de desarrollo
+- **Muy usado**: lo que aprendas te servirá en cualquier trabajo
 
 ---
 
-## Installation Guide
+## Guía de instalación
 
 ### Windows
 
-1. **Download the Installer**
-   - Go to [postgresql.org/download/windows](https://www.postgresql.org/download/windows/)
-   - Click "Download the installer"
-   - Select the latest version (**PostgreSQL 19**, released November 2026). Version 18 also works for everything in this book.
+1. **Descarga el instalador**
+   - Ve a [postgresql.org/download/windows](https://www.postgresql.org/download/windows/)
+   - Haz clic en "Download the installer"
+   - Elige la versión más reciente (**PostgreSQL 19**, publicada en noviembre de 2026). La versión 18 también sirve para todo lo que hay en este libro.
 
-2. **Run the Installer**
-   - Double-click the downloaded `.exe` file
-   - Click "Next" through the welcome screens
+2. **Ejecuta el instalador**
+   - Haz doble clic en el archivo `.exe` que descargaste
+   - Haz clic en "Next" en las pantallas de bienvenida
 
-3. **Choose Installation Directory**
-   - Default is usually fine: `C:\Program Files\PostgreSQL\19`
-   - Click "Next"
+3. **Elige la carpeta de instalación**
+   - La opción predeterminada suele estar bien: `C:\Program Files\PostgreSQL\19`
+   - Haz clic en "Next"
 
-4. **Select Components**
-   - Keep all components selected:
+4. **Selecciona los componentes**
+   - Deja seleccionados todos los componentes:
      - ✅ PostgreSQL Server
-     - ✅ pgAdmin 4 (optional; we use DBeaver, but it does no harm)
-     - ✅ Stack Builder (optional)
-     - ✅ Command Line Tools (**required**: this gives you `psql` and `pg_dump`)
-   - Click "Next"
+     - ✅ pgAdmin 4 (opcional; usamos DBeaver, pero no estorba)
+     - ✅ Stack Builder (opcional)
+     - ✅ Command Line Tools (**obligatorio**: te da `psql` y `pg_dump`)
+   - Haz clic en "Next"
 
-5. **Choose Data Directory**
-   - Default is fine
-   - Click "Next"
+5. **Elige la carpeta de datos**
+   - La opción predeterminada está bien
+   - Haz clic en "Next"
 
-6. **Set Password**
-   - **IMPORTANT:** Choose a password you'll remember!
-   - This is the password for the `postgres` superuser
-   - Write it down somewhere safe
-   - Click "Next"
+6. **Define la contraseña**
+   - **IMPORTANTE:** ¡elige una contraseña que vayas a recordar!
+   - Es la contraseña del superusuario `postgres`
+   - Anótala en un lugar seguro
+   - Haz clic en "Next"
 
-7. **Choose Port**
-   - Default port: `5432`
-   - Keep the default unless you have a conflict
-   - Click "Next"
+7. **Elige el puerto**
+   - Puerto predeterminado: `5432`
+   - Déjalo así, a menos que tengas un conflicto
+   - Haz clic en "Next"
 
-8. **Complete Installation**
-   - Click "Next" through remaining screens
-   - Click "Finish"
+8. **Termina la instalación**
+   - Haz clic en "Next" en las pantallas restantes
+   - Haz clic en "Finish"
 
 ```{warning}
-Remember your password! You'll need it to connect to PostgreSQL.
+¡Recuerda tu contraseña! La necesitarás para conectarte a PostgreSQL.
 ```
 <br>
 <br>
 ### macOS
 
-#### Option 1: Postgres.app (Recommended)
+#### Opción 1: Postgres.app (recomendada)
 
-1. **Download Postgres.app**
-   - Go to [postgresapp.com](https://postgresapp.com/)
-   - Click "Download"
-   - Move to your Applications folder
+1. **Descarga Postgres.app**
+   - Ve a [postgresapp.com](https://postgresapp.com/)
+   - Haz clic en "Download"
+   - Muévela a tu carpeta Aplicaciones (Applications)
 
-2. **Launch Postgres.app**
-   - Open from Applications
-   - Click "Initialize" to create a new server
-   - Click "Start" to run the server
+2. **Abre Postgres.app**
+   - Ábrela desde Aplicaciones
+   - Haz clic en "Initialize" para crear un servidor nuevo
+   - Haz clic en "Start" para poner en marcha el servidor
 
-3. **Configure Command Line (Optional)**
+3. **Configura la línea de comandos (opcional)**
    ```bash
    sudo mkdir -p /etc/paths.d && echo /Applications/Postgres.app/Contents/Versions/latest/bin | sudo tee /etc/paths.d/postgresapp
    ```
 
-#### Option 2: Homebrew
+#### Opción 2: Homebrew
 
 ```bash
-# Install Homebrew first if needed: https://brew.sh
-brew search postgresql          # find the newest version number
+# Si hace falta, instala primero Homebrew: https://brew.sh
+brew search postgresql          # busca el número de la versión más reciente
 brew install postgresql@19
 brew services start postgresql@19
 ```
@@ -95,17 +95,17 @@ brew services start postgresql@19
 ### Linux (Ubuntu/Debian)
 
 ```bash
-# Update package list
+# Actualizar la lista de paquetes
 sudo apt update
 
-# Install PostgreSQL
+# Instalar PostgreSQL
 sudo apt install postgresql postgresql-contrib
 
-# Start the service
+# Iniciar el servicio
 sudo systemctl start postgresql
 sudo systemctl enable postgresql
 
-# Set a password for the postgres user
+# Definir una contraseña para el usuario postgres
 sudo -u postgres psql
 ALTER USER postgres PASSWORD 'your_password';
 \q
@@ -113,126 +113,126 @@ ALTER USER postgres PASSWORD 'your_password';
 
 ---
 
-## Verifying Your Installation
+## Verificar la instalación
 
 ### Windows
-1. Open "SQL Shell (psql)" from the Start menu
-2. Press Enter to accept defaults for Server, Database, Port, Username
-3. Enter your password when prompted
-4. You should see the `postgres=#` prompt
+1. Abre "SQL Shell (psql)" desde el menú Inicio
+2. Presiona Enter para aceptar los valores predeterminados de Server, Database, Port y Username
+3. Escribe tu contraseña cuando te la pida
+4. Deberías ver el indicador `postgres=#`
 
 ### macOS/Linux
-1. Open Terminal
-2. Type: `psql -U postgres`
-3. Enter your password
-4. You should see the `postgres=#` prompt
+1. Abre la Terminal
+2. Escribe: `psql -U postgres`
+3. Escribe tu contraseña
+4. Deberías ver el indicador `postgres=#`
 
-### Test Commands
+### Comandos de prueba
 
-Once connected, try these commands:
+Una vez conectado, prueba estos comandos:
 
 ```sql
--- Show PostgreSQL version
+-- Mostrar la versión de PostgreSQL
 SELECT version();
 
--- List all databases
+-- Listar todas las bases de datos
 \l
 
--- Quit
+-- Salir
 \q
 ```
 
 ---
 
-## Creating Your First Database
+## Crear tu primera base de datos
 
-Let's create a database for this course:
+Creemos una base de datos para este curso:
 
-First, connect from your terminal (or open **SQL Shell (psql)** on Windows):
+Primero, conéctate desde tu terminal (o abre **SQL Shell (psql)** en Windows):
 
 ```bash
 psql -U postgres
 ```
 
-Then, at the `postgres=#` prompt:
+Después, en el indicador `postgres=#`:
 
 ```sql
--- Create the database we use throughout the book
+-- Crear la base de datos que usamos a lo largo del libro
 CREATE DATABASE library_db;
 
--- List databases to confirm
+-- Listar las bases de datos para confirmar
 \l
 
--- Connect to the new database
+-- Conectarse a la nueva base de datos
 \c library_db
--- You should see: You are now connected to database "library_db"
+-- Deberías ver: You are now connected to database "library_db"
 ```
 
 ```{note}
-Lines starting with `\` (like `\l` and `\c`) are **psql meta-commands**, not SQL. They work in psql but not in DBeaver. In DBeaver you create and switch databases with the mouse, which the next chapter shows.
+Las líneas que empiezan con `\` (como `\l` y `\c`) son **metacomandos de psql**, no SQL. Funcionan en psql, pero no en DBeaver. En DBeaver creas bases de datos y cambias de una a otra con el ratón, como muestra el siguiente capítulo.
 ```
 
-You will load the course's running example, the Prairie Lakes Public Library database, into `library_db` in [The Course Database](course-database.md).
+En [La base de datos del curso](course-database.md) cargarás en `library_db` el ejemplo principal del curso, la base de datos de la Biblioteca Pública Prairie Lakes.
 
 ---
 
-## Common Connection Settings
+## Parámetros de conexión comunes
 
-When connecting to PostgreSQL, you'll typically need:
+Para conectarte a PostgreSQL normalmente necesitarás:
 
-| Setting | Default Value |
+| Parámetro | Valor predeterminado |
 |---------|--------------|
 | Host | `localhost` |
-| Port | `5432` |
-| Database | `postgres` (default) or your database name |
-| Username | `postgres` |
-| Password | What you set during installation |
+| Puerto (Port) | `5432` |
+| Base de datos (Database) | `postgres` (predeterminada) o el nombre de tu base de datos |
+| Usuario (Username) | `postgres` |
+| Contraseña (Password) | La que definiste durante la instalación |
 
 ---
 
-## Troubleshooting
+## Solución de problemas
 
-### "Connection refused" error
-- Make sure PostgreSQL service is running
-- Windows: Check the Services app for "postgresql-x64-19"
-- macOS: Make sure Postgres.app is running
+### Error "Connection refused"
+- Asegúrate de que el servicio de PostgreSQL esté en ejecución
+- Windows: busca "postgresql-x64-19" en la aplicación Servicios
+- macOS: asegúrate de que Postgres.app esté abierta
 - Linux: `sudo systemctl status postgresql`
 
 ### "Password authentication failed"
-- Double-check your password
-- Make sure you're using the correct username (`postgres`)
+- Revisa bien tu contraseña
+- Asegúrate de usar el nombre de usuario correcto (`postgres`)
 
 ### "Port already in use"
-- Another application is using port 5432
-- Either stop that application or use a different port
+- Otra aplicación está usando el puerto 5432
+- Cierra esa aplicación o usa otro puerto
 
-### Need to Reset Password?
+### ¿Necesitas restablecer la contraseña?
 
 **Windows:**
-1. Edit `pg_hba.conf` (in PostgreSQL data directory)
-2. Change `scram-sha-256` to `trust` temporarily (only on the lines for `127.0.0.1` and `::1`)
-3. Restart the PostgreSQL service
-4. Connect and set a new password: `ALTER USER postgres PASSWORD 'newpassword';`
-5. Change `pg_hba.conf` back to `scram-sha-256`
-6. Restart PostgreSQL
+1. Edita `pg_hba.conf` (en la carpeta de datos de PostgreSQL)
+2. Cambia temporalmente `scram-sha-256` por `trust` (solo en las líneas de `127.0.0.1` y `::1`)
+3. Reinicia el servicio de PostgreSQL
+4. Conéctate y define una contraseña nueva: `ALTER USER postgres PASSWORD 'newpassword';`
+5. Vuelve a poner `scram-sha-256` en `pg_hba.conf`
+6. Reinicia PostgreSQL
 
 ```{warning}
-Never leave `trust` in place. It lets anyone on your computer connect as the superuser without a password.
+Nunca dejes `trust` configurado. Permite que cualquier persona en tu computadora se conecte como superusuario sin contraseña.
 ```
 
-### A note on `md5` passwords
+### Una nota sobre las contraseñas `md5`
 
-Older tutorials tell you to use `md5` in `pg_hba.conf`. Don't. PostgreSQL's modern password method is **`scram-sha-256`**, which has been the default since version 14. In PostgreSQL 19, logging in with an `md5` password now produces a warning, because `md5` is deprecated and will be removed in a future release. If you see that warning, reset your password (step 4 above) and make sure `pg_hba.conf` says `scram-sha-256`. We come back to *why* this matters in [Module 14](../module14/security-privacy.md).
+Los tutoriales antiguos te dicen que uses `md5` en `pg_hba.conf`. No lo hagas. El método moderno de contraseñas de PostgreSQL es **`scram-sha-256`**, que es el predeterminado desde la versión 14. En PostgreSQL 19, iniciar sesión con una contraseña `md5` ahora genera una advertencia, porque `md5` está obsoleto y se eliminará en una versión futura. Si ves esa advertencia, restablece tu contraseña (paso 4 de arriba) y asegúrate de que `pg_hba.conf` diga `scram-sha-256`. Volvemos al *porqué* de esto en el [módulo 14](../module14/security-privacy.md).
 
 ---
 
 ## Resumen
 
-You've installed PostgreSQL and can:
-- ✅ Start the PostgreSQL server
-- ✅ Connect using psql
-- ✅ Create a new database
+Ya instalaste PostgreSQL y puedes:
+- ✅ Iniciar el servidor de PostgreSQL
+- ✅ Conectarte con psql
+- ✅ Crear una base de datos nueva
 
 ---
 
-**Next:** [Setting Up DBeaver](setup-dbeaver.md)
+**Siguiente:** [Instalar DBeaver](setup-dbeaver.md)

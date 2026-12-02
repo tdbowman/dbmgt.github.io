@@ -1,61 +1,61 @@
-# Module 2: Relational Database Foundations
+# Módulo 2: Fundamentos de las bases de datos relacionales
 
 ## Descripción general
 
-The relational model organizes data into tables connected by keys. This module covers how the model works, the vocabulary you'll use all semester, and the keys and constraints that keep data trustworthy.
+El modelo relacional organiza los datos en tablas conectadas mediante claves. Este módulo explica cómo funciona el modelo, el vocabulario que usarás todo el semestre y las claves y restricciones que hacen que los datos sean confiables.
 
-## Watch: One Fact, One Place
+## Video: Un dato, un lugar
 
 :::{iframe} https://tdbowman.github.io/dbmgt.github.io/videos/es-module02-keys.html
 :width: 100%
 :label: module02-keys-animation
 
-**Module 2 animation (1:11).** How keys connect tables so that each fact is stored exactly once. Pause anytime.
+**Animación del módulo 2 (1:16).** Cómo las claves conectan las tablas para que cada dato se guarde exactamente una vez. Puedes pausarla cuando quieras.
 :::
 
 :::{dropdown} Versión en texto de la animación
-**Rows and ids**
+**Filas e identificadores**
 
-- Each row in loans is one checkout. It doesn't store the patron's name or the book's title, only ids that point to other tables.
+- Cada fila de loans es un préstamo. No guarda el nombre del usuario ni el título del libro, solo identificadores (id) que apuntan a otras tablas.
 
-**Follow the key**
+**Sigue la clave**
 
-- patron_id is a foreign key. It points to exactly one row in patrons, where each patron's name is stored once.
-- item_id points to items, which records which title each copy is and which branch owns it. Each hop follows a foreign key to a primary key.
+- patron_id es una clave foránea. Apunta exactamente a una fila de patrons, donde el nombre de cada usuario se guarda una sola vez.
+- item_id apunta a items, que registra de qué título es cada ejemplar y qué sucursal lo posee. Cada salto sigue una clave foránea hasta una clave primaria.
 
-**Change one row**
+**Cambia una fila**
 
-- Mateo asks the library to use his preferred name. One row changes, and every one of his loans reflects it immediately.
+- Mateo le pide a la biblioteca que use su nombre preferido. Cambia una sola fila, y todos sus préstamos lo reflejan de inmediato.
 
-**The copy-paste version**
+**La versión de copiar y pegar**
 
-- Now imagine a design that copies the patron's name into every loan instead of storing an id.
-- Update two copies and miss the third, and the database contradicts itself. Which name is right? There's no way to tell.
+- Ahora imagina un diseño que copia el nombre del usuario en cada préstamo en lugar de guardar un id.
+- Si actualizas dos copias y se te pasa la tercera, la base de datos se contradice. ¿Cuál es el nombre correcto? No hay forma de saberlo.
 
-**Key idea:** Store each fact once, and connect tables with keys. Primary keys identify rows; foreign keys point to them. That's what keeps a relational database consistent when things change.
+**Idea clave:** guarda cada dato una vez y conecta las tablas con claves. Las claves primarias identifican las filas; las claves foráneas apuntan a ellas. Eso es lo que mantiene coherente una base de datos relacional cuando las cosas cambian.
 :::
 
 ## Objetivos de aprendizaje
 
 Al terminar este módulo, podrás:
 
-- Explain tables, rows, columns, and domains in relational terms
-- Identify primary, foreign, candidate, composite, natural, and surrogate keys
-- Explain entity, referential, and domain integrity
-- Read the PLPL schema and explain how its tables connect
+- Explicar las tablas, filas, columnas y dominios en términos relacionales
+- Identificar claves primarias, foráneas, candidatas, compuestas, naturales y sustitutas
+- Explicar la integridad de entidad, la integridad referencial y la integridad de dominio
+- Leer el esquema de la PLPL y explicar cómo se conectan sus tablas
 
 ## Temas
 
-1. The relational model
-2. Keys
-3. Integrity constraints
+1. El modelo relacional
+2. Claves
+3. Restricciones de integridad
 
 ## Lectura obligatoria
 
 Todo lo que necesitas está en este libro:
 
-- [The Relational Model](relational-model.md)
-- [Keys and Constraints](keys-constraints.md)
+- [El modelo relacional](relational-model.md)
+- [Claves y restricciones](keys-constraints.md)
 
 ## El trabajo de este módulo
 
@@ -63,19 +63,19 @@ Todo lo que necesitas está en este libro:
 Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas está en este libro; consulta la [Guía de tareas](../../appendices/assignment-guide.md) para ver qué capítulos usa cada una.
 ```
 
-- **Exercise 1** due
-- Begin **Exercise 2**: Designing ER Diagrams for PostgreSQL
-- **Weekly Discussion**
+- Entrega del **Ejercicio 1**
+- Comienza el **Ejercicio 2**: Diseño de diagramas entidad-relación para PostgreSQL
+- **Foro de discusión semanal**
 
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.
 
-- Watt, A. (2014). *Database design* (2nd ed.), Chapter 7, "The Relational Data Model." BCcampus. [Free online](https://opentextbc.ca/dbdesign01/chapter/chapter-7-the-relational-data-model/)
-- Garcia-Molina, H., Ullman, J. D., & Widom, J. (2008). *Database systems: The complete book*, Chapter 1. (On Canvas.)
-- Rob & Coronel, Chapter 3, "The Relational Database Model." (On Canvas.)
-- Silberschatz, A., Korth, H. F., & Sudarshan, S. (2020). *Database system concepts* (7th ed.), Chapter 2. (On Canvas.)
+- Watt, A. (2014). *Database design* (2.ª ed.), capítulo 7, "The Relational Data Model". BCcampus. [Gratis en línea](https://opentextbc.ca/dbdesign01/chapter/chapter-7-the-relational-data-model/) (en inglés)
+- Garcia-Molina, H., Ullman, J. D., & Widom, J. (2008). *Database systems: The complete book*, capítulo 1. (En Canvas).
+- Rob & Coronel, capítulo 3, "The Relational Database Model". (En Canvas).
+- Silberschatz, A., Korth, H. F., & Sudarshan, S. (2020). *Database system concepts* (7.ª ed.), capítulo 2. (En Canvas).
 
 ---
 
-Begin with [The Relational Model](relational-model.md).
+Comienza con [El modelo relacional](relational-model.md).

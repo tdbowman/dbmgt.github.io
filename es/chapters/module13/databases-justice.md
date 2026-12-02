@@ -1,88 +1,88 @@
-# Databases, Equity, and Justice
+# Bases de datos, equidad y justicia
 
-All semester, *Data & Society* boxes have asked one question: **who is in this data, who is missing from it, and who decided?** This chapter answers it directly. It's organized around five issues, and for each one it names the database concepts you already know that make it a technical problem as well as a social one.
+Durante todo el semestre, los recuadros de *Datos y sociedad* han hecho una pregunta: **¿quién está en estos datos, quién falta y quién lo decidió?** Este capítulo la responde directamente. Se organiza en torno a cinco temas y, para cada uno, nombra los conceptos de bases de datos que ya conoces y que lo convierten en un problema técnico además de social.
 
-| Issue | The database concepts underneath it |
+| Tema | Los conceptos de bases de datos que hay debajo |
 |---|---|
-| 1. Who gets counted, and how | Schema design, data types, constraints, categories, `NULL` |
-| 2. The digital divide | Access, interfaces, performance, where data is collected |
-| 3. Bias in data and algorithms | Historical data, proxies, aggregation, joins |
-| 4. Misinformation and information literacy | Provenance, data quality, audit trails, authority |
-| 5. Policies that sort people | Rules encoded as queries, thresholds, triggers |
+| 1. Quién cuenta y cómo | Diseño del esquema, tipos de datos, restricciones, categorías, `NULL` |
+| 2. La brecha digital | Acceso, interfaces, rendimiento, dónde se recogen los datos |
+| 3. El sesgo en los datos y en los algoritmos | Datos históricos, variables sustitutas, agregación, combinaciones |
+| 4. La desinformación y la alfabetización informacional | Procedencia, calidad de los datos, bitácoras de auditoría, autoridad |
+| 5. Las políticas que clasifican a las personas | Reglas codificadas como consultas, umbrales, disparadores |
 
-The [Justice Lab](justice-lab.md) that follows has you investigate each of these in the Prairie Lakes database with SQL.
+En el [Laboratorio de justicia](justice-lab.md) que sigue investigarás cada uno de estos temas con SQL en la base de datos de Prairie Lakes.
 
-## 1. Who gets counted, and how
+## 1. Quién cuenta y cómo
 
-> Classification systems are "invisible, erased by their own success." — paraphrasing Bowker and Star, *Sorting Things Out* (1999)
+> Los sistemas de clasificación se vuelven "invisibles, borrados por su propio éxito". (Paráfrasis de Bowker y Star, *Sorting Things Out*, 1999).
 
-Every table is a classification system. When you choose columns, types, and allowed values, you decide what kinds of people and things the system can recognize. People who fit the categories become easy to count and serve; people who don't fit become errors, exceptions, or invisible.
+Cada tabla es un sistema de clasificación. Cuando eliges las columnas, los tipos y los valores permitidos, decides qué clases de personas y de cosas puede reconocer el sistema. Las personas que encajan en las categorías se vuelven fáciles de contar y de atender; las que no encajan se convierten en errores, excepciones o se vuelven invisibles.
 
-### Names
+### Los nombres
 
-In Module 1 you saw that PLPL stores `given_name` and `family_name` (both optional) plus a required `display_name`. That's deliberate. Many real systems assume:
+En el módulo 1 viste que la PLPL guarda `given_name` y `family_name` (ambos opcionales) más un `display_name` obligatorio. Es intencional. Muchos sistemas reales suponen que:
 
-- everyone has exactly one first name and one last name;
-- names contain only the letters A–Z;
-- the family name comes last;
-- names fit in 20 characters.
+- todo el mundo tiene exactamente un nombre y un apellido;
+- los nombres solo contienen las letras de la A a la Z;
+- el apellido va al final;
+- los nombres caben en 20 caracteres.
 
-Each assumption fails for millions of people: people with one name (common in Indonesia and parts of South India), people with two family names (common in Spanish-speaking countries), people whose family name comes first (Chinese, Japanese, Korean, Hungarian), names with accents or apostrophes (*José*, *O'Brien*, *Søren*). In the lab you'll count how many PLPL patrons a "simple" validation rule would have rejected. The answer is a large share of them.
+Cada suposición falla para millones de personas: personas con un solo nombre (algo común en Indonesia y en partes del sur de la India), personas con dos apellidos (lo habitual en los países hispanohablantes), personas cuyo apellido va primero (en chino, japonés, coreano y húngaro), nombres con acentos o apóstrofos (*José*, *O'Brien*, *Søren*). En el laboratorio contarás cuántos usuarios de la PLPL habría rechazado una regla de validación "simple". La respuesta es una proporción grande.
 
-### Categories for identity
+### Las categorías de identidad
 
-Fields for gender, race, ethnicity, or disability are the most consequential categories a database can hold.
+Los campos de género, raza, origen étnico o discapacidad son las categorías de mayores consecuencias que puede contener una base de datos.
 
-- **A fixed list always leaves someone out.** A `gender` column that allows only `'M'` and `'F'` excludes nonbinary people. A race field with five options forces multiracial people to choose one or "Other."
-- **Categories change.** In 2024 the U.S. Office of Management and Budget revised its federal race and ethnicity standards, combining race and Hispanic/Latino origin into one question and adding a Middle Eastern or North African category. Every database built on the old categories had to decide what to do with its existing records.
-- **Collecting is itself a choice.** PLPL doesn't record gender or race at all. That protects patrons' privacy, but it also means PLPL can't check whether its services reach every group equally. There's no neutral option, only trade-offs to make deliberately.
+- **Una lista fija siempre deja fuera a alguien.** Una columna `gender` que solo admite `'M'` y `'F'` excluye a las personas no binarias. Un campo de raza con cinco opciones obliga a las personas multirraciales a elegir una o "Otra".
+- **Las categorías cambian.** En 2024, la Oficina de Administración y Presupuesto de EE. UU. (OMB) revisó sus estándares federales de raza y origen étnico: combinó la raza y el origen hispano o latino en una sola pregunta y agregó una categoría de Medio Oriente o Norte de África. Cada base de datos construida con las categorías anteriores tuvo que decidir qué hacer con sus registros existentes.
+- **Recoger los datos es en sí una decisión.** La PLPL no registra en absoluto el género ni la raza. Eso protege la privacidad de los usuarios, pero también significa que la PLPL no puede comprobar si sus servicios llegan por igual a todos los grupos. No hay una opción neutral, solo concesiones que hay que hacer de manera deliberada.
 
-Good practice when you must collect identity data: make it **optional**; let people **describe themselves** (allow multiple selections, plus a free-text option); explain **why** you're asking and who will see it; and store it so it can be **updated**.
+Buenas prácticas cuando debes recoger datos de identidad: hazlos **opcionales**; deja que las personas **se describan a sí mismas** (permite varias selecciones, más una opción de texto libre); explica **por qué** preguntas y quién lo verá; y guárdalos de forma que se puedan **actualizar**.
 
-### Subject headings: the library's own categories
+### Los encabezamientos de materia: las categorías de la propia biblioteca
 
-Libraries know this problem intimately. For decades, the Library of Congress Subject Headings used "Illegal aliens" for materials about undocumented immigrants. After years of advocacy by students and librarians, and a political fight that reached Congress, the Library of Congress announced in November 2021 that it would replace "Aliens" with "Noncitizens," and "Illegal aliens" with the combination "Noncitizens" and "Illegal immigration."
+Las bibliotecas conocen este problema de cerca. Durante décadas, los encabezamientos de materia de la Biblioteca del Congreso (LCSH) usaron "Illegal aliens" ("extranjeros ilegales") para los materiales sobre inmigrantes indocumentados. Después de años de activismo de estudiantes y bibliotecarios, y de una disputa política que llegó al Congreso, la Biblioteca del Congreso anunció en noviembre de 2021 que reemplazaría "Aliens" por "Noncitizens" ("no ciudadanos"), e "Illegal aliens" por la combinación de "Noncitizens" e "Illegal immigration" ("inmigración ilegal").
 
-Notice what normalization does here. In PLPL, subject headings live in their own `subjects` table and titles link to them through `title_subjects`. Changing a heading is a **one-row `UPDATE`**, and every linked title follows automatically. In a poorly designed system where the heading text is copied into every catalog record, the same change means rewriting thousands of rows, and missing some. Good design makes it easier to correct harmful language.
+Fíjate en lo que hace aquí la normalización. En la PLPL, los encabezamientos de materia viven en su propia tabla `subjects` y los títulos se vinculan con ellos mediante `title_subjects`. Cambiar un encabezamiento es un **`UPDATE` de una sola fila**, y todos los títulos vinculados lo siguen automáticamente. En un sistema mal diseñado, donde el texto del encabezamiento se copia en cada registro del catálogo, el mismo cambio implica reescribir miles de filas, y se escapan algunas. Un buen diseño facilita corregir el lenguaje dañino.
 
-## 2. The digital divide
+## 2. La brecha digital
 
-The **digital divide** is the gap between people who have reliable internet access, devices, and digital skills and those who don't. It follows familiar lines: income, age, disability, language, and rural versus urban location.
+La **brecha digital** es la distancia entre las personas que tienen acceso confiable a internet, dispositivos y habilidades digitales y las que no. Sigue líneas conocidas: ingreso, edad, discapacidad, idioma y ubicación rural o urbana.
 
-For databases, the divide matters in three ways:
+Para las bases de datos, la brecha importa de tres maneras:
 
-1. **Who can reach the system.** A library service that's online only, or that needs a fast connection, a recent phone, or an email address, excludes the patrons who most need the library. In PLPL, 16% of patrons have no email address on file. A "reset your password by email" design locks them out.
-2. **Who appears in the data.** People who rarely use online services leave fewer records. Data-driven decisions then underweight them. ("Usage of the mobile app is low in Southside, so we won't invest there.")
-3. **Who relies on public infrastructure.** Where home internet is scarce, the library *is* the internet. In the lab you'll measure how much harder PLPL's public computers work in neighborhoods with less home internet.
+1. **Quién puede llegar al sistema.** Un servicio de biblioteca que solo existe en línea, o que necesita una conexión rápida, un teléfono reciente o una dirección de correo, excluye a los usuarios que más necesitan la biblioteca. En la PLPL, el 16% de los usuarios no tiene correo electrónico registrado. Un diseño de "restablece tu contraseña por correo" los deja fuera.
+2. **Quién aparece en los datos.** Las personas que rara vez usan servicios en línea dejan menos registros. Las decisiones basadas en datos entonces les dan menos peso. ("El uso de la aplicación móvil es bajo en Southside, así que no invertiremos ahí").
+3. **Quién depende de la infraestructura pública.** Donde escasea el internet en casa, la biblioteca *es* el internet. En el laboratorio medirás cuánto más trabajan las computadoras públicas de la PLPL en los barrios con menos internet en casa.
 
-## 3. Bias in data and algorithms
+## 3. El sesgo en los datos y en los algoritmos
 
-Data describes the world as it was recorded, and the world is unequal. Systems built on that data tend to repeat the inequality, often while looking objective.
+Los datos describen el mundo tal como se registró, y el mundo es desigual. Los sistemas construidos sobre esos datos tienden a repetir la desigualdad, a menudo con apariencia de objetividad.
 
-- **Historical bias.** A model trained on past hiring, lending, or policing decisions learns the patterns of past discrimination. In 2016, ProPublica reported that COMPAS, a risk-assessment tool used in U.S. courts, falsely flagged Black defendants as future criminals at almost twice the rate of white defendants.
-- **Representation bias.** In the *Gender Shades* study (2018), Joy Buolamwini and Timnit Gebru found that commercial facial-analysis systems misclassified darker-skinned women far more often than lighter-skinned men, because the training data contained far fewer of them.
-- **Proxies.** Removing a sensitive column doesn't remove the bias. ZIP code, for example, is strongly tied to race in U.S. cities because of the history of redlining and segregation. A query that joins on neighborhood and treats some areas differently can discriminate without ever mentioning race.
-- **Aggregation hides gaps.** A system-wide average can look healthy while one group is badly served. That's why the lab breaks every measure down by neighborhood: `GROUP BY` is an equity tool.
+- **Sesgo histórico.** Un modelo entrenado con decisiones pasadas de contratación, de préstamos o de vigilancia policial aprende los patrones de la discriminación pasada. En 2016, ProPublica informó que COMPAS, una herramienta de evaluación de riesgos que se usa en los tribunales de EE. UU., señalaba falsamente a los acusados negros como futuros delincuentes casi al doble de la tasa que a los acusados blancos.
+- **Sesgo de representación.** En el estudio *Gender Shades* (2018), Joy Buolamwini y Timnit Gebru encontraron que los sistemas comerciales de análisis facial clasificaban mal a las mujeres de piel más oscura con mucha más frecuencia que a los hombres de piel más clara, porque los datos de entrenamiento contenían muchas menos de ellas.
+- **Variables sustitutas (*proxies*).** Quitar una columna sensible no quita el sesgo. El código postal, por ejemplo, está muy ligado a la raza en las ciudades de EE. UU. por la historia de la discriminación hipotecaria (*redlining*) y la segregación. Una consulta que combina por barrio y trata de forma distinta a algunas zonas puede discriminar sin mencionar nunca la raza.
+- **La agregación oculta las brechas.** Un promedio de todo el sistema puede verse sano mientras un grupo recibe un mal servicio. Por eso el laboratorio desglosa cada medida por barrio: `GROUP BY` es una herramienta de equidad.
 
-The questions to ask of any dataset: Who collected it, and why? Who is missing or under-counted? What does each column stand in for? What happens to people the data gets wrong?
+Las preguntas que hay que hacerle a cualquier conjunto de datos: ¿Quién lo recogió y por qué? ¿Quién falta o está subcontado? ¿Qué representa en realidad cada columna? ¿Qué les pasa a las personas sobre las que los datos se equivocan?
 
-## 4. Misinformation and information literacy
+## 4. La desinformación y la alfabetización informacional
 
-People treat databases as authorities: "it's in the system" usually ends the argument. That trust is earned only when the data is accurate, current, and traceable to its source.
+La gente trata las bases de datos como autoridades: "está en el sistema" suele terminar la discusión. Esa confianza solo se gana cuando los datos son exactos, están al día y se pueden rastrear hasta su fuente.
 
-- **Provenance.** Where did each value come from, and when? A record with no source, date, or author can't be evaluated. The `changed_by` and `changed_at` columns in the [audit trigger](../module08/triggers.md) are provenance.
-- **Errors spread.** Once a wrong value is in a database, every report, export, and connected system copies it. Chicago's "gang database" (Module 1) shared designations with other agencies, and the errors spread with them.
-- **AI makes it worse, and better.** Language models generate fluent text that can include invented facts and citations that don't exist. The remedy is the same skill librarians have always taught: check claims against **authoritative, curated databases** such as library catalogs, bibliographic indexes, and government data. A well-maintained database is one of the best defenses against misinformation, which raises the stakes for keeping it accurate.
-- **Data voids.** When few trustworthy sources exist on a topic, the first results a search returns may come from whoever filled the gap, sometimes on purpose. Collections and catalogs that leave out some communities' materials create voids of their own.
+- **Procedencia.** ¿De dónde salió cada valor y cuándo? Un registro sin fuente, fecha ni autor no se puede evaluar. Las columnas `changed_by` y `changed_at` del [disparador de auditoría](../module08/triggers.md) son procedencia.
+- **Los errores se propagan.** Una vez que un valor equivocado entra en una base de datos, cada informe, cada exportación y cada sistema conectado lo copian. La "base de datos de pandillas" de Chicago (módulo 1) compartía las designaciones con otras agencias, y los errores se propagaron con ellas.
+- **La IA lo empeora, y lo mejora.** Los modelos de lenguaje generan texto fluido que puede incluir hechos inventados y citas que no existen. El remedio es la misma habilidad que los bibliotecarios siempre han enseñado: comprobar las afirmaciones contra **bases de datos autorizadas y curadas**, como los catálogos de las bibliotecas, los índices bibliográficos y los datos gubernamentales. Una base de datos bien mantenida es una de las mejores defensas contra la desinformación, lo que hace aún más importante mantenerla exacta.
+- **Vacíos de datos.** Cuando existen pocas fuentes confiables sobre un tema, los primeros resultados de una búsqueda pueden venir de quien haya llenado el hueco, a veces a propósito. Las colecciones y los catálogos que dejan fuera los materiales de algunas comunidades crean sus propios vacíos.
 
-Information literacy for databases means asking of any data: *Who made this? When? How? What's missing? Can I check it against another source?* (The SIFT method's "find better coverage" and "trace claims to the original" steps apply to datasets as well as articles.)
+La alfabetización informacional aplicada a las bases de datos significa preguntarle a cualquier dato: *¿Quién lo hizo? ¿Cuándo? ¿Cómo? ¿Qué falta? ¿Puedo comprobarlo con otra fuente?* (Los pasos del método SIFT de "buscar una mejor cobertura" y "rastrear las afirmaciones hasta el original" se aplican a los conjuntos de datos tanto como a los artículos).
 
-## 5. Policies that sort people: the case of library fines
+## 5. Las políticas que clasifican a las personas: el caso de las multas de las bibliotecas
 
-Library policies are enforced by database queries. Consider a common rule: **a patron who owes $10 or more can't borrow.** In SQL it's one condition:
+Las políticas de las bibliotecas se hacen cumplir con consultas a la base de datos. Piensa en una regla común: **un usuario que debe $10 o más no puede tomar libros en préstamo.** En SQL es una sola condición:
 
 ```sql
--- Who is blocked under a "$10 or more" rule?
+-- ¿A quién bloquea una regla de "$10 o más"?
 SELECT p.patron_id, sum(f.amount) AS owed
 FROM fines AS f
 JOIN loans AS l ON l.loan_id = f.loan_id
@@ -90,47 +90,47 @@ JOIN patrons AS p ON p.patron_id = l.patron_id
 WHERE f.paid_on IS NULL AND NOT f.waived
 GROUP BY p.patron_id
 HAVING sum(f.amount) >= 10;
--- In PLPL today this returns no one: every unpaid fine was waived on July 1, 2025.
--- The Justice Lab reconstructs who was blocked just before that date.
+-- Hoy, en la PLPL, esto no devuelve a nadie: todas las multas sin pagar se perdonaron el 1 de julio de 2025.
+-- El Laboratorio de justicia reconstruye quién estaba bloqueado justo antes de esa fecha.
 ```
 
-The rule treats everyone the same. Its **effects** don't fall evenly. A $10 fine is a nuisance for one family and a real barrier for another, and children borrowing on a parent's card can lose access for something they didn't control.
+La regla trata a todos por igual. Sus **efectos** no caen por igual. Una multa de $10 es una molestia para una familia y una barrera real para otra, y los niños que toman libros con la tarjeta de su madre o su padre pueden perder el acceso por algo que no controlaban.
 
-Libraries noticed. In January 2019, the American Library Association passed a resolution calling monetary fines "a form of social inequity" and urging libraries to move toward eliminating them. Chicago Public Library found that about 30% of people on the city's South Side couldn't check out materials because they had reached the $10 limit, and it went fine-free on October 1, 2019, clearing outstanding debt as well.
+Las bibliotecas se dieron cuenta. En enero de 2019, la American Library Association aprobó una resolución que calificó las multas monetarias como "una forma de inequidad social" e instó a las bibliotecas a avanzar hacia su eliminación. La Biblioteca Pública de Chicago encontró que cerca del 30% de las personas del South Side de la ciudad no podían tomar materiales en préstamo porque habían llegado al límite de $10, y eliminó las multas el 1 de octubre de 2019, perdonando también las deudas pendientes.
 
-PLPL went fine-free on **July 1, 2025**, and waived all unpaid fines. In the lab you'll measure who was blocked before the change and how borrowing changed after it.
+La PLPL eliminó las multas el **1 de julio de 2025** y perdonó todas las multas sin pagar. En el laboratorio medirás quién estaba bloqueado antes del cambio y cómo cambiaron los préstamos después.
 
-## Designing for justice: a checklist
+## Diseñar para la justicia: una lista de comprobación
 
-Use these questions when you design or evaluate any database, including your Assignment 2 plan:
+Usa estas preguntas cuando diseñes o evalúes cualquier base de datos, incluido tu plan para la Tarea 2:
 
-1. **Purpose**: What decisions will this data support? Who benefits, and who could be harmed?
-2. **Minimization**: Are we collecting only what we need? How long will we keep it? (Libraries have a long tradition here: many delete a patron's borrowing history when items are returned.)
-3. **Categories**: Who doesn't fit our types, constraints, and allowed values? Are identity fields optional and self-described?
-4. **Access**: Can people without home internet, an email address, or English as a first language use the system?
-5. **Correction**: Can people see the data about them and fix mistakes? Is there an audit trail?
-6. **Disaggregation**: Do we check outcomes group by group, not just overall?
-7. **Documentation**: Is the dataset documented: its source, collection method, known gaps, and intended uses? (Gebru et al. call this a *datasheet for datasets*.)
-8. **Participation**: Did the people the data describes have a say in the design?
+1. **Propósito**: ¿Qué decisiones apoyarán estos datos? ¿Quién se beneficia y quién podría resultar perjudicado?
+2. **Minimización**: ¿Recogemos solo lo que necesitamos? ¿Por cuánto tiempo lo conservaremos? (Las bibliotecas tienen una larga tradición en esto: muchas borran el historial de préstamos de un usuario cuando se devuelven los ejemplares).
+3. **Categorías**: ¿Quién no encaja en nuestros tipos, restricciones y valores permitidos? ¿Los campos de identidad son opcionales y de autodescripción?
+4. **Acceso**: ¿Pueden usar el sistema las personas sin internet en casa, sin correo electrónico o cuya primera lengua no es el inglés?
+5. **Corrección**: ¿Pueden las personas ver los datos que hay sobre ellas y corregir los errores? ¿Hay una bitácora de auditoría?
+6. **Desagregación**: ¿Revisamos los resultados grupo por grupo, no solo en general?
+7. **Documentación**: ¿Está documentado el conjunto de datos: su fuente, su método de recolección, sus vacíos conocidos y sus usos previstos? (Gebru y sus colegas lo llaman *datasheet for datasets*, una ficha técnica para los conjuntos de datos).
+8. **Participación**: ¿Las personas a quienes describen los datos tuvieron voz en el diseño?
 
-## Discussion questions
+## Preguntas para la discusión
 
-1. Pick a form you filled out recently (a job application, a medical intake form, a library card application). Which fields would you change, and why?
-2. PLPL doesn't record race or gender. Argue for and against collecting them, from the point of view of (a) a patron and (b) a library director applying for a grant to serve underserved communities.
-3. Your library's vendor offers an AI "recommended for you" feature trained on borrowing history. What would you want to know before turning it on?
-4. Where in your own Assignment 2 design could someone be excluded by a constraint, a required field, or a data type?
+1. Elige un formulario que hayas llenado hace poco (una solicitud de empleo, un formulario de admisión médica, una solicitud de tarjeta de la biblioteca). ¿Qué campos cambiarías y por qué?
+2. La PLPL no registra la raza ni el género. Argumenta a favor y en contra de recogerlos, desde el punto de vista de (a) un usuario y (b) una directora de biblioteca que solicita una subvención para atender a comunidades desatendidas.
+3. El proveedor de tu biblioteca ofrece una función de IA de "recomendado para ti" entrenada con el historial de préstamos. ¿Qué querrías saber antes de activarla?
+4. ¿En qué parte de tu propio diseño de la Tarea 2 podría quedar excluida alguien por una restricción, un campo obligatorio o un tipo de datos?
 
 ## Lecturas opcionales
 
 - Bowker, G. C., & Star, S. L. (1999). *Sorting things out: Classification and its consequences.* MIT Press.
-- D'Ignazio, C., & Klein, L. F. (2020). *Data feminism.* MIT Press. Free online at [data-feminism.mitpress.mit.edu](https://data-feminism.mitpress.mit.edu/)
+- D'Ignazio, C., & Klein, L. F. (2020). *Data feminism.* MIT Press. Gratis en línea en [data-feminism.mitpress.mit.edu](https://data-feminism.mitpress.mit.edu/) (en inglés)
 - Noble, S. U. (2018). *Algorithms of oppression: How search engines reinforce racism.* NYU Press.
 - Benjamin, R. (2019). *Race after technology: Abolitionist tools for the New Jim Code.* Polity.
-- Eubanks, V. (2018). *Automating inequality: How high-tech tools profile, police, and punish the poor.* St. Martin's Press.
+- Eubanks, V. (2018). *Automating inequality: How high-tech tools profile, police, and punish the poor.* St. Martin's Press. (Publicado en español como *La automatización de la desigualdad*, Capitán Swing, 2021).
 - Buolamwini, J., & Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification. *Proceedings of Machine Learning Research, 81*, 77–91.
 - Gebru, T., et al. (2021). Datasheets for datasets. *Communications of the ACM, 64*(12), 86–92.
-- Angwin, J., Larson, J., Mattu, S., & Kirchner, L. (2016, May 23). Machine bias. *ProPublica.*
+- Angwin, J., Larson, J., Mattu, S., & Kirchner, L. (2016, 23 de mayo). Machine bias. *ProPublica.*
 - American Library Association. (2019). *Resolution on monetary library fines as a form of social inequity.*
-- Baron, J., & Broadley, S. (Directors). (2019). *Change the subject* [Documentary]. Dartmouth Digital Library Program.
+- Baron, J., & Broadley, S. (Directores). (2019). *Change the subject* [Documental]. Dartmouth Digital Library Program.
 - Golebiewski, M., & boyd, d. (2019). *Data voids: Where missing data can easily be exploited.* Data & Society.
 - McKenzie, P. (2010). *Falsehoods programmers believe about names.* [kalzumeus.com](https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/)

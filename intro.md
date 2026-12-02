@@ -8,6 +8,11 @@
 
 Welcome to **Introduction to Database Management**, an interactive online textbook for INF 251 / IM 751 / LIS 751 at the School of Information Studies.
 
+```{admonition} Leer en español
+:class: note
+This book is also available in Spanish, with the same SQL, tables, and data: **[Leer este libro en español](https://tdbowman.github.io/dbmgt.github.io/es/)**.
+```
+
 ```{admonition} Course Information
 :class: tip
 **Instructor:** Dr. Timothy D Bowman  

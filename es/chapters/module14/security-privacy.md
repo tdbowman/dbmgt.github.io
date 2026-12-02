@@ -1,83 +1,83 @@
-# Database Security and Privacy
+# Seguridad y privacidad de las bases de datos
 
-**Security** keeps data away from people who shouldn't have it and keeps it from being changed or destroyed. **Privacy** asks a prior question: should we have this data at all, and what may we do with it? Libraries care deeply about both. Reading records reveal health worries, religious questions, immigration concerns, and political interests, and librarians have defended readers' privacy for generations.
+La **seguridad** mantiene los datos lejos de quienes no deben tenerlos e impide que se modifiquen o se destruyan. La **privacidad** hace una pregunta previa: ¿deberíamos tener estos datos en absoluto, y qué podemos hacer con ellos? A las bibliotecas les importan profundamente ambas. Los registros de lectura revelan preocupaciones de salud, preguntas religiosas, inquietudes migratorias e intereses políticos, y los bibliotecarios han defendido la privacidad de los lectores durante generaciones.
 
-This chapter covers both, using the PLPL database.
+Este capítulo trata ambas, usando la base de datos de la PLPL.
 
 ```sql
 SET search_path TO library;
 ```
 
-## Why it matters
+## Por qué importa
 
-- **Breaches harm people.** Leaked names, addresses, and reading histories can expose patrons to embarrassment, discrimination, stalking, or worse.
-- **Laws apply.** In Illinois, the Library Records Confidentiality Act makes a library's registration and circulation records confidential (more below).
-- **Trust is the library's currency.** People stop borrowing, searching, and asking questions if they think someone is watching.
+- **Las filtraciones dañan a las personas.** Los nombres, las direcciones y los historiales de lectura filtrados pueden exponer a los usuarios a la vergüenza, la discriminación, el acoso o algo peor.
+- **Hay leyes que aplican.** En Illinois, la Ley de Confidencialidad de los Registros de Bibliotecas (*Library Records Confidentiality Act*) hace confidenciales los registros de inscripción y de circulación de una biblioteca (más abajo).
+- **La confianza es la moneda de la biblioteca.** La gente deja de tomar libros, de buscar y de hacer preguntas si cree que alguien la está vigilando.
 
-## Authentication and authorization
+## Autenticación y autorización
 
-| | Question | PostgreSQL tools |
+| | Pregunta | Herramientas de PostgreSQL |
 |---|---|---|
-| **Authentication** | Who are you? | Passwords (`scram-sha-256`), certificates, single sign-on |
-| **Authorization** | What may you do? | Roles, `GRANT` / `REVOKE`, views, row-level security |
+| **Autenticación** | ¿Quién eres? | Contraseñas (`scram-sha-256`), certificados, inicio de sesión único |
+| **Autorización** | ¿Qué puedes hacer? | Roles, `GRANT` / `REVOKE`, vistas, seguridad a nivel de fila |
 
-### Password authentication
+### Autenticación con contraseña
 
-PostgreSQL stores and checks passwords using the method set in `pg_hba.conf`. Use **`scram-sha-256`**, the default since PostgreSQL 14. The older `md5` method is deprecated: since PostgreSQL 19, a successful `md5` login produces a warning, and the method will be removed in a future release. (See [Setting Up PostgreSQL](../module01/setup-postgresql.md).)
+PostgreSQL guarda y comprueba las contraseñas con el método que se configura en `pg_hba.conf`. Usa **`scram-sha-256`**, el predeterminado desde PostgreSQL 14. El método `md5`, más antiguo, está obsoleto: desde PostgreSQL 19, un inicio de sesión exitoso con `md5` produce una advertencia, y el método se eliminará en una versión futura. (Consulta [Instalar PostgreSQL](../module01/setup-postgresql.md)).
 
-## Roles and privileges
+## Roles y privilegios
 
-In PostgreSQL, users and groups are both **roles**. A role with `LOGIN` can connect; a role without it works as a group. Grant privileges to group roles, then make people members. When someone changes jobs, you change one membership instead of dozens of grants.
+En PostgreSQL, tanto los usuarios como los grupos son **roles**. Un rol con `LOGIN` puede conectarse; un rol sin él funciona como grupo. Otorga los privilegios a los roles de grupo y luego haz miembros a las personas. Cuando alguien cambia de puesto, cambias una sola pertenencia en lugar de docenas de permisos.
 
 ```sql
-BEGIN;   -- try everything below, then ROLLBACK at the end
+BEGIN;   -- prueba todo lo de abajo y luego haz ROLLBACK al final
 
--- Group roles (no login)
-CREATE ROLE circ_staff NOLOGIN;      -- circulation desk
-CREATE ROLE volunteer  NOLOGIN;      -- program volunteers
+-- Roles de grupo (sin inicio de sesión)
+CREATE ROLE circ_staff NOLOGIN;      -- mostrador de circulación
+CREATE ROLE volunteer  NOLOGIN;      -- voluntarios de los programas
 
--- A person (can log in), who belongs to a group
+-- Una persona (puede iniciar sesión) que pertenece a un grupo
 CREATE ROLE southside_clerk LOGIN PASSWORD 'change-me-123' IN ROLE circ_staff;
 
--- Let the groups see the schema at all
+-- Permitir que los grupos vean el esquema
 GRANT USAGE ON SCHEMA library TO circ_staff, volunteer;
 
--- Circulation staff run checkouts and holds, and can read the catalog
+-- El personal de circulación gestiona los préstamos y las reservas, y puede leer el catálogo
 GRANT SELECT, INSERT, UPDATE ON loans, holds TO circ_staff;
 GRANT SELECT ON items, titles, branches TO circ_staff;
 ```
 
-The **principle of least privilege**: give each role only what its job requires. Circulation staff can't `DELETE` loans, and nobody but administrators can `DROP` anything.
+El **principio de privilegios mínimos**: dale a cada rol solo lo que requiere su trabajo. El personal de circulación no puede hacer `DELETE` sobre los préstamos, y nadie salvo los administradores puede hacer `DROP` de nada.
 
 ```sql
--- Take a privilege away
+-- Quitar un privilegio
 REVOKE UPDATE ON holds FROM circ_staff;
 ```
 
-### Column-level privileges
+### Privilegios a nivel de columna
 
-Circulation staff need to identify patrons, but not to read their email or birth year:
+El personal de circulación necesita identificar a los usuarios, pero no leer su correo ni su año de nacimiento:
 
 ```sql
 GRANT SELECT (patron_id, display_name, card_number, home_branch_id, card_status)
     ON patrons TO circ_staff;
 ```
 
-Asking for any other column is refused:
+Pedir cualquier otra columna se rechaza:
 
 ```sql
-SAVEPOINT before_test;                    -- the error below would otherwise abort our transaction
-SET ROLE southside_clerk;                 -- act as the clerk
+SAVEPOINT before_test;                    -- si no, el error de abajo abortaría nuestra transacción
+SET ROLE southside_clerk;                 -- actuar como la persona del mostrador
 SELECT email FROM patrons LIMIT 1;
 -- ERROR:  permission denied for table patrons
-ROLLBACK TO before_test;                  -- recover from the error (this also undoes SET ROLE)
+ROLLBACK TO before_test;                  -- recuperarse del error (esto también deshace el SET ROLE)
 ```
 
-Because we're inside a transaction, the error would cancel everything we've done so far. `SAVEPOINT` / `ROLLBACK TO` lets us recover from just this one statement.
+Como estamos dentro de una transacción, el error cancelaría todo lo que hemos hecho hasta ahora. `SAVEPOINT` / `ROLLBACK TO` nos permite recuperarnos solo de esta sentencia.
 
-### Views as a security boundary
+### Las vistas como frontera de seguridad
 
-Volunteers get no access to `patrons` at all, only to a view that shows what their job needs (recall [Views](../module08/views-indexes.md)):
+Los voluntarios no tienen ningún acceso a `patrons`, solo a una vista que muestra lo que su trabajo necesita (recuerda [Vistas](../module08/views-indexes.md)):
 
 ```sql
 CREATE VIEW patron_directory AS
@@ -87,9 +87,9 @@ FROM patrons;
 GRANT SELECT ON patron_directory TO volunteer;
 ```
 
-### Row-level security
+### Seguridad a nivel de fila
 
-Column privileges control *which columns* a role sees. **Row-level security (RLS)** controls *which rows*. Suppose branch staff should see only patrons whose home branch is theirs:
+Los privilegios de columna controlan *qué columnas* ve un rol. La **seguridad a nivel de fila** (*row-level security*, RLS) controla *qué filas*. Supón que el personal de cada sucursal solo debe ver a los usuarios cuya sucursal principal es la suya:
 
 ```sql
 CREATE TABLE staff_branches (
@@ -106,35 +106,35 @@ CREATE POLICY branch_patrons ON patrons
     USING (home_branch_id = (SELECT branch_id FROM staff_branches WHERE role_name = current_user));
 
 SET ROLE southside_clerk;
-SELECT count(*) FROM patrons;             -- only Southside's 1,028 patrons, not all 4,000
+SELECT count(*) FROM patrons;             -- solo los 1,028 usuarios de Southside, no los 4,000
 RESET ROLE;
 
 ROLLBACK;
 ```
 
-Table owners and superusers bypass RLS, so test policies by switching to the role that's restricted (`SET ROLE`), as above.
+Los propietarios de las tablas y los superusuarios se saltan la RLS, así que prueba las políticas cambiando al rol restringido (`SET ROLE`), como arriba.
 
-## SQL injection
+## Inyección de SQL
 
-**SQL injection** is one of the most common and damaging attacks on database-backed applications. It happens when a program builds SQL by gluing user input into a string.
+La **inyección de SQL** es uno de los ataques más comunes y dañinos contra las aplicaciones respaldadas por bases de datos. Ocurre cuando un programa construye el SQL pegando lo que escribe el usuario dentro de una cadena.
 
 ```python
-# NEVER DO THIS
+# NUNCA HAGAS ESTO
 card = input("Card number: ")
 cur.execute(f"SELECT * FROM library.patrons WHERE card_number = '{card}'")
 ```
 
-If someone types `' OR '1'='1`, the query becomes:
+Si alguien escribe `' OR '1'='1`, la consulta se convierte en:
 
 ```sql
 SELECT * FROM library.patrons WHERE card_number = '' OR '1'='1';
 ```
 
-`'1'='1'` is always true, so the program returns **every patron**. Other inputs can delete tables or read passwords.
+`'1'='1'` siempre es verdadero, así que el programa devuelve **todos los usuarios**. Otras entradas pueden eliminar tablas o leer contraseñas.
 
-### Prevention: parameterized queries
+### Prevención: consultas parametrizadas
 
-Send the SQL and the values **separately**. The database treats the value as data, never as code:
+Envía el SQL y los valores **por separado**. La base de datos trata el valor como datos, nunca como código:
 
 ```python
 import psycopg
@@ -143,23 +143,24 @@ with psycopg.connect("dbname=library_db user=postgres") as conn:
     card = input("Card number: ")
     rows = conn.execute(
         "SELECT display_name FROM library.patrons WHERE card_number = %s",
-        (card,),                     # the value travels separately
+        (card,),                     # el valor viaja por separado
     ).fetchall()
 ```
 
-Every database library has an equivalent; SQLAlchemy's `text("... WHERE card_number = :card")` with `{"card": card}` works the same way. Also: validate input (a card number is 14 digits), connect as a role with minimal privileges, and never show raw database errors to users. See [Python and PostgreSQL](../module10/python-postgresql.md).
+Todas las bibliotecas de bases de datos tienen un equivalente; `text("... WHERE card_number = :card")` de SQLAlchemy con `{"card": card}` funciona igual. Además: valida la entrada (un número de tarjeta tiene 14 dígitos), conéctate con un rol de privilegios mínimos y nunca muestres a los usuarios los errores crudos de la base de datos. Consulta [Python y PostgreSQL](../module10/python-postgresql.md).
 
-## Passwords: hash, don't encrypt
+(passwords-hash-dont-encrypt)=
+## Contraseñas: hash, no cifrado
 
-If your application stores user passwords (Assignment 2's login page, for example), store a **hash**, never the password itself, and never an encrypted copy that could be decrypted.
+Si tu aplicación guarda las contraseñas de los usuarios (por ejemplo, la página de inicio de sesión de la Tarea 2), guarda un **hash**, nunca la contraseña misma, y nunca una copia cifrada que se pueda descifrar.
 
-A good password hash is:
+Un buen hash de contraseña es:
 
-- **one-way**: you can check a password against it, but not recover the password;
-- **salted**: a random value is mixed in, so two users with the same password get different hashes;
-- **slow**: deliberately expensive, so attackers can't try billions of guesses. Use **bcrypt**, **scrypt**, or **Argon2**, not MD5 or plain SHA-256.
+- **de un solo sentido**: puedes comprobar una contraseña contra él, pero no recuperar la contraseña;
+- **con sal**: se mezcla un valor aleatorio, para que dos usuarios con la misma contraseña obtengan hashes distintos;
+- **lento**: costoso a propósito, para que los atacantes no puedan probar miles de millones de intentos. Usa **bcrypt**, **scrypt** o **Argon2**, no MD5 ni SHA-256 simple.
 
-Usually your application does the hashing. PostgreSQL's `pgcrypto` extension can also do it:
+Normalmente tu aplicación calcula el hash. La extensión `pgcrypto` de PostgreSQL también puede hacerlo:
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
@@ -170,44 +171,44 @@ CREATE TABLE practice_accounts (
     password_hash  TEXT        NOT NULL
 );
 
--- Store: bcrypt with a fresh random salt
+-- Guardar: bcrypt con una sal aleatoria nueva
 INSERT INTO practice_accounts (username, password_hash)
 VALUES ('maya', crypt('correct horse battery staple', gen_salt('bf')));
 
--- Check a login attempt: re-hash the attempt using the stored hash as the salt
+-- Comprobar un intento de inicio de sesión: volver a calcular el hash del intento usando el hash guardado como sal
 SELECT username,
        password_hash = crypt('correct horse battery staple', password_hash) AS password_ok
 FROM practice_accounts
 WHERE username = 'maya';
 ```
 
-## Encryption
+## Cifrado
 
-| | Protects against | How |
+| | Protege contra | Cómo |
 |---|---|---|
-| **In transit** | Someone reading network traffic | TLS/SSL connections (`sslmode=require` in connection settings; cloud databases require it) |
-| **At rest** | A stolen disk or backup | Disk or file-system encryption, encrypted backups; cloud providers do this by default |
-| **Column-level** | A database user or attacker who can read the table | Encrypt specific values (e.g. `pgcrypto`'s `pgp_sym_encrypt`), keeping the key outside the database |
+| **En tránsito** | Alguien que lee el tráfico de la red | Conexiones TLS/SSL (`sslmode=require` en los parámetros de conexión; las bases de datos en la nube lo exigen) |
+| **En reposo** | Un disco o un respaldo robados | Cifrado del disco o del sistema de archivos, respaldos cifrados; los proveedores de la nube lo hacen por defecto |
+| **A nivel de columna** | Un usuario de la base de datos o un atacante que puede leer la tabla | Cifrar valores específicos (p. ej., `pgp_sym_encrypt` de `pgcrypto`), guardando la clave fuera de la base de datos |
 
-Encryption protects data from outsiders; it doesn't help if the data never needed to be collected. That's privacy's question.
+El cifrado protege los datos de las personas externas; no ayuda si los datos nunca debieron recogerse. Esa es la pregunta de la privacidad.
 
-## Privacy
+## Privacidad
 
-### Library records in Illinois
+### Los registros de las bibliotecas en Illinois
 
-Illinois's **Library Records Confidentiality Act** (75 ILCS 70) declares that a library's **registration records** (information a person must provide to be eligible to borrow) and **circulation records** (information identifying who borrowed particular materials) are confidential. It applies to public libraries and to libraries of educational and other institutions, including Dominican's. Libraries may publish statistical reports only when no individual can be identified, and the Act strictly limits what may be given to law enforcement without a court order. Most U.S. states have a similar law, and the ALA's *Library Bill of Rights* treats privacy as essential to intellectual freedom.
+La **Ley de Confidencialidad de los Registros de Bibliotecas** de Illinois (75 ILCS 70) declara confidenciales los **registros de inscripción** de una biblioteca (la información que una persona debe dar para poder tomar materiales en préstamo) y sus **registros de circulación** (la información que identifica quién tomó prestados determinados materiales). Se aplica a las bibliotecas públicas y a las bibliotecas de instituciones educativas y de otro tipo, incluida la de Dominican. Las bibliotecas solo pueden publicar informes estadísticos cuando no se pueda identificar a ninguna persona, y la ley limita estrictamente lo que se puede entregar a las autoridades sin una orden judicial. La mayoría de los estados de EE. UU. tienen una ley parecida, y la *Library Bill of Rights* de la ALA considera la privacidad esencial para la libertad intelectual.
 
-For database designers, the Act's line is clear: **counts by branch are fine; anything that links a person to what they read is protected.**
+Para quienes diseñan bases de datos, la línea de la ley es clara: **los conteos por sucursal están bien; cualquier cosa que vincule a una persona con lo que lee está protegida.**
 
-### Data minimization and retention
+### Minimización y retención de datos
 
-The most effective privacy measure is not storing data at all:
+La medida de privacidad más eficaz es no guardar los datos en absoluto:
 
-- **Collect only what you need.** Does the library need a patron's full birth date, or only whether they're under 18?
-- **Keep it only as long as you need it.** Many libraries delete the link between a patron and a loan once the item is returned (unless the patron opts into keeping their reading history).
-- **Aggregate or de-identify for analysis.** Monthly loan counts per branch answer most planning questions without identifying anyone.
+- **Recoge solo lo que necesitas.** ¿La biblioteca necesita la fecha de nacimiento completa de un usuario, o solo saber si es menor de 18 años?
+- **Consérvalo solo mientras lo necesites.** Muchas bibliotecas borran el vínculo entre un usuario y un préstamo en cuanto se devuelve el ejemplar (a menos que el usuario elija conservar su historial de lectura).
+- **Agrega o desidentifica los datos para el análisis.** Los conteos mensuales de préstamos por sucursal responden la mayoría de las preguntas de planificación sin identificar a nadie.
 
-In SQL, "forget who borrowed it" might look like this. (PLPL's schema requires `patron_id`, so a real design would make it nullable or move loan history to a separate, anonymized table.)
+En SQL, "olvidar quién lo tomó prestado" podría verse así. (El esquema de la PLPL exige `patron_id`, así que un diseño real lo haría admitir nulos o pasaría el historial de préstamos a una tabla aparte y anonimizada).
 
 ```text
 -- Break the link between returned loans and patrons after 30 days
@@ -217,52 +218,52 @@ WHERE returned_at < now() - INTERVAL '30 days';
 
 ```{admonition} Datos y sociedad
 :class: seealso
-Privacy and equity can pull in opposite directions. Module 13's Justice Lab needed neighborhood-level data on fines and computer use to show who was being underserved. Deleting everything would have hidden those inequities; keeping everything about everyone would expose patrons. The usual resolution is to keep **aggregated or de-identified** data for planning and equity analysis, and to delete **individual** reading records quickly. Decide on purpose, write it down as policy, and enforce it in the schema.
+La privacidad y la equidad pueden tirar en direcciones opuestas. El Laboratorio de justicia del módulo 13 necesitaba datos por barrio sobre las multas y el uso de las computadoras para mostrar a quién se estaba atendiendo mal. Borrarlo todo habría ocultado esas desigualdades; conservarlo todo sobre todos expondría a los usuarios. La solución habitual es conservar datos **agregados o desidentificados** para la planificación y el análisis de equidad, y borrar pronto los registros de lectura **individuales**. Decídelo de manera deliberada, ponlo por escrito como política y hazlo cumplir en el esquema.
 ```
 
-### Privacy laws beyond libraries
+### Leyes de privacidad más allá de las bibliotecas
 
-| Law | Where | Key ideas |
+| Ley | Dónde | Ideas clave |
 |---|---|---|
-| **GDPR** | European Union | Lawful basis for processing; data minimization; rights to access, correct, and erase; breach notification within 72 hours |
-| **CCPA / CPRA** | California | Right to know, delete, correct, and opt out of the sale or sharing of personal information |
-| **FERPA** | U.S. education | Protects student education records, relevant to school and academic libraries |
-| **HIPAA** | U.S. health care | Protects health information held by providers and insurers |
+| **RGPD (GDPR)** | Unión Europea | Base legal para el tratamiento; minimización de datos; derechos de acceso, rectificación y supresión; notificación de filtraciones en 72 horas |
+| **CCPA / CPRA** | California | Derecho a saber, eliminar, corregir y oponerse a la venta o al intercambio de la información personal |
+| **FERPA** | Educación en EE. UU. | Protege los expedientes educativos de los estudiantes; importa a las bibliotecas escolares y académicas |
+| **HIPAA** | Salud en EE. UU. | Protege la información de salud que tienen los proveedores y las aseguradoras |
 
-Each turns into database requirements: knowing **where** personal data lives, being able to **find and export** one person's data, being able to **delete** it everywhere (including backups and replicas), and keeping an **audit trail**.
+Cada una se traduce en requisitos para la base de datos: saber **dónde** viven los datos personales, poder **encontrar y exportar** los datos de una persona, poder **eliminarlos** en todas partes (incluidos los respaldos y las réplicas) y llevar una **bitácora de auditoría**.
 
-## Audit logging
+## Registros de auditoría
 
-An audit log records who did what, and when. The [Triggers](../module08/triggers.md) chapter built one for patron changes. For security, also log:
+Un registro de auditoría anota quién hizo qué y cuándo. El capítulo de [Disparadores](../module08/triggers.md) construyó uno para los cambios a los usuarios. Para la seguridad, registra también:
 
-- logins and failed logins (PostgreSQL's `log_connections` setting);
-- changes to roles and privileges;
-- **access** to sensitive data, not just changes (the `pgaudit` extension can log `SELECT`s).
+- los inicios de sesión y los intentos fallidos (la configuración `log_connections` de PostgreSQL);
+- los cambios a los roles y a los privilegios;
+- el **acceso** a los datos sensibles, no solo los cambios (la extensión `pgaudit` puede registrar los `SELECT`).
 
-Remember the trade-off from Module 8: an audit log is itself sensitive data. Protect it, limit who can read it, and decide how long to keep it.
+Recuerda la concesión del módulo 8: un registro de auditoría es en sí mismo un conjunto de datos sensibles. Protégelo, limita quién puede leerlo y decide cuánto tiempo conservarlo.
 
-## Security checklist
+## Lista de comprobación de seguridad
 
-**Database:** strong `scram-sha-256` passwords; least-privilege roles; no shared accounts; RLS or views for sensitive data; TLS for connections; patches applied (PostgreSQL releases security fixes regularly); encrypted, tested backups.
+**Base de datos:** contraseñas `scram-sha-256` robustas; roles con privilegios mínimos; nada de cuentas compartidas; RLS o vistas para los datos sensibles; TLS en las conexiones; parches aplicados (PostgreSQL publica correcciones de seguridad con regularidad); respaldos cifrados y probados.
 
-**Application:** parameterized queries everywhere; hashed passwords; input validation; minimal database privileges for the app's own login; no secrets in source code.
+**Aplicación:** consultas parametrizadas en todas partes; contraseñas con hash; validación de la entrada; privilegios mínimos en la base de datos para el inicio de sesión de la propia aplicación; ningún secreto en el código fuente.
 
-**Organization:** written retention and privacy policies; staff training; regular access reviews; an incident response plan.
+**Organización:** políticas escritas de retención y de privacidad; capacitación del personal; revisiones periódicas de los accesos; un plan de respuesta a incidentes.
 
 ## Práctica
 
-1. Create a `reference_staff` role that can read `titles`, `items`, and `subjects` but nothing about patrons. Test it with `SET ROLE`.
-2. Write an RLS policy so circulation staff can see only loans checked out at their own branch.
-3. Which PLPL columns would you classify as "registration records" and which as "circulation records" under the Illinois Act? Which reports could the library publish?
-4. Design a retention policy for `computer_sessions`. What should be kept, for how long, and in what form?
+1. Crea un rol `reference_staff` que pueda leer `titles`, `items` y `subjects`, pero nada sobre los usuarios. Pruébalo con `SET ROLE`.
+2. Escribe una política de RLS para que el personal de circulación solo pueda ver los préstamos hechos en su propia sucursal.
+3. ¿Qué columnas de la PLPL clasificarías como "registros de inscripción" y cuáles como "registros de circulación" según la ley de Illinois? ¿Qué informes podría publicar la biblioteca?
+4. Diseña una política de retención para `computer_sessions`. ¿Qué se debe conservar, por cuánto tiempo y en qué forma?
 
 ## Lecturas opcionales
 
-- Illinois Compiled Statutes, [75 ILCS 70: Library Records Confidentiality Act](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=1004)
-- American Library Association, [Library Bill of Rights](https://www.ala.org/advocacy/intfreedom/librarybill) and *Privacy: An Interpretation of the Library Bill of Rights*
-- PostgreSQL Documentation: [Database Roles](https://www.postgresql.org/docs/current/user-manag.html), [Privileges](https://www.postgresql.org/docs/current/ddl-priv.html), [Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html), [pgcrypto](https://www.postgresql.org/docs/current/pgcrypto.html)
+- Illinois Compiled Statutes, [75 ILCS 70: Library Records Confidentiality Act](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=1004) (en inglés)
+- American Library Association, [Library Bill of Rights](https://www.ala.org/advocacy/intfreedom/librarybill) y *Privacy: An Interpretation of the Library Bill of Rights*
+- Documentación de PostgreSQL: [Database Roles](https://www.postgresql.org/docs/current/user-manag.html), [Privileges](https://www.postgresql.org/docs/current/ddl-priv.html), [Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html), [pgcrypto](https://www.postgresql.org/docs/current/pgcrypto.html)
 - OWASP. [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
 
 ---
 
-**End of the course.** Thank you for working through this book!
+**Fin del curso.** ¡Gracias por recorrer este libro!

@@ -1,49 +1,49 @@
-# Triggers
+# Disparadores
 
-A **trigger** tells PostgreSQL: *whenever this happens to this table, also run this function.* Triggers let the database enforce rules and keep records itself, no matter which application, script, or person made the change.
+Un **disparador** (*trigger*) le dice a PostgreSQL: *cada vez que le pase esto a esta tabla, ejecuta también esta función.* Los disparadores permiten que la propia base de datos haga cumplir reglas y lleve registros, sin importar qué aplicación, script o persona hizo el cambio.
 
-Typical uses:
+Usos típicos:
 
-- **Fill in values automatically**: set a loan's due date from the item's format.
-- **Keep related data in sync**: mark an item `on_loan` when it's checked out and `available` when it's returned.
-- **Keep an audit trail**: record who changed a patron's record, when, and what it looked like before.
-- **Enforce rules too complex for a `CHECK` constraint.**
+- **Llenar valores automáticamente**: fijar la fecha de vencimiento de un préstamo según el formato del ejemplar.
+- **Mantener sincronizados los datos relacionados**: marcar un ejemplar como `on_loan` cuando se presta y como `available` cuando se devuelve.
+- **Llevar una bitácora de auditoría**: registrar quién cambió el registro de un usuario, cuándo y cómo estaba antes.
+- **Hacer cumplir reglas demasiado complejas para una restricción `CHECK`.**
 
 ```sql
 SET search_path TO library;
 ```
 
 ```{tip}
-Try this chapter's examples inside a transaction (`BEGIN;` ... `ROLLBACK;`) so the triggers and test changes disappear when you're done. Otherwise, reload `library_db.sql` afterward.
+Prueba los ejemplos de este capítulo dentro de una transacción (`BEGIN;` ... `ROLLBACK;`) para que los disparadores y los cambios de prueba desaparezcan cuando termines. Si no, vuelve a cargar `library_db.sql` después.
 ```
 
-## Two parts: a function and a trigger
+## Dos partes: una función y un disparador
 
-In PostgreSQL a trigger has two pieces:
+En PostgreSQL un disparador tiene dos piezas:
 
-1. A **trigger function**, written in PL/pgSQL, that `RETURNS trigger`.
-2. A **`CREATE TRIGGER`** statement that attaches the function to a table and says *when* it fires.
+1. Una **función de disparador**, escrita en PL/pgSQL, que `RETURNS trigger`.
+2. Una sentencia **`CREATE TRIGGER`** que vincula la función a una tabla y dice *cuándo* se activa.
 
-Inside a trigger function you get special variables:
+Dentro de una función de disparador tienes variables especiales:
 
-| Variable | Meaning |
+| Variable | Significado |
 |---|---|
-| `NEW` | The row as it will be after an `INSERT` or `UPDATE` (NULL for `DELETE`) |
-| `OLD` | The row as it was before an `UPDATE` or `DELETE` (NULL for `INSERT`) |
-| `TG_OP` | Which operation fired it: `'INSERT'`, `'UPDATE'`, or `'DELETE'` |
-| `TG_TABLE_NAME` | Which table |
+| `NEW` | La fila tal como quedará después de un `INSERT` o un `UPDATE` (NULL en un `DELETE`) |
+| `OLD` | La fila tal como estaba antes de un `UPDATE` o un `DELETE` (NULL en un `INSERT`) |
+| `TG_OP` | Qué operación lo activó: `'INSERT'`, `'UPDATE'` o `'DELETE'` |
+| `TG_TABLE_NAME` | Qué tabla |
 
-And you choose **when** it fires:
+Y tú eliges **cuándo** se activa:
 
-| Choice | Options |
+| Elección | Opciones |
 |---|---|
-| Timing | `BEFORE` (can change or cancel the row) or `AFTER` (sees the finished change) |
-| Event | `INSERT`, `UPDATE` (optionally `UPDATE OF column`), `DELETE`, or several with `OR` |
-| Level | `FOR EACH ROW` (once per row) or `FOR EACH STATEMENT` (once per statement) |
+| Momento | `BEFORE` (puede cambiar o cancelar la fila) o `AFTER` (ve el cambio ya hecho) |
+| Evento | `INSERT`, `UPDATE` (opcionalmente `UPDATE OF columna`), `DELETE`, o varios con `OR` |
+| Nivel | `FOR EACH ROW` (una vez por fila) o `FOR EACH STATEMENT` (una vez por sentencia) |
 
-## Example 1: A `BEFORE` trigger that fills in a value
+## Ejemplo 1: un disparador `BEFORE` que llena un valor
 
-Staff shouldn't have to calculate due dates. DVDs go out for 7 days, hotspots for 84, everything else for 21. A `BEFORE INSERT` trigger can set `due_on` whenever it's left empty:
+El personal no debería tener que calcular las fechas de vencimiento. Los DVD se prestan por 7 días, los puntos de acceso Wi-Fi por 84 y todo lo demás por 21. Un disparador `BEFORE INSERT` puede fijar `due_on` siempre que se deje vacío:
 
 ```sql
 CREATE FUNCTION set_due_date()
@@ -66,7 +66,7 @@ BEGIN
 
         NEW.due_on := NEW.checked_out_at::date + loan_days;
     END IF;
-    RETURN NEW;          -- a BEFORE trigger must return the row to be saved
+    RETURN NEW;          -- un disparador BEFORE debe devolver la fila que se va a guardar
 END;
 $$;
 
@@ -76,7 +76,7 @@ FOR EACH ROW
 EXECUTE FUNCTION set_due_date();
 ```
 
-Now an insert without a due date works, even though `due_on` is `NOT NULL`, because `BEFORE` triggers run before constraints are checked:
+Ahora funciona una inserción sin fecha de vencimiento, aunque `due_on` sea `NOT NULL`, porque los disparadores `BEFORE` se ejecutan antes de que se comprueben las restricciones:
 
 ```sql
 INSERT INTO loans (item_id, patron_id, checkout_branch_id, checked_out_at)
@@ -84,14 +84,14 @@ VALUES (12, 42, 1, '2026-11-30 14:00')
 RETURNING loan_id, due_on;
 ```
 
-In a `BEFORE` trigger, what you return decides what happens:
+En un disparador `BEFORE`, lo que devuelves decide lo que pasa:
 
-- `RETURN NEW;` saves the row (including any changes you made to `NEW`).
-- `RETURN NULL;` **silently skips** the operation for this row.
+- `RETURN NEW;` guarda la fila (con cualquier cambio que le hayas hecho a `NEW`).
+- `RETURN NULL;` **omite sin avisar** la operación para esta fila.
 
-## Example 2: An `AFTER` trigger that keeps tables in sync
+## Ejemplo 2: un disparador `AFTER` que mantiene sincronizadas las tablas
 
-`items.status` should say `on_loan` while an item is checked out. Instead of trusting every program to remember, let the database do it:
+`items.status` debería decir `on_loan` mientras un ejemplar está prestado. En lugar de confiar en que cada programa lo recuerde, deja que lo haga la base de datos:
 
 ```sql
 CREATE FUNCTION sync_item_status()
@@ -104,7 +104,7 @@ BEGIN
     ELSE
         UPDATE items SET status = 'available' WHERE item_id = NEW.item_id;
     END IF;
-    RETURN NULL;         -- the return value of an AFTER trigger is ignored
+    RETURN NULL;         -- el valor que devuelve un disparador AFTER se ignora
 END;
 $$;
 
@@ -114,9 +114,9 @@ FOR EACH ROW
 EXECUTE FUNCTION sync_item_status();
 ```
 
-`UPDATE OF returned_at` means the trigger fires only when that column is part of the `UPDATE`, not when someone renews a loan.
+`UPDATE OF returned_at` significa que el disparador se activa solo cuando esa columna forma parte del `UPDATE`, no cuando alguien renueva un préstamo.
 
-Test it: check out an item, look at its status, return it, look again.
+Pruébalo: presta un ejemplar, mira su estado, devuélvelo y vuelve a mirar.
 
 ```sql
 INSERT INTO loans (item_id, patron_id, checkout_branch_id, checked_out_at)
@@ -131,9 +131,9 @@ WHERE item_id = 12 AND returned_at IS NULL;
 SELECT status FROM items WHERE item_id = 12;     -- available
 ```
 
-## Example 3: An audit trail
+## Ejemplo 3: una bitácora de auditoría
 
-When a patron's card is blocked, staff and the patron will both want to know: who did it, when, and what did the record say before? An audit trigger records every change in a separate table. Storing whole rows as `JSONB` means the audit table doesn't need to change when `patrons` gains a column.
+Cuando se bloquea la tarjeta de un usuario, tanto el personal como el usuario querrán saber: ¿quién lo hizo, cuándo y qué decía el registro antes? Un disparador de auditoría registra cada cambio en una tabla aparte. Guardar las filas completas como `JSONB` significa que la tabla de auditoría no tiene que cambiar cuando `patrons` gana una columna.
 
 ```sql
 CREATE TABLE patron_audit (
@@ -188,16 +188,16 @@ FROM patron_audit;
 
 ```{admonition} Datos y sociedad
 :class: seealso
-An audit log is a tool for **accountability**: it lets a patron challenge a block, and lets the library find out whether a staff member looked up records they shouldn't have. But an audit log is also a copy of personal data that lives forever unless you decide otherwise. Copying full rows means copying names, emails, and phone numbers. Decide what the log really needs, and how long to keep it. (Recall the Chicago "gang database" from Module 1: it had no way to review or correct records. An audit trail is part of what makes correction possible.)
+Una bitácora de auditoría es una herramienta de **rendición de cuentas**: permite que un usuario impugne un bloqueo y que la biblioteca averigüe si alguien del personal consultó registros que no debía. Pero una bitácora de auditoría también es una copia de datos personales que vive para siempre, a menos que decidas otra cosa. Copiar filas completas significa copiar nombres, correos y números de teléfono. Decide qué necesita realmente la bitácora y cuánto tiempo conservarla. (Recuerda la "base de datos de pandillas" de Chicago del módulo 1: no tenía forma de revisar ni corregir los registros. Una bitácora de auditoría es parte de lo que hace posible la corrección).
 ```
 
-## Two mistakes to avoid
+## Dos errores que debes evitar
 
-These two errors came up again and again in past semesters' Exercise 5 submissions.
+Estos dos errores aparecieron una y otra vez en las entregas del Ejercicio 5 de semestres anteriores.
 
-### Mistake 1: Returning `NEW` from a `DELETE` trigger
+### Error 1: devolver `NEW` en un disparador de `DELETE`
 
-During a `DELETE`, there is no new row, so `NEW` is `NULL`. In a `BEFORE DELETE` trigger, returning `NULL` means "skip this row." So this trigger **silently cancels every delete**:
+Durante un `DELETE` no hay fila nueva, así que `NEW` es `NULL`. En un disparador `BEFORE DELETE`, devolver `NULL` significa "omite esta fila". Así que este disparador **cancela sin avisar todas las eliminaciones**:
 
 ```sql
 CREATE TABLE demo (id int PRIMARY KEY);
@@ -205,28 +205,29 @@ INSERT INTO demo VALUES (1), (2);
 
 CREATE FUNCTION bad_delete() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    RETURN NEW;      -- WRONG for DELETE: NEW is NULL, so the delete is skipped
+    RETURN NEW;      -- INCORRECTO para DELETE: NEW es NULL, así que se omite la eliminación
 END;
 $$;
 
 CREATE TRIGGER trg_bad BEFORE DELETE ON demo
 FOR EACH ROW EXECUTE FUNCTION bad_delete();
 
-DELETE FROM demo WHERE id = 1;     -- reports DELETE 0, no error
-SELECT count(*) FROM demo;         -- still 2
+DELETE FROM demo WHERE id = 1;     -- informa DELETE 0, sin error
+SELECT count(*) FROM demo;         -- siguen siendo 2
 ```
 
-No error, no warning: the row just doesn't go away. **For `DELETE`, return `OLD`.** If one function handles several operations, check `TG_OP`, as the audit function above does.
+Ni error ni advertencia: la fila simplemente no desaparece. **En un `DELETE`, devuelve `OLD`.** Si una función maneja varias operaciones, revisa `TG_OP`, como hace la función de auditoría de arriba.
 
-### Mistake 2: `COMMIT` inside a trigger (or a procedure a trigger calls)
+(mistake-2-commit-inside-a-trigger-or-a-procedure-a-trigger-calls)=
+### Error 2: `COMMIT` dentro de un disparador (o de un procedimiento que llama un disparador)
 
-A trigger runs **inside** the transaction of the statement that fired it. It can't end that transaction, because the statement isn't finished yet. If a trigger calls a procedure that contains `COMMIT`:
+Un disparador se ejecuta **dentro** de la transacción de la sentencia que lo activó. No puede terminar esa transacción, porque la sentencia todavía no ha terminado. Si un disparador llama a un procedimiento que contiene `COMMIT`:
 
 ```sql
 CREATE PROCEDURE log_it() LANGUAGE plpgsql AS $$
 BEGIN
-    -- ...insert a log row...
-    COMMIT;          -- WRONG when called from a trigger
+    -- ...insertar una fila en la bitácora...
+    COMMIT;          -- INCORRECTO cuando se llama desde un disparador
 END;
 $$;
 
@@ -244,45 +245,45 @@ INSERT INTO demo VALUES (3);
 -- ERROR:  invalid transaction termination
 ```
 
-The rule: **whoever starts the transaction decides when it ends.** Leave `COMMIT` and `ROLLBACK` to the caller (your application, or your `BEGIN ... COMMIT` block). Procedures that commit are fine when you `CALL` them yourself at the top level, but not when they're called from a trigger or a function.
+La regla: **quien inicia la transacción decide cuándo termina.** Deja `COMMIT` y `ROLLBACK` a quien hace la llamada (tu aplicación o tu bloque `BEGIN ... COMMIT`). Los procedimientos que confirman están bien cuando tú los llamas con `CALL` en el nivel superior, pero no cuando se llaman desde un disparador o una función.
 
-## When *not* to use a trigger
+## Cuándo *no* usar un disparador
 
-Triggers are invisible: someone running `INSERT INTO loans ...` may not know that three other tables are changing too. Use them for rules that must **always** hold and that belong to the data itself (sync, auditing, integrity). Prefer plain constraints (`CHECK`, `FOREIGN KEY`, `DEFAULT`, generated columns) when they can do the job, because they're simpler and faster. Avoid long chains of triggers that fire other triggers.
+Los disparadores son invisibles: alguien que ejecuta `INSERT INTO loans ...` puede no saber que otras tres tablas también están cambiando. Úsalos para las reglas que deben cumplirse **siempre** y que pertenecen a los datos mismos (sincronización, auditoría, integridad). Prefiere las restricciones simples (`CHECK`, `FOREIGN KEY`, `DEFAULT`, columnas generadas) cuando puedan hacer el trabajo, porque son más sencillas y más rápidas. Evita las cadenas largas de disparadores que activan otros disparadores.
 
-## Managing triggers
+## Administrar los disparadores
 
 ```sql
--- List triggers on a table
+-- Listar los disparadores de una tabla
 SELECT tgname, tgenabled
 FROM pg_trigger
 WHERE tgrelid = 'library.loans'::regclass AND NOT tgisinternal;
 
--- Turn one off temporarily (for example during a bulk load), then back on
+-- Desactivar uno temporalmente (por ejemplo, durante una carga masiva) y luego reactivarlo
 ALTER TABLE loans DISABLE TRIGGER trg_loans_sync_item;
 ALTER TABLE loans ENABLE TRIGGER trg_loans_sync_item;
 
--- Remove a trigger, then its function
+-- Eliminar un disparador y luego su función
 DROP TRIGGER IF EXISTS trg_loans_sync_item ON loans;
 DROP FUNCTION IF EXISTS sync_item_status();
 ```
 
-## For Exercise 5
+## Para el Ejercicio 5
 
-When you add a trigger to your own database, your write-up should say:
+Cuando agregues un disparador a tu propia base de datos, tu informe debe indicar:
 
-1. **The scenario**: which user needs this, and what goes wrong without it.
-2. **The timing and event** you chose (`BEFORE`/`AFTER`, which operations) and why.
-3. **A test**: the statement you ran, and the evidence (query results) that the trigger did its job.
+1. **El escenario**: qué usuario lo necesita y qué sale mal sin él.
+2. **El momento y el evento** que elegiste (`BEFORE`/`AFTER`, qué operaciones) y por qué.
+3. **Una prueba**: la sentencia que ejecutaste y la evidencia (resultados de consultas) de que el disparador hizo su trabajo.
 
 ## Práctica
 
-1. Write a `BEFORE UPDATE` trigger on `loans` that refuses a renewal (raise an exception) if `renewals` would go above 3. (Then notice: a `CHECK` constraint already does this. When would the trigger still be useful?)
-2. Write an `AFTER INSERT` trigger on `holds` that sets the patron's `card_status` to `'active'` if it was `'expired'`. Is this a good idea? Who might object?
-3. Extend `patron_audit` so it records only the columns that changed. (Hint: compare `to_jsonb(OLD)` and `to_jsonb(NEW)` key by key.)
+1. Escribe un disparador `BEFORE UPDATE` sobre `loans` que rechace una renovación (lanza una excepción) si `renewals` pasara de 3. (Después fíjate: una restricción `CHECK` ya hace esto. ¿Cuándo seguiría siendo útil el disparador?)
+2. Escribe un disparador `AFTER INSERT` sobre `holds` que cambie el `card_status` del usuario a `'active'` si estaba en `'expired'`. ¿Es buena idea? ¿Quién podría oponerse?
+3. Amplía `patron_audit` para que registre solo las columnas que cambiaron. (Pista: compara `to_jsonb(OLD)` y `to_jsonb(NEW)` clave por clave).
 
 ## Lecturas opcionales
 
-- PostgreSQL Documentation: [Triggers](https://www.postgresql.org/docs/current/triggers.html) and [Trigger Functions in PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql-trigger.html)
-- PostgreSQL Documentation: [CREATE TRIGGER](https://www.postgresql.org/docs/current/sql-createtrigger.html)
-- Rob & Coronel, *Database Systems*, Chapter 8, section on triggers (on Canvas)
+- Documentación de PostgreSQL: [Triggers](https://www.postgresql.org/docs/current/triggers.html) y [Trigger Functions in PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql-trigger.html) (en inglés)
+- Documentación de PostgreSQL: [CREATE TRIGGER](https://www.postgresql.org/docs/current/sql-createtrigger.html)
+- Rob & Coronel, *Database Systems*, capítulo 8, sección sobre disparadores (en Canvas)

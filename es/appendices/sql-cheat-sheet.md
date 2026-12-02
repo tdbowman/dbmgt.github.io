@@ -1,8 +1,8 @@
-# SQL Cheat Sheet
+# Guía rápida de SQL
 
-A quick reference to common SQL in PostgreSQL. Generic templates use names like `table_name`; worked examples use the PLPL `library` schema (`SET search_path TO library;`).
+Una referencia rápida del SQL más común en PostgreSQL. Las plantillas genéricas usan nombres como `table_name`; los ejemplos resueltos usan el esquema `library` de la PLPL (`SET search_path TO library;`).
 
-## Data Definition Language (DDL)
+## Lenguaje de definición de datos (DDL)
 
 ### CREATE TABLE
 
@@ -16,44 +16,44 @@ CREATE TABLE table_name (
 );
 ```
 
-### Common Data Types
+### Tipos de datos comunes
 
-| Type | Description | Example |
+| Tipo | Descripción | Ejemplo |
 |------|-------------|---------|
-| `INTEGER` / `INT` | Whole numbers | `42` |
-| `INTEGER GENERATED ALWAYS AS IDENTITY` | Auto-numbered id (use instead of the older `SERIAL`) | `1, 2, 3...` |
-| `NUMERIC(p,s)` / `DECIMAL(p,s)` | Exact numeric, for money | `19.99` |
-| `VARCHAR(n)` | Variable-length string | `'Hello'` |
-| `TEXT` | Unlimited string | Long text |
-| `DATE` | Date only | `'2024-01-15'` |
-| `TIME` | Time only | `'14:30:00'` |
-| `TIMESTAMPTZ` | A moment in time (preferred over `TIMESTAMP`) | `'2026-11-30 14:30:00-06'` |
-| `BOOLEAN` | True/False | `TRUE`, `FALSE` |
+| `INTEGER` / `INT` | Números enteros | `42` |
+| `INTEGER GENERATED ALWAYS AS IDENTITY` | Id numerado automáticamente (úsalo en lugar del antiguo `SERIAL`) | `1, 2, 3...` |
+| `NUMERIC(p,s)` / `DECIMAL(p,s)` | Numérico exacto, para el dinero | `19.99` |
+| `VARCHAR(n)` | Cadena de longitud variable | `'Hello'` |
+| `TEXT` | Cadena sin límite | Texto largo |
+| `DATE` | Solo la fecha | `'2024-01-15'` |
+| `TIME` | Solo la hora | `'14:30:00'` |
+| `TIMESTAMPTZ` | Un momento en el tiempo (preferible a `TIMESTAMP`) | `'2026-11-30 14:30:00-06'` |
+| `BOOLEAN` | Verdadero/falso | `TRUE`, `FALSE` |
 
-### Common Constraints
+### Restricciones comunes
 
-| Constraint | Description |
+| Restricción | Descripción |
 |------------|-------------|
-| `PRIMARY KEY` | Unique identifier for the row |
-| `FOREIGN KEY` | References another table |
-| `NOT NULL` | Cannot be empty |
-| `UNIQUE` | Must be unique across all rows |
-| `CHECK` | Must satisfy a condition |
-| `DEFAULT` | Default value if none provided |
+| `PRIMARY KEY` | Identificador único de la fila |
+| `FOREIGN KEY` | Hace referencia a otra tabla |
+| `NOT NULL` | No puede estar vacío |
+| `UNIQUE` | Debe ser único en todas las filas |
+| `CHECK` | Debe cumplir una condición |
+| `DEFAULT` | Valor predeterminado si no se proporciona ninguno |
 
 ### ALTER TABLE
 
 ```sql
--- Add column
+-- Agregar una columna
 ALTER TABLE table_name ADD column_name datatype;
 
--- Drop column
+-- Eliminar una columna
 ALTER TABLE table_name DROP COLUMN column_name;
 
--- Rename column
+-- Cambiar el nombre de una columna
 ALTER TABLE table_name RENAME COLUMN old_name TO new_name;
 
--- Add constraint
+-- Agregar una restricción
 ALTER TABLE table_name ADD CONSTRAINT constraint_name CHECK (condition);
 ```
 
@@ -66,7 +66,7 @@ DROP TABLE IF EXISTS table_name;
 
 ---
 
-## Data Manipulation Language (DML)
+## Lenguaje de manipulación de datos (DML)
 
 ### SELECT
 
@@ -83,11 +83,11 @@ FROM table_name
 ### INSERT
 
 ```sql
--- Single row
+-- Una sola fila
 INSERT INTO table_name (column1, column2)
 VALUES (value1, value2);
 
--- Multiple rows
+-- Varias filas
 INSERT INTO table_name (column1, column2)
 VALUES 
     (value1a, value2a),
@@ -111,20 +111,20 @@ WHERE condition;
 
 ---
 
-## WHERE Clause Operators
+## Operadores de la cláusula WHERE
 
-### Comparison Operators
+### Operadores de comparación
 
-| Operator | Meaning |
+| Operador | Significado |
 |----------|---------|
-| `=` | Equal |
-| `<>` or `!=` | Not equal |
-| `<` | Less than |
-| `>` | Greater than |
-| `<=` | Less than or equal |
-| `>=` | Greater than or equal |
+| `=` | Igual |
+| `<>` o `!=` | Distinto |
+| `<` | Menor que |
+| `>` | Mayor que |
+| `<=` | Menor o igual que |
+| `>=` | Mayor o igual que |
 
-### Logical Operators
+### Operadores lógicos
 
 ```sql
 WHERE condition1 AND condition2
@@ -132,58 +132,58 @@ WHERE condition1 OR condition2
 WHERE NOT condition
 ```
 
-### Special Operators
+### Operadores especiales
 
 ```sql
--- Range (inclusive)
+-- Rango (incluye los extremos)
 WHERE column BETWEEN value1 AND value2
 
--- List membership
+-- Pertenencia a una lista
 WHERE column IN (value1, value2, value3)
 
--- Pattern matching (% = any chars, _ = single char)
+-- Coincidencia de patrones (% = cualquier cantidad de caracteres, _ = un solo carácter)
 WHERE column LIKE 'pattern%'
-WHERE column ILIKE 'pattern%'  -- case-insensitive
+WHERE column ILIKE 'pattern%'  -- sin distinguir mayúsculas y minúsculas
 
--- Null check
+-- Comprobar si es nulo
 WHERE column IS NULL
 WHERE column IS NOT NULL
 ```
 
 ---
 
-## JOIN Operations
+## Operaciones JOIN
 
 ```sql
--- Inner Join (matching rows only)
+-- Inner Join (solo las filas que coinciden)
 SELECT * FROM table1
 INNER JOIN table2 ON table1.col = table2.col;
 
--- Left Join (all from left, matching from right)
+-- Left Join (todas las de la izquierda, las coincidentes de la derecha)
 SELECT * FROM table1
 LEFT JOIN table2 ON table1.col = table2.col;
 
--- Right Join (all from right, matching from left)
+-- Right Join (todas las de la derecha, las coincidentes de la izquierda)
 SELECT * FROM table1
 RIGHT JOIN table2 ON table1.col = table2.col;
 
--- Full Outer Join (all from both)
+-- Full Outer Join (todas las de ambas)
 SELECT * FROM table1
 FULL OUTER JOIN table2 ON table1.col = table2.col;
 ```
 
 ---
 
-## Aggregate Functions
+## Funciones de agregación
 
-| Function | Description |
+| Función | Descripción |
 |----------|-------------|
-| `COUNT(*)` | Number of rows |
-| `COUNT(column)` | Number of non-null values |
-| `SUM(column)` | Sum of values |
-| `AVG(column)` | Average of values |
-| `MIN(column)` | Minimum value |
-| `MAX(column)` | Maximum value |
+| `COUNT(*)` | Número de filas |
+| `COUNT(columna)` | Número de valores no nulos |
+| `SUM(columna)` | Suma de los valores |
+| `AVG(columna)` | Promedio de los valores |
+| `MIN(columna)` | Valor mínimo |
+| `MAX(columna)` | Valor máximo |
 
 ```sql
 SELECT format,
@@ -198,24 +198,24 @@ ORDER BY titles DESC;
 
 ---
 
-## Subqueries
+## Subconsultas
 
 ```sql
--- In WHERE
+-- En WHERE
 SELECT barcode, cost FROM items
 WHERE cost > (SELECT avg(cost) FROM items);
 
--- In FROM (needs an alias)
+-- En FROM (necesita un alias)
 SELECT avg(n) FROM (SELECT patron_id, count(*) AS n FROM loans GROUP BY patron_id) AS per_patron;
 
--- EXISTS / NOT EXISTS (NULL-safe, unlike NOT IN)
+-- EXISTS / NOT EXISTS (seguro ante NULL, a diferencia de NOT IN)
 SELECT count(*) FROM patrons AS p
 WHERE NOT EXISTS (SELECT 1 FROM loans AS l WHERE l.patron_id = p.patron_id);
 ```
 
 ---
 
-## Window Functions
+## Funciones de ventana
 
 ```sql
 SELECT checkout_branch_id,
@@ -225,35 +225,35 @@ SELECT checkout_branch_id,
 FROM loans
 GROUP BY checkout_branch_id;
 
--- Running total and change from the previous row
+-- Total acumulado y cambio respecto de la fila anterior
 -- sum(x) OVER (ORDER BY month)      x - lag(x) OVER (ORDER BY month)
--- Top N per group: rank() OVER (PARTITION BY group ORDER BY measure DESC), then filter in an outer query
+-- Los N primeros por grupo: rank() OVER (PARTITION BY group ORDER BY measure DESC), y luego filtrar en una consulta externa
 ```
 
 ---
 
-## Useful Modern Extras
+## Extras modernos útiles
 
 ```sql
--- See what you inserted (or updated, or deleted)
+-- Ver lo que insertaste (o actualizaste, o eliminaste)
 -- INSERT INTO t (...) VALUES (...) RETURNING id;
 
--- Skip rows that would violate a UNIQUE/PK constraint (idempotent loads)
+-- Omitir las filas que violarían una restricción UNIQUE o de clave primaria (cargas idempotentes)
 -- INSERT INTO t (...) SELECT ... ON CONFLICT DO NOTHING;
 
--- Divide safely: NULLIF turns a 0 divisor into NULL instead of an error
+-- Dividir sin riesgo: NULLIF convierte un divisor 0 en NULL en lugar de producir un error
 SELECT 100.0 * 5 / NULLIF(0, 0) AS safe_ratio;
 
--- First non-NULL value
+-- El primer valor que no sea NULL
 SELECT COALESCE(NULL, 'fallback') AS value;
 
--- Measure a query
+-- Medir una consulta
 EXPLAIN ANALYZE SELECT * FROM loans WHERE patron_id = 42;
 ```
 
 ---
 
-## Common Table Expressions (CTEs)
+## Expresiones de tabla comunes (CTE)
 
 ```sql
 WITH cte_name AS (
@@ -266,39 +266,39 @@ SELECT * FROM cte_name;
 
 ---
 
-## Transaction Control
+## Control de transacciones
 
 ```sql
-BEGIN;  -- Start transaction
--- SQL statements here
-COMMIT;  -- Save changes
+BEGIN;  -- Iniciar la transacción
+-- Aquí van las sentencias SQL
+COMMIT;  -- Guardar los cambios
 
--- Or
-ROLLBACK;  -- Undo changes
+-- O
+ROLLBACK;  -- Deshacer los cambios
 ```
 
 ---
 
-## Useful PostgreSQL Commands
+## Comandos útiles de PostgreSQL
 
 ```sql
--- List all tables
+-- Listar todas las tablas
 \dt
 
--- Describe table structure
+-- Describir la estructura de una tabla
 \d table_name
 
--- List databases
+-- Listar las bases de datos
 \l
 
--- Connect to database
+-- Conectarse a una base de datos
 \c database_name
 
--- (Lines starting with \ are psql commands; they don't work in DBeaver.)
+-- (Las líneas que empiezan con \ son comandos de psql; no funcionan en DBeaver).
 
--- Show current user
+-- Mostrar el usuario actual
 SELECT current_user;
 
--- Show current database
+-- Mostrar la base de datos actual
 SELECT current_database();
 ```

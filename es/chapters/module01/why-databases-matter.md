@@ -1,74 +1,74 @@
-# Why Databases Matter
+# Por qué importan las bases de datos
 
-Before we learn how to build databases, it's worth asking why anyone outside the IT department should care about them. The short answer: databases quietly decide a great deal about people's lives, and the people who design them make choices that most others never see.
+Antes de aprender a construir bases de datos, vale la pena preguntarse por qué alguien fuera del departamento de TI debería interesarse en ellas. La respuesta corta: las bases de datos deciden en silencio muchas cosas sobre la vida de las personas, y quienes las diseñan toman decisiones que la mayoría nunca llega a ver.
 
-## Databases are everywhere you are
+## Las bases de datos están dondequiera que estés
 
-Think about the last 24 hours. You probably appeared in a dozen databases without noticing:
+Piensa en las últimas 24 horas. Lo más probable es que hayas aparecido en una docena de bases de datos sin darte cuenta:
 
-- **Your phone carrier** logged which tower your phone connected to.
-- **Your bank** recorded every card purchase, and a fraud model checked each one against your history.
-- **Canvas** stored every page you opened and every assignment you submitted.
-- **A library** (maybe this one) recorded what you borrowed, or, if it's careful about privacy, deliberately forgot it once you returned it.
-- **A store's loyalty program** linked today's purchases to everything you've bought before.
+- **Tu compañía de telefonía** registró a qué antena se conectó tu teléfono.
+- **Tu banco** registró cada compra con tarjeta, y un modelo de detección de fraude comparó cada una con tu historial.
+- **Canvas** guardó cada página que abriste y cada tarea que entregaste.
+- **Una biblioteca** (quizá esta misma) registró lo que tomaste en préstamo o, si cuida la privacidad, lo olvidó a propósito en cuanto lo devolviste.
+- **El programa de lealtad de una tienda** vinculó tus compras de hoy con todo lo que has comprado antes.
 
-None of these are exotic. They are ordinary relational databases, built with the same tables, keys, and SQL you'll learn in this course.
+Nada de esto es exótico. Son bases de datos relacionales comunes y corrientes, construidas con las mismas tablas, claves y SQL que aprenderás en este curso.
 
-## Databases make decisions, or make them possible
+## Las bases de datos toman decisiones, o las hacen posibles
 
-A database doesn't just store facts. Other systems read those facts and act on them:
+Una base de datos no solo almacena hechos. Otros sistemas leen esos hechos y actúan en consecuencia:
 
-| A database record says... | ...so a system or a person... |
+| Un registro de la base de datos dice... | ...entonces un sistema o una persona... |
 |---|---|
-| Your card has $15 in unpaid fines | ...blocks you from borrowing more books |
-| Your address is in a certain ZIP code | ...sets your insurance rate or shows you different job ads |
-| You're listed as a member of a group | ...treats you differently at a traffic stop or a border |
-| Your income is under a threshold | ...approves or denies public benefits |
-| Your test result is in the system | ...lets your doctor treat you without repeating it |
+| Tu tarjeta tiene $15 en multas sin pagar | ...te impide tomar más libros en préstamo |
+| Tu domicilio está en cierto código postal | ...fija la tarifa de tu seguro o te muestra anuncios de empleo distintos |
+| Apareces como miembro de un grupo | ...te trata de otra manera en una parada de tránsito o en una frontera |
+| Tus ingresos están por debajo de un límite | ...aprueba o niega beneficios públicos |
+| El resultado de tu análisis está en el sistema | ...permite que tu médico te atienda sin repetirlo |
 
-When the record is right, this is enormously useful. When the record is wrong, out of date, or built on a flawed category, the system acts on the error just as confidently. People often can't see the record, don't know it exists, and have no way to fix it.
+Cuando el registro es correcto, esto es enormemente útil. Cuando el registro está equivocado, desactualizado o se basa en una categoría defectuosa, el sistema actúa sobre el error con la misma seguridad. Muchas veces las personas no pueden ver el registro, no saben que existe y no tienen forma de corregirlo.
 
-```{admonition} A real case
+```{admonition} Un caso real
 :class: note
-In April 2019, the City of Chicago's Office of Inspector General reviewed the Chicago Police Department's so-called "gang database." It found that there wasn't one database at all: gang designations were scattered across at least 18 different forms, data warehouses, and computer platforms. The department had no process for regularly reviewing or purging outdated designations, no internal way to correct inaccurate ones, and weak controls over how the data was created, stored, and shared. More than 134,000 people had been designated gang members, often after arrests for minor offenses, and being on the list could follow a person into bail hearings, housing, and immigration proceedings.
+En abril de 2019, la Oficina del Inspector General de la Ciudad de Chicago revisó la llamada "base de datos de pandillas" del Departamento de Policía de Chicago. Descubrió que en realidad no había una sola base de datos: las designaciones de pandilla estaban dispersas en al menos 18 formularios, almacenes de datos y plataformas informáticas distintos. El departamento no tenía un proceso para revisar o depurar periódicamente las designaciones desactualizadas, no tenía una forma interna de corregir las inexactas y tenía controles débiles sobre cómo se creaban, almacenaban y compartían los datos. Más de 134,000 personas habían sido designadas como miembros de pandillas, a menudo después de arrestos por delitos menores, y estar en la lista podía perseguir a una persona hasta las audiencias de fianza, la vivienda y los procesos migratorios.
 
-Every one of those findings is a **database design problem**: integration, data quality, constraints, access control, and auditing. You'll learn the technical tools for each of them in this course, and we'll come back to cases like this in Module 13.
+Cada uno de esos hallazgos es un **problema de diseño de bases de datos**: integración, calidad de los datos, restricciones, control de acceso y auditoría. En este curso aprenderás las herramientas técnicas para cada uno de ellos, y volveremos a casos como este en el módulo 13.
 ```
 
-## Design is never neutral
+## El diseño nunca es neutral
 
-Every database starts with someone deciding:
+Toda base de datos empieza con alguien que decide:
 
-- **What to record.** A library that records every loan forever can answer more questions, and can also be forced to hand over a reader's history.
-- **What categories to allow.** A `gender` column that allows only two values, or a `race` column with five fixed options, tells some people they don't fit.
-- **What's required.** If `last_name` is `NOT NULL`, a person with one name can't get a library card without lying to the system.
-- **Who can see and change what.** That decides whether a person can find and correct a mistake about them.
+- **Qué registrar.** Una biblioteca que guarda cada préstamo para siempre puede responder más preguntas, y también puede verse obligada a entregar el historial de lectura de una persona.
+- **Qué categorías permitir.** Una columna `gender` que solo admite dos valores, o una columna `race` con cinco opciones fijas, les dice a algunas personas que no encajan.
+- **Qué es obligatorio.** Si `last_name` es `NOT NULL`, una persona con un solo nombre no puede obtener una tarjeta de la biblioteca sin mentirle al sistema.
+- **Quién puede ver y cambiar qué.** Eso decide si una persona puede encontrar y corregir un error sobre sí misma.
 
-These are technical decisions, made with the SQL you're about to learn. They are also ethical decisions. Throughout this book, boxes like the one below connect a technical topic to the people affected by it.
+Son decisiones técnicas, tomadas con el SQL que estás por aprender. También son decisiones éticas. A lo largo de este libro, recuadros como el de abajo conectan un tema técnico con las personas a quienes afecta.
 
 ```{admonition} Datos y sociedad
 :class: seealso
-As you work through each module, keep one question in mind: **who is in this data, who is missing from it, and who decided?** Module 13 is devoted to these questions, and by then you'll have the skills to investigate them with SQL.
+Mientras avanzas por cada módulo, ten presente una pregunta: **¿quién está en estos datos, quién falta y quién lo decidió?** El módulo 13 está dedicado a estas preguntas y, para entonces, tendrás las habilidades para investigarlas con SQL.
 ```
 
-## Why this matters for information professionals
+## Por qué esto importa a los profesionales de la información
 
-Librarians and information professionals have long-standing commitments to access, privacy, intellectual freedom, and equity. Those values used to live mainly in policy and practice: reference interviews, collection development, confidentiality rules. Today they also live in databases. If you can read an ERD, write a query, and understand a schema, you can:
+Los bibliotecarios y los profesionales de la información tienen compromisos de larga data con el acceso, la privacidad, la libertad intelectual y la equidad. Esos valores solían vivir sobre todo en las políticas y en la práctica: las entrevistas de referencia, el desarrollo de colecciones, las reglas de confidencialidad. Hoy también viven en las bases de datos. Si sabes leer un diagrama entidad-relación, escribir una consulta y entender un esquema, puedes:
 
-- check whether a system actually does what its policies promise;
-- ask vendors precise questions about what they store and for how long;
-- find the evidence that a service isn't reaching part of your community;
-- design systems that collect only what they need.
+- comprobar si un sistema realmente hace lo que prometen sus políticas;
+- hacer a los proveedores preguntas precisas sobre qué datos guardan y durante cuánto tiempo;
+- encontrar la evidencia de que un servicio no está llegando a una parte de tu comunidad;
+- diseñar sistemas que recojan solo lo que necesitan.
 
-That's the goal of this course: to make you someone who can build databases **and** judge them.
+Ese es el objetivo de este curso: convertirte en alguien capaz de construir bases de datos **y** de evaluarlas con criterio.
 
 ## Comprueba lo que aprendiste
 
-1. Name three databases you've appeared in this week that weren't listed above. For one of them, what decision might be made using your record?
-2. A library wants to add a "reason for visit" field to its patron table. List one benefit and one risk.
-3. Why is making a column `NOT NULL` both a technical and an ethical decision? Give an example.
+1. Menciona tres bases de datos en las que hayas aparecido esta semana y que no estén en la lista anterior. Para una de ellas, ¿qué decisión podría tomarse a partir de tu registro?
+2. Una biblioteca quiere agregar un campo "motivo de la visita" a su tabla de usuarios. Menciona un beneficio y un riesgo.
+3. ¿Por qué hacer que una columna sea `NOT NULL` es a la vez una decisión técnica y una decisión ética? Da un ejemplo.
 
 ## Lecturas opcionales
 
-- City of Chicago Office of Inspector General. (2019, April 11). *Review of the Chicago Police Department's "gang database."* [igchicago.org](https://igchicago.org/publications/review-of-cpds-gang-database/)
-- D'Ignazio, C., & Klein, L. F. (2020). *Data feminism*, Chapter 1, "The Power Chapter." MIT Press. Free online at [data-feminism.mitpress.mit.edu](https://data-feminism.mitpress.mit.edu/)
+- City of Chicago Office of Inspector General. (2019, 11 de abril). *Review of the Chicago Police Department's "gang database."* [igchicago.org](https://igchicago.org/publications/review-of-cpds-gang-database/) (en inglés)
+- D'Ignazio, C., & Klein, L. F. (2020). *Data feminism*, capítulo 1, "The Power Chapter". MIT Press. Gratis en línea en [data-feminism.mitpress.mit.edu](https://data-feminism.mitpress.mit.edu/) (en inglés)
