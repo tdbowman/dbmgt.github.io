@@ -1,0 +1,40 @@
+### 1 4f64b4bb
+# Módulo 1: Introducción a las bases de datos
+
+### 3 61a13b91
+¡Bienvenida y bienvenido! Este módulo presenta el curso, explica por qué las bases de datos importan mucho más allá de los departamentos de TI y deja PostgreSQL, DBeaver y la base de datos del curso funcionando en tu computadora.
+
+### 6 1fdabf3f
+- Definir qué son los datos, una base de datos y un sistema de gestión de bases de datos (SGBD; en inglés, *DBMS*)
+- Explicar las ventajas de un SGBD frente a los archivos y las hojas de cálculo
+- Describir cómo las bases de datos influyen en las decisiones sobre las personas, y por qué el diseño nunca es neutral
+- Instalar PostgreSQL y conectarte a él con psql y DBeaver
+- Cargar la base de datos de la Biblioteca Pública Prairie Lakes y ejecutar tus primeras consultas
+
+### 8 c617b3d8
+1. Presentación del curso
+2. ¿Qué es una base de datos?
+3. Por qué importan las bases de datos
+4. Instalación de PostgreSQL y DBeaver
+5. La base de datos del curso
+
+### 11 75ad7d84
+- [¿Qué es una base de datos?](what-is-database.md)
+- [Por qué importan las bases de datos](why-databases-matter.md)
+- [Instalar PostgreSQL](setup-postgresql.md)
+- [Instalar DBeaver](setup-dbeaver.md)
+- [La base de datos del curso: Biblioteca Pública Prairie Lakes](course-database.md)
+
+### 14 df0aefe2
+- **Instalar** PostgreSQL y DBeaver, y cargar la base de datos del curso
+- **Video de presentación personal**: publícalo en Discussions
+- **Ejercicio 1**: Configuración básica de una base de datos PostgreSQL
+- **Foro de discusión semanal**
+
+### 17 2635750b
+- Rob, P., & Coronel, C. (2020). *Database systems: Design, implementation, & management* (12.ª ed.), capítulo 1. (En Canvas).
+- Vidhya, V., Jeyaram, G., & Ishwarya, K. (2016). *Database management systems*, capítulo 1. Alpha Science. [ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/detail.action?docID=5248352)
+- [Documentación de PostgreSQL](https://www.postgresql.org/docs/current/) y [documentación de DBeaver](https://dbeaver.com/docs/dbeaver/) (en inglés)
+
+### 18 050fba40
+Comienza con [¿Qué es una base de datos?](what-is-database.md).

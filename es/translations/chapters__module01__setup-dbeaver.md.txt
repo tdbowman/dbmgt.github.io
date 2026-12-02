@@ -1,0 +1,278 @@
+### 1 16e7dfa5
+# Instalar DBeaver
+
+### 2 e69c01b3
+## ¿Qué es DBeaver?
+
+### 3 c7da6b98
+DBeaver es una herramienta universal y gratuita para gestionar bases de datos. Aunque puedes trabajar con PostgreSQL desde la línea de comandos (`psql`), DBeaver ofrece una interfaz gráfica que facilita:
+
+### 4 f1c72256
+- Explorar la estructura de las bases de datos
+- Escribir y ejecutar consultas SQL
+- Ver y editar datos
+- Exportar resultados
+- Administrar varias bases de datos
+
+### 5 8443b759
+## Instalación
+
+### 6 8d122067
+### Descargar DBeaver
+
+### 7 cde50309
+1. Ve a [dbeaver.io/download](https://dbeaver.io/download/)
+2. Descarga **DBeaver Community** (la versión gratuita)
+3. Elige el instalador para tu sistema operativo
+
+### 8 16ace3e1
+### Instalación en Windows
+
+### 9 a80b1a84
+1. Ejecuta el archivo `.exe` que descargaste
+2. Sigue el asistente de instalación
+3. Acepta el acuerdo de licencia
+4. Elige la carpeta de instalación (la predeterminada está bien)
+5. Termina la instalación
+6. Abre DBeaver
+
+### 10 eadc078e
+### Instalación en macOS
+
+### 11 2372dfaf
+1. Abre el archivo `.dmg` que descargaste
+2. Arrastra DBeaver a tu carpeta Aplicaciones
+3. Abre DBeaver desde Aplicaciones
+4. Si aparece un aviso de seguridad, ve a Configuración del Sistema → Privacidad y seguridad y haz clic en "Abrir de todos modos" ("Open Anyway")
+
+### 12 a096ad09
+### Instalación en Linux
+
+### 13 1253c313
+**Ubuntu/Debian:**
+
+### 14 1b73cdaf
+Agregar el repositorio
+
+### 15 0295c2c7
+Actualizar e instalar
+
+### 16 5b479109
+**O descarga el archivo .deb:**
+
+### 17 0388ee8f
+Descargar e instalar
+
+### 18 a897a5ee
+## Conectarse a PostgreSQL
+
+### 19 1e65eee9
+### Paso 1: Crear una conexión nueva
+
+### 20 84efe425
+1. Abre DBeaver
+2. Haz clic en **Database** → **New Database Connection** (o en el ícono del enchufe)
+3. Selecciona **PostgreSQL** en la lista
+4. Haz clic en **Next**
+
+### 21 a9bec4ff
+### Paso 2: Escribir los datos de conexión
+
+### 22 7ba1557a
+Completa los parámetros de conexión:
+
+### 23 3bcbf22a
+| Campo | Valor |
+|-------|-------|
+| Host | `localhost` |
+| Port | `5432` |
+| Database | `postgres` (o `coffee_shop_db` si ya la creaste) |
+| Username | `postgres` |
+| Password | Tu contraseña de PostgreSQL |
+
+### 24 f6a1ff52
+Marca "Save password locally" para no tener que escribirla cada vez.
+
+### 25 716008a7
+### Paso 3: Probar la conexión
+
+### 26 c2354b93
+1. Haz clic en **Test Connection**
+2. Si te pide descargar controladores (*drivers*), haz clic en **Download**
+3. Deberías ver el mensaje "Connected"
+4. Haz clic en **Finish**
+
+### 27 a474f252
+### Paso 4: Explorar la conexión
+
+### 28 7c5ad48f
+En el panel izquierdo verás tu conexión. Despliégala para ver:
+- **Databases**: la lista de todas las bases de datos
+- **Schemas**: la organización dentro de cada base de datos
+- **Tables**: tus tablas de datos
+- **Views**: tablas virtuales (vistas)
+
+### 29 cf44898a
+## Recorrido por la interfaz de DBeaver
+
+### 30 4cf086b6
+### Database Navigator (panel izquierdo)
+- Explora todos los objetos de tu base de datos
+- Haz clic derecho para ver los menús contextuales
+- Arrastra tablas para ver sus relaciones
+
+### 31 9b678d82
+### Editor SQL (centro)
+- Escribe consultas SQL
+- Ejecútalas con Ctrl+Enter (Cmd+Enter en Mac)
+- Usa varias pestañas para distintas consultas
+
+### 32 71ee0caa
+### Panel de resultados (abajo)
+- Consulta los resultados
+- Edita los datos directamente
+- Exporta a CSV, Excel, etc.
+
+### 33 5e31326c
+### Panel de propiedades (derecha, si está activado)
+- Ve los detalles de cada objeto
+- Revisa la estructura de las tablas
+- Consulta las restricciones
+
+### 34 a294e2b3
+## Ejecutar tu primera consulta
+
+### 35 41562beb
+### Crear un script SQL
+
+### 36 5f025ebe
+1. Haz clic derecho en tu conexión
+2. Selecciona **SQL Editor** → **New SQL Script**
+3. Se abre una nueva pestaña del editor
+
+### 37 f5bddf15
+### Escribir y ejecutar SQL
+
+### 38 aaa3e681
+Escribe esto en el editor:
+
+### 39 59174f8d
+Mostrar todas las bases de datos
+
+### 40 28d986b3
+Ejecútalo:
+- Presionando **Ctrl+Enter** (Cmd+Enter en Mac)
+- O haciendo clic en el botón **Execute** (el ícono de reproducir)
+
+### 41 dab1cebf
+### Ver los resultados
+
+### 42 75af57bb
+Los resultados aparecen en el panel debajo del editor.
+
+### 43 78a3d7dd
+## Funciones útiles de DBeaver
+
+### 44 db121092
+### Ejecutar varias sentencias
+
+### 45 e14fe8e1
+Escribe varias consultas separadas por punto y coma:
+
+### 46 8b5a2cb3
+- **Ctrl+Enter**: ejecuta la sentencia donde está el cursor
+- **Alt+X**: ejecuta todas las sentencias
+
+### 47 0e5d4f93
+### Autocompletado
+
+### 48 0e765c93
+Mientras escribes, DBeaver sugiere:
+- Nombres de tablas
+- Nombres de columnas
+- Palabras clave de SQL
+- Funciones
+
+### 49 846548c4
+Presiona **Tab** para aceptar una sugerencia.
+
+### 50 66a92072
+### Dar formato al SQL
+
+### 51 4d926d96
+¿Tu SQL está desordenado? Selecciona el código y presiona **Ctrl+Shift+F** para darle un formato limpio.
+
+### 52 6f14f03a
+### Exportar resultados
+
+### 53 ffa3ed91
+Después de ejecutar una consulta:
+1. Haz clic derecho en el panel de resultados
+2. Selecciona **Export Data**
+3. Elige el formato (CSV, Excel, SQL, etc.)
+4. Sigue el asistente
+
+### 54 a28d4c71
+## Crear tablas con DBeaver
+
+### 55 dcfd5ab0
+Además de escribir SQL, puedes crear tablas de forma visual:
+
+### 56 90f102ba
+1. Haz clic derecho en **Tables** en el navegador
+2. Selecciona **Create New Table**
+3. Agrega columnas con la interfaz gráfica
+4. Define los tipos de datos y las restricciones
+5. Haz clic en **Save** para crear la tabla
+
+### 57 4a5ea100
+En este curso usaremos ambos métodos. Escribir SQL es más rápido una vez que lo dominas, pero la interfaz gráfica te ayuda a aprender la estructura.
+
+### 58 7c617588
+## Atajos de teclado
+
+### 59 f9f65a99
+| Acción | Windows/Linux | macOS |
+|--------|---------------|-------|
+| Ejecutar la sentencia | Ctrl+Enter | Cmd+Enter |
+| Ejecutar todo | Alt+X | Option+X |
+| Nuevo script SQL | Ctrl+] | Cmd+] |
+| Dar formato al SQL | Ctrl+Shift+F | Cmd+Shift+F |
+| Autocompletar | Ctrl+Space | Ctrl+Space |
+| Guardar | Ctrl+S | Cmd+S |
+| Buscar | Ctrl+F | Cmd+F |
+
+### 60 8f2d9d23
+## Solución de problemas
+
+### 61 b50a0234
+### "Cannot connect to database"
+- Asegúrate de que PostgreSQL esté en ejecución
+- Verifica el host, el puerto, el usuario y la contraseña
+- Revisa si un firewall está bloqueando la conexión
+
+### 62 e3a2ad17
+### "Driver not found"
+- Haz clic en "Download" cuando te lo pida
+- O ve a **Database** → **Driver Manager** → **PostgreSQL** → **Download**
+
+### 63 6a7b7d93
+### Tiempo de espera agotado (*timeout*)
+- Aumenta el tiempo de espera en los parámetros de conexión
+- Revisa tu conexión de red
+
+### 65 73bc893b
+Ya configuraste DBeaver y puedes:
+- ✅ Conectarte a PostgreSQL
+- ✅ Explorar la estructura de la base de datos
+- ✅ Escribir y ejecutar consultas SQL
+- ✅ Ver y exportar resultados
+
+### 66 1c4cedf2
+## ¿Qué sigue?
+
+### 67 f5327e87
+Ahora que tus herramientas están listas, ¡puedes aprender sobre el modelo relacional de datos en el [módulo 2](../module02/overview.md)!
+
+### 68 6155e95c
+Pero antes, completa el **Ejercicio 1** en Canvas para practicar lo que aprendiste.

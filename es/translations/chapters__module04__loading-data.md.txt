@@ -1,0 +1,218 @@
+### 1 452fa1bc
+# Cargar, limpiar y exportar datos
+
+### 2 f1a8555b
+Diseñar un esquema normalizado es la mitad del trabajo. La otra mitad es meter en él datos reales, que casi siempre están desordenados, sin perder ni corromper nada, y después entregarle tu trabajo a otra persona. Todos los ejercicios y tareas de aquí en adelante te piden hacer esto, así que este capítulo recorre el proceso completo:
+
+### 3 783490f1
+1. **Carga** el archivo original en una *tabla de preparación* (*staging table*), tal como está.
+2. **Inspecciónalo** con SQL para encontrar los problemas.
+3. **Límpialo** con SQL.
+4. **Puebla** tus tablas normalizadas con los datos limpios.
+5. **Exporta** tu esquema (sin datos) para entregarlo.
+
+### 4 dce377f7
+Usaremos un archivo desordenado a propósito: [`patron_signups_messy.csv`](https://github.com/tdbowman/dbmgt.github.io/raw/main/data/library/patron_signups_messy.csv), 63 filas de inscripciones para nuevas tarjetas de la biblioteca capturadas por el personal de distintas sucursales.
+
+### 5 b9263b7b
+## Paso 1: Cargar en una tabla de preparación
+
+### 6 9a713928
+Una **tabla de preparación** es un lugar de llegada temporal cuyas columnas son todas `TEXT`. No se rechaza nada por tener el tipo equivocado, así que ves los datos exactamente como llegaron y puedes limpiarlos con SQL en lugar de a mano.
+
+### 7 54830d18
+Fíjate en el esquema `practice`. Mantén tus experimentos fuera del esquema `library`, porque al volver a cargar `library_db.sql` se borra y se reconstruye `library`.
+
+### 8 81d60c47
+Ahora carga el archivo. Hay dos maneras.
+
+### 9 b1237383
+### Opción A: el asistente de importación de DBeaver
+
+### 10 5f1669ed
+1. En el Database Navigator, despliega `library_db → Schemas → practice → Tables`, haz clic derecho en `signups_raw` y elige **Import Data**.
+2. Elige **CSV** y selecciona el archivo.
+3. En la página **Importer settings**, comprueba que el delimitador sea `,`, que el encabezado (*header*) esté en **top** y que el carácter de comillas sea `"`.
+4. En la página **Tables mapping**, asegúrate de que cada columna del CSV corresponda a la columna correcta de la tabla, con el mapeo en **existing**. Como todas las columnas de destino son `TEXT`, DBeaver no intentará adivinar los tipos.
+5. Haz clic en **Proceed**.
+
+### 11 17fee639
+Si dejas que DBeaver cree una tabla *nueva* durante la importación, adivina los tipos de las columnas a partir de las primeras filas y puede elegir `VARCHAR(50)`, `INTEGER` o `BIGINT`. Entonces un valor largo o una letra perdida más abajo en el archivo hace que la importación falle, o un código postal como `02134` se convierte sin aviso en `2134`. Crear tú primero la tabla de preparación, con columnas `TEXT`, evita ambos problemas. (Las instrucciones del Ejercicio 4 de "quitar los límites de VARCHAR" y "cambiar INT por BIGINT" corrigen justamente esto).
+
+### 12 5da8389b
+### Opción B: `\copy` en psql
+
+### 13 3e8d7a25
+`\copy` lee el archivo desde *tu* computadora. (El comando SQL parecido `COPY ... FROM` lee desde el disco del *servidor*, que normalmente no es lo que quieres).
+
+### 14 56f6e20a
+De cualquier manera, confirma que el número de filas coincida con el archivo:
+
+### 15 f957bc9e
+## Paso 2: Inspeccionar
+
+### 16 e4c8845f
+Antes de cambiar nada, hazles preguntas a los datos. Cada una de estas consultas encuentra un problema distinto en este archivo.
+
+### 17 ab8f07f6
+¿De cuántas maneras distintas escribió el personal el nombre de la sucursal?
+
+### 18 c6b73798
+Verás `Eastgate Branch`, `EASTGATE BRANCH`, `Eastgate` y ` Eastgate Branch` (con un espacio al principio). Para una base de datos, esos son cuatro valores distintos.
+
+### 19 65d71437
+¿Qué formatos de fecha se usan?
+
+### 20 5b18c0ba
+Tres formatos: `2014-04-25`, `12/03/2013` y `27-Jun-2014`.
+
+### 21 af0595f1
+¿Números de tarjeta duplicados?
+
+### 22 fa9b1d2e
+¿Filas sin número de tarjeta?
+
+### 23 20bb508d
+¿Qué les pasó a estos ISBN?
+
+### 24 0c4b283a
+Valores como `9.780034E+12` son lo que Excel le hace a un número de 13 dígitos: lo convierte a notación científica y **desecha los últimos siete dígitos**. Ningún SQL puede recuperarlos. La única solución es volver a la fuente original. Por eso los identificadores como los ISBN, los números de teléfono y los números de tarjeta deben guardarse como texto, y por eso debes tener cuidado al abrir un CSV en Excel y volver a guardarlo.
+
+### 25 05b8b33e
+## Paso 3: Limpiar con SQL
+
+### 26 88e13643
+Ahora escribe una consulta que corrija todo lo que encontraste y guarda el resultado como una tabla nueva. La tabla original queda intacta, así que siempre puedes empezar de nuevo.
+
+### 27 535860ea
+conservar una fila por tarjeta
+
+### 28 3ee17c6c
+conservar solo los dígitos
+
+### 29 328bd48d
+60629-9257 -> 60629
+
+### 30 886775fb
+ISBN dañados -> NULL
+
+### 31 d70a0cec
+Algunas técnicas que vale la pena nombrar:
+
+### 32 d0efbcf0
+| Técnica | Qué hace |
+|---|---|
+| `trim()`, `lower()` | Quitan espacios sobrantes; permiten comparar texto sin distinguir mayúsculas y minúsculas |
+| `regexp_replace(x, '[^0-9]', '', 'g')` | Borra todos los caracteres que no son dígitos |
+| `NULLIF(x, '')` | Convierte una cadena vacía en un `NULL` real |
+| `CASE WHEN x ~ 'pattern' THEN ...` | Trata cada formato por separado (`~` significa "coincide con esta expresión regular") |
+| `to_date(text, format)` | Convierte texto en `DATE`, usando el formato que describes |
+| `DISTINCT ON (key) ... ORDER BY key, ...` | Conserva la primera fila de cada clave; una manera propia de PostgreSQL de eliminar duplicados |
+| Combinar con una tabla de búsqueda | Reemplaza un nombre escrito a mano por la clave foránea correcta |
+
+### 33 56c40d4e
+Ahora revisa tu trabajo. Cada fila debería tener una sucursal y una fecha. El conteo de ISBN será menor, porque convertimos a propósito los dañados en `NULL`.
+
+### 34 3903dfdc
+Documenta tus decisiones
+
+### 35 ffd44f92
+Cada paso de limpieza es una decisión: decidiste que `Eastgate` significa Eastgate Branch, que gana el primer duplicado y que los ISBN dañados se vuelven `NULL` en lugar de adivinarlos. En los informes de tus ejercicios, **enumera cada decisión y por qué la tomaste**. Nadie puede confiar en datos limpiados sin saber qué se cambió.
+
+### 36 596fb661
+## Paso 4: Poblar las tablas normalizadas
+
+### 37 13a64b04
+Tu diseño normalizado normalmente divide una tabla de preparación ancha en varias tablas angostas. El patrón es `INSERT INTO ... SELECT ...`, llenando **primero las tablas de búsqueda (padre)** y después las tablas que hacen referencia a ellas.
+
+### 38 f9468a75
+Este es un ejemplo pequeño. Supón que tu diseño tiene una tabla de números de teléfono, porque un usuario puede tener más de uno:
+
+### 39 184efe6b
+Primero la tabla padre
+
+### 40 bed63b21
+Después la tabla hija: busca el nuevo id combinando por la clave natural
+
+### 41 c7f6ead9
+### `ON CONFLICT DO NOTHING` hace que la carga se pueda repetir
+
+### 42 ad7758d1
+Ejecuta por segunda vez los dos `INSERT` de arriba. No cambia nada y nada falla, porque se omiten las filas que violarían una restricción `UNIQUE` o de clave primaria. Un script de carga que puedes ejecutar sin riesgo más de una vez se llama **idempotente**. Cuando construyes una base de datos paso a paso y vuelves a ejecutar tu script después de cada corrección, esto te ahorra muchísima frustración.
+
+### 43 decd7276
+### La trampa de `SELECT DISTINCT`
+
+### 44 d59adeea
+Un error muy común al dividir una tabla ancha es algo como esto:
+
+### 45 2e56521c
+NO HAGAS ESTO: estas dos listas se construyen por separado
+
+### 46 4172858a
+Cada lista `DISTINCT` es correcta por sí sola, pero nada registra **qué nombre iba con qué teléfono**. Se pierde la conexión entre las dos columnas, que era la razón de ser de la fila. Lleva siempre la clave contigo: construye la tabla padre y luego vuelve a combinarla por una clave natural (como `card_number` arriba) para llenar la tabla hija.
+
+### 47 0ee85ef3
+## Paso 5: Exportar tu esquema (sin datos)
+
+### 48 a2c38820
+La mayoría de las tareas te piden entregar tu base de datos **sin datos**: solo las sentencias `CREATE`, para que otra persona pueda reconstruir tu diseño. Hay dos maneras.
+
+### 49 f37fcd8e
+### Con `pg_dump` (recomendada)
+
+### 50 2a276111
+`pg_dump` viene con PostgreSQL (asegúrate de haber instalado las Command Line Tools). En una terminal:
+
+### 51 741ea6bc
+| Opción | Significado |
+|---|---|
+| `--schema-only` | Definiciones de tablas, claves, índices, vistas, funciones y disparadores; ninguna fila |
+| `--no-owner` | Omite las líneas `ALTER ... OWNER TO`, para que el archivo funcione en cualquier computadora |
+| `-d library_db` | Qué base de datos |
+| `-n practice` | Solo este esquema (omítelo para exportar todos los esquemas) |
+| `-f my_schema.sql` | El archivo de salida |
+
+### 52 11bc6973
+### En DBeaver
+
+### 53 3f4129cd
+1. En el Database Navigator, selecciona el esquema (o selecciona varias tablas con Ctrl/Cmd-clic).
+2. Haz clic derecho y elige **Generate SQL → DDL**.
+3. Revisa el resultado, haz clic en **Copy** y pégalo en un archivo `.sql` nuevo.
+
+### 54 1d841757
+### Prueba tu exportación
+
+### 55 64e71fcf
+Antes de entregar, comprueba que el archivo funcione: crea una base de datos vacía, ejecuta tu archivo en ella y verifica que todas las tablas aparezcan sin errores.
+
+### 56 f7e80924
+conéctate a export_test, ejecuta my_schema.sql, revisa las tablas y después:
+
+### 57 99b8d0c2
+DROP DATABASE export_test;
+
+### 58 feb8a3a4
+Si tu script falla en una base de datos nueva, también le fallará a tu profesor. Pruébalo con la exportación de `practice` de arriba y verás un ejemplo real:
+
+### 59 d09cc4c0
+ERROR:  schema "library" does not exist
+
+### 60 3d810287
+La tabla `signup_patrons` tiene una clave foránea hacia `library.branches`, pero solo exportamos el esquema `practice`. La solución es exportar todos los esquemas de los que dependen tus tablas (`-n practice -n library`), o diseñar la base de datos de tu tarea para que sea autosuficiente.
+
+### 62 f5a75b81
+1. ¿Por qué cargar en una tabla de preparación con todas las columnas `TEXT` en lugar de cargar directamente en tus tablas finales?
+2. Un colega abrió en Excel un CSV de ISBN y lo guardó. ¿Qué pudo haber pasado y cómo lo detectarías con SQL?
+3. Escribe un `INSERT ... SELECT` que llene una tabla `branches_seen` con los id de sucursal limpios y distintos de `signups_clean`, y que se pueda ejecutar dos veces sin problemas.
+4. Explícale a un compañero por qué un `SELECT DISTINCT` sobre dos columnas por separado arruina una carga normalizada.
+
+### 64 5a156e05
+Las decisiones de limpieza no son neutrales. Nuestra consulta trata el nombre como una sola cadena, pero supón que la importación tuviera una columna obligatoria de "apellido": los usuarios con un solo nombre (como *Elif* o *Nakula* en este archivo) serían rechazados, o el personal escribiría algo falso para poder pasar el formulario. Los datos limpios se verían ordenados y estarían equivocados. Cuando limpies datos, pregúntate qué les hacen tus reglas a las personas que no encajan en ellas.
+
+### 66 976b6448
+- Documentación de PostgreSQL: [COPY](https://www.postgresql.org/docs/current/sql-copy.html) y [psql `\copy`](https://www.postgresql.org/docs/current/app-psql.html#APP-PSQL-META-COMMANDS-COPY) (en inglés)
+- Documentación de PostgreSQL: [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
+- Documentación de PostgreSQL: [INSERT ... ON CONFLICT](https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT)
+- Broman, K. W., & Woo, K. H. (2018). Data organization in spreadsheets. *The American Statistician, 72*(1), 2–10.

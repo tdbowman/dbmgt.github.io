@@ -1,0 +1,140 @@
+### 1 e9dafb56
+# Introducción a la Gestión de Bases de Datos
+
+### 2 5831b2d8
+Te damos la bienvenida a **Introducción a la Gestión de Bases de Datos**, un libro de texto interactivo en línea para los cursos INF 251 / IM 751 / LIS 751 de la Escuela de Estudios de la Información (School of Information Studies).
+
+```{admonition} Edición en español
+:class: note
+Esta es la edición en español del libro. El código SQL, los nombres de las tablas y columnas y los datos de ejemplo son idénticos a los de la [edición en inglés](https://tdbowman.github.io/dbmgt.github.io/), así que puedes trabajar con cualquiera de las dos. Esta traducción está en revisión; si encuentras un error, avísale a tu profesor.
+```
+
+### 3 5f740dc0
+Información del curso
+
+### 4 31ab391f
+**Profesor:** Dr. Timothy D. Bowman
+**Semestre:** primavera de 2027
+**Modalidad:** híbrida (en línea y sesiones presenciales)
+
+### 5 4ab26043
+## Acerca de este libro
+
+### 6 7ed2e3a3
+Este libro ofrece una introducción completa a los conceptos, el diseño y la implementación de bases de datos. Ya sea que estés comenzando tus estudios de licenciatura en la gestión de datos o que seas estudiante de posgrado y quieras aplicar los principios de las bases de datos a la recuperación y el procesamiento de información, este libro te guiará por los conceptos fundamentales y las habilidades prácticas que necesitas.
+
+### 7 cc54b6b6
+## Lo que aprenderás
+
+### 8 bcbde5e5
+Al terminar este curso, podrás:
+
+### 9 7e1daa0b
+📊 Modelado de datos
+
+### 10 cd700e5b
+Comprender el modelado de datos y las estructuras de las bases de datos, incluidos los diagramas entidad-relación y las técnicas de normalización.
+
+### 11 b2de9a3e
+🗄️ Implementación de un SGBD relacional
+
+### 12 42b4a9d7
+Comprender los sistemas de gestión de bases de datos relacionales e implementarlos con PostgreSQL.
+
+### 13 f5334821
+💻 Dominio de SQL
+
+### 14 c05f68ef
+Escribir consultas SQL, desde sentencias SELECT básicas hasta JOIN avanzados, subconsultas, disparadores (triggers) y procedimientos almacenados.
+
+### 15 a14fdd4e
+🌐 Integración web
+
+### 16 f734538d
+Crear aplicaciones web basadas en bases de datos con Python y Flask.
+
+### 17 60d8fe01
+## Estructura del curso
+
+### 18 d090aaed
+El curso está organizado en **14 módulos**, y cada uno se apoya en los anteriores:
+
+### 19 4cbe30b4
+| Parte | Módulos | Temas |
+|------|---------|--------|
+| **Fundamentos** | 1-4 | Introducción, por qué importan las bases de datos, modelo relacional, modelado entidad-relación, normalización, carga de datos |
+| **SQL en la práctica** | 5-8 | SQL básico, DDL, SQL avanzado, funciones de ventana, vistas, disparadores, ajuste del rendimiento |
+| **Aplicaciones** | 9-12 | Bases de datos en la nube, Python y Flask, planificación de una aplicación web, NoSQL, bases de datos vectoriales, inteligencia de negocios |
+| **Bases de datos y sociedad** | 13-14 | Equidad y justicia, seguridad y privacidad |
+
+### 20 ce748213
+El curso empieza despacio y aumenta el ritmo poco a poco. Si ya tienes experiencia con bases de datos, los primeros módulos pueden servirte de repaso: ¡aprovecha ese tiempo para experimentar más allá de las tareas!
+
+### 21 a524a7c1
+## Este libro es tu lectura obligatoria
+
+### 22 343b35cc
+Todo lo que necesitas para completar los ejercicios y las tareas está en este libro. Cada página de módulo termina con **Lecturas opcionales** de otros libros y de la web; léelas si quieres otra explicación o profundizar, pero no son obligatorias.
+
+### 23 072b45ae
+¿No sabes de qué capítulos depende una tarea? Consulta la [Guía de tareas](appendices/assignment-guide.md).
+
+### 25 616af0d0
+A lo largo del libro, recuadros como este conectan el material técnico con las personas a quienes describen los datos. El módulo 13 reúne todos estos hilos.
+
+### 26 d6a13e4c
+## Cómo usar este libro
+
+### 27 e179ca4b
+Este libro interactivo combina:
+
+### 28 95e80139
+- **📖 Contenido conceptual**: teoría y explicaciones en MyST Markdown
+- **💻 Cuadernos interactivos**: práctica de SQL con celdas de código que puedes ejecutar
+- **📝 Ejercicios**: problemas para reforzar lo que aprendes
+- **🔗 Recursos externos**: enlaces a documentación y materiales complementarios
+
+### 29 6fbacd94
+### Cómo ejecutar los ejemplos de código
+
+### 30 8b466505
+Tienes varias opciones para ejecutar los cuadernos interactivos:
+
+### 31 d802b9bc
+1. **Google Colab** (recomendado para principiantes): haz clic en el ícono del cohete → "Colab" en cualquier página de cuaderno
+2. **Instalación local**: instala PostgreSQL y Jupyter en tu propia computadora
+
+### 32 b7b29a80
+## Software necesario
+
+### 33 65a33cca
+Durante el curso usarás:
+
+### 34 d7fdbf03
+- **PostgreSQL**: nuestro sistema de gestión de bases de datos relacionales
+- **DBeaver**: una herramienta gratuita de administración de bases de datos
+- **Jupyter Notebooks**: para practicar SQL de forma interactiva
+- **Python** (en los últimos módulos): para la integración web
+
+### 35 bdb87f3d
+Consulta [Instalar PostgreSQL](chapters/module01/setup-postgresql.md) e [Instalar DBeaver](chapters/module01/setup-dbeaver.md) para ver las instrucciones de instalación detalladas.
+
+### 36 18dcae2a
+## Datos de ejemplo
+
+### 37 cd967ce0
+A lo largo del curso trabajaremos con varios conjuntos de datos, entre ellos:
+
+### 38 ac4d399f
+- **Biblioteca Pública Prairie Lakes** (nuestro ejemplo principal): sucursales, usuarios, ejemplares, préstamos, reservas, programas y sesiones en computadoras públicas. Construirás, consultarás, optimizarás y auditarás esta base de datos durante todo el curso. Consulta [La base de datos del curso](chapters/module01/course-database.md).
+- **Base de datos de una cafetería**: transacciones, clientes, productos y personal de una cadena de cafeterías con varias sucursales, que usamos para la inteligencia de negocios
+- **Conjuntos de datos públicos reales**: el uso de la Biblioteca Pública de San Francisco (Tarea 1), libros de Goodreads (Ejercicio 4) y otros que elegirás tú
+
+### 39 4fd4602b
+## ¡Comencemos!
+
+### 40 5bcecd5b
+¿Todo listo? Empieza con la [descripción general del Módulo 1](chapters/module01/overview.md).
+
+### 41 f757e30e
+*Este libro se creó con [Jupyter Book](https://jupyterbook.org/) y [MyST Markdown](https://myst-parser.readthedocs.io/).*

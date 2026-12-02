@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MESSY = ROOT / "data/library/patron_signups_messy.csv"
-SKIP_PATTERNS = [r"\btable_name\b", r"FROM table\b", r"\btable1\b", r"\bcte_name\b", r"^\\", r"-- DON'T", r"-- \(simplified", r"\$1\b", r"CREATE EXTENSION vector", r"\bDATABASE\b",
+SKIP_PATTERNS = [r"\btable_name\b", r"FROM table\b", r"\btable1\b", r"\bcte_name\b", r"^\\", r"-- (DON.T|NO )", r"-- \(simplifi", r"\$1\b", r"CREATE EXTENSION vector", r"\bDATABASE\b",
                  r"\bfunction_name\b", r"\bcolumn1\b", r"\.\.\.\s*$", r"^\s*\.\.\."]
 
 

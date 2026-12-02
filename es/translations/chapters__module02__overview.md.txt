@@ -1,0 +1,69 @@
+### 1 a6b7dc3d
+# Módulo 2: Fundamentos de las bases de datos relacionales
+
+### 3 01795f74
+El modelo relacional organiza los datos en tablas conectadas mediante claves. Este módulo explica cómo funciona el modelo, el vocabulario que usarás todo el semestre y las claves y restricciones que hacen que los datos sean confiables.
+
+### 4 af39a383
+## Video: Un dato, un lugar
+
+### 6 5d6091c3
+**Animación del módulo 2 (1:11).** Cómo las claves conectan las tablas para que cada dato se guarde exactamente una vez. Puedes pausarla cuando quieras.
+
+### 8 bb28f0fc
+**Filas e identificadores**
+
+### 9 e82b4c65
+- Cada fila de loans es un préstamo. No guarda el nombre del usuario ni el título del libro, solo identificadores (id) que apuntan a otras tablas.
+
+### 10 747a7fee
+**Sigue la clave**
+
+### 11 3bb323ba
+- patron_id es una clave foránea. Apunta exactamente a una fila de patrons, donde el nombre de cada usuario se guarda una sola vez.
+- item_id apunta a items, que registra de qué título es cada ejemplar y qué sucursal lo posee. Cada salto sigue una clave foránea hasta una clave primaria.
+
+### 12 4df4f926
+**Cambia una fila**
+
+### 13 20f1a972
+- Mateo le pide a la biblioteca que use su nombre preferido. Cambia una sola fila, y todos sus préstamos lo reflejan de inmediato.
+
+### 14 784e3d07
+**La versión de copiar y pegar**
+
+### 15 c79ad075
+- Ahora imagina un diseño que copia el nombre del usuario en cada préstamo en lugar de guardar un id.
+- Si actualizas dos copias y se te pasa la tercera, la base de datos se contradice. ¿Cuál es el nombre correcto? No hay forma de saberlo.
+
+### 16 1ad8cd8c
+**Idea clave:** guarda cada dato una vez y conecta las tablas con claves. Las claves primarias identifican las filas; las claves foráneas apuntan a ellas. Eso es lo que mantiene coherente una base de datos relacional cuando las cosas cambian.
+
+### 19 765b8eae
+- Explicar las tablas, filas, columnas y dominios en términos relacionales
+- Identificar claves primarias, foráneas, candidatas, compuestas, naturales y sustitutas
+- Explicar la integridad de entidad, la integridad referencial y la integridad de dominio
+- Leer el esquema de la PLPL y explicar cómo se conectan sus tablas
+
+### 21 1963ef25
+1. El modelo relacional
+2. Claves
+3. Restricciones de integridad
+
+### 24 65cf40f0
+- [El modelo relacional](relational-model.md)
+- [Claves y restricciones](keys-constraints.md)
+
+### 27 6131dd19
+- Entrega del **Ejercicio 1**
+- Comienza el **Ejercicio 2**: Diseño de diagramas entidad-relación para PostgreSQL
+- **Foro de discusión semanal**
+
+### 30 37cc8f21
+- Watt, A. (2014). *Database design* (2.ª ed.), capítulo 7, "The Relational Data Model". BCcampus. [Gratis en línea](https://opentextbc.ca/dbdesign01/chapter/chapter-7-the-relational-data-model/) (en inglés)
+- Garcia-Molina, H., Ullman, J. D., & Widom, J. (2008). *Database systems: The complete book*, capítulo 1. (En Canvas).
+- Rob & Coronel, capítulo 3, "The Relational Database Model". (En Canvas).
+- Silberschatz, A., Korth, H. F., & Sudarshan, S. (2020). *Database system concepts* (7.ª ed.), capítulo 2. (En Canvas).
+
+### 31 5b8a5885
+Comienza con [El modelo relacional](relational-model.md).

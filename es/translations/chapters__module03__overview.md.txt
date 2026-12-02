@@ -1,0 +1,33 @@
+### 1 5e0aaf28
+# Módulo 3: Modelado entidad-relación
+
+### 3 7a23cc35
+Antes de construir las tablas, quienes diseñan bases de datos las dibujan. Este módulo te enseña a convertir una descripción del mundo en un diagrama entidad-relación (DER; en inglés, *ERD*) con la notación de pata de gallo (*crow's foot*), el plano de cada base de datos que construirás.
+
+### 6 d99ead97
+- Identificar entidades, atributos y relaciones en un escenario
+- Determinar la cardinalidad y la participación
+- Dibujar diagramas entidad-relación con la notación de pata de gallo
+- Resolver las relaciones de muchos a muchos con tablas de unión
+- Traducir un diagrama entidad-relación a tablas de PostgreSQL
+
+### 8 7b8c33e0
+1. Conceptos del modelado entidad-relación
+2. La notación de pata de gallo y la cardinalidad
+3. Del diagrama al esquema
+
+### 11 f21439f6
+- [Modelado entidad-relación](er-modeling.md)
+- [Dibujar diagramas entidad-relación](er-diagrams.md)
+
+### 14 8681d810
+- Entrega del **Ejercicio 2**: Diseño de diagramas entidad-relación para PostgreSQL
+- **Foro de discusión semanal**
+
+### 17 831177c8
+- Rob & Coronel, capítulo 4, "Entity Relationship (ER) Modeling". (En Canvas).
+- Vidhya et al., capítulo 2, "Data Models". [ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/reader.action?docID=5248352&ppg=10#ppg=36)
+- Silberschatz et al., capítulo 6, "Database Design Using the E-R Model". (En Canvas).
+
+### 18 dbedf583
+Comienza con [Modelado entidad-relación](er-modeling.md).
