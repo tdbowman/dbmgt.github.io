@@ -1,0 +1,150 @@
+### 1 956850a0
+# Práctica: fundamentos de SQL
+
+### 2 9b24dcf4
+¡Te damos la bienvenida a tu primer laboratorio interactivo de SQL! En este cuaderno practicarás sentencias SELECT con nuestra **base de datos de la cafetería**.
+
+### 4 c5fb0cc8
+Al completar este cuaderno podrás:
+- Crear una base de datos y una tabla en PostgreSQL
+- Importar datos desde un archivo CSV
+- Escribir y ejecutar consultas SELECT
+- Filtrar, ordenar y limitar resultados
+
+### 5 7b7025fd
+## Parte 0: Configuración de la base de datos
+
+### 6 50a2baef
+### Elegir el kernel de Python
+
+### 7 f0b843f7
+Antes de ejecutar cualquier código, asegúrate de tener seleccionado un **kernel de Python**:
+
+### 8 2dbd0e18
+- **Jupyter Notebook:** Kernel → Change kernel → Python 3
+- **JupyterLab:** haz clic en el nombre del kernel arriba a la derecha → selecciona Python 3
+- **VS Code:** haz clic en Select Kernel → Python Environments
+
+### 9 658bbde5
+### Pasos de configuración
+
+### 10 a6befd51
+1. Instalar los paquetes necesarios
+2. Cargar la extensión SQL
+3. Crear nuestra base de datos
+4. Importar los datos desde el CSV
+
+### 13 a279de05
+Instalar los paquetes necesarios (una sola vez)
+
+### 15 5e840972
+**⚠️ ¡DEBES ejecutar esta celda antes de cualquier celda SQL!**
+
+### 16 4c8c37e5
+Cargar la extensión SQL
+
+### 19 75acd07e
+**Reemplaza `yourpassword` por tu contraseña real de PostgreSQL.**
+
+### 20 9692c795
+Conectarse a PostgreSQL
+
+### 21 aeedc12c
+Crear la base de datos (ignora el error si ya existe)
+
+### 22 c24bf0a7
+Conectarse a nuestra base de datos
+
+### 23 c6253535
+### Paso 4: Importar datos desde un CSV
+
+### 24 848ff98f
+Leer el CSV (ajusta la ruta si hace falta)
+
+### 25 3f17b900
+Limpiar los nombres de las columnas
+
+### 26 c37fd538
+Importar a PostgreSQL
+
+### 27 41aefbec
+Verificar la importación
+
+### 28 75752950
+## ✅ ¡Configuración terminada! ¡A consultar!
+
+### 29 ad1912ae
+## Parte 1: Consultas SELECT básicas
+
+### 30 5785f6a7
+Ver las primeras 5 filas
+
+### 31 a95eb5a6
+Seleccionar columnas específicas
+
+### 32 760cb9cf
+### 🎯 Ejercicio 1
+
+### 33 d1b748a5
+Selecciona `transaction_date`, `product`, `quantity` y `line_item_amount`. Muestra 10 filas.
+
+### 35 9398ea21
+## Parte 2: Filtrar con WHERE
+
+### 36 576583ae
+Encontrar las bebidas
+
+### 37 1af05f38
+Varias condiciones
+
+### 38 5bf1ab76
+### 🎯 Ejercicio 2
+
+### 39 2c8150f2
+Encuentra todos los productos de la categoría **Food** que cuestan entre **$2.00 y $4.00**.
+
+### 41 8e6ac6dd
+## Parte 3: Ordenar con ORDER BY
+
+### 42 cd2ea2c4
+Los productos más caros
+
+### 43 0e4a60a9
+### 🎯 Ejercicio 3
+
+### 44 6e6d2483
+Encuentra las **5 bebidas más baratas**.
+
+### 46 02a49697
+## Parte 4: Valores únicos con DISTINCT
+
+### 47 6f0357b5
+Categorías de producto únicas
+
+### 48 a7447f96
+### 🎯 Ejercicio 4
+
+### 49 e9646132
+¿Qué **ciudades de tiendas** distintas hay en nuestros datos?
+
+### 52 8ea22f18
+### Desafío 1
+
+### 53 822ae7b9
+Encuentra las 10 transacciones de mayor valor. Muestra el nombre del empleado, el producto, el importe y la ciudad.
+
+### 55 c7cc318b
+### Desafío 2
+
+### 56 5e12fa62
+Encuentra los productos de café con cantidad >= 2. Usa LIKE para buscar en los nombres de los productos.
+
+### 59 b26759af
+✅ SELECT con columnas específicas  
+✅ WHERE para filtrar  
+✅ ORDER BY para ordenar  
+✅ LIMIT para limitar las filas  
+✅ DISTINCT para los valores únicos  
+
+### 60 b9711757
+**Siguiente:** módulo 6: ¡crear y modificar tablas!

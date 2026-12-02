@@ -1,0 +1,38 @@
+### 1 16d8e250
+# Módulo 5: SQL básico
+
+### 3 c79c226b
+SQL es la manera de comunicarte con una base de datos relacional. Este módulo presenta el lenguaje, las cuatro operaciones CRUD y la sentencia `SELECT` a fondo, usando la base de datos de la biblioteca PLPL.
+
+### 6 9c106c28
+- Clasificar los comandos de SQL como DDL, DML, DCL o TCL
+- Escribir sentencias INSERT, UPDATE y DELETE de forma segura
+- Filtrar, ordenar y limitar resultados con SELECT
+- Manejar NULL correctamente
+- Explicar el orden en que SQL procesa una consulta
+
+### 8 f746d320
+1. Introducción a SQL y a CRUD
+2. SELECT, WHERE, ORDER BY, LIMIT, DISTINCT
+3. Cuaderno de práctica
+
+### 11 298109fa
+- [Introducción a SQL](sql-intro.md)
+- [Sentencias SELECT](select-statements.md)
+- [Práctica: fundamentos de SQL (cuaderno)](sql-practice.ipynb)
+
+### 14 a17feb91
+- Entrega del **Ejercicio 3**
+- Comienza el **Ejercicio 4**: Escritura de consultas SQL en PostgreSQL
+- Comienza la **Tarea 1**: Manipulación y consulta de datos con SQL
+- **Foro de discusión semanal**
+
+### 17 8aad2f34
+- Rob & Coronel, capítulo 7, "Introduction to Structured Query Language". (En Canvas).
+- Vidhya et al., capítulo 4, "SQL Fundamentals". [ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/reader.action?docID=5248352&ppg=10#ppg=84)
+- [PostgreSQL: SQL Commands](https://www.postgresql.org/docs/current/sql-commands.html) (en inglés)
+- [Tutorial de PostgreSQL de W3Schools](https://www.w3schools.com/postgresql/postgresql_intro.php) (en inglés)
+- Bowman, T. D. [Cuaderno SQL Cheat Sheet](https://github.com/tdbowman/INF751-DBManagement/blob/main/SQL_Cheat_Sheet.ipynb) y la [Guía rápida de SQL](../../appendices/sql-cheat-sheet.md) de este libro
+
+### 18 bf287d9d
+Comienza con [Introducción a SQL](sql-intro.md).

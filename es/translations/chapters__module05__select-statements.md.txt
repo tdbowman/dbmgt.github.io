@@ -1,0 +1,212 @@
+### 1 2f07fc1c
+# Sentencias SELECT
+
+### 2 346345eb
+`SELECT` recupera datos de una o más tablas. Es el comando de SQL que más vas a escribir, y este capítulo lo trata a fondo. Todos los ejemplos usan la base de datos de la biblioteca PLPL:
+
+### 3 1b62c624
+## Sintaxis básica
+
+### 4 181b0e1f
+Solo `SELECT` y `FROM` son obligatorias. Las cláusulas deben aparecer en este orden.
+
+### 5 f0e9900c
+## Elegir columnas
+
+### 6 7f08a62a
+Todas las columnas (útil para explorar; evítalo en las consultas terminadas)
+
+### 7 78c9dc47
+Columnas específicas
+
+### 8 6003bff5
+### Cálculos y alias
+
+### 9 0c16e0b8
+Puedes calcular valores nuevos y ponerles nombre con `AS`:
+
+### 10 02e0a299
+las comillas dobles permiten espacios y mayúsculas
+
+### 11 724b491d
+## Filtrar con `WHERE`
+
+### 12 eccaf34a
+### Operadores de comparación
+
+### 13 4eb69106
+| Operador | Significado |
+|----------|---------|
+| `=` | Igual a |
+| `<>` o `!=` | Distinto de |
+| `<`, `>` | Menor que, mayor que |
+| `<=`, `>=` | Menor o igual que, mayor o igual que |
+
+### 14 d4604e0f
+### `AND`, `OR`, `NOT`
+
+### 15 d02aca05
+Las dos condiciones: libros en español
+
+### 16 e4039eb2
+Cualquiera de las dos: audiolibros o libros electrónicos
+
+### 17 24048c04
+Negación
+
+### 18 d2a4f4cd
+`AND` se evalúa antes que `OR`, así que **usa paréntesis** siempre que los combines:
+
+### 19 9aedc3b8
+Títulos juveniles o infantiles que ADEMÁS están en español
+
+### 20 10c6c415
+Sin los paréntesis, esa consulta devolvería todos los títulos juveniles en cualquier idioma, más los títulos infantiles en español.
+
+### 21 7e7977a3
+## Operadores especiales
+
+### 22 56adfaed
+### `BETWEEN`
+
+### 23 f3c0197b
+Publicados de 2000 a 2009 (BETWEEN incluye los dos extremos)
+
+### 24 bbfed8da
+Con marcas de tiempo, `BETWEEN '2026-03-01' AND '2026-03-31'` *deja fuera* casi todo el 31 de marzo, porque `'2026-03-31'` significa la medianoche al inicio de ese día. Para fechas y horas, usa `>= inicio AND < día_siguiente_al_final`:
+`WHERE checked_out_at >= '2026-03-01' AND checked_out_at < '2026-04-01'`
+
+### 25 97bb61ba
+### `IN`
+
+### 26 78c142da
+### `LIKE` e `ILIKE` (coincidencia de patrones)
+
+### 27 5b6c9ed1
+| Patrón | Coincide con |
+|---------|---------|
+| `%` | Cualquier secuencia de caracteres, incluso ninguna |
+| `_` | Exactamente un carácter |
+
+### 28 05183a7c
+empieza con "The "
+
+### 29 43de1f4a
+termina en ": A Novel"
+
+### 30 09e059fa
+contiene "River"
+
+### 31 1c1e0c26
+ILIKE no distingue mayúsculas y minúsculas (PostgreSQL)
+
+### 32 d4287423
+`LIKE` compara caracteres, no significados: `'%garden%'` encuentra "Gardening", pero `'%gardens%'` no. El módulo 12 muestra la búsqueda de texto completo, que lo hace mejor.
+
+### 33 7277c836
+### `IS NULL` e `IS NOT NULL`
+
+### 34 c185bcd1
+`NULL` significa **desconocido o faltante**, no cero ni cadena vacía. No puedes comprobarlo con `=`:
+
+### 35 4b57c8c5
+Incorrecto: no devuelve nada, porque NULL = NULL no es verdadero (es desconocido)
+
+### 36 3039f21d
+Correcto: ejemplares que siguen prestados
+
+### 37 16b20247
+Usuarios que dieron un correo electrónico
+
+### 38 f8136dae
+## Ordenar con `ORDER BY`
+
+### 39 dfc15d42
+DESC = de mayor a menor; ASC (el predeterminado) = de menor a mayor
+
+### 40 1b498a5a
+Ordenar por varias columnas: los más recientes primero y, dentro de cada año, en orden alfabético
+
+### 41 df79ae63
+Puedes ordenar por un alias
+
+### 42 dfe129c6
+Sin `ORDER BY`, **el orden de las filas no está garantizado**, aunque parezca constante. Si el orden importa, pídelo.
+
+### 43 e6561b47
+Los `NULL` quedan *al final* en orden ascendente y *al principio* en orden descendente. Puedes cambiarlo con `NULLS FIRST` o `NULLS LAST`:
+
+### 44 9390dce2
+## Limitar los resultados
+
+### 45 01ad1866
+Los 10 ejemplares más caros
+
+### 46 30007efd
+Los 10 siguientes (filas 11 a 20), como cuando una página web muestra la "página 2"
+
+### 47 5b47e3f7
+`LIMIT` sin `ORDER BY` te da *unas* 10 filas cualesquiera, no las 10 "primeras".
+
+### 48 f42e4c04
+## Eliminar duplicados con `DISTINCT`
+
+### 49 f44cd4fb
+¿Qué formatos existen?
+
+### 50 294a1530
+¿Qué combinaciones de formato y público existen?
+
+### 51 be075dc9
+## Todo junto
+
+### 52 ffc1f950
+Los 15 libros para adultos más recientes en español o en polaco
+
+### 53 5adbdb21
+## El orden en que SQL ejecuta una consulta
+
+### 54 df663c47
+Tú *escribes* `SELECT` primero, pero PostgreSQL *procesa* las cláusulas en otro orden:
+
+### 55 16b61d76
+| Paso | Cláusula | Qué sucede |
+|---:|---|---|
+| 1 | `FROM` (y `JOIN`) | Se eligen las tablas |
+| 2 | `WHERE` | Se conservan solo las filas que cumplen la condición |
+| 3 | `GROUP BY` | Se forman los grupos (módulo 7) |
+| 4 | `HAVING` | Se conservan solo los grupos que cumplen la condición |
+| 5 | `SELECT` | Se calculan las columnas de salida y los alias |
+| 6 | `DISTINCT` | Se eliminan los duplicados |
+| 7 | `ORDER BY` | Se ordena |
+| 8 | `LIMIT` / `OFFSET` | Se recorta el resultado |
+
+### 56 c2eb004e
+Esto explica un error común: **no puedes** usar un alias del `SELECT` en el `WHERE` (el paso 2 ocurre antes de que el alias exista en el paso 5), pero **sí puedes** usarlo en `ORDER BY` (paso 7).
+
+### 57 53e81acc
+Error: column "age" does not exist
+
+### 58 a835b73d
+Funciona: repite la expresión
+
+### 60 0463c90c
+Escribe una consulta para cada inciso. Inténtalo antes de revisar el [cuaderno interactivo](sql-practice.ipynb).
+
+### 61 c3bc1a45
+1. Todas las sucursales, en orden alfabético, con sus fechas de apertura.
+2. Los usuarios cuyo `card_status` es `'expired'`, con su nombre para mostrar y su fecha de registro.
+3. Los títulos que contienen "Map" en cualquier parte, sin distinguir mayúsculas y minúsculas.
+4. Los 5 ejemplares más antiguos que siguen en la colección (`status` distinto de `'withdrawn'`), según `acquired_on`.
+5. Los programas de la categoría `'esl'` con asistencia mayor que 20, los más recientes primero.
+6. Cada `language_code` distinto de `titles`.
+
+### 63 baae81d2
+`WHERE email IS NOT NULL` parece un filtro inofensivo. Pero si una biblioteca envía su encuesta solo a los usuarios con correo electrónico, deja fuera sin decirlo al 16% de los usuarios de la PLPL que no tienen uno, que probablemente son los que menos acceso a internet tienen. Cada cláusula `WHERE` decide quién aparece en tus resultados. Pregúntate a quién deja fuera.
+
+### 65 98234cac
+- Documentación de PostgreSQL: [Querying a Table](https://www.postgresql.org/docs/current/tutorial-select.html), [SELECT](https://www.postgresql.org/docs/current/sql-select.html), [Pattern Matching](https://www.postgresql.org/docs/current/functions-matching.html) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 7, secciones sobre `SELECT` (en Canvas)
+
+### 66 5fa178a0
+**Siguiente:** [Práctica de SQL: cuaderno de Jupyter](sql-practice.ipynb)
