@@ -1,266 +1,257 @@
-# Subqueries
+# Subqueries and CTEs
 
-## What is a Subquery?
+## What is a subquery?
 
-A **subquery** (or nested query) is a query inside another query. The inner query runs first, and its result is used by the outer query.
+A **subquery** is a query inside another query. It lets you use the answer to one question as part of another:
+
+> "Which items cost more than **the average item**?"
 
 ```sql
-SELECT * FROM products
-WHERE price > (SELECT AVG(price) FROM products);
+SET search_path TO library;
+
+SELECT barcode, cost
+FROM items
+WHERE cost > (SELECT avg(cost) FROM items);   -- the subquery runs first and returns one number
 ```
+
+A subquery always goes in parentheses.
+
+## Three shapes of subquery
+
+What a subquery returns decides where you can use it.
+
+### 1. Scalar: one value
+
+```sql
+-- The most recent checkout date
+SELECT max(checked_out_at) FROM loans;
+```
+
+Use it anywhere a single value fits, such as a comparison or a `SELECT` column.
+
+### 2. Column: a list of values
+
+```sql
+-- Branch ids in neighborhoods with median income under $60,000
+SELECT b.branch_id
+FROM branches AS b
+JOIN neighborhoods AS n ON n.neighborhood_id = b.neighborhood_id
+WHERE n.median_household_income < 60000;
+```
+
+Use it with `IN`, `ANY`, or `ALL`.
+
+### 3. Table: rows and columns
+
+Use it in `FROM`, as if it were a table. It needs an alias.
+
+## Where subqueries go
+
+### In `WHERE`
+
+```sql
+-- Patrons whose home branch is in a lower-income neighborhood
+SELECT display_name
+FROM patrons
+WHERE home_branch_id IN (
+    SELECT b.branch_id
+    FROM branches AS b
+    JOIN neighborhoods AS n ON n.neighborhood_id = b.neighborhood_id
+    WHERE n.median_household_income < 60000
+)
+LIMIT 10;
+```
+
+### In `SELECT`
+
+```sql
+-- Each branch with its share of all items
+SELECT b.name,
+       (SELECT count(*) FROM items AS i WHERE i.branch_id = b.branch_id) AS items,
+       round(100.0 * (SELECT count(*) FROM items AS i WHERE i.branch_id = b.branch_id)
+                    / (SELECT count(*) FROM items), 1)                    AS pct_of_collection
+FROM branches AS b
+ORDER BY items DESC;
+```
+
+### In `FROM` (a derived table)
+
+```sql
+-- Average number of loans per patron, by card status
+SELECT p.card_status, round(avg(per_patron.loans), 1) AS avg_loans
+FROM (SELECT patron_id, count(*) AS loans FROM loans GROUP BY patron_id) AS per_patron
+JOIN patrons AS p ON p.patron_id = per_patron.patron_id
+GROUP BY p.card_status;
+```
+
+### In `HAVING`
+
+```sql
+-- Branches that ran more programs than the average branch
+SELECT branch_id, count(*) AS programs
+FROM programs
+GROUP BY branch_id
+HAVING count(*) > (SELECT count(*)::numeric / count(DISTINCT branch_id) FROM programs);
+```
+
+## Subquery operators
+
+### `IN` and `NOT IN`
+
+```sql
+-- Titles that have at least one Spanish-language subject heading attached
+SELECT title
+FROM titles
+WHERE title_id IN (
+    SELECT ts.title_id
+    FROM title_subjects AS ts
+    JOIN subjects AS s ON s.subject_id = ts.subject_id
+    WHERE s.heading = 'Spanish language materials'
+)
+LIMIT 10;
+```
+
+```{warning}
+**`NOT IN` and `NULL` don't mix.** If the subquery's list contains even one `NULL`, `x NOT IN (list)` is never true, and the query returns **no rows**, with no error. `computer_sessions.patron_id` is `NULL` for guest passes, so this returns nothing:
+
+`SELECT count(*) FROM patrons WHERE patron_id NOT IN (SELECT patron_id FROM computer_sessions);`
+
+Use `NOT EXISTS` instead (below), or filter out the `NULL`s inside the subquery.
+```
+
+### `EXISTS` and `NOT EXISTS`
+
+`EXISTS` asks "is there at least one matching row?" It doesn't care what the row contains, so people write `SELECT 1`.
+
+```sql
+-- Patrons who have used a public computer
+SELECT count(*)
+FROM patrons AS p
+WHERE EXISTS (SELECT 1 FROM computer_sessions AS s WHERE s.patron_id = p.patron_id);
+
+-- Patrons who have never used one (NULL-safe, unlike NOT IN)
+SELECT count(*)
+FROM patrons AS p
+WHERE NOT EXISTS (SELECT 1 FROM computer_sessions AS s WHERE s.patron_id = p.patron_id);
+```
+
+### `ANY` and `ALL`
+
+```sql
+-- Items that cost more than ANY item at Southside (more than the cheapest one there)
+SELECT count(*) FROM items
+WHERE cost > ANY (SELECT cost FROM items WHERE branch_id = 6);
+
+-- Items that cost more than ALL items at Southside (more than the most expensive one)
+SELECT count(*) FROM items
+WHERE cost > ALL (SELECT cost FROM items WHERE branch_id = 6);
+```
+
+`> ANY` means the same as `> min(...)`, and `> ALL` means the same as `> max(...)`. Many people find `min` and `max` clearer.
+
+## Correlated subqueries
+
+The subqueries so far run once. A **correlated** subquery refers to the outer query, so it runs once *for each outer row*:
+
+```sql
+-- Each patron's most recent loan date
+SELECT p.display_name,
+       (SELECT max(l.checked_out_at)
+        FROM loans AS l
+        WHERE l.patron_id = p.patron_id) AS last_loan     -- p comes from the outer query
+FROM patrons AS p
+LIMIT 10;
+```
+
+Correlated subqueries are easy to write and read, but on large tables they can be very slow: in [Performance Tuning](../module08/performance-tuning.md), rewriting one as a join made a query more than 200 times faster. If a query with a correlated subquery is slow, try a `JOIN` with `GROUP BY`, or a window function.
+
+## Common table expressions (`WITH`)
+
+Nesting subqueries inside subqueries quickly gets hard to read. A **common table expression** (CTE) names a subquery up front, so you can build a query in readable steps:
+
+```sql
+WITH loans_per_patron AS (
+    SELECT patron_id, count(*) AS loans
+    FROM loans
+    GROUP BY patron_id
+),
+heavy_borrowers AS (
+    SELECT patron_id
+    FROM loans_per_patron
+    WHERE loans >= 50
+)
+SELECT b.name AS home_branch, count(*) AS heavy_borrowers
+FROM heavy_borrowers AS h
+JOIN patrons  AS p ON p.patron_id = h.patron_id
+JOIN branches AS b ON b.branch_id = p.home_branch_id
+GROUP BY b.name
+ORDER BY heavy_borrowers DESC;
+```
+
+Read it top to bottom like a recipe: first count loans per patron, then keep the heavy borrowers, then count them by branch. Each step can be tested on its own. CTEs are used throughout the rest of this book; Module 12 also shows **recursive** CTEs, which can follow chains of relationships.
+
+## Subquery or JOIN?
+
+Many questions can be answered either way:
+
+```sql
+-- Subquery
+SELECT display_name FROM patrons
+WHERE home_branch_id IN (SELECT branch_id FROM branches WHERE public_computers > 20);
+
+-- Join
+SELECT p.display_name
+FROM patrons AS p
+JOIN branches AS b ON b.branch_id = p.home_branch_id
+WHERE b.public_computers > 20;
+```
+
+| Use a subquery or CTE when... | Use a join when... |
+|---|---|
+| You're filtering by a list or checking existence (`IN`, `EXISTS`) | You need columns from both tables in the output |
+| You need an aggregate first, then a comparison | Performance matters on large tables and the subquery is correlated |
+| Step-by-step logic is easier to read | The relationship is a simple foreign key |
+
+PostgreSQL's planner often turns `IN` and `EXISTS` subqueries into joins internally, so for those, choose whichever reads more clearly.
+
+## Common patterns
+
+### The row with the maximum value
+
+```sql
+-- The single most expensive item
+SELECT barcode, cost FROM items
+WHERE cost = (SELECT max(cost) FROM items);
+```
+
+### Top N per group
+
+```sql
+-- The most recent program at each branch (PostgreSQL's DISTINCT ON)
+SELECT DISTINCT ON (branch_id) branch_id, title, starts_at
+FROM programs
+ORDER BY branch_id, starts_at DESC;
+```
+
+For top *N* per group (not just top 1), use `rank()` in a window function; see [Window Functions](window-functions.md).
+
+## Practice
+
+1. Find patrons who have placed a hold but never borrowed anything. Write it once with `NOT EXISTS` and once with `LEFT JOIN ... IS NULL`.
+2. Which titles have more copies than the average title?
+3. Using a CTE, find each branch's busiest month for computer sessions.
+4. Show the `NOT IN` trap: count patrons `NOT IN` the patron ids from `computer_sessions`. Then fix it two different ways.
+
+```{admonition} Data & Society
+:class: seealso
+The `NOT IN` trap is a small example of a big pattern: **`NULL`s represent people too.** The `NULL` patron ids in `computer_sessions` are guest-pass users: often people without a library card, and often the people the library most wants to reach. A query that mishandles `NULL` doesn't just return a wrong number; it erases them from the analysis.
+```
+
+## Optional Readings
+
+- PostgreSQL Documentation: [Subquery Expressions](https://www.postgresql.org/docs/current/functions-subquery.html), [WITH Queries (Common Table Expressions)](https://www.postgresql.org/docs/current/queries-with.html)
+- Rob & Coronel, *Database Systems*, Chapter 8, sections on subqueries (on Canvas)
 
 ---
 
-## Types of Subqueries
-
-### 1. Scalar Subquery
-Returns a **single value** (one row, one column).
-
-```sql
--- Products above average price
-SELECT name, price
-FROM products
-WHERE price > (SELECT AVG(price) FROM products);
-```
-
-```sql
--- Most expensive product's name
-SELECT name
-FROM products
-WHERE price = (SELECT MAX(price) FROM products);
-```
-
-### 2. Column Subquery
-Returns a **single column** (multiple rows).
-
-```sql
--- Products in categories with 'Coffee' in name
-SELECT name, price
-FROM products
-WHERE category_id IN (
-    SELECT category_id 
-    FROM categories 
-    WHERE name LIKE '%Coffee%'
-);
-```
-
-### 3. Table Subquery
-Returns a **table** (multiple rows and columns).
-
-```sql
--- Average order value by customer
-SELECT c.name, order_totals.avg_total
-FROM customers c
-JOIN (
-    SELECT customer_id, AVG(total) AS avg_total
-    FROM orders
-    GROUP BY customer_id
-) AS order_totals ON c.customer_id = order_totals.customer_id;
-```
-
----
-
-## Subquery Locations
-
-### In WHERE Clause
-```sql
-SELECT * FROM products
-WHERE price > (SELECT AVG(price) FROM products);
-```
-
-### In SELECT Clause
-```sql
-SELECT 
-    name,
-    price,
-    (SELECT AVG(price) FROM products) AS avg_price,
-    price - (SELECT AVG(price) FROM products) AS diff_from_avg
-FROM products;
-```
-
-### In FROM Clause (Derived Table)
-```sql
-SELECT dept_name, avg_salary
-FROM (
-    SELECT department_id, AVG(salary) AS avg_salary
-    FROM employees
-    GROUP BY department_id
-) AS dept_stats
-JOIN departments d ON dept_stats.department_id = d.department_id;
-```
-
-### In HAVING Clause
-```sql
-SELECT category_id, AVG(price) AS avg_price
-FROM products
-GROUP BY category_id
-HAVING AVG(price) > (SELECT AVG(price) FROM products);
-```
-
----
-
-## Subquery Operators
-
-### IN / NOT IN
-```sql
--- Customers who have placed orders
-SELECT name FROM customers
-WHERE customer_id IN (SELECT customer_id FROM orders);
-
--- Customers who have NOT placed orders
-SELECT name FROM customers
-WHERE customer_id NOT IN (SELECT customer_id FROM orders);
-```
-
-### EXISTS / NOT EXISTS
-Tests whether subquery returns any rows (often faster than IN).
-
-```sql
--- Customers who have placed orders
-SELECT c.name 
-FROM customers c
-WHERE EXISTS (
-    SELECT 1 FROM orders o 
-    WHERE o.customer_id = c.customer_id
-);
-
--- Customers with no orders
-SELECT c.name 
-FROM customers c
-WHERE NOT EXISTS (
-    SELECT 1 FROM orders o 
-    WHERE o.customer_id = c.customer_id
-);
-```
-
-### ANY / SOME
-True if condition is true for ANY row.
-
-```sql
--- Products cheaper than ANY product in 'Premium' category
-SELECT name, price
-FROM products
-WHERE price < ANY (
-    SELECT price FROM products 
-    WHERE category = 'Premium'
-);
-```
-
-### ALL
-True if condition is true for ALL rows.
-
-```sql
--- Products cheaper than ALL products in 'Premium' category
-SELECT name, price
-FROM products
-WHERE price < ALL (
-    SELECT price FROM products 
-    WHERE category = 'Premium'
-);
-```
-
----
-
-## Correlated Subqueries
-
-A **correlated subquery** references the outer query. It runs once per outer row.
-
-```sql
--- Products with price above their category's average
-SELECT p1.name, p1.price, p1.category_id
-FROM products p1
-WHERE p1.price > (
-    SELECT AVG(p2.price)
-    FROM products p2
-    WHERE p2.category_id = p1.category_id  -- References outer query!
-);
-```
-
-```sql
--- Latest order for each customer
-SELECT *
-FROM orders o1
-WHERE order_date = (
-    SELECT MAX(order_date)
-    FROM orders o2
-    WHERE o2.customer_id = o1.customer_id
-);
-```
-
----
-
-## Subquery vs JOIN
-
-Often you can write the same logic either way:
-
-**Subquery:**
-```sql
-SELECT name FROM customers
-WHERE customer_id IN (
-    SELECT customer_id FROM orders 
-    WHERE total > 100
-);
-```
-
-**JOIN:**
-```sql
-SELECT DISTINCT c.name 
-FROM customers c
-JOIN orders o ON c.customer_id = o.customer_id
-WHERE o.total > 100;
-```
-
-### When to Use Each
-
-| Use Subquery When | Use JOIN When |
-|-------------------|---------------|
-| Only need data from outer table | Need data from both tables |
-| Simple existence check | Complex relationships |
-| Aggregating for comparison | Better readability |
-
----
-
-## Common Subquery Patterns
-
-### Find Max/Min Row
-```sql
--- Highest-paid employee
-SELECT * FROM employees
-WHERE salary = (SELECT MAX(salary) FROM employees);
-```
-
-### Top N Per Group
-```sql
--- Top 3 products per category
-SELECT * FROM products p1
-WHERE (
-    SELECT COUNT(*) FROM products p2
-    WHERE p2.category_id = p1.category_id
-      AND p2.price > p1.price
-) < 3;
-```
-
-### Running Total (Pre-Window Functions)
-```sql
-SELECT 
-    order_date,
-    total,
-    (SELECT SUM(total) FROM orders o2 
-     WHERE o2.order_date <= o1.order_date) AS running_total
-FROM orders o1;
-```
-
----
-
-## Summary
-
-| Subquery Type | Returns | Use With |
-|---------------|---------|----------|
-| Scalar | Single value | =, >, <, etc. |
-| Column | Single column | IN, ANY, ALL |
-| Table | Multiple columns | FROM, JOIN |
-| Correlated | Depends on outer | EXISTS, comparisons |
-
----
-
-**Next:** [Aggregation Functions](aggregation.md)
+**Next:** [Aggregation](aggregation.md)
