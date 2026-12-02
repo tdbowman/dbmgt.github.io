@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MESSY = ROOT / "data/library/patron_signups_messy.csv"
-SKIP_PATTERNS = [r"\btable_name\b", r"FROM table\b", r"-- DON'T", r"-- \(simplified", r"\$1\b", r"CREATE EXTENSION vector", r"\bDATABASE\b",
+SKIP_PATTERNS = [r"\btable_name\b", r"FROM table\b", r"\btable1\b", r"\bcte_name\b", r"^\\", r"-- DON'T", r"-- \(simplified", r"\$1\b", r"CREATE EXTENSION vector", r"\bDATABASE\b",
                  r"\bfunction_name\b", r"\bcolumn1\b", r"\.\.\.\s*$", r"^\s*\.\.\."]
 
 
@@ -53,23 +53,37 @@ def run_file(rel):
     code, err = psql("postgres", f'CREATE DATABASE "{db}" TEMPLATE library_db;')
     if code:
         return 0, 0, [f"could not create test database: {err}"]
-    problems, ran = [], 0
+    # Run the whole chapter in ONE session, the way a student works through a page in a
+    # single DBeaver editor: transactions and SET ROLE carry over from block to block.
+    script, kept = ["\\set ON_ERROR_STOP 0", "SET search_path TO practice, library, public;"], []
     for i, b in enumerate(blocks, 1):
         if ";" not in b or any(re.search(p, b, re.M) for p in SKIP_PATTERNS):
             continue
         sql = b
         if "CREATE TABLE signups_raw" in sql:
             sql += f"\n\\copy practice.signups_raw FROM '{MESSY}' WITH (FORMAT csv, HEADER true)\n"
+        script.append(f"\\echo @@BLOCK {i}")
+        script.append(sql)
+        kept.append((i, b))
+    env = dict(os.environ)
+    # merge stderr into stdout so each error lands after its block's @@BLOCK marker
+    merged = subprocess.run(["bash", "-c", f'psql -X -q -d "{db}" 2>&1'], input="\n".join(script),
+                            capture_output=True, text=True, env=env).stdout
+    errors_by_block, current = {}, None
+    for line in merged.splitlines():
+        m = re.match(r"@@BLOCK (\d+)$", line)
+        if m:
+            current = int(m.group(1))
+        elif "ERROR:" in line and current is not None:
+            errors_by_block.setdefault(current, []).append(line.split("ERROR:", 1)[1].strip())
+    problems, ran = [], len(kept)
+    for i, b in kept:
         expect_error = bool(re.search(r"--\s*(ERROR|Error)\b", b))
-        # run each statement-block in its own session; search_path persists only via SET in the block,
-        # so start every block in the library schema (as the book tells students to)
-        code, err = psql(db, "SET search_path TO practice, library, public;\n" + sql)
-        ran += 1
-        if expect_error and code == 0:
+        errs = errors_by_block.get(i, [])
+        if expect_error and not errs:
             problems.append(f"block {i}: expected an error but it succeeded\n{b[:200]}")
-        elif not expect_error and code != 0:
-            first = next((l for l in err.splitlines() if "ERROR" in l), err[:200])
-            problems.append(f"block {i}: {first}\n{b[:300]}")
+        elif not expect_error and errs:
+            problems.append(f"block {i}: {errs[0]}\n{b[:300]}")
     psql("postgres", f'DROP DATABASE IF EXISTS "{db}";')
     return len(blocks), ran, problems
 

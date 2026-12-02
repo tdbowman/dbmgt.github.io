@@ -1,239 +1,240 @@
-# Business Intelligence
+# Business Intelligence and Data Warehousing
 
-## What is Business Intelligence?
+## What is business intelligence?
 
-**Business Intelligence (BI)** transforms raw data into actionable insights for better decision-making.
+**Business intelligence (BI)** is the practice of turning an organization's data into information people can act on: reports, dashboards, and analyses that answer questions like *Is circulation growing? Which branches need more computers? Did going fine-free bring patrons back?*
 
-Components of BI:
-- Data collection and storage
-- Data analysis and mining
-- Reporting and visualization
-- Decision support
+"Business" is a historical term. Libraries, hospitals, schools, and governments do BI too; libraries often call it *assessment* or *data-driven decision-making*.
 
----
+## OLTP vs. OLAP
 
-## OLTP vs OLAP
+The PLPL database you've used all semester is built for **running** the library: recording each checkout, return, and hold as it happens. Reports have different needs.
 
-### OLTP (Online Transaction Processing)
-- Day-to-day operations
-- INSERT, UPDATE, DELETE heavy
-- Current data
-- Normalized design
-- Fast individual transactions
+| | **OLTP** (online transaction processing) | **OLAP** (online analytical processing) |
+|---|---|---|
+| Purpose | Run daily operations | Analyze and report |
+| Typical query | "Check out item 12 to patron 42" | "Loans per branch per quarter, 2024–2026" |
+| Rows touched | A few, by key | Millions, scanned and summarized |
+| Writes | Constant, small | Periodic bulk loads |
+| Design | Normalized (3NF): no redundancy | Denormalized (star schema): fast to summarize |
+| Users | Staff, patrons, applications | Analysts, managers, boards |
+| Example | `library` schema | A data warehouse |
 
-**Example:** Processing a sale, updating inventory
+Running heavy reports directly on the OLTP database slows down the people checking out books. So organizations copy data into a separate **data warehouse** designed for analysis.
 
-### OLAP (Online Analytical Processing)
-- Analysis and reporting
-- SELECT heavy (complex queries)
-- Historical data
-- Denormalized design
-- Fast aggregations
+## Data warehouses
 
-**Example:** "What were total sales by region last quarter?"
+A **data warehouse** is a database built for analysis. It's:
 
-| Aspect | OLTP | OLAP |
-|--------|------|------|
-| Purpose | Operations | Analysis |
-| Queries | Simple, fast | Complex, analytical |
-| Data | Current | Historical |
-| Users | Many (clerks) | Few (analysts) |
-| Design | Normalized | Denormalized |
+- **integrated**: data from many sources (the catalog, the computer-booking system, door counters, program sign-ups) combined in one place, with consistent names and codes;
+- **historical**: it keeps years of history, even after the operational system has moved on or deleted details;
+- **subject-oriented**: organized around topics like *circulation* or *programs*, not around applications;
+- **read-mostly**: loaded in batches, then queried.
 
----
+A **data lake** is a looser cousin: raw files of all kinds (CSV, JSON, logs, images) stored cheaply, to be structured later. Many organizations use both.
 
-## Data Warehouses
+## ETL: Extract, Transform, Load
 
-A **data warehouse** is a centralized repository optimized for analysis.
+Data moves from operational systems into the warehouse through **ETL**:
 
-### Characteristics
-- Subject-oriented (organized by business area)
-- Integrated (consistent data from multiple sources)
-- Time-variant (historical data)
-- Non-volatile (stable, not frequently updated)
+1. **Extract**: read the data from its sources.
+2. **Transform**: clean it, make codes consistent, join and reshape it, compute values like "days on loan." The techniques from [Loading, Cleaning, and Exporting Data](../module04/loading-data.md) are ETL techniques.
+3. **Load**: insert it into the warehouse, usually on a schedule (nightly, hourly).
 
-### Architecture
+Modern cloud warehouses often do **ELT** instead: load raw data first, then transform it inside the warehouse with SQL.
 
+## Dimensional modeling: the star schema
+
+Warehouses are usually organized as a **star schema**:
+
+- A **fact table** in the center records events or measurements: one row per loan, with numeric **measures** (days on loan, renewals) and foreign keys to dimensions.
+- **Dimension tables** around it describe the context: *when* (date), *where* (branch), *what* (title). They're deliberately denormalized: a branch row includes its neighborhood's name and income, so reports don't need extra joins.
+
+```{mermaid}
+erDiagram
+    DIM_DATE   ||--o{ FACT_LOANS : "when"
+    DIM_BRANCH ||--o{ FACT_LOANS : "where"
+    DIM_TITLE  ||--o{ FACT_LOANS : "what"
+    FACT_LOANS {
+        int loan_id
+        int date_key
+        int branch_key
+        int title_key
+        int loan_days
+        bool returned_late
+        int renewals
+    }
 ```
-Operational    →    ETL    →    Data         →    BI Tools
-Systems             Process      Warehouse
-(OLTP)                          (OLAP)
 
-- POS                           - Reports
-- CRM             Extract       - Dashboards
-- ERP             Transform     - Analysis
-- Web             Load
-```
+A **snowflake schema** normalizes the dimensions (e.g., a separate `dim_neighborhood`). It saves a little space but needs more joins; star schemas are more common.
 
----
+## Building a small warehouse from PLPL
 
-## ETL Process
-
-**ETL = Extract, Transform, Load**
-
-### Extract
-Pull data from source systems:
-- Databases
-- Files (CSV, Excel)
-- APIs
-- Web scraping
-
-### Transform
-Clean and prepare data:
-- Remove duplicates
-- Fix inconsistencies
-- Apply business rules
-- Aggregate data
-- Join from multiple sources
-
-### Load
-Insert into data warehouse:
-- Full load (replace all)
-- Incremental load (new/changed only)
-- Scheduled jobs (nightly, hourly)
+Let's build a star schema in a new `warehouse` schema, filling it from `library` with `INSERT ... SELECT` (a small ETL job).
 
 ```sql
--- Example: Simple ETL to aggregate daily sales
-INSERT INTO sales_summary (sale_date, total_sales, order_count)
-SELECT 
-    DATE(order_date) AS sale_date,
-    SUM(total) AS total_sales,
-    COUNT(*) AS order_count
-FROM orders
-WHERE order_date >= CURRENT_DATE - INTERVAL '1 day'
-GROUP BY DATE(order_date);
-```
+CREATE SCHEMA IF NOT EXISTS warehouse;
+SET search_path TO warehouse, library;
 
----
-
-## Dimensional Modeling
-
-Data warehouses often use **star schema** design.
-
-### Fact Tables
-- Contain measurements/metrics
-- Foreign keys to dimensions
-- Example: sales_facts (sale_id, date_id, product_id, amount, quantity)
-
-### Dimension Tables
-- Describe the "who, what, where, when"
-- Denormalized for query performance
-- Example: dim_product (product_id, name, category, subcategory)
-
-### Star Schema Example
-
-```
-                    dim_date
-                       ↑
-dim_product → sales_facts ← dim_customer
-                       ↓
-                   dim_store
-```
-
-```sql
--- Fact table
-CREATE TABLE sales_facts (
-    sale_id SERIAL PRIMARY KEY,
-    date_id INTEGER REFERENCES dim_date(date_id),
-    product_id INTEGER REFERENCES dim_product(product_id),
-    customer_id INTEGER REFERENCES dim_customer(customer_id),
-    store_id INTEGER REFERENCES dim_store(store_id),
-    quantity INTEGER,
-    amount DECIMAL(10,2)
-);
-
--- Dimension table
+-- Date dimension: one row per calendar day, with handy attributes precomputed
 CREATE TABLE dim_date (
-    date_id SERIAL PRIMARY KEY,
-    full_date DATE,
-    year INTEGER,
-    quarter INTEGER,
-    month INTEGER,
-    month_name VARCHAR(20),
-    day_of_week INTEGER,
-    day_name VARCHAR(20),
-    is_weekend BOOLEAN,
-    is_holiday BOOLEAN
+    date_key     INTEGER PRIMARY KEY,          -- e.g. 20261130
+    full_date    DATE NOT NULL UNIQUE,
+    year         SMALLINT,
+    quarter      SMALLINT,
+    month        SMALLINT,
+    month_name   TEXT,
+    day_of_week  TEXT,
+    is_weekend   BOOLEAN
 );
+
+INSERT INTO dim_date
+SELECT to_char(d, 'YYYYMMDD')::int,
+       d,
+       extract(year FROM d),
+       extract(quarter FROM d),
+       extract(month FROM d),
+       to_char(d, 'FMMonth'),
+       to_char(d, 'FMDay'),
+       extract(isodow FROM d) >= 6
+FROM generate_series(DATE '2024-01-01', DATE '2026-12-31', INTERVAL '1 day') AS d;
+
+-- Branch dimension, denormalized with neighborhood attributes
+CREATE TABLE dim_branch (
+    branch_key            INTEGER PRIMARY KEY,
+    branch_name           TEXT,
+    neighborhood          TEXT,
+    median_income         NUMERIC,
+    pct_no_home_internet  NUMERIC
+);
+
+INSERT INTO dim_branch
+SELECT b.branch_id, b.name, n.name, n.median_household_income, n.pct_no_home_internet
+FROM library.branches AS b
+JOIN library.neighborhoods AS n ON n.neighborhood_id = b.neighborhood_id;
+
+-- Title dimension
+CREATE TABLE dim_title (
+    title_key      INTEGER PRIMARY KEY,
+    title          TEXT,
+    format         TEXT,
+    audience       TEXT,
+    language_code  TEXT
+);
+
+INSERT INTO dim_title
+SELECT title_id, title, format, audience, language_code
+FROM library.titles;
+
+-- Fact table: one row per loan, with measures computed during the load
+CREATE TABLE fact_loans (
+    loan_id        INTEGER PRIMARY KEY,
+    date_key       INTEGER NOT NULL REFERENCES dim_date,
+    branch_key     INTEGER NOT NULL REFERENCES dim_branch,
+    title_key      INTEGER NOT NULL REFERENCES dim_title,
+    loan_days      INTEGER,                    -- NULL while still out
+    returned_late  BOOLEAN,
+    renewals       SMALLINT
+);
+
+INSERT INTO fact_loans
+SELECT l.loan_id,
+       to_char(l.checked_out_at, 'YYYYMMDD')::int,
+       l.checkout_branch_id,
+       i.title_id,
+       l.returned_at::date - l.checked_out_at::date,
+       l.returned_at::date > l.due_on,
+       l.renewals
+FROM library.loans AS l
+JOIN library.items AS i ON i.item_id = l.item_id;
 ```
 
----
+## OLAP queries
 
-## BI Queries
+Analytical queries join the fact table to whichever dimensions the question needs, then group.
 
-### Time-Based Analysis
+### Trends over time, with subtotals
+
+`ROLLUP` adds a subtotal for each year and a grand total:
+
 ```sql
--- Sales by month
-SELECT 
-    d.year,
-    d.month_name,
-    SUM(f.amount) AS total_sales
-FROM sales_facts f
-JOIN dim_date d ON f.date_id = d.date_id
-GROUP BY d.year, d.month, d.month_name
-ORDER BY d.year, d.month;
+SELECT d.year, d.quarter, count(*) AS loans
+FROM fact_loans AS f
+JOIN dim_date AS d ON d.date_key = f.date_key
+GROUP BY ROLLUP (d.year, d.quarter)
+ORDER BY d.year, d.quarter;
 ```
 
-### Comparative Analysis
+### Slicing and dicing
+
+**Slice**: fix one dimension (only DVDs). **Dice**: select a sub-cube (DVDs and audiobooks, at two branches). **Drill down**: from year to quarter to month. **Roll up**: the reverse.
+
 ```sql
--- This year vs last year
-SELECT 
-    d.month_name,
-    SUM(CASE WHEN d.year = 2024 THEN f.amount END) AS sales_2024,
-    SUM(CASE WHEN d.year = 2023 THEN f.amount END) AS sales_2023,
-    SUM(CASE WHEN d.year = 2024 THEN f.amount END) - 
-    SUM(CASE WHEN d.year = 2023 THEN f.amount END) AS difference
-FROM sales_facts f
-JOIN dim_date d ON f.date_id = d.date_id
-WHERE d.year IN (2023, 2024)
-GROUP BY d.month, d.month_name
-ORDER BY d.month;
+-- Slice: late-return rate by branch, DVDs only
+SELECT b.branch_name,
+       round(100.0 * count(*) FILTER (WHERE f.returned_late) / count(*), 1) AS pct_late
+FROM fact_loans AS f
+JOIN dim_branch AS b ON b.branch_key = f.branch_key
+JOIN dim_title  AS t ON t.title_key  = f.title_key
+WHERE t.format = 'dvd'
+GROUP BY b.branch_name
+ORDER BY pct_late DESC;
 ```
 
-### Top N Analysis
+### Every combination with `CUBE`
+
+`CUBE` computes subtotals for **every combination** of the grouped columns, which is what a pivot table shows:
+
 ```sql
--- Top 10 products by revenue
-SELECT 
-    p.name,
-    p.category,
-    SUM(f.amount) AS revenue
-FROM sales_facts f
-JOIN dim_product p ON f.product_id = p.product_id
-GROUP BY p.product_id, p.name, p.category
-ORDER BY revenue DESC
-LIMIT 10;
+SELECT b.branch_name, t.format, count(*) AS loans
+FROM fact_loans AS f
+JOIN dim_branch AS b ON b.branch_key = f.branch_key
+JOIN dim_title  AS t ON t.title_key  = f.title_key
+GROUP BY CUBE (b.branch_name, t.format)
+ORDER BY b.branch_name NULLS LAST, t.format NULLS LAST;
 ```
 
----
+### Questions the dimensions make easy
 
-## BI Tools
+Because `dim_branch` carries neighborhood attributes, an equity question needs no extra joins:
 
-### Reporting Tools
-- **Tableau** - Visual analytics
-- **Power BI** - Microsoft ecosystem
-- **Looker** - Google Cloud
-- **Metabase** - Open source
+```sql
+SELECT CASE WHEN b.median_income < 60000 THEN 'lower-income' ELSE 'higher-income' END AS area,
+       d.year,
+       count(*) AS loans
+FROM fact_loans AS f
+JOIN dim_branch AS b ON b.branch_key = f.branch_key
+JOIN dim_date   AS d ON d.date_key   = f.date_key
+GROUP BY area, d.year
+ORDER BY area, d.year;
+```
 
-### What They Provide
-- Interactive dashboards
-- Drag-and-drop visualization
-- Scheduled reports
-- Drill-down capabilities
-- Data exploration
+## BI tools and dashboards
 
----
+Few people read SQL output. BI tools connect to a warehouse and turn queries into charts and interactive dashboards:
 
-## Summary
+| Tool | Notes |
+|---|---|
+| **Power BI** (Microsoft), **Tableau** (Salesforce), **Looker** (Google) | Commercial leaders |
+| **Metabase**, **Apache Superset** | Open-source; both connect to PostgreSQL |
+| **Excel / Google Sheets** pivot tables | Still the most widely used BI tool of all |
+| **Python** (pandas, matplotlib, Plotly) and **R** | For analysts who code; see Module 10 |
 
-| Concept | Purpose |
-|---------|---------|
-| OLTP | Day-to-day transactions |
-| OLAP | Analysis and reporting |
-| Data Warehouse | Centralized analytical repository |
-| ETL | Data integration process |
-| Star Schema | Optimized analytical design |
-| BI Tools | Visualization and reporting |
+A good dashboard answers a few specific questions for a specific audience, shows comparisons and trends rather than raw counts, and states where its data came from and when it was last refreshed. The advice in [Writing Technical Reports](../../appendices/technical-reports.md) applies to dashboards too.
 
----
+## Practice
 
-**Next Module:** [Security & Privacy](../module14/overview.md)
+1. Add a `dim_patron_area` dimension (neighborhood name, income band) and a `patron_area_key` to `fact_loans`. What privacy questions does that raise? (See Module 14.)
+2. Build `fact_computer_sessions` with `dim_date` and `dim_branch`. Which branch has the highest average session length on weekends?
+3. For more practice, build a star schema for the **coffee shop** dataset (`data/coffee_shop_data.csv`): what's the fact, and what are the dimensions?
+
+```{admonition} Data & Society
+:class: seealso
+Dashboards shape decisions, and what's easy to measure gets managed. A circulation dashboard counts checkouts, but not the patron who spent three hours at a public computer applying for jobs, or the ESL learner who never borrows a book. Before trusting a dashboard, ask what it *doesn't* measure, and whose use of the library that leaves out.
+```
+
+## Optional Readings
+
+- Kimball, R., & Ross, M. (2013). *The data warehouse toolkit: The definitive guide to dimensional modeling* (3rd ed.). Wiley.
+- PostgreSQL Documentation: [GROUPING SETS, CUBE, and ROLLUP](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS)
+- Rob & Coronel, *Database Systems*, Chapter 13, "Business Intelligence and Data Warehouses" (on Canvas)
