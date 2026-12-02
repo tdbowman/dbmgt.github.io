@@ -21,22 +21,22 @@ PostgreSQL (often called "Postgres") is a powerful, open-source relational datab
 1. **Download the Installer**
    - Go to [postgresql.org/download/windows](https://www.postgresql.org/download/windows/)
    - Click "Download the installer"
-   - Select the latest version (PostgreSQL 18 or above)
+   - Select the latest version (**PostgreSQL 19**, released November 2026). Version 18 also works for everything in this book.
 
 2. **Run the Installer**
    - Double-click the downloaded `.exe` file
    - Click "Next" through the welcome screens
 
 3. **Choose Installation Directory**
-   - Default is usually fine: `C:\Program Files\PostgreSQL\16`
+   - Default is usually fine: `C:\Program Files\PostgreSQL\19`
    - Click "Next"
 
 4. **Select Components**
    - Keep all components selected:
      - ✅ PostgreSQL Server
-     - ✅ pgAdmin 4
-     - ✅ Stack Builder
-     - ✅ Command Line Tools
+     - ✅ pgAdmin 4 (optional; we use DBeaver, but it does no harm)
+     - ✅ Stack Builder (optional)
+     - ✅ Command Line Tools (**required**: this gives you `psql` and `pg_dump`)
    - Click "Next"
 
 5. **Choose Data Directory**
@@ -86,8 +86,9 @@ Remember your password! You'll need it to connect to PostgreSQL.
 
 ```bash
 # Install Homebrew first if needed: https://brew.sh
-brew install postgresql@16
-brew services start postgresql@16
+brew search postgresql          # find the newest version number
+brew install postgresql@19
+brew services start postgresql@19
 ```
 <br>
 <br>
@@ -147,21 +148,31 @@ SELECT version();
 
 Let's create a database for this course:
 
-```sql
--- Connect as postgres user
-psql -U postgres
+First, connect from your terminal (or open **SQL Shell (psql)** on Windows):
 
--- Create a new database
-CREATE DATABASE coffee_shop_db;
+```bash
+psql -U postgres
+```
+
+Then, at the `postgres=#` prompt:
+
+```sql
+-- Create the database we use throughout the book
+CREATE DATABASE library_db;
 
 -- List databases to confirm
 \l
 
 -- Connect to the new database
-\c coffee_shop_db
-
--- You should see: You are now connected to database "coffee_shop_db"
+\c library_db
+-- You should see: You are now connected to database "library_db"
 ```
+
+```{note}
+Lines starting with `\` (like `\l` and `\c`) are **psql meta-commands**, not SQL. They work in psql but not in DBeaver. In DBeaver you create and switch databases with the mouse, which the next chapter shows.
+```
+
+You will load the course's running example, the Prairie Lakes Public Library database, into `library_db` in [The Course Database](course-database.md).
 
 ---
 
@@ -183,7 +194,7 @@ When connecting to PostgreSQL, you'll typically need:
 
 ### "Connection refused" error
 - Make sure PostgreSQL service is running
-- Windows: Check Services app for "postgresql-x64-16"
+- Windows: Check the Services app for "postgresql-x64-19"
 - macOS: Make sure Postgres.app is running
 - Linux: `sudo systemctl status postgresql`
 
@@ -199,11 +210,19 @@ When connecting to PostgreSQL, you'll typically need:
 
 **Windows:**
 1. Edit `pg_hba.conf` (in PostgreSQL data directory)
-2. Change `md5` to `trust` temporarily
-3. Restart PostgreSQL service
-4. Connect and set new password: `ALTER USER postgres PASSWORD 'newpassword';`
-5. Change `pg_hba.conf` back to `md5`
+2. Change `scram-sha-256` to `trust` temporarily (only on the lines for `127.0.0.1` and `::1`)
+3. Restart the PostgreSQL service
+4. Connect and set a new password: `ALTER USER postgres PASSWORD 'newpassword';`
+5. Change `pg_hba.conf` back to `scram-sha-256`
 6. Restart PostgreSQL
+
+```{warning}
+Never leave `trust` in place. It lets anyone on your computer connect as the superuser without a password.
+```
+
+### A note on `md5` passwords
+
+Older tutorials tell you to use `md5` in `pg_hba.conf`. Don't. PostgreSQL's modern password method is **`scram-sha-256`**, which has been the default since version 14. In PostgreSQL 19, logging in with an `md5` password now produces a warning, because `md5` is deprecated and will be removed in a future release. If you see that warning, reset your password (step 4 above) and make sure `pg_hba.conf` says `scram-sha-256`. We come back to *why* this matters in [Module 14](../module14/security-privacy.md).
 
 ---
 
