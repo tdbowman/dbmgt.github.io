@@ -2,44 +2,55 @@
 
 ## Overview
 
-Time to connect your database to code! This week you'll learn to use **Python with PostgreSQL** and build your first **Flask web application**.
+Applications talk to databases from code. This module connects Python to PostgreSQL with psycopg 3, SQLAlchemy, and pandas, then builds a small Flask catalog for the library.
 
 ## Learning Objectives
 
 By the end of this module, you will be able to:
 
-- Connect Python to PostgreSQL using psycopg2
-- Use SQLAlchemy for object-relational mapping
-- Build basic Flask routes
-- Display database data in web pages
+- Connect to PostgreSQL from Python with psycopg 3
+- Use parameterized queries to prevent SQL injection
+- Manage transactions and errors in Python
+- Load query results into pandas for analysis
+- Build Flask routes and templates that read and write the database
 
 ## Topics Covered
 
-1. **Python Database Connectivity**
-   - psycopg2 basics
-   - SQLAlchemy ORM
+1. Python and PostgreSQL
+2. Flask basics
+3. Flask and PostgreSQL notebook
 
-2. **Flask Web Framework**
-   - Routes and views
-   - Templates with Jinja2
-   - Database integration
+## Required Reading
 
-## Assignments
+Everything you need is in this book:
 
-- **Assignment 2** - Planning a Web Interface with Python and PostgreSQL
+- [Python and PostgreSQL](python-postgresql.md)
+- [Flask Basics](flask-basics.md)
+- [Hands-On: Flask and PostgreSQL Integration (notebook)](../../notebooks/10-flask-postgres.ipynb)
 
-## Readings
-- InfoWorld > Get Started with Anaconda Python - <a href="https://www.infoworld.com/article/3245814/get-started-with-anaconda-python.html" target="_blank"> 
-- Geeks for Geeks > Making a Flask app using a PostgreSQL database - <a href="https://www.geeksforgeeks.org/making-a-flask-app-using-a-postgresql-database/" target="_blank">
-- YouTube Video > Flask app with Postgres -
-<a href="https://www.youtube.com/watch?v=XZ_gAWdGzZk" target="_blank">
-- YouTube Video Series > How it all works: Flask tutorial for beginners (5 parts) - <a href="https://youtube.com/playlist?list=PLrC-HcVNfULaP6y6z57MaF2L9fZz0RQJq&si=6hYx5bRwbLGYF0N0" target="_blank">
-- tutorialsPoint > How do I install Python packages in Anaconda? - <a href="https://www.tutorialspoint.com/how-do-i-install-python-packages-in-anaconda" target="_blank">
-- Anaconda > Flask > Install - <a href="https://anaconda.org/anaconda/flask" target="_blank">
-- Anaconda > SQLAlchemy > Install - <a href="https://anaconda.org/conda-forge/sqlalchemy" target="_blank">
-- Anaconda > Psycopg2 > Install - <a href="https://anaconda.org/anaconda/psycopg2" target="_blank">
+## This Module's Work
 
+```{note}
+Due dates are on Canvas. Everything you need for these is in this book; see the [Assignment Guide](../../appendices/assignment-guide.md) for which chapters each one uses.
+```
+
+- Install Python (Anaconda or python.org) and the packages in `requirements.txt`
+- Continue **Assignment 2**
+- Begin **Assignment 3**: Advanced Database Features and Performance Tuning
+- **Weekly Discussion**
+
+## Optional Readings
+
+These offer another explanation or more depth. They're not required.
+
+- Rob & Coronel, Chapter 15. (On Canvas.)
+- [psycopg 3 documentation](https://www.psycopg.org/psycopg3/docs/)
+- [Flask Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/)
+- GeeksforGeeks. [Making a Flask app using a PostgreSQL database](https://www.geeksforgeeks.org/making-a-flask-app-using-a-postgresql-database/)
+- DigitalOcean. [How to create your first web application using Flask and Python 3](https://www.digitalocean.com/community/tutorials/how-to-create-your-first-web-application-using-flask-and-python-3)
+- Video: [How it all works: Flask tutorial for beginners](https://youtube.com/playlist?list=PLrC-HcVNfULaP6y6z57MaF2L9fZz0RQJq) (5 parts)
+- InfoWorld. [Get started with Anaconda Python](https://www.infoworld.com/article/3245814/get-started-with-anaconda-python.html)
 
 ---
 
-Let's begin with [Python and PostgreSQL](python-postgresql.md)
+Begin with [Python and PostgreSQL](python-postgresql.md).

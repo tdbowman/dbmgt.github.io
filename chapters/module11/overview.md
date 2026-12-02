@@ -1,40 +1,49 @@
-# Module 11: Web Application Project
+# Module 11: Planning a Web Application
 
 ## Overview
 
-An example of a web-based Database Project! This week focuses on an example of a **full Flask + PostgreSQL web application** with CRUD operations.
+This module walks through planning a complete database-backed web application, from users and data needs to an ERD, CRUD SQL, interface, and concerns, in the same order Assignment 2 asks for.
 
 ## Learning Objectives
 
 By the end of this module, you will be able to:
 
-- Explore a web-based CRUD application
-- Understand creating forms for data entry
-- Consider handling errors gracefully
-- Thinking about security best practices
+- Turn user needs into data requirements
+- Design a 3NF schema for an application, including junction tables
+- Write and explain one SQL example of each CRUD operation
+- Describe an accessible interface and how it maps to the database
+- Identify security, privacy, integrity, and equity concerns
 
 ## Topics Covered
 
-1. **Complete CRUD Operations**
-2. **Forms and Validation**
-3. **Error Handling**
-4. **Best Practices**
+1. Goals, users, and data
+2. ERD and schema
+3. CRUD examples and interface
+4. Concerns
 
-## Assignments
+## Required Reading
 
-- Continue Assignment 2
-- Prepare for final project
+Everything you need is in this book:
 
-## Readings
-- Rob, P. & Coronel, C. (2020). Chapter 12 - Distributed Database Management Systems. - Canvas Download
-- Rob, P. & Coronel, C. (2020). Chapter 14 - Big Data and NoSQL. - Canvas Download
-- Garcia-Molina, H., Ullman, J.D., and Widom, J. (2008).  Chapter 20 - Parallel and Distributed Databases. - Canvas Download
+- [Planning a Database-Backed Web Application](web-app-project.md)
 
-### Extra Resources:###
-- Microsoft (March 18, 2024). What is a vector database?  <a href="https://learn.microsoft.com/en-us/semantic-kernel/memories/vector-db" target="_blank">Explanation</a>
-- The New Stack (May 12, 2023). Vector Databases: Long-Term Memory for Artificial Intelligence. <a href="https://thenewstack.io/vector-databases-long-term-memory-for-artificial-intelligence/" target="_blank">Explanation</a>
+## This Module's Work
 
+```{note}
+Due dates are on Canvas. Everything you need for these is in this book; see the [Assignment Guide](../../appendices/assignment-guide.md) for which chapters each one uses.
+```
+
+- **Assignment 2** due
+- Continue **Assignment 3**
+- **Weekly Discussion**
+
+## Optional Readings
+
+These offer another explanation or more depth. They're not required.
+
+- Rob & Coronel, Chapter 15. (On Canvas.)
+- W3C Web Accessibility Initiative. [Introduction to web accessibility](https://www.w3.org/WAI/fundamentals/accessibility-intro/)
 
 ---
 
-Let's begin with [Web Application Project](web-app-project.md)
+Begin with [Planning a Database-Backed Web Application](web-app-project.md).

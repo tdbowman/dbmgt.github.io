@@ -1,43 +1,49 @@
-# Module 3: Data & Database Modeling
+# Module 3: Entity-Relationship Modeling
 
 ## Overview
 
-Before building a database, you need to design it! This week we learn **Entity-Relationship (ER) modeling**—a visual technique for designing databases before writing any SQL.
+Before building tables, designers draw them. This module teaches you to turn a description of the world into an Entity-Relationship Diagram (ERD) using crow's-foot notation, the blueprint for every database you'll build.
 
 ## Learning Objectives
 
 By the end of this module, you will be able to:
 
-- Identify entities, attributes, and relationships in business scenarios
-- Draw ER diagrams using Crow's foot notation
-- Determine cardinality and participation constraints
-- Translate business requirements into database designs
+- Identify entities, attributes, and relationships in a scenario
+- Determine cardinality and participation
+- Draw ERDs in crow's-foot notation
+- Resolve many-to-many relationships with junction tables
+- Translate an ERD into PostgreSQL tables
 
 ## Topics Covered
 
-1. **ER Modeling Concepts**
-   - Entities and entity types
-   - Attributes (simple, composite, derived, multivalued)
-   - Relationships
+1. ER modeling concepts
+2. Crow's-foot notation and cardinality
+3. From ERD to schema
 
-2. **ER Diagrams**
-   - Crow's foot notation
-   - Cardinality (1:1, 1:N, M:N)
-   - Participation (total vs partial)
+## Required Reading
 
-## Assignments
+Everything you need is in this book:
 
-- **Module 3 Discussion** - Data and DB Modeling
-- Continue working on Exercise 2
+- [Entity-Relationship Modeling](er-modeling.md)
+- [Drawing ER Diagrams](er-diagrams.md)
 
-## Readings
+## This Module's Work
 
-**Required:**
-- Rob - Chapter 4 (ER Modeling) - Canvas Download
-- Vidhya - Chapter 2 (Data Models) - <a href="https://ebookcentral.proquest.com/lib/dom/reader.action?docID=5248352&ppg=10#ppg=36" target="_blank">Ebook</a>
+```{note}
+Due dates are on Canvas. Everything you need for these is in this book; see the [Assignment Guide](../../appendices/assignment-guide.md) for which chapters each one uses.
+```
 
-*Extra Resources*
-- Silberschatz - Chapter 6 (Database Design Using ER Model) - Canvas Download
+- **Exercise 2** due: Designing ER Diagrams for PostgreSQL
+- **Weekly Discussion**
+
+## Optional Readings
+
+These offer another explanation or more depth. They're not required.
+
+- Rob & Coronel, Chapter 4, "Entity Relationship (ER) Modeling." (On Canvas.)
+- Vidhya et al., Chapter 2, "Data Models." [ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/reader.action?docID=5248352&ppg=10#ppg=36)
+- Silberschatz et al., Chapter 6, "Database Design Using the E-R Model." (On Canvas.)
+
 ---
 
-Let's begin with [ER Modeling](er-modeling.md)
+Begin with [Entity-Relationship Modeling](er-modeling.md).

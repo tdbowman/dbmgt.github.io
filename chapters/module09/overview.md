@@ -1,37 +1,47 @@
-# Module 9: Cloud DBs & Open CMS
+# Module 9: Cloud Databases
 
 ## Overview
 
-Welcome to the modern database landscape! This week explores **cloud databases** and **NoSQL** alternatives to traditional relational systems.
+Many databases no longer run on a server in the building. This module looks at cloud database services, their benefits and costs, how to connect to them securely, and what moving data to the cloud means for control and privacy.
 
 ## Learning Objectives
 
 By the end of this module, you will be able to:
 
-- Compare cloud database services (AWS RDS, Google Cloud SQL, Azure)
-- Explain the advantages of cloud-hosted databases
-- Identify different types of NoSQL databases
-- Choose between relational and NoSQL for given scenarios
+- Compare self-managed, managed (DBaaS), and serverless databases
+- Identify major cloud PostgreSQL services
+- Connect to a cloud database securely
+- Weigh cost, control, and privacy in a move to the cloud
 
 ## Topics Covered
 
-1. **Cloud Databases**
-   - Why move to the cloud?
-   - Major providers and services
-   
-2. **NoSQL Databases**
-   - Document, key-value, graph, column-family
-   - When to use NoSQL
+1. Why cloud databases
+2. Providers and services
+3. Security, cost, and migration
 
-## Readings
+## Required Reading
 
-- Rob, P. & Coronel, C. (2020). Chapter 15 - Database Connectivity and Web Technologies. Canvas Download
-- Cloud-based vs Traditional databases: Which one should you choose? - <a href="https://wearebrain.com/blog/cloud-based-vs-traditional-databases-comparison" target="_blank">Comparisons</a>
-- What is Flask Python? <a href="https://pythonbasics.org/what-is-flask-python/" target="_blank">Flask</a>
-- How to create your first web application using Flask and Python - <a href="https://www.digitalocean.com/community/tutorials/how-to-create-your-first-web-application-using-flask-and-python-3" target="_blank">Tutorial</a>
-- How to use a PostgreSQL database in a Flask application -  <a href="https://www.digitalocean.com/community/tutorials/how-to-use-a-postgresql-database-in-a-flask-application" target="_blank">PostgreSQL and Flask</a>
+Everything you need is in this book:
 
+- [Cloud Databases](cloud-databases.md)
+
+## This Module's Work
+
+```{note}
+Due dates are on Canvas. Everything you need for these is in this book; see the [Assignment Guide](../../appendices/assignment-guide.md) for which chapters each one uses.
+```
+
+- **Exercise 5** due
+- Begin **Assignment 2**: Planning a Web Interface with PostgreSQL
+- **Weekly Discussion**
+
+## Optional Readings
+
+These offer another explanation or more depth. They're not required.
+
+- Rob & Coronel, Chapter 15, "Database Connectivity and Web Technologies." (On Canvas.)
+- WeAreBrain. [Cloud-based vs traditional databases: Which one should you choose?](https://wearebrain.com/blog/cloud-based-vs-traditional-databases-comparison)
 
 ---
 
-Let's begin with [Cloud Databases](cloud-databases.md)
+Begin with [Cloud Databases](cloud-databases.md).

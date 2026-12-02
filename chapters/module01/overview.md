@@ -2,68 +2,55 @@
 
 ## Overview
 
-Welcome to your first module! This week we'll introduce you to the course, get you set up with the necessary tools, and start exploring the basics of database management systems.
+Welcome! This module introduces the course, explains why databases matter far beyond IT departments, and gets PostgreSQL, DBeaver, and the course database running on your computer.
 
 ## Learning Objectives
 
 By the end of this module, you will be able to:
 
-- Navigate the course Canvas site and locate resources
-- Install and configure PostgreSQL on your computer
-- Install and use DBeaver for database management
-- Define what a database and DBMS are
-- Explain the advantages of DBMS over file-based systems
-- Identify common database applications in everyday life
+- Define data, database, and database management system (DBMS)
+- Explain the advantages of a DBMS over files and spreadsheets
+- Describe how databases shape decisions about people, and why design is never neutral
+- Install and connect to PostgreSQL with psql and DBeaver
+- Load the Prairie Lakes Public Library database and run your first queries
 
 ## Topics Covered
 
-1. **Course Introduction**
-   - Syllabus review
-   - Course structure and expectations
-   - Grading policies
-   - Resources and textbooks
+1. Course introduction
+2. What is a database?
+3. Why databases matter
+4. Installing PostgreSQL and DBeaver
+5. The course database
 
-2. **Introduction to Databases**
-   - What is data?
-   - What is a database?
-   - What is a Database Management System (DBMS)?
-   - File systems vs. DBMS
+## Required Reading
 
-3. **Setting Up Your Environment**
-   - Installing PostgreSQL
-   - Installing DBeaver
-   - Connecting to your first database
-   - Basic navigation
+Everything you need is in this book:
 
-## Assignments This Week
+- [What is a Database?](what-is-database.md)
+- [Why Databases Matter](why-databases-matter.md)
+- [Setting Up PostgreSQL](setup-postgresql.md)
+- [Setting Up DBeaver](setup-dbeaver.md)
+- [The Course Database: Prairie Lakes Public Library](course-database.md)
+
+## This Module's Work
 
 ```{note}
-All assignments are due by 11:59 PM on the specified date in Canvas
+Due dates are on Canvas. Everything you need for these is in this book; see the [Assignment Guide](../../appendices/assignment-guide.md) for which chapters each one uses.
 ```
 
-- **Install PostgreSQL** - Complete before next class
-- **Install DBeaver** - Complete before next class
-- **Personal Introduction Video** - Post in Discussions
-- **Exercise 1** - Basic PostgreSQL Database Setup
-- **Weekly Discussion** - Module 1 discussion prompt
+- **Install** PostgreSQL and DBeaver, and load the course database
+- **Personal Introduction Video**: post in Discussions
+- **Exercise 1**: Basic PostgreSQL Database Setup
+- **Weekly Discussion**
 
-## Readings
+## Optional Readings
 
-**Required:**
-- Rob - Chapter 1 (Database Systems)
-- Vidhya - Chapter 1
+These offer another explanation or more depth. They're not required.
 
-**Recommended:**
-- [PostgreSQL Official Documentation](https://www.postgresql.org/docs/)
-- [DBeaver User Guide](https://dbeaver.com/docs/wiki/)
-
-## What's Next?
-
-After completing Module 1, you'll move on to Module 2 where we'll dive deeper into:
-- The relational data model
-- How databases organize information
-- Keys and constraints
+- Rob, P., & Coronel, C. (2020). *Database systems: Design, implementation, & management* (12th ed.), Chapter 1. (On Canvas.)
+- Vidhya, V., Jeyaram, G., & Ishwarya, K. (2016). *Database management systems*, Chapter 1. Alpha Science. [ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/detail.action?docID=5248352)
+- [PostgreSQL documentation](https://www.postgresql.org/docs/current/) and [DBeaver documentation](https://dbeaver.com/docs/dbeaver/)
 
 ---
 
-Let's get started with [What is a Database?](what-is-database.md)
+Begin with [What is a Database?](what-is-database.md).
