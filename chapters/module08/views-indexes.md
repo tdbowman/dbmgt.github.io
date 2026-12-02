@@ -1,189 +1,228 @@
-# Views and Indexes
+# Views, Materialized Views, and Indexes
+
+This chapter covers three tools that change how you *use* your tables without changing what's stored in them:
+
+- A **view** saves a query under a name, so you can use it like a table.
+- A **materialized view** saves a query's *results*, so reading them is fast.
+- An **index** is a lookup structure that helps PostgreSQL find rows without reading the whole table.
+
+```sql
+SET search_path TO library;
+```
+
+```{note}
+**About "today."** The PLPL data ends on **November 30, 2026**. When a query needs today's date (to find overdue items, say), this book uses `DATE '2026-11-30'` instead of `CURRENT_DATE`, so your results match the book whenever you run them. In a live system you would use `CURRENT_DATE`.
+```
 
 ## Views
 
-A **view** is a saved query that acts like a virtual table.
+A **view** is a named, stored `SELECT`. It holds no data of its own: every time you query the view, PostgreSQL runs the underlying query.
 
-### Why Use Views?
-
-- **Simplify complex queries** - Write once, use many times
-- **Security** - Hide sensitive columns
-- **Abstraction** - Present data differently than stored
-- **Consistency** - Ensure everyone uses the same logic
-
-### Creating Views
+Library staff constantly need to see what's checked out right now. That takes a four-table join, which nobody wants to retype:
 
 ```sql
-CREATE VIEW active_customers AS
-SELECT customer_id, name, email
-FROM customers
-WHERE status = 'active';
+CREATE VIEW current_loans AS
+SELECT l.loan_id,
+       p.display_name               AS patron,
+       p.card_number,
+       t.title,
+       b.name                       AS branch,
+       l.checked_out_at::date       AS checked_out,
+       l.due_on,
+       DATE '2026-11-30' - l.due_on AS days_overdue
+FROM loans    AS l
+JOIN patrons  AS p ON p.patron_id = l.patron_id
+JOIN items    AS i ON i.item_id   = l.item_id
+JOIN titles   AS t ON t.title_id  = i.title_id
+JOIN branches AS b ON b.branch_id = l.checkout_branch_id
+WHERE l.returned_at IS NULL;
 ```
 
-### Using Views
-
-Views work like tables:
-```sql
-SELECT * FROM active_customers;
-
-SELECT name FROM active_customers WHERE email LIKE '%@gmail.com';
-```
-
-### View with JOIN
-
-```sql
-CREATE VIEW order_summary AS
-SELECT 
-    o.order_id,
-    c.name AS customer,
-    o.order_date,
-    o.total,
-    COUNT(oi.product_id) AS items
-FROM orders o
-JOIN customers c ON o.customer_id = c.customer_id
-JOIN order_items oi ON o.order_id = oi.order_id
-GROUP BY o.order_id, c.name, o.order_date, o.total;
-```
-
-### Replacing Views
+Now the view works like a table:
 
 ```sql
-CREATE OR REPLACE VIEW active_customers AS
-SELECT customer_id, name, email, phone
-FROM customers
-WHERE status = 'active';
+-- Overdue items by branch
+SELECT branch, count(*) AS overdue
+FROM current_loans
+WHERE days_overdue > 0
+GROUP BY branch
+ORDER BY overdue DESC;
 ```
 
-### Dropping Views
+### Why use views?
+
+| Purpose | Example |
+|---|---|
+| **Simplify** | Hide a complicated join behind one name, like `current_loans` |
+| **Consistency** | Everyone uses the same definition of "overdue" or "active patron" |
+| **Security** | Give some users access to a view that leaves out sensitive columns |
+| **Stability** | Change the underlying tables while keeping the view's columns the same, so reports don't break |
+
+The security use matters a great deal in a library. A volunteer scheduling programs needs to know who a patron is, but not their phone number, email, or birth year:
 
 ```sql
-DROP VIEW active_customers;
-DROP VIEW IF EXISTS active_customers;
+CREATE VIEW patron_directory AS
+SELECT patron_id, display_name, home_branch_id, card_status
+FROM patrons;
+
+-- In Module 14 you'll learn to grant access to the view but not the table:
+-- GRANT SELECT ON patron_directory TO volunteer_role;
 ```
 
-### Updatable Views
+### Changing and dropping views
 
-Simple views can sometimes be updated:
 ```sql
--- This may work for simple views
-UPDATE active_customers SET email = 'new@email.com' WHERE customer_id = 1;
+-- Change the definition (you can add columns at the end, but not remove or rename them)
+CREATE OR REPLACE VIEW patron_directory AS
+SELECT patron_id, display_name, home_branch_id, card_status, registered_on
+FROM patrons;
+
+DROP VIEW IF EXISTS patron_directory;
 ```
 
-Rules for updatable views:
-- Based on single table
-- No aggregates, DISTINCT, GROUP BY
-- No subqueries in SELECT
+### Updatable views and `WITH CHECK OPTION`
 
----
+A simple view (one table, no `GROUP BY`, `DISTINCT`, aggregates, or set operations) is automatically **updatable**: an `UPDATE` on the view changes the underlying table. Add `WITH CHECK OPTION` and PostgreSQL refuses any change that would make the row fall outside the view:
+
+```sql
+CREATE VIEW blocked_patrons AS
+SELECT patron_id, display_name, card_status
+FROM patrons
+WHERE card_status = 'blocked'
+WITH CHECK OPTION;
+
+-- This fails: the row would no longer be 'blocked', so it would vanish from the view
+UPDATE blocked_patrons
+SET card_status = 'active'
+WHERE patron_id = (SELECT min(patron_id) FROM blocked_patrons);
+-- ERROR:  new row violates check option for view "blocked_patrons"
+```
+
+## Materialized views
+
+A regular view re-runs its query every time. If that query scans 64,000 loans and the report is opened a hundred times a day, the work gets repeated a hundred times. A **materialized view** runs the query once and **stores the results** like a table.
+
+```sql
+CREATE MATERIALIZED VIEW branch_monthly_stats AS
+SELECT b.branch_id,
+       b.name                                              AS branch,
+       date_trunc('month', l.checked_out_at)::date         AS month,
+       count(*)                                            AS loans,
+       count(DISTINCT l.patron_id)                         AS unique_borrowers,
+       count(*) FILTER (WHERE l.returned_at::date > l.due_on) AS returned_late
+FROM loans AS l
+JOIN branches AS b ON b.branch_id = l.checkout_branch_id
+GROUP BY b.branch_id, b.name, month;
+```
+
+The 64,000 loans are summarized into a couple of hundred rows. Dashboards and reports read the summary instead:
+
+```sql
+SELECT branch, sum(loans) AS loans_2026
+FROM branch_monthly_stats
+WHERE month >= DATE '2026-01-01'
+GROUP BY branch
+ORDER BY loans_2026 DESC;
+```
+
+On our test machine, `EXPLAIN ANALYZE` (next chapter) showed this query taking **0.06 ms** against the materialized view and **8.7 ms** against the `loans` table: over 100 times faster. On a real library system with millions of loans, the difference is between a report that loads instantly and one that times out.
+
+### The catch: refreshing
+
+A materialized view is a snapshot. New loans don't appear until you **refresh** it:
+
+```sql
+REFRESH MATERIALIZED VIEW branch_monthly_stats;
+```
+
+A plain refresh locks the view, so nobody can read it until the refresh finishes. If the view has a **unique index**, you can refresh it without blocking readers:
+
+```sql
+CREATE UNIQUE INDEX ON branch_monthly_stats (branch_id, month);
+
+REFRESH MATERIALIZED VIEW CONCURRENTLY branch_monthly_stats;
+```
+
+Libraries typically refresh summary views overnight, or with a scheduled job every hour.
+
+### View or materialized view?
+
+| | View | Materialized view |
+|---|---|---|
+| Stores data? | No, just the query | Yes, the results |
+| Always current? | Yes | Only as of the last refresh |
+| Speed | Same as running the query | Fast, like reading a small table |
+| Can be indexed? | No | Yes |
+| Best for | Simplifying, security, consistency | Expensive summaries that are read often and can be a little out of date |
+
+```{admonition} Data & Society
+:class: seealso
+A materialized view is a decision about **when** the truth gets updated. If a patron pays a fine at 10 a.m. but the "blocked cards" summary refreshes at midnight, a staff member reading the summary at noon will still see the patron as blocked. Whenever you cache data, ask who is affected by the delay.
+```
 
 ## Indexes
 
-An **index** is a data structure that speeds up queries (like a book's index).
-
-### How Indexes Work
-
-Without index: Database scans ALL rows (slow)
-With index: Database jumps directly to matching rows (fast)
-
-### Creating Indexes
+Without an index, finding all loans for patron 42 means reading every one of the 64,000 rows (a **sequential scan**). An **index** works like the index at the back of a book: a sorted list of values with pointers to where each row lives, so PostgreSQL can jump straight to the matching rows.
 
 ```sql
 -- Single column
-CREATE INDEX idx_customer_email ON customers(email);
+CREATE INDEX idx_loans_checked_out_at ON loans (checked_out_at);
 
--- Multiple columns
-CREATE INDEX idx_order_date_customer ON orders(order_date, customer_id);
+-- Multiple columns: helps queries that filter on patron_id, or on patron_id AND checked_out_at
+CREATE INDEX idx_loans_patron_date ON loans (patron_id, checked_out_at);
 
--- Unique index
-CREATE UNIQUE INDEX idx_product_sku ON products(sku);
+-- Unique index: also enforces that no two rows share the value
+CREATE UNIQUE INDEX idx_items_barcode ON items (barcode);
 ```
 
-### When to Create Indexes
+### What PostgreSQL indexes for you, and what it doesn't
 
-**Good candidates:**
-- Primary keys (automatic)
-- Foreign keys
-- Columns in WHERE clauses
-- Columns in JOIN conditions
-- Columns in ORDER BY
+- **Primary keys and `UNIQUE` constraints**: indexed automatically.
+- **Foreign keys: NOT indexed automatically.** This surprises many people. If you join or filter on a foreign key column (and you almost always do), create the index yourself. Look at the end of [`schema.sql`](https://github.com/tdbowman/dbmgt.github.io/blob/main/data/library/schema.sql): that's what those `CREATE INDEX` lines are for.
 
-**Bad candidates:**
-- Columns rarely queried
-- Columns with few unique values
-- Small tables
-- Frequently updated columns
+### When to index
 
-### Index Types in PostgreSQL
+**Good candidates:** foreign key columns; columns you filter on in `WHERE`; columns you join on; columns you sort by, especially with `LIMIT`.
 
-| Type | Use Case |
-|------|----------|
-| B-tree | Default, most queries |
-| Hash | Exact equality only |
-| GIN | Arrays, full-text search |
-| GiST | Geometric, spatial data |
+**Poor candidates:** very small tables (reading them is already fast); columns with only a few distinct values, like `card_status`, unless you're looking for a rare one; columns you write to constantly but rarely search.
 
-```sql
--- Specify index type
-CREATE INDEX idx_name ON table USING HASH (column);
-```
-
-### Viewing Indexes
-
-```sql
--- List indexes on a table
-\di products
-
--- Using system catalog
-SELECT indexname, indexdef 
-FROM pg_indexes 
-WHERE tablename = 'products';
-```
-
-### Dropping Indexes
-
-```sql
-DROP INDEX idx_customer_email;
-DROP INDEX IF EXISTS idx_customer_email;
-```
-
-### Index Trade-offs
+### Every index has a cost
 
 | Benefit | Cost |
-|---------|------|
-| Faster SELECT | Slower INSERT/UPDATE/DELETE |
-| Faster WHERE | More disk space |
-| Faster JOIN | Maintenance overhead |
+|---|---|
+| Faster `SELECT`, `WHERE`, `JOIN`, `ORDER BY` | Slower `INSERT`, `UPDATE`, `DELETE` (every index must be updated too) |
+| Can enforce uniqueness | Takes disk space |
 
-### EXPLAIN for Query Analysis
+So don't index everything. Index what your queries need, then **measure**. The next chapter, [Performance Tuning](performance-tuning.md), shows you how to prove an index helped with `EXPLAIN ANALYZE`, which is exactly the evidence Assignments 1 and 3 ask for.
 
-See if your index is being used:
+### Index types
+
+| Type | Use for |
+|---|---|
+| **B-tree** (default) | Equality and ranges: `=`, `<`, `>`, `BETWEEN`, `ORDER BY` |
+| **Hash** | Equality only |
+| **GIN** | Values that contain many parts: arrays, `JSONB`, full-text search (Module 12) |
+| **GiST** | Geometric and spatial data, ranges |
+| **BRIN** | Very large tables whose rows are stored in roughly sorted order, like a log by date |
+
+### Seeing and removing indexes
 
 ```sql
-EXPLAIN SELECT * FROM customers WHERE email = 'test@email.com';
+SELECT indexname, indexdef
+FROM pg_indexes
+WHERE schemaname = 'library' AND tablename = 'loans';
 
-EXPLAIN ANALYZE SELECT * FROM customers WHERE email = 'test@email.com';
+DROP INDEX IF EXISTS idx_loans_checked_out_at;
 ```
 
-Look for:
-- "Index Scan" - Using index ✓
-- "Seq Scan" - Full table scan ✗
+## Practice
 
----
+1. Create a view `overdue_by_patron` showing each patron with at least one overdue item, how many items, and the oldest due date.
+2. Create a materialized view of computer sessions per branch per month (total sessions and total minutes), give it a unique index, and refresh it concurrently.
+3. Which of these would you index, and why? `patrons.email`, `patrons.card_status`, `holds.patron_id`, `programs.category`.
 
-## Summary
+## Optional Readings
 
-**Views:**
-- Virtual tables from saved queries
-- Simplify complex logic
-- Can provide security layer
-- `CREATE VIEW`, `DROP VIEW`
-
-**Indexes:**
-- Speed up data retrieval
-- Trade-off with write performance
-- Create on frequently queried columns
-- Use `EXPLAIN` to verify usage
-
----
-
-**Next:** [Transactions](transactions.md)
+- PostgreSQL Documentation: [CREATE VIEW](https://www.postgresql.org/docs/current/sql-createview.html), [Materialized Views](https://www.postgresql.org/docs/current/rules-materializedviews.html), [Indexes](https://www.postgresql.org/docs/current/indexes.html)
+- Prakash, J. (2023). Indexing in Postgres: What is indexing? *Geek Culture* (Medium). (On Canvas.)
+- Rob & Coronel, *Database Systems*, Chapter 8 (Advanced SQL), sections on views (on Canvas)

@@ -165,7 +165,7 @@ weights = [b[5] for b in BRANCHES]
 popularity = {}
 for t in titles:
     tid, fmt = t[0], t[4]
-    pop = random.paretovariate(1.6)
+    pop = min(random.paretovariate(1.6), 10.0)
     popularity[tid] = pop
     copies = 1 if fmt == "ebook" else min(14, max(1, int(pop * 1.5)))
     for _ in range(copies):
@@ -213,7 +213,7 @@ for _ in range(64000):
     p = random.choices(patrons, patron_activity)[0]
     br = p[10] if random.random() < 0.75 else random.choices(range(1, 7), weights)[0]
     pool = items_by_branch[br]
-    it = random.choices(pool, [popularity[i[1]] for i in pool])[0]
+    it = random.choices(pool, [popularity[i[1]] ** 0.3 for i in pool])[0]
     if it[4] > END:
         continue
     d = rand_date(max(START, it[4], p[11]), END)

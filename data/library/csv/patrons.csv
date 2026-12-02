@@ -8,7 +8,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 7,20000000000007,David,Pérez,,David Pérez,david.7@example.com,(312) 555-0497,1949,3,3,2012-10-29,active
 8,20000000000008,Imani,Johnson,,Imani Johnson,imani.8@example.com,,1950,4,4,2018-07-19,active
 9,20000000000009,Liam,van der Berg,,Liam van der Berg,,(312) 555-0864,1996,6,6,2017-09-19,active
-10,20000000000010,David,García,,David García,david.10@example.com,(312) 555-6029,1981,5,5,2021-05-22,expired
+10,20000000000010,David,García,,David García,david.10@example.com,(312) 555-6029,1981,5,5,2021-05-22,active
 11,20000000000011,Ximena,Kim,,Ximena Kim,ximena.11@example.com,,2009,5,5,2025-08-23,active
 12,20000000000012,Ava,Jackson,,Ava Jackson,,(312) 555-3570,1963,6,6,2009-11-10,active
 13,20000000000013,Ana Lucía,Brown,,Ana Lucía Brown,ana.13@example.com,,1941,6,6,2009-12-16,active
@@ -59,10 +59,10 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 58,20000000000058,Mateo,Smith,,Mateo Smith,mateo.58@example.com,(312) 555-5817,1990,5,5,2020-12-27,active
 59,20000000000059,Siobhan,Pérez,,Siobhan Pérez,siobhan.59@example.com,(312) 555-0680,2005,7,6,2021-04-04,active
 60,20000000000060,Ana Lucía,Chen,,Ana Lucía Chen,ana.60@example.com,,2004,2,2,2025-03-02,active
-61,20000000000061,Liam,Haddad,,Liam Haddad,liam.61@example.com,(312) 555-1189,1972,4,4,2015-03-22,expired
+61,20000000000061,Liam,Haddad,,Liam Haddad,liam.61@example.com,(312) 555-1189,1972,4,4,2015-03-22,active
 62,20000000000062,Chiara,Rossi,,Chiara Rossi,chiara.62@example.com,,1998,3,3,2014-11-12,active
 63,20000000000063,Lupe,Adeyemi,,Lupe Adeyemi,lupe.63@example.com,(312) 555-6280,2021,4,4,2011-08-10,active
-64,20000000000064,Hyun-woo,Ramírez-Flores,,Hyun-woo Ramírez-Flores,hyun-woo.64@example.com,(312) 555-5499,1941,5,5,2011-10-30,expired
+64,20000000000064,Hyun-woo,Ramírez-Flores,,Hyun-woo Ramírez-Flores,hyun-woo.64@example.com,(312) 555-5499,1941,5,5,2011-10-30,active
 65,20000000000065,Emily,Ali,,Emily Ali,emily.65@example.com,(312) 555-6254,1999,2,2,2018-01-20,active
 66,20000000000066,Zoë,Washington,,Zoë Washington,zoe.66@example.com,(312) 555-0877,2010,6,3,2026-02-28,active
 67,20000000000067,Kwame,van der Berg,,Kwame van der Berg,kwame.67@example.com,(312) 555-0538,2021,3,6,2009-07-01,active
@@ -74,7 +74,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 73,20000000000073,Darnell,Adeyemi,,Darnell Adeyemi,,(312) 555-1012,1978,5,5,2012-06-09,active
 74,20000000000074,Michael,Thompson,,Michael Thompson,michael.74@example.com,(312) 555-3708,2015,4,5,2026-01-01,active
 75,20000000000075,José,Yamamoto,,José Yamamoto,,(312) 555-0663,1958,5,5,2025-01-27,active
-76,20000000000076,Siobhan,Abdullah,,Siobhan Abdullah,siobhan.76@example.com,(312) 555-5228,1980,3,3,2010-01-07,active
+76,20000000000076,Siobhan,Abdullah,,Siobhan Abdullah,siobhan.76@example.com,(312) 555-5228,1980,3,3,2010-01-07,blocked
 77,20000000000077,,Aung,Ali,Ali Aung,aung.77@example.com,(312) 555-1010,1945,6,1,2011-09-30,active
 78,20000000000078,Aaliyah,St. John,,Aaliyah St. John,aaliyah.78@example.com,(312) 555-4298,1956,5,5,2017-02-10,active
 79,20000000000079,Maria,Adeyemi,,Maria Adeyemi,maria.79@example.com,(312) 555-1083,1961,5,5,2020-12-23,active
@@ -89,7 +89,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 88,20000000000088,Ayşe,Lee,,Ayşe Lee,ayse.88@example.com,(312) 555-2961,1951,7,1,2018-07-21,active
 89,20000000000089,Sarah,Smith,,Sarah Smith,,(312) 555-0344,1958,2,6,2009-04-07,active
 90,20000000000090,Andrés,Williams,,Andrés Williams,andres.90@example.com,(312) 555-5019,1964,2,2,2021-10-09,active
-91,20000000000091,Michael,García,,Michael García,michael.91@example.com,(312) 555-4432,2021,4,4,2011-07-30,blocked
+91,20000000000091,Michael,García,,Michael García,michael.91@example.com,(312) 555-4432,2021,4,4,2011-07-30,active
 92,20000000000092,Keisha,Rossi,,Keisha Rossi,keisha.92@example.com,(312) 555-8708,1970,3,3,2026-06-17,active
 93,20000000000093,Sarah,Kim,,Sarah Kim,,(312) 555-8726,2017,6,6,2017-11-11,active
 94,20000000000094,Zainab,Jackson,,Zainab Jackson,zainab.94@example.com,(312) 555-6041,1958,4,5,2026-10-03,active
@@ -99,7 +99,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 98,20000000000098,Andrés,Hernández López,Alex,Alex Hernández López,andres.98@example.com,(312) 555-9693,1968,2,2,2014-11-26,active
 99,20000000000099,,Nakula,,Nakula,nakula.99@example.com,(312) 555-9703,1963,1,3,2016-08-09,active
 100,20000000000100,Lupe,Murphy,,Lupe Murphy,,(312) 555-7930,1938,3,3,2013-05-15,active
-101,20000000000101,Priya,Haddad,Lu,Lu Haddad,priya.101@example.com,(312) 555-2937,1973,5,6,2018-09-15,active
+101,20000000000101,Priya,Haddad,Lu,Lu Haddad,priya.101@example.com,(312) 555-2937,1973,5,6,2018-09-15,expired
 102,20000000000102,Lupe,Ivanova,,Lupe Ivanova,lupe.102@example.com,(312) 555-3242,1983,7,6,2021-11-10,active
 103,20000000000103,Lupe,Jackson,,Lupe Jackson,lupe.103@example.com,(312) 555-3066,2016,4,4,2016-05-27,active
 104,20000000000104,Jakub,Martínez,,Jakub Martínez,jakub.104@example.com,(312) 555-9572,1977,4,4,2013-08-30,active
@@ -184,7 +184,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 183,20000000000183,Mei,Washington,,Mei Washington,mei.183@example.com,(312) 555-1453,1949,6,6,2026-03-24,active
 184,20000000000184,Hana,Patel,,Hana Patel,hana.184@example.com,,1983,7,6,2012-09-08,active
 185,20000000000185,Ngozi,Hernández López,,Ngozi Hernández López,,(312) 555-7894,1995,2,2,2023-09-23,active
-186,20000000000186,Ethan,Smith,,Ethan Smith,,,2009,4,1,2020-10-29,active
+186,20000000000186,Ethan,Smith,,Ethan Smith,,,2009,4,1,2020-10-29,expired
 187,20000000000187,Ethan,St. John,,Ethan St. John,ethan.187@example.com,(312) 555-6759,1972,2,2,2024-06-21,active
 188,20000000000188,Siobhan,Novak,,Siobhan Novak,siobhan.188@example.com,(312) 555-0208,,8,2,2026-08-08,active
 189,20000000000189,Fatima,Haddad,,Fatima Haddad,fatima.189@example.com,(312) 555-8234,2014,6,6,2011-11-16,active
@@ -215,7 +215,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 214,20000000000214,Søren,Wiśniewski,,Søren Wiśniewski,soren.214@example.com,(312) 555-0416,1959,3,3,2016-10-25,active
 215,20000000000215,Ngozi,Kowalski,,Ngozi Kowalski,ngozi.215@example.com,(312) 555-9919,1943,2,2,2023-01-01,active
 216,20000000000216,Zainab,Abdullah,,Zainab Abdullah,zainab.216@example.com,(312) 555-6551,2001,8,3,2024-06-08,active
-217,20000000000217,Fatima,Haddad,,Fatima Haddad,,(312) 555-9091,1985,3,3,2020-08-22,expired
+217,20000000000217,Fatima,Haddad,,Fatima Haddad,,(312) 555-9091,1985,3,3,2020-08-22,active
 218,20000000000218,Jamal,Johnson,,Jamal Johnson,jamal.218@example.com,(312) 555-9157,1986,3,1,2010-09-05,active
 219,20000000000219,Lars,Zhang,,Lars Zhang,lars.219@example.com,(312) 555-1697,1960,6,3,2020-10-14,active
 220,20000000000220,Ethan,Lee,,Ethan Lee,,(312) 555-3383,2011,4,4,2025-09-14,active
@@ -224,7 +224,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 223,20000000000223,Ana Lucía,Williams,,Ana Lucía Williams,ana.223@example.com,,2010,6,6,2012-07-31,active
 224,20000000000224,Ethan,Johnson,,Ethan Johnson,ethan.224@example.com,(312) 555-0727,1956,5,5,2010-08-12,active
 225,20000000000225,Imani,O'Brien,,Imani O'Brien,imani.225@example.com,(312) 555-1954,2016,7,6,2011-01-19,active
-226,20000000000226,Ana Lucía,Kim,,Ana Lucía Kim,ana.226@example.com,(312) 555-1215,2011,2,5,2011-03-14,expired
+226,20000000000226,Ana Lucía,Kim,,Ana Lucía Kim,ana.226@example.com,(312) 555-1215,2011,2,5,2011-03-14,active
 227,20000000000227,Zainab,Johnson,,Zainab Johnson,zainab.227@example.com,(312) 555-8538,1940,3,3,2020-01-16,active
 228,20000000000228,Emily,Mensah,,Emily Mensah,emily.228@example.com,(312) 555-9119,1998,7,6,2011-06-04,active
 229,20000000000229,Noah,Muñoz,,Noah Muñoz,,(312) 555-9570,1958,5,5,2024-07-17,active
@@ -272,7 +272,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 271,20000000000271,Maria,Chen,,Maria Chen,maria.271@example.com,(312) 555-4100,1940,4,4,2013-05-22,active
 272,20000000000272,Søren,Hernández López,Alex,Alex Hernández López,soren.272@example.com,(312) 555-4944,1962,6,6,2026-07-20,active
 273,20000000000273,David,Mensah,,David Mensah,david.273@example.com,(312) 555-3193,1948,6,4,2009-02-14,active
-274,20000000000274,Aaliyah,Novak,Sam,Sam Novak,aaliyah.274@example.com,,2012,7,6,2020-09-13,active
+274,20000000000274,Aaliyah,Novak,Sam,Sam Novak,aaliyah.274@example.com,,2012,7,6,2020-09-13,expired
 275,20000000000275,Priya,Rossi,,Priya Rossi,priya.275@example.com,(312) 555-7812,,1,1,2021-09-23,active
 276,20000000000276,Ayşe,Adeyemi,,Ayşe Adeyemi,,(312) 555-0217,1967,5,5,2014-12-24,active
 277,20000000000277,Mei,Chen,Ali,Ali Chen,mei.277@example.com,(312) 555-3185,,2,2,2018-06-30,active
@@ -330,7 +330,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 329,20000000000329,Emily,Martínez,,Emily Martínez,emily.329@example.com,(312) 555-3530,2006,6,6,2018-05-23,active
 330,20000000000330,Maria,Nguyen,,Maria Nguyen,maria.330@example.com,(312) 555-7892,1964,4,4,2011-12-13,active
 331,20000000000331,Tariq,Ali,,Tariq Ali,tariq.331@example.com,,2004,6,6,2024-08-21,active
-332,20000000000332,Jamal,Patel,,Jamal Patel,,(312) 555-6379,2015,7,4,2009-01-29,expired
+332,20000000000332,Jamal,Patel,,Jamal Patel,,(312) 555-6379,2015,7,4,2009-01-29,active
 333,20000000000333,Mateo,Chen,,Mateo Chen,mateo.333@example.com,(312) 555-6463,1981,7,6,2017-08-06,active
 334,20000000000334,Hana,Zhang,,Hana Zhang,,(312) 555-7054,1968,6,6,2016-07-09,active
 335,20000000000335,Ngozi,Jackson,,Ngozi Jackson,ngozi.335@example.com,(312) 555-7461,1959,8,2,2015-09-25,active
@@ -424,7 +424,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 423,20000000000423,Keisha,Yamamoto,,Keisha Yamamoto,,(312) 555-2229,1991,1,1,2010-12-06,active
 424,20000000000424,Sofía,Kim,,Sofía Kim,,(312) 555-6063,2001,2,2,2021-10-29,active
 425,20000000000425,Hyun-woo,Brown,,Hyun-woo Brown,,(312) 555-8112,1952,1,1,2011-07-25,active
-426,20000000000426,Hyun-woo,Zhang,,Zhang Hyun-woo,,(312) 555-2302,1991,4,5,2022-02-26,active
+426,20000000000426,Hyun-woo,Zhang,,Zhang Hyun-woo,,(312) 555-2302,1991,4,5,2022-02-26,expired
 427,20000000000427,Imani,Rossi,,Imani Rossi,,(312) 555-0569,2010,3,6,2016-11-08,active
 428,20000000000428,Siobhan,Ali,,Siobhan Ali,,,1981,4,4,2025-12-29,active
 429,20000000000429,Siobhan,St. John,,Siobhan St. John,siobhan.429@example.com,(312) 555-6525,1996,6,6,2019-06-02,active
@@ -461,7 +461,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 460,20000000000460,Wei,Chen,,Chen Wei,wei.460@example.com,(312) 555-5340,1986,6,6,2014-07-03,active
 461,20000000000461,Chiara,van der Berg,,Chiara van der Berg,chiara.461@example.com,(312) 555-1260,1996,3,6,2023-04-27,active
 462,20000000000462,Dmitri,Brown,,Dmitri Brown,dmitri.462@example.com,,1961,6,6,2023-05-03,active
-463,20000000000463,Imani,Haddad,,Imani Haddad,imani.463@example.com,,1938,4,4,2012-01-17,expired
+463,20000000000463,Imani,Haddad,,Imani Haddad,imani.463@example.com,,1938,4,4,2012-01-17,active
 464,20000000000464,Mei,Brown,,Mei Brown,mei.464@example.com,(312) 555-7768,1941,5,1,2016-07-12,active
 465,20000000000465,Wei,Lee,,Lee Wei,wei.465@example.com,(312) 555-7044,1980,4,2,2016-01-24,active
 466,20000000000466,Maria,Kim,,Maria Kim,maria.466@example.com,(312) 555-1385,1975,2,2,2019-04-07,active
@@ -583,7 +583,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 582,20000000000582,Mateo,Williams,,Mateo Williams,mateo.582@example.com,(312) 555-5345,1988,5,5,2017-03-30,active
 583,20000000000583,Mei,Kim,,Kim Mei,mei.583@example.com,(312) 555-8629,2021,6,6,2021-03-15,active
 584,20000000000584,Maria,Chen,,Maria Chen,maria.584@example.com,(312) 555-5196,,4,4,2014-05-09,active
-585,20000000000585,Lars,Patel,,Lars Patel,lars.585@example.com,(312) 555-4364,2016,4,4,2021-04-18,active
+585,20000000000585,Lars,Patel,,Lars Patel,lars.585@example.com,(312) 555-4364,2016,4,4,2021-04-18,blocked
 586,20000000000586,Lars,Murphy,,Lars Murphy,,(312) 555-2217,1947,7,6,2014-10-30,active
 587,20000000000587,Mei,Okafor,,Mei Okafor,,(312) 555-1560,1966,7,3,2023-11-16,active
 588,20000000000588,Bogdan,Kowalski,,Bogdan Kowalski,bogdan.588@example.com,(312) 555-8372,1993,4,4,2017-03-23,active
@@ -607,7 +607,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 606,20000000000606,Wei,Chen,,Chen Wei,wei.606@example.com,(312) 555-5209,1963,6,6,2011-02-25,active
 607,20000000000607,Noah,Haddad,,Noah Haddad,noah.607@example.com,(312) 555-2589,2009,6,6,2023-12-09,active
 608,20000000000608,Søren,Novak,,Søren Novak,soren.608@example.com,(312) 555-9659,1989,3,3,2020-05-17,active
-609,20000000000609,Nguyen,Ali,Lu,Lu Ali,nguyen.609@example.com,(312) 555-3888,2020,8,2,2017-10-16,active
+609,20000000000609,Nguyen,Ali,Lu,Lu Ali,nguyen.609@example.com,(312) 555-3888,2020,8,2,2017-10-16,expired
 610,20000000000610,Maria,Wiśniewski,,Maria Wiśniewski,maria.610@example.com,(312) 555-2120,1968,6,6,2012-12-02,active
 611,20000000000611,Hyun-woo,Adeyemi,,Hyun-woo Adeyemi,hyun-woo.611@example.com,(312) 555-5908,1984,3,3,2012-12-08,active
 612,20000000000612,Hyun-woo,Chen,,Hyun-woo Chen,hyun-woo.612@example.com,(312) 555-3378,1987,7,6,2010-08-16,active
@@ -627,7 +627,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 626,20000000000626,Olumide,Smith,,Olumide Smith,olumide.626@example.com,(312) 555-8608,1973,8,2,2018-03-17,active
 627,20000000000627,David,Ramírez-Flores,,David Ramírez-Flores,david.627@example.com,(312) 555-3057,2005,4,4,2017-10-19,active
 628,20000000000628,Michael,Brown,,Michael Brown,,(312) 555-1776,2003,5,5,2024-07-04,active
-629,20000000000629,David,Ivanova,,David Ivanova,,(312) 555-8251,2008,7,6,2011-10-01,active
+629,20000000000629,David,Ivanova,,David Ivanova,,(312) 555-8251,2008,7,6,2011-10-01,blocked
 630,20000000000630,Bogdan,Ivanova,,Bogdan Ivanova,bogdan.630@example.com,(312) 555-6297,1948,6,6,2025-06-06,active
 631,20000000000631,Maria,Ramírez-Flores,,Maria Ramírez-Flores,maria.631@example.com,(312) 555-3108,1964,2,2,2011-10-17,active
 632,20000000000632,Chiara,van der Berg,,Chiara van der Berg,chiara.632@example.com,(312) 555-3924,2000,4,4,2018-06-13,active
@@ -846,7 +846,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 845,20000000000845,Ava,Ramírez-Flores,,Ava Ramírez-Flores,ava.845@example.com,(312) 555-2153,,3,3,2023-03-17,active
 846,20000000000846,Zoë,Pérez,,Zoë Pérez,zoe.846@example.com,(312) 555-3455,1991,5,5,2011-05-06,active
 847,20000000000847,Liam,Zhang,,Liam Zhang,liam.847@example.com,(312) 555-1572,1949,4,1,2014-01-19,active
-848,20000000000848,Aaliyah,Rossi,,Aaliyah Rossi,aaliyah.848@example.com,(312) 555-8124,1995,6,6,2016-09-16,active
+848,20000000000848,Aaliyah,Rossi,,Aaliyah Rossi,aaliyah.848@example.com,(312) 555-8124,1995,6,6,2016-09-16,blocked
 849,20000000000849,Søren,Kim,,Søren Kim,soren.849@example.com,(312) 555-8546,2005,1,1,2017-09-11,active
 850,20000000000850,Ava,Jackson,,Ava Jackson,ava.850@example.com,,1979,7,6,2017-12-21,active
 851,20000000000851,Jamal,Chen,,Jamal Chen,,(312) 555-6616,2015,5,5,2022-06-02,active
@@ -937,7 +937,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 936,20000000000936,David,Washington,,David Washington,david.936@example.com,(312) 555-8410,1966,8,2,2025-10-08,active
 937,20000000000937,Ngozi,Johnson,,Ngozi Johnson,ngozi.937@example.com,(312) 555-9633,1961,2,1,2025-02-07,active
 938,20000000000938,Grace,Mensah,,Grace Mensah,grace.938@example.com,(312) 555-1775,1991,6,6,2019-01-24,active
-939,20000000000939,Sarah,Patel,,Sarah Patel,sarah.939@example.com,(312) 555-7919,1990,4,4,2013-05-29,active
+939,20000000000939,Sarah,Patel,,Sarah Patel,sarah.939@example.com,(312) 555-7919,1990,4,4,2013-05-29,expired
 940,20000000000940,Tomás,van der Berg,,Tomás van der Berg,tomas.940@example.com,(312) 555-2143,1976,8,2,2022-11-14,active
 941,20000000000941,Zoë,Okafor,,Zoë Okafor,zoe.941@example.com,(312) 555-0844,1960,3,3,2018-12-24,active
 942,20000000000942,Keisha,Zhang,,Keisha Zhang,keisha.942@example.com,,2015,8,2,2021-12-31,active
@@ -955,7 +955,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 954,20000000000954,Nguyen,Lee,,Nguyen Lee,nguyen.954@example.com,(312) 555-2132,1952,8,2,2025-04-02,active
 955,20000000000955,Olumide,Mensah,,Olumide Mensah,olumide.955@example.com,(312) 555-3820,1966,3,3,2013-08-28,active
 956,20000000000956,,Nakula,,Nakula,,(312) 555-2588,1945,3,1,2011-05-29,active
-957,20000000000957,David,Jackson,,David Jackson,david.957@example.com,(312) 555-8311,1969,3,3,2019-06-15,expired
+957,20000000000957,David,Jackson,,David Jackson,david.957@example.com,(312) 555-8311,1969,3,3,2019-06-15,active
 958,20000000000958,David,Kowalski,,David Kowalski,david.958@example.com,(312) 555-8770,2012,1,1,2012-11-26,active
 959,20000000000959,,Tenzin,,Tenzin,tenzin.959@example.com,(312) 555-8331,2000,3,3,2011-12-20,active
 960,20000000000960,Nguyen,Abdullah,,Nguyen Abdullah,nguyen.960@example.com,(312) 555-4982,1947,5,3,2016-10-12,active
@@ -978,7 +978,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 977,20000000000977,Yuki,Murphy,,Yuki Murphy,yuki.977@example.com,,1978,5,5,2020-09-07,active
 978,20000000000978,José,Johnson,,José Johnson,,(312) 555-9503,1989,3,5,2025-04-18,active
 979,20000000000979,Ngozi,Martínez,,Ngozi Martínez,ngozi.979@example.com,(312) 555-6766,1952,5,5,2016-05-13,active
-980,20000000000980,Liam,Pérez,,Liam Pérez,liam.980@example.com,(312) 555-1539,1982,4,4,2016-02-27,expired
+980,20000000000980,Liam,Pérez,,Liam Pérez,liam.980@example.com,(312) 555-1539,1982,4,4,2016-02-27,active
 981,20000000000981,Dmitri,Novak,,Dmitri Novak,dmitri.981@example.com,(312) 555-0803,1984,4,2,2009-04-30,active
 982,20000000000982,Olumide,Nguyen,,Olumide Nguyen,olumide.982@example.com,(312) 555-4629,,5,5,2014-10-06,active
 983,20000000000983,Zoë,Okafor,,Zoë Okafor,zoe.983@example.com,(312) 555-7811,1949,5,5,2026-07-01,active
@@ -999,7 +999,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 998,20000000000998,Keisha,Smith,,Keisha Smith,keisha.998@example.com,(312) 555-6146,1980,4,4,2015-07-30,active
 999,20000000000999,Nguyen,Williams,,Nguyen Williams,nguyen.999@example.com,,2003,6,6,2024-03-21,active
 1000,20000000001000,Mei,Wiśniewski,,Mei Wiśniewski,mei.1000@example.com,(312) 555-1564,1974,5,5,2020-04-09,active
-1001,20000000001001,Darnell,Kim,,Darnell Kim,darnell.1001@example.com,,1981,7,5,2017-04-07,active
+1001,20000000001001,Darnell,Kim,,Darnell Kim,darnell.1001@example.com,,1981,7,5,2017-04-07,expired
 1002,20000000001002,Tariq,Washington,,Tariq Washington,tariq.1002@example.com,(312) 555-8110,2018,7,6,2026-01-20,active
 1003,20000000001003,Hana,Zhang,,Zhang Hana,hana.1003@example.com,(312) 555-4047,1943,6,6,2014-03-04,active
 1004,20000000001004,Yuki,Thompson,,Yuki Thompson,yuki.1004@example.com,,2013,7,6,2016-09-20,active
@@ -1065,7 +1065,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 1064,20000000001064,Aaliyah,Wiśniewski,,Aaliyah Wiśniewski,,(312) 555-9972,1949,7,6,2022-08-20,active
 1065,20000000001065,Chiara,Johnson,,Chiara Johnson,,(312) 555-9126,1982,8,2,2014-01-14,active
 1066,20000000001066,Aaliyah,Johnson,,Aaliyah Johnson,aaliyah.1066@example.com,(312) 555-4125,2008,4,4,2017-01-20,active
-1067,20000000001067,Tomás,Yamamoto,,Tomás Yamamoto,tomas.1067@example.com,,1951,4,4,2009-08-15,active
+1067,20000000001067,Tomás,Yamamoto,,Tomás Yamamoto,tomas.1067@example.com,,1951,4,4,2009-08-15,expired
 1068,20000000001068,Chiara,Williams,,Chiara Williams,chiara.1068@example.com,(312) 555-0141,1995,3,3,2017-03-31,active
 1069,20000000001069,Jakub,Davis,,Jakub Davis,jakub.1069@example.com,,1959,2,2,2024-11-23,active
 1070,20000000001070,Andrés,Adeyemi,,Andrés Adeyemi,andres.1070@example.com,(312) 555-4872,2019,4,4,2013-07-28,active
@@ -1133,7 +1133,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 1132,20000000001132,Emily,Zhang,,Emily Zhang,emily.1132@example.com,(312) 555-9487,1966,4,4,2017-09-01,active
 1133,20000000001133,Tariq,Williams,,Tariq Williams,tariq.1133@example.com,(312) 555-8340,1961,4,4,2018-08-06,active
 1134,20000000001134,Søren,Brown,,Søren Brown,soren.1134@example.com,(312) 555-3600,1998,7,6,2026-02-01,active
-1135,20000000001135,Tomás,Kowalski,,Tomás Kowalski,tomas.1135@example.com,(312) 555-4361,1980,3,4,2010-06-03,active
+1135,20000000001135,Tomás,Kowalski,,Tomás Kowalski,tomas.1135@example.com,(312) 555-4361,1980,3,4,2010-06-03,expired
 1136,20000000001136,Maria,Novak,,Maria Novak,maria.1136@example.com,(312) 555-5878,1939,6,6,2025-10-14,active
 1137,20000000001137,Ava,Haddad,,Ava Haddad,ava.1137@example.com,(312) 555-7576,1984,3,2,2024-07-01,active
 1138,20000000001138,Maria,Ivanova,,Maria Ivanova,,(312) 555-8046,,2,2,2022-09-09,active
@@ -1169,7 +1169,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 1168,20000000001168,Sofía,Ivanova,,Sofía Ivanova,sofia.1168@example.com,(312) 555-5917,1976,6,6,2025-02-10,active
 1169,20000000001169,Olumide,Thompson,,Olumide Thompson,olumide.1169@example.com,(312) 555-0023,1987,6,6,2010-08-11,active
 1170,20000000001170,Emily,Rossi,,Emily Rossi,emily.1170@example.com,(312) 555-0173,1944,3,3,2024-07-08,active
-1171,20000000001171,Hyun-woo,Kim,,Hyun-woo Kim,hyun-woo.1171@example.com,(312) 555-0228,1938,4,4,2013-12-11,active
+1171,20000000001171,Hyun-woo,Kim,,Hyun-woo Kim,hyun-woo.1171@example.com,(312) 555-0228,1938,4,4,2013-12-11,expired
 1172,20000000001172,Yuki,van der Berg,,Yuki van der Berg,yuki.1172@example.com,(312) 555-9535,1994,6,6,2020-12-24,active
 1173,20000000001173,Siobhan,Thompson,,Siobhan Thompson,siobhan.1173@example.com,,2015,6,6,2017-09-07,active
 1174,20000000001174,Ngozi,Haddad,,Ngozi Haddad,ngozi.1174@example.com,(312) 555-5907,2017,6,6,2015-03-12,active
@@ -1396,7 +1396,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 1395,20000000001395,Siobhan,Pérez,,Siobhan Pérez,siobhan.1395@example.com,(312) 555-9870,2021,6,1,2017-02-24,active
 1396,20000000001396,Kwame,Davis,,Kwame Davis,kwame.1396@example.com,(312) 555-8315,1979,3,1,2026-10-04,active
 1397,20000000001397,Maria,Jackson,,Maria Jackson,maria.1397@example.com,(312) 555-5839,1980,4,4,2020-02-16,active
-1398,20000000001398,Hana,Brown,,Hana Brown,hana.1398@example.com,(312) 555-0109,1975,5,1,2013-05-03,active
+1398,20000000001398,Hana,Brown,,Hana Brown,hana.1398@example.com,(312) 555-0109,1975,5,1,2013-05-03,expired
 1399,20000000001399,Rosa,Jackson,,Rosa Jackson,rosa.1399@example.com,(312) 555-6483,1975,5,5,2013-01-22,active
 1400,20000000001400,Hana,Kim,,Kim Hana,hana.1400@example.com,(312) 555-8471,1983,4,6,2015-04-06,active
 1401,20000000001401,Wei,Mensah,,Wei Mensah,,(312) 555-9092,1969,6,6,2012-02-12,active
@@ -1427,7 +1427,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 1426,20000000001426,Aaliyah,Okafor,,Aaliyah Okafor,aaliyah.1426@example.com,(312) 555-2030,2008,2,2,2021-07-02,active
 1427,20000000001427,Jakub,Lee,,Jakub Lee,jakub.1427@example.com,(312) 555-5131,2002,1,1,2011-05-29,active
 1428,20000000001428,Zoë,Adeyemi,,Zoë Adeyemi,zoe.1428@example.com,(312) 555-8606,1976,8,2,2024-03-03,active
-1429,20000000001429,Maria,Davis,,Maria Davis,maria.1429@example.com,(312) 555-0009,1971,2,2,2017-02-26,active
+1429,20000000001429,Maria,Davis,,Maria Davis,maria.1429@example.com,(312) 555-0009,1971,2,2,2017-02-26,expired
 1430,20000000001430,Hyun-woo,Ivanova,,Hyun-woo Ivanova,hyun-woo.1430@example.com,(312) 555-7640,1985,8,2,2019-05-03,active
 1431,20000000001431,Tomás,Chen,,Tomás Chen,tomas.1431@example.com,(312) 555-1688,1987,3,2,2013-02-12,active
 1432,20000000001432,Chiara,Kowalski,,Chiara Kowalski,chiara.1432@example.com,,2010,4,4,2018-01-02,active
@@ -1442,9 +1442,9 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 1441,20000000001441,Lars,Ivanova,,Lars Ivanova,lars.1441@example.com,(312) 555-7014,1940,5,5,2011-04-23,active
 1442,20000000001442,Hana,Lee,,Lee Hana,hana.1442@example.com,(312) 555-2125,1991,2,2,2024-03-19,active
 1443,20000000001443,Emily,Lee,,Emily Lee,emily.1443@example.com,(312) 555-3728,1978,6,6,2020-12-30,active
-1444,20000000001444,Aaliyah,Murphy,,Aaliyah Murphy,aaliyah.1444@example.com,(312) 555-7593,1984,7,6,2021-06-14,active
+1444,20000000001444,Aaliyah,Murphy,,Aaliyah Murphy,aaliyah.1444@example.com,(312) 555-7593,1984,7,6,2021-06-14,expired
 1445,20000000001445,Darnell,Thompson,,Darnell Thompson,darnell.1445@example.com,(312) 555-6668,1947,3,3,2013-01-12,active
-1446,20000000001446,Sarah,Johnson,,Sarah Johnson,sarah.1446@example.com,(312) 555-0716,2009,7,6,2010-03-22,active
+1446,20000000001446,Sarah,Johnson,,Sarah Johnson,sarah.1446@example.com,(312) 555-0716,2009,7,6,2010-03-22,expired
 1447,20000000001447,Nguyen,Novak,,Nguyen Novak,nguyen.1447@example.com,(312) 555-6928,1970,3,3,2021-05-27,active
 1448,20000000001448,Sarah,Williams,,Sarah Williams,sarah.1448@example.com,(312) 555-6156,1989,5,3,2023-05-16,active
 1449,20000000001449,Imani,St. John,,Imani St. John,imani.1449@example.com,(312) 555-8522,2014,7,6,2011-08-06,active
@@ -1474,7 +1474,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 1473,20000000001473,Dmitri,Kim,,Dmitri Kim,dmitri.1473@example.com,(312) 555-4474,1949,1,1,2012-06-26,active
 1474,20000000001474,Lars,Jackson,,Lars Jackson,lars.1474@example.com,(312) 555-8312,1987,6,6,2011-11-11,active
 1475,20000000001475,Mei,Kim,,Kim Mei,,(312) 555-2575,,5,5,2010-05-22,active
-1476,20000000001476,Lars,Rossi,,Lars Rossi,lars.1476@example.com,(312) 555-3449,1968,8,2,2014-09-16,active
+1476,20000000001476,Lars,Rossi,,Lars Rossi,lars.1476@example.com,(312) 555-3449,1968,8,2,2014-09-16,expired
 1477,20000000001477,Hana,Lee,,Lee Hana,hana.1477@example.com,(312) 555-5279,1980,2,2,2013-02-03,active
 1478,20000000001478,Zainab,Novak,,Zainab Novak,zainab.1478@example.com,(312) 555-5084,1994,1,1,2023-06-22,active
 1479,20000000001479,Ethan,Novak,,Ethan Novak,,(312) 555-9223,2021,8,2,2010-11-01,active
@@ -1600,10 +1600,10 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 1599,20000000001599,José,Lee,,José Lee,jose.1599@example.com,(312) 555-7721,2008,6,6,2020-04-09,active
 1600,20000000001600,Yuki,Ali,,Yuki Ali,yuki.1600@example.com,(312) 555-2770,1991,7,6,2010-05-20,active
 1601,20000000001601,Lars,Pérez,,Lars Pérez,lars.1601@example.com,(312) 555-0250,1965,6,6,2013-01-26,active
-1602,20000000001602,Søren,Martínez,,Søren Martínez,soren.1602@example.com,(312) 555-6160,1957,1,6,2019-12-12,active
+1602,20000000001602,Søren,Martínez,,Søren Martínez,soren.1602@example.com,(312) 555-6160,1957,1,6,2019-12-12,expired
 1603,20000000001603,Tariq,Patel,,Tariq Patel,tariq.1603@example.com,,1992,6,6,2024-06-14,active
 1604,20000000001604,Michael,Yamamoto,,Michael Yamamoto,michael.1604@example.com,,1942,2,2,2010-11-11,active
-1605,20000000001605,Dmitri,Lee,,Dmitri Lee,dmitri.1605@example.com,(312) 555-2124,1945,7,6,2014-05-18,expired
+1605,20000000001605,Dmitri,Lee,,Dmitri Lee,dmitri.1605@example.com,(312) 555-2124,1945,7,6,2014-05-18,active
 1606,20000000001606,Wei,García,,Wei García,wei.1606@example.com,(312) 555-1045,2008,5,5,2026-08-31,active
 1607,20000000001607,Andrés,Jackson,,Andrés Jackson,,(312) 555-9030,1948,6,6,2013-08-24,active
 1608,20000000001608,Hyun-woo,Wiśniewski,,Hyun-woo Wiśniewski,hyun-woo.1608@example.com,(312) 555-8254,2007,6,6,2013-05-10,active
@@ -1888,7 +1888,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 1887,20000000001887,Lupe,Lee,,Lupe Lee,lupe.1887@example.com,(312) 555-3612,1960,3,3,2025-07-08,active
 1888,20000000001888,Wei,Yamamoto,,Yamamoto Wei,,,1941,6,6,2010-05-31,active
 1889,20000000001889,Ayşe,Ali,,Ayşe Ali,ayse.1889@example.com,,1964,8,5,2017-09-21,active
-1890,20000000001890,Ximena,Mensah,,Ximena Mensah,ximena.1890@example.com,(312) 555-2635,,8,2,2013-08-03,expired
+1890,20000000001890,Ximena,Mensah,,Ximena Mensah,ximena.1890@example.com,(312) 555-2635,,8,2,2013-08-03,active
 1891,20000000001891,Chiara,Chen,,Chiara Chen,chiara.1891@example.com,(312) 555-1130,2017,6,6,2019-08-01,active
 1892,20000000001892,Wei,Haddad,,Wei Haddad,,(312) 555-0488,1965,5,4,2017-03-01,active
 1893,20000000001893,Ximena,van der Berg,,Ximena van der Berg,ximena.1893@example.com,,1940,4,4,2017-10-10,active
@@ -1944,7 +1944,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 1943,20000000001943,Maria,Wiśniewski,,Maria Wiśniewski,,(312) 555-4442,1952,2,6,2016-01-21,active
 1944,20000000001944,Lupe,Williams,,Lupe Williams,lupe.1944@example.com,(312) 555-8246,1967,6,6,2020-08-03,active
 1945,20000000001945,Mei,Nguyen,,Mei Nguyen,mei.1945@example.com,(312) 555-7350,1984,4,4,2018-12-02,active
-1946,20000000001946,Zoë,Patel,Alex,Alex Patel,,,1951,6,6,2023-04-16,active
+1946,20000000001946,Zoë,Patel,Alex,Alex Patel,,,1951,6,6,2023-04-16,blocked
 1947,20000000001947,José,Chen,,José Chen,jose.1947@example.com,(312) 555-2981,1946,8,2,2017-12-16,active
 1948,20000000001948,Ximena,Yamamoto,,Ximena Yamamoto,,,1960,1,1,2017-12-12,active
 1949,20000000001949,Ava,Pérez,,Ava Pérez,ava.1949@example.com,,1955,3,3,2013-01-07,active
@@ -1975,7 +1975,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 1974,20000000001974,Andrés,Novak,,Andrés Novak,andres.1974@example.com,(312) 555-4612,1979,5,2,2019-02-13,active
 1975,20000000001975,Lars,Ramírez-Flores,,Lars Ramírez-Flores,lars.1975@example.com,,1939,1,1,2021-05-09,active
 1976,20000000001976,Zoë,Davis,,Zoë Davis,zoe.1976@example.com,(312) 555-9149,1999,6,6,2023-11-14,active
-1977,20000000001977,Søren,Kim,,Søren Kim,soren.1977@example.com,(312) 555-9536,1993,7,6,2013-12-22,active
+1977,20000000001977,Søren,Kim,,Søren Kim,soren.1977@example.com,(312) 555-9536,1993,7,6,2013-12-22,blocked
 1978,20000000001978,Kwame,Thompson,,Kwame Thompson,kwame.1978@example.com,(312) 555-3378,2015,4,4,2012-10-12,active
 1979,20000000001979,David,St. John,,David St. John,david.1979@example.com,,2002,3,3,2011-05-27,active
 1980,20000000001980,Hana,Abdullah,,Hana Abdullah,hana.1980@example.com,(312) 555-3854,2002,7,6,2012-09-22,active
@@ -2080,7 +2080,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2079,20000000002079,Ava,Mensah,,Ava Mensah,ava.2079@example.com,,2018,4,4,2009-06-07,active
 2080,20000000002080,Hana,Adeyemi,,Hana Adeyemi,hana.2080@example.com,(312) 555-8341,1995,5,5,2021-12-09,active
 2081,20000000002081,Darnell,Murphy,,Darnell Murphy,darnell.2081@example.com,(312) 555-8501,1943,6,6,2017-10-01,active
-2082,20000000002082,Grace,Kim,,Grace Kim,grace.2082@example.com,(312) 555-5787,1995,7,6,2020-12-23,active
+2082,20000000002082,Grace,Kim,,Grace Kim,grace.2082@example.com,(312) 555-5787,1995,7,6,2020-12-23,blocked
 2083,20000000002083,Zoë,Johnson,,Zoë Johnson,zoe.2083@example.com,(312) 555-9696,1950,8,2,2013-02-10,active
 2084,20000000002084,Keisha,Adeyemi,,Keisha Adeyemi,,(312) 555-1449,1969,6,6,2025-12-29,active
 2085,20000000002085,Zoë,Yamamoto,,Zoë Yamamoto,zoe.2085@example.com,(312) 555-3262,1984,2,2,2014-05-02,active
@@ -2255,7 +2255,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2254,20000000002254,Aaliyah,Kowalski,,Aaliyah Kowalski,aaliyah.2254@example.com,(312) 555-8010,1959,8,1,2023-02-04,active
 2255,20000000002255,Priya,Hernández López,,Priya Hernández López,priya.2255@example.com,(312) 555-2675,1945,3,3,2018-06-23,active
 2256,20000000002256,Imani,O'Brien,,Imani O'Brien,imani.2256@example.com,(312) 555-6815,1991,7,6,2015-01-20,active
-2257,20000000002257,Jamal,St. John,,Jamal St. John,jamal.2257@example.com,(312) 555-6960,2016,5,5,2016-11-06,expired
+2257,20000000002257,Jamal,St. John,,Jamal St. John,jamal.2257@example.com,(312) 555-6960,2016,5,5,2016-11-06,active
 2258,20000000002258,Siobhan,Williams,,Siobhan Williams,siobhan.2258@example.com,(312) 555-2325,2008,1,1,2022-12-06,active
 2259,20000000002259,Lars,Haddad,,Lars Haddad,lars.2259@example.com,(312) 555-9284,1952,6,6,2020-03-20,active
 2260,20000000002260,Michael,García,,Michael García,michael.2260@example.com,,1941,7,6,2009-07-23,active
@@ -2332,7 +2332,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2331,20000000002331,Priya,Muñoz,,Priya Muñoz,,(312) 555-5944,1956,1,1,2009-08-09,active
 2332,20000000002332,Olumide,Smith,,Olumide Smith,olumide.2332@example.com,(312) 555-2045,1986,7,6,2014-08-14,active
 2333,20000000002333,Fatima,Mensah,,Fatima Mensah,fatima.2333@example.com,(312) 555-7811,2000,4,4,2011-07-23,active
-2334,20000000002334,Imani,Muñoz,,Imani Muñoz,imani.2334@example.com,,1996,5,3,2022-03-31,active
+2334,20000000002334,Imani,Muñoz,,Imani Muñoz,imani.2334@example.com,,1996,5,3,2022-03-31,expired
 2335,20000000002335,Zainab,Abdullah,,Zainab Abdullah,zainab.2335@example.com,(312) 555-0975,1996,4,4,2025-05-11,active
 2336,20000000002336,Yuki,Jackson,,Yuki Jackson,yuki.2336@example.com,(312) 555-9750,,7,6,2014-05-11,active
 2337,20000000002337,Hana,Nguyen,,Hana Nguyen,hana.2337@example.com,(312) 555-6274,1996,8,2,2022-10-27,active
@@ -2344,7 +2344,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2343,20000000002343,Aaliyah,Abdullah,,Aaliyah Abdullah,aaliyah.2343@example.com,(312) 555-8290,1968,5,5,2016-02-12,active
 2344,20000000002344,Yuki,Yamamoto,,Yuki Yamamoto,yuki.2344@example.com,(312) 555-8292,1955,4,4,2022-05-26,active
 2345,20000000002345,Bogdan,Washington,,Bogdan Washington,bogdan.2345@example.com,(312) 555-7736,1978,5,5,2011-10-13,active
-2346,20000000002346,Aaliyah,Pérez,,Aaliyah Pérez,aaliyah.2346@example.com,(312) 555-3564,1941,5,5,2012-11-02,expired
+2346,20000000002346,Aaliyah,Pérez,,Aaliyah Pérez,aaliyah.2346@example.com,(312) 555-3564,1941,5,5,2012-11-02,active
 2347,20000000002347,Sarah,Chen,,Sarah Chen,sarah.2347@example.com,(312) 555-1925,1973,4,4,2025-12-29,active
 2348,20000000002348,Michael,Abdullah,,Michael Abdullah,michael.2348@example.com,(312) 555-5868,2009,1,1,2010-02-04,active
 2349,20000000002349,Grace,Kim,,Grace Kim,grace.2349@example.com,(312) 555-3407,1947,7,6,2013-12-30,active
@@ -2353,7 +2353,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2352,20000000002352,Tomás,Hernández López,,Tomás Hernández López,tomas.2352@example.com,(312) 555-7155,2006,6,6,2009-03-18,active
 2353,20000000002353,Rosa,Williams,,Rosa Williams,,(312) 555-4203,1994,6,6,2017-09-07,active
 2354,20000000002354,Ana Lucía,Chen,,Ana Lucía Chen,ana.2354@example.com,,1968,2,4,2018-06-29,active
-2355,20000000002355,Emily,Okafor,Sam,Sam Okafor,emily.2355@example.com,(312) 555-9299,2008,7,2,2014-10-03,blocked
+2355,20000000002355,Emily,Okafor,Sam,Sam Okafor,emily.2355@example.com,(312) 555-9299,2008,7,2,2014-10-03,active
 2356,20000000002356,Sofía,Williams,,Sofía Williams,sofia.2356@example.com,(312) 555-3977,2005,5,5,2019-10-16,active
 2357,20000000002357,Ana Lucía,O'Brien,,Ana Lucía O'Brien,ana.2357@example.com,(312) 555-3963,1941,4,4,2021-07-21,active
 2358,20000000002358,Jakub,Zhang,,Jakub Zhang,,(312) 555-5417,1965,4,4,2011-01-01,active
@@ -2370,7 +2370,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2369,20000000002369,Ana Lucía,Washington,,Ana Lucía Washington,,(312) 555-4333,2021,6,3,2013-06-19,active
 2370,20000000002370,Aaliyah,St. John,,Aaliyah St. John,aaliyah.2370@example.com,(312) 555-8960,1963,5,5,2014-07-21,active
 2371,20000000002371,Jakub,Kowalski,,Jakub Kowalski,jakub.2371@example.com,(312) 555-5852,1964,2,2,2020-04-04,active
-2372,20000000002372,Zainab,Ali,,Zainab Ali,zainab.2372@example.com,(312) 555-0065,1968,2,2,2017-09-03,expired
+2372,20000000002372,Zainab,Ali,,Zainab Ali,zainab.2372@example.com,(312) 555-0065,1968,2,2,2017-09-03,active
 2373,20000000002373,Darnell,Okafor,,Darnell Okafor,darnell.2373@example.com,(312) 555-7651,1993,5,5,2010-11-09,active
 2374,20000000002374,Andrés,van der Berg,Alex,Alex van der Berg,andres.2374@example.com,(312) 555-0849,1994,2,2,2020-04-16,active
 2375,20000000002375,Fatima,O'Brien,,Fatima O'Brien,fatima.2375@example.com,(312) 555-9066,1969,8,2,2009-03-16,active
@@ -2435,7 +2435,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2434,20000000002434,Imani,Washington,,Imani Washington,imani.2434@example.com,(312) 555-7905,1949,3,3,2009-04-28,active
 2435,20000000002435,Ava,Smith,,Ava Smith,,(312) 555-5234,1961,4,4,2013-12-16,active
 2436,20000000002436,Jamal,Ramírez-Flores,,Jamal Ramírez-Flores,jamal.2436@example.com,(312) 555-2797,2006,4,4,2024-03-28,active
-2437,20000000002437,Lars,Brown,,Lars Brown,lars.2437@example.com,(312) 555-6425,1977,7,6,2020-08-30,expired
+2437,20000000002437,Lars,Brown,,Lars Brown,lars.2437@example.com,(312) 555-6425,1977,7,6,2020-08-30,active
 2438,20000000002438,Ava,Brown,,Ava Brown,ava.2438@example.com,(312) 555-6943,2000,1,1,2023-12-21,active
 2439,20000000002439,Grace,St. John,,Grace St. John,,(312) 555-2438,2008,6,6,2023-01-27,active
 2440,20000000002440,Ayşe,Muñoz,,Ayşe Muñoz,,,2015,2,2,2022-02-26,active
@@ -2443,7 +2443,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2442,20000000002442,Emily,Wiśniewski,,Emily Wiśniewski,emily.2442@example.com,(312) 555-8680,,5,5,2018-07-08,active
 2443,20000000002443,Maria,Rossi,,Maria Rossi,maria.2443@example.com,(312) 555-4592,1985,7,6,2011-02-09,active
 2444,20000000002444,Keisha,Johnson,,Keisha Johnson,keisha.2444@example.com,(312) 555-4784,1970,4,4,2013-12-22,active
-2445,20000000002445,Noah,Patel,,Noah Patel,,(312) 555-9390,1979,7,6,2019-12-10,active
+2445,20000000002445,Noah,Patel,,Noah Patel,,(312) 555-9390,1979,7,6,2019-12-10,expired
 2446,20000000002446,Mei,Lee,,Lee Mei,mei.2446@example.com,(312) 555-1072,2004,8,2,2020-09-10,active
 2447,20000000002447,Nguyen,Jackson,,Nguyen Jackson,nguyen.2447@example.com,(312) 555-0074,1975,2,2,2009-10-15,active
 2448,20000000002448,Olumide,Pérez,Lu,Lu Pérez,,(312) 555-4719,1958,8,5,2021-11-07,active
@@ -2504,7 +2504,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2503,20000000002503,Lupe,Johnson,Lu,Lu Johnson,lupe.2503@example.com,(312) 555-0950,1981,7,6,2016-11-24,active
 2504,20000000002504,Ximena,Johnson,,Ximena Johnson,ximena.2504@example.com,(312) 555-1370,1972,4,6,2022-06-07,active
 2505,20000000002505,José,Thompson,,José Thompson,jose.2505@example.com,(312) 555-2601,1938,4,4,2017-01-02,active
-2506,20000000002506,Aaliyah,Hernández López,,Aaliyah Hernández López,aaliyah.2506@example.com,(312) 555-6913,1970,8,2,2010-01-15,active
+2506,20000000002506,Aaliyah,Hernández López,,Aaliyah Hernández López,aaliyah.2506@example.com,(312) 555-6913,1970,8,2,2010-01-15,expired
 2507,20000000002507,Liam,Yamamoto,,Liam Yamamoto,liam.2507@example.com,,1998,5,5,2015-08-31,active
 2508,20000000002508,Ana Lucía,Williams,,Ana Lucía Williams,ana.2508@example.com,(312) 555-6261,2020,4,4,2015-06-26,active
 2509,20000000002509,Ana Lucía,Zhang,,Ana Lucía Zhang,ana.2509@example.com,(312) 555-8616,1959,6,6,2011-05-17,active
@@ -2550,11 +2550,11 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2549,20000000002549,Zainab,Jackson,,Zainab Jackson,zainab.2549@example.com,(312) 555-3136,1962,6,6,2017-08-12,active
 2550,20000000002550,Liam,Williams,,Liam Williams,liam.2550@example.com,(312) 555-3927,1991,3,3,2010-04-22,active
 2551,20000000002551,Jakub,Pérez,,Jakub Pérez,,(312) 555-1238,2010,4,4,2016-12-25,active
-2552,20000000002552,Ana Lucía,van der Berg,Maggie,Maggie van der Berg,ana.2552@example.com,(312) 555-1949,1945,7,5,2009-02-17,blocked
+2552,20000000002552,Ana Lucía,van der Berg,Maggie,Maggie van der Berg,ana.2552@example.com,(312) 555-1949,1945,7,5,2009-02-17,active
 2553,20000000002553,Sofía,García,,Sofía García,sofia.2553@example.com,(312) 555-2020,1994,3,3,2015-12-15,active
 2554,20000000002554,Tomás,Nguyen,,Tomás Nguyen,tomas.2554@example.com,(312) 555-4389,2002,7,6,2014-11-28,active
 2555,20000000002555,Wei,Zhang,,Zhang Wei,wei.2555@example.com,(312) 555-9126,1992,6,5,2021-04-26,active
-2556,20000000002556,Ana Lucía,García,,Ana Lucía García,ana.2556@example.com,(312) 555-1300,1981,4,4,2010-12-17,active
+2556,20000000002556,Ana Lucía,García,,Ana Lucía García,ana.2556@example.com,(312) 555-1300,1981,4,4,2010-12-17,expired
 2557,20000000002557,Jakub,Davis,Alex,Alex Davis,jakub.2557@example.com,(312) 555-8853,2001,6,3,2017-08-14,active
 2558,20000000002558,Ayşe,Lee,,Ayşe Lee,ayse.2558@example.com,(312) 555-7418,1940,7,6,2010-02-11,active
 2559,20000000002559,Mateo,Mensah,,Mateo Mensah,mateo.2559@example.com,,1983,7,5,2017-09-27,active
@@ -2572,10 +2572,10 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2571,20000000002571,Jamal,Okafor,,Jamal Okafor,jamal.2571@example.com,(312) 555-1013,1939,8,2,2018-05-11,active
 2572,20000000002572,Tariq,Washington,Joe,Joe Washington,tariq.2572@example.com,(312) 555-1950,1939,7,6,2021-04-06,active
 2573,20000000002573,Ava,Novak,,Ava Novak,,(312) 555-2230,1993,6,6,2009-10-23,active
-2574,20000000002574,Ayşe,Davis,,Ayşe Davis,ayse.2574@example.com,(312) 555-9535,2012,3,3,2019-10-15,active
+2574,20000000002574,Ayşe,Davis,,Ayşe Davis,ayse.2574@example.com,(312) 555-9535,2012,3,3,2019-10-15,expired
 2575,20000000002575,Zainab,van der Berg,,Zainab van der Berg,zainab.2575@example.com,(312) 555-3203,1985,6,6,2011-01-21,active
 2576,20000000002576,Chiara,Murphy,Lu,Lu Murphy,chiara.2576@example.com,(312) 555-9734,1969,4,4,2022-02-11,active
-2577,20000000002577,Emily,Adeyemi,,Emily Adeyemi,,(312) 555-7557,1981,3,3,2015-04-23,expired
+2577,20000000002577,Emily,Adeyemi,,Emily Adeyemi,,(312) 555-7557,1981,3,3,2015-04-23,active
 2578,20000000002578,Liam,Ivanova,,Liam Ivanova,,(312) 555-1498,1968,1,1,2013-04-03,active
 2579,20000000002579,Jamal,Washington,,Jamal Washington,jamal.2579@example.com,(312) 555-7484,2001,6,6,2026-01-08,active
 2580,20000000002580,Jamal,Smith,,Jamal Smith,jamal.2580@example.com,(312) 555-3037,2018,6,6,2022-08-09,active
@@ -2738,7 +2738,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2737,20000000002737,Maria,Patel,,Maria Patel,maria.2737@example.com,(312) 555-6452,1987,5,5,2021-09-12,active
 2738,20000000002738,Tomás,Hernández López,,Tomás Hernández López,,(312) 555-9912,1996,4,5,2019-04-11,active
 2739,20000000002739,Fatima,Thompson,,Fatima Thompson,fatima.2739@example.com,(312) 555-2087,1949,8,2,2014-07-15,active
-2740,20000000002740,Søren,Rossi,,Søren Rossi,,(312) 555-9991,1977,4,4,2013-04-14,blocked
+2740,20000000002740,Søren,Rossi,,Søren Rossi,,(312) 555-9991,1977,4,4,2013-04-14,active
 2741,20000000002741,Jamal,Ramírez-Flores,,Jamal Ramírez-Flores,jamal.2741@example.com,(312) 555-4243,1985,7,6,2015-02-14,active
 2742,20000000002742,Sofía,Brown,,Sofía Brown,sofia.2742@example.com,(312) 555-9245,1999,2,2,2012-09-13,active
 2743,20000000002743,Ava,Kowalski,,Ava Kowalski,ava.2743@example.com,(312) 555-5079,1979,5,5,2026-06-18,active
@@ -2746,7 +2746,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2745,20000000002745,Hyun-woo,Mensah,,Hyun-woo Mensah,,(312) 555-3068,1939,7,6,2020-02-06,active
 2746,20000000002746,Dmitri,Ivanova,,Dmitri Ivanova,dmitri.2746@example.com,(312) 555-0960,2021,5,5,2017-08-04,active
 2747,20000000002747,Wei,Washington,Sam,Sam Washington,wei.2747@example.com,(312) 555-4964,1973,3,5,2010-06-07,active
-2748,20000000002748,Sarah,Brown,,Sarah Brown,sarah.2748@example.com,(312) 555-8313,1946,4,4,2022-05-16,active
+2748,20000000002748,Sarah,Brown,,Sarah Brown,sarah.2748@example.com,(312) 555-8313,1946,4,4,2022-05-16,blocked
 2749,20000000002749,Ava,Murphy,,Ava Murphy,ava.2749@example.com,(312) 555-2094,1998,1,1,2009-06-07,active
 2750,20000000002750,Mei,Wiśniewski,,Mei Wiśniewski,mei.2750@example.com,(312) 555-4860,1972,2,2,2021-10-06,active
 2751,20000000002751,Tomás,Lee,,Tomás Lee,tomas.2751@example.com,(312) 555-6167,1982,2,2,2026-08-30,active
@@ -2829,7 +2829,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2828,20000000002828,Mei,Mensah,,Mei Mensah,mei.2828@example.com,(312) 555-1586,2005,7,6,2011-09-19,active
 2829,20000000002829,Bogdan,Smith,,Bogdan Smith,bogdan.2829@example.com,(312) 555-3768,1983,8,2,2019-09-22,active
 2830,20000000002830,Kwame,O'Brien,,Kwame O'Brien,kwame.2830@example.com,(312) 555-3278,,6,6,2009-08-17,active
-2831,20000000002831,Maria,Davis,,Maria Davis,maria.2831@example.com,(312) 555-9504,1946,8,2,2021-09-16,active
+2831,20000000002831,Maria,Davis,,Maria Davis,maria.2831@example.com,(312) 555-9504,1946,8,2,2021-09-16,expired
 2832,20000000002832,Rosa,Adeyemi,,Rosa Adeyemi,rosa.2832@example.com,(312) 555-8089,2007,1,1,2015-01-31,active
 2833,20000000002833,Jakub,Kim,,Jakub Kim,jakub.2833@example.com,(312) 555-5469,1994,3,3,2020-10-22,active
 2834,20000000002834,Tariq,García,,Tariq García,tariq.2834@example.com,(312) 555-0618,1941,6,6,2026-10-09,active
@@ -2837,7 +2837,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2836,20000000002836,Hana,Wiśniewski,,Hana Wiśniewski,hana.2836@example.com,(312) 555-0938,1998,6,6,2010-05-01,active
 2837,20000000002837,Jakub,Yamamoto,,Jakub Yamamoto,,(312) 555-1846,1953,8,2,2025-08-17,active
 2838,20000000002838,Tomás,Jackson,Lu,Lu Jackson,tomas.2838@example.com,(312) 555-6184,1998,5,5,2016-04-09,active
-2839,20000000002839,Hyun-woo,Thompson,,Hyun-woo Thompson,hyun-woo.2839@example.com,,,8,1,2012-10-13,expired
+2839,20000000002839,Hyun-woo,Thompson,,Hyun-woo Thompson,hyun-woo.2839@example.com,,,8,1,2012-10-13,active
 2840,20000000002840,Lars,Nguyen,,Lars Nguyen,lars.2840@example.com,(312) 555-4504,1981,2,2,2010-02-04,active
 2841,20000000002841,Søren,Nguyen,,Søren Nguyen,soren.2841@example.com,(312) 555-9723,2006,7,6,2012-01-13,active
 2842,20000000002842,Mei,Adeyemi,,Mei Adeyemi,mei.2842@example.com,(312) 555-7653,1970,8,6,2011-11-20,active
@@ -2883,7 +2883,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2882,20000000002882,Ava,Wiśniewski,,Ava Wiśniewski,ava.2882@example.com,(312) 555-4697,1987,2,2,2013-07-16,active
 2883,20000000002883,Sofía,Mensah,,Sofía Mensah,sofia.2883@example.com,(312) 555-6319,1969,6,6,2016-11-20,active
 2884,20000000002884,Lupe,St. John,,Lupe St. John,lupe.2884@example.com,(312) 555-1292,1965,2,2,2026-08-06,active
-2885,20000000002885,Jakub,Murphy,,Jakub Murphy,jakub.2885@example.com,(312) 555-4966,1992,3,3,2019-11-12,active
+2885,20000000002885,Jakub,Murphy,,Jakub Murphy,jakub.2885@example.com,(312) 555-4966,1992,3,3,2019-11-12,expired
 2886,20000000002886,,Tenzin,Lu,Lu Tenzin,tenzin.2886@example.com,(312) 555-0116,2018,2,2,2016-09-13,expired
 2887,20000000002887,Sarah,Chen,,Sarah Chen,sarah.2887@example.com,(312) 555-9108,1945,5,5,2022-01-24,active
 2888,20000000002888,Jamal,Kowalski,,Jamal Kowalski,jamal.2888@example.com,(312) 555-1383,1959,5,5,2024-05-28,active
@@ -2931,7 +2931,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2930,20000000002930,Hyun-woo,Rossi,,Hyun-woo Rossi,hyun-woo.2930@example.com,(312) 555-6520,1940,3,3,2022-06-15,active
 2931,20000000002931,Keisha,Kowalski,,Keisha Kowalski,,(312) 555-6619,1982,3,5,2011-02-04,active
 2932,20000000002932,Tariq,Rossi,,Tariq Rossi,tariq.2932@example.com,(312) 555-4318,2017,7,6,2014-08-01,active
-2933,20000000002933,Wei,Mensah,,Wei Mensah,wei.2933@example.com,(312) 555-8145,,4,4,2012-08-07,active
+2933,20000000002933,Wei,Mensah,,Wei Mensah,wei.2933@example.com,(312) 555-8145,,4,4,2012-08-07,expired
 2934,20000000002934,Tariq,Johnson,,Tariq Johnson,tariq.2934@example.com,(312) 555-1569,1983,5,5,2018-11-30,active
 2935,20000000002935,Ava,Jackson,,Ava Jackson,ava.2935@example.com,(312) 555-0963,2015,4,4,2021-10-16,active
 2936,20000000002936,Lars,Ivanova,,Lars Ivanova,lars.2936@example.com,(312) 555-0854,2008,4,4,2010-02-26,active
@@ -2946,7 +2946,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2945,20000000002945,Rosa,Washington,,Rosa Washington,rosa.2945@example.com,(312) 555-0912,1989,5,1,2013-07-09,active
 2946,20000000002946,Hana,Muñoz,,Hana Muñoz,hana.2946@example.com,,1971,4,6,2019-08-04,active
 2947,20000000002947,Sarah,Smith,,Sarah Smith,,(312) 555-1819,1970,4,3,2018-04-27,active
-2948,20000000002948,Ximena,Muñoz,,Ximena Muñoz,,(312) 555-6861,1974,3,3,2013-09-06,active
+2948,20000000002948,Ximena,Muñoz,,Ximena Muñoz,,(312) 555-6861,1974,3,3,2013-09-06,expired
 2949,20000000002949,Hana,Yamamoto,,Yamamoto Hana,hana.2949@example.com,(312) 555-6459,1948,7,6,2012-07-21,active
 2950,20000000002950,Maria,Hernández López,,Maria Hernández López,maria.2950@example.com,(312) 555-6507,1990,7,6,2014-10-19,active
 2951,20000000002951,Nguyen,Lee,Lu,Lu Lee,,(312) 555-7684,1959,6,6,2018-02-25,active
@@ -2982,7 +2982,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 2981,20000000002981,,Aung,,Aung,aung.2981@example.com,,1954,4,4,2018-10-04,active
 2982,20000000002982,Yuki,Chen,,Yuki Chen,,(312) 555-3832,1978,6,1,2021-04-23,active
 2983,20000000002983,Kwame,Muñoz,,Kwame Muñoz,kwame.2983@example.com,(312) 555-2873,1978,5,5,2009-05-25,active
-2984,20000000002984,Tariq,van der Berg,,Tariq van der Berg,tariq.2984@example.com,(312) 555-4590,1983,7,6,2012-10-12,expired
+2984,20000000002984,Tariq,van der Berg,,Tariq van der Berg,tariq.2984@example.com,(312) 555-4590,1983,7,6,2012-10-12,active
 2985,20000000002985,Darnell,Mensah,,Darnell Mensah,,,2018,2,2,2013-06-02,active
 2986,20000000002986,Olumide,Johnson,,Olumide Johnson,olumide.2986@example.com,(312) 555-7460,1948,5,5,2021-10-24,active
 2987,20000000002987,Jamal,Hernández López,,Jamal Hernández López,jamal.2987@example.com,(312) 555-2988,1954,1,1,2010-11-15,active
@@ -3010,7 +3010,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 3009,20000000003009,Kwame,Davis,,Kwame Davis,kwame.3009@example.com,(312) 555-6632,1947,2,2,2020-04-20,active
 3010,20000000003010,Jakub,Smith,,Jakub Smith,jakub.3010@example.com,,2004,8,2,2011-09-16,active
 3011,20000000003011,Mateo,Nguyen,,Mateo Nguyen,mateo.3011@example.com,(312) 555-7797,1988,2,2,2011-02-06,active
-3012,20000000003012,Michael,Lee,,Michael Lee,michael.3012@example.com,(312) 555-2080,1962,4,4,2009-01-03,expired
+3012,20000000003012,Michael,Lee,,Michael Lee,michael.3012@example.com,(312) 555-2080,1962,4,4,2009-01-03,active
 3013,20000000003013,Zoë,van der Berg,,Zoë van der Berg,zoe.3013@example.com,(312) 555-8250,1965,7,6,2015-01-01,active
 3014,20000000003014,Ayşe,Ivanova,,Ayşe Ivanova,ayse.3014@example.com,(312) 555-4380,2019,8,2,2017-08-30,active
 3015,20000000003015,Jamal,Ramírez-Flores,,Jamal Ramírez-Flores,jamal.3015@example.com,(312) 555-7453,1939,6,6,2015-07-13,active
@@ -3150,7 +3150,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 3149,20000000003149,Aaliyah,Hernández López,,Aaliyah Hernández López,aaliyah.3149@example.com,(312) 555-9675,2001,4,4,2010-09-01,active
 3150,20000000003150,David,Rossi,,David Rossi,david.3150@example.com,,1951,2,2,2018-08-14,active
 3151,20000000003151,Tariq,Ali,,Tariq Ali,tariq.3151@example.com,(312) 555-9904,1977,4,2,2009-04-14,active
-3152,20000000003152,Sarah,Haddad,,Sarah Haddad,,(312) 555-3381,1963,4,4,2009-10-20,active
+3152,20000000003152,Sarah,Haddad,,Sarah Haddad,,(312) 555-3381,1963,4,4,2009-10-20,expired
 3153,20000000003153,Noah,Thompson,,Noah Thompson,noah.3153@example.com,(312) 555-9121,1970,2,2,2020-05-19,active
 3154,20000000003154,José,Lee,,José Lee,jose.3154@example.com,,2011,4,4,2009-11-22,active
 3155,20000000003155,Ava,St. John,,Ava St. John,ava.3155@example.com,(312) 555-0060,1977,3,3,2020-04-02,active
@@ -3203,7 +3203,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 3202,20000000003202,Nguyen,Smith,,Nguyen Smith,nguyen.3202@example.com,(312) 555-0760,1946,1,1,2023-02-15,active
 3203,20000000003203,Chiara,Martínez,Maggie,Maggie Martínez,chiara.3203@example.com,(312) 555-0330,1972,6,6,2019-05-09,active
 3204,20000000003204,Nguyen,Zhang,,Nguyen Zhang,nguyen.3204@example.com,,1965,7,6,2019-01-03,active
-3205,20000000003205,Sofía,St. John,,Sofía St. John,sofia.3205@example.com,(312) 555-0742,1973,6,6,2011-02-23,active
+3205,20000000003205,Sofía,St. John,,Sofía St. John,sofia.3205@example.com,(312) 555-0742,1973,6,6,2011-02-23,blocked
 3206,20000000003206,Hyun-woo,Nguyen,,Hyun-woo Nguyen,hyun-woo.3206@example.com,(312) 555-0562,1976,3,4,2024-08-05,active
 3207,20000000003207,Priya,Muñoz,,Priya Muñoz,priya.3207@example.com,(312) 555-3309,1978,5,6,2021-06-04,active
 3208,20000000003208,David,Muñoz,,David Muñoz,david.3208@example.com,,1942,7,6,2015-04-16,active
@@ -3291,7 +3291,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 3290,20000000003290,Aaliyah,Chen,,Aaliyah Chen,aaliyah.3290@example.com,,1976,8,2,2024-08-11,active
 3291,20000000003291,Grace,Jackson,,Grace Jackson,grace.3291@example.com,(312) 555-8574,2001,6,6,2014-07-08,active
 3292,20000000003292,Chiara,Patel,,Chiara Patel,chiara.3292@example.com,(312) 555-7278,1973,7,6,2010-02-07,active
-3293,20000000003293,Bogdan,Murphy,,Bogdan Murphy,bogdan.3293@example.com,(312) 555-0433,1948,2,2,2012-04-15,active
+3293,20000000003293,Bogdan,Murphy,,Bogdan Murphy,bogdan.3293@example.com,(312) 555-0433,1948,2,2,2012-04-15,expired
 3294,20000000003294,Priya,Mensah,,Priya Mensah,priya.3294@example.com,(312) 555-6408,1970,8,2,2010-04-30,active
 3295,20000000003295,Chiara,Chen,,Chiara Chen,chiara.3295@example.com,(312) 555-5187,,6,6,2011-11-30,active
 3296,20000000003296,Wei,Kowalski,,Wei Kowalski,wei.3296@example.com,(312) 555-9477,2013,4,3,2009-02-21,active
@@ -3346,7 +3346,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 3345,20000000003345,Tomás,Muñoz,,Tomás Muñoz,tomas.3345@example.com,(312) 555-7896,,8,2,2025-11-22,active
 3346,20000000003346,Siobhan,Martínez,,Siobhan Martínez,siobhan.3346@example.com,(312) 555-0258,2014,7,6,2023-08-30,active
 3347,20000000003347,Maria,van der Berg,,Maria van der Berg,maria.3347@example.com,(312) 555-3080,2016,7,6,2011-11-05,active
-3348,20000000003348,Ana Lucía,Kowalski,,Ana Lucía Kowalski,ana.3348@example.com,(312) 555-7892,2002,7,6,2013-04-10,active
+3348,20000000003348,Ana Lucía,Kowalski,,Ana Lucía Kowalski,ana.3348@example.com,(312) 555-7892,2002,7,6,2013-04-10,blocked
 3349,20000000003349,Liam,Nguyen,,Liam Nguyen,liam.3349@example.com,(312) 555-5615,1961,2,2,2009-08-27,active
 3350,20000000003350,Hana,Martínez,,Hana Martínez,,(312) 555-1817,2016,3,3,2014-07-31,active
 3351,20000000003351,Emily,Haddad,,Emily Haddad,emily.3351@example.com,(312) 555-3457,1993,4,4,2014-03-18,active
@@ -3390,13 +3390,13 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 3389,20000000003389,Søren,Hernández López,,Søren Hernández López,soren.3389@example.com,(312) 555-5783,1949,4,4,2023-08-24,active
 3390,20000000003390,David,St. John,Alex,Alex St. John,david.3390@example.com,(312) 555-1706,1988,5,5,2023-04-16,active
 3391,20000000003391,Lupe,Zhang,,Lupe Zhang,lupe.3391@example.com,(312) 555-3393,1950,4,4,2018-04-04,active
-3392,20000000003392,Rosa,Jackson,,Rosa Jackson,rosa.3392@example.com,(312) 555-8786,,3,3,2021-11-13,expired
+3392,20000000003392,Rosa,Jackson,,Rosa Jackson,rosa.3392@example.com,(312) 555-8786,,3,3,2021-11-13,active
 3393,20000000003393,Yuki,Chen,,Chen Yuki,yuki.3393@example.com,,2003,7,6,2013-08-15,active
 3394,20000000003394,Grace,Chen,,Grace Chen,grace.3394@example.com,,1943,8,2,2026-07-22,active
 3395,20000000003395,Bogdan,Davis,,Bogdan Davis,,(312) 555-7787,1978,7,4,2023-01-16,active
 3396,20000000003396,Maria,Johnson,,Maria Johnson,maria.3396@example.com,(312) 555-3757,2007,3,3,2025-06-04,active
 3397,20000000003397,Ana Lucía,Abdullah,,Ana Lucía Abdullah,,(312) 555-7926,1994,4,2,2015-12-26,active
-3398,20000000003398,Imani,Wiśniewski,,Imani Wiśniewski,imani.3398@example.com,(312) 555-0106,1985,3,3,2014-08-09,expired
+3398,20000000003398,Imani,Wiśniewski,,Imani Wiśniewski,imani.3398@example.com,(312) 555-0106,1985,3,3,2014-08-09,active
 3399,20000000003399,Olumide,Zhang,,Olumide Zhang,olumide.3399@example.com,,1993,6,6,2012-01-19,active
 3400,20000000003400,Ayşe,Adeyemi,,Ayşe Adeyemi,,(312) 555-4764,1991,6,6,2023-07-07,active
 3401,20000000003401,Tariq,Ramírez-Flores,,Tariq Ramírez-Flores,,(312) 555-3335,1964,5,5,2023-04-04,active
@@ -3421,7 +3421,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 3420,20000000003420,Ximena,Lee,,Ximena Lee,ximena.3420@example.com,(312) 555-8160,1994,7,6,2025-09-19,active
 3421,20000000003421,Ayşe,Davis,,Ayşe Davis,ayse.3421@example.com,(312) 555-0723,1975,5,4,2025-03-14,active
 3422,20000000003422,Tomás,Davis,,Tomás Davis,tomas.3422@example.com,(312) 555-3756,1974,1,1,2014-10-03,active
-3423,20000000003423,Imani,Kim,,Imani Kim,imani.3423@example.com,(312) 555-1787,2021,7,6,2011-03-30,active
+3423,20000000003423,Imani,Kim,,Imani Kim,imani.3423@example.com,(312) 555-1787,2021,7,6,2011-03-30,expired
 3424,20000000003424,Kwame,Martínez,,Kwame Martínez,kwame.3424@example.com,(312) 555-0553,1963,4,4,2013-11-27,active
 3425,20000000003425,Lupe,Zhang,,Lupe Zhang,lupe.3425@example.com,(312) 555-0072,2003,6,6,2014-12-13,active
 3426,20000000003426,Zoë,García,,Zoë García,zoe.3426@example.com,(312) 555-7422,1966,6,6,2025-06-01,active
@@ -3450,7 +3450,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 3449,20000000003449,Noah,Zhang,,Noah Zhang,,(312) 555-7234,1982,3,3,2010-05-26,active
 3450,20000000003450,Ethan,Jackson,,Ethan Jackson,ethan.3450@example.com,(312) 555-7073,2002,4,4,2021-09-23,active
 3451,20000000003451,Dmitri,Johnson,,Dmitri Johnson,dmitri.3451@example.com,(312) 555-7337,2000,6,6,2023-04-28,active
-3452,20000000003452,Imani,Pérez,,Imani Pérez,imani.3452@example.com,(312) 555-5155,1998,7,6,2012-03-04,blocked
+3452,20000000003452,Imani,Pérez,,Imani Pérez,imani.3452@example.com,(312) 555-5155,1998,7,6,2012-03-04,active
 3453,20000000003453,Dmitri,Adeyemi,,Dmitri Adeyemi,dmitri.3453@example.com,(312) 555-8029,1987,5,1,2016-09-17,active
 3454,20000000003454,Imani,Brown,,Imani Brown,imani.3454@example.com,(312) 555-0927,1939,8,2,2010-08-10,active
 3455,20000000003455,Tomás,Hernández López,,Tomás Hernández López,tomas.3455@example.com,(312) 555-5489,2014,6,6,2014-12-10,active
@@ -3542,7 +3542,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 3541,20000000003541,Imani,Adeyemi,,Imani Adeyemi,imani.3541@example.com,,1942,7,6,2014-08-11,active
 3542,20000000003542,Grace,Davis,,Grace Davis,grace.3542@example.com,(312) 555-5294,2008,6,1,2014-08-27,active
 3543,20000000003543,Mateo,Yamamoto,,Mateo Yamamoto,mateo.3543@example.com,(312) 555-3969,,8,2,2015-04-19,active
-3544,20000000003544,Michael,Ivanova,,Michael Ivanova,michael.3544@example.com,(312) 555-2092,1968,4,4,2014-03-03,active
+3544,20000000003544,Michael,Ivanova,,Michael Ivanova,michael.3544@example.com,(312) 555-2092,1968,4,4,2014-03-03,blocked
 3545,20000000003545,Hyun-woo,Kim,,Hyun-woo Kim,hyun-woo.3545@example.com,(312) 555-6943,1982,6,6,2020-08-20,active
 3546,20000000003546,Maria,Patel,,Maria Patel,maria.3546@example.com,(312) 555-2968,2018,6,6,2022-05-18,active
 3547,20000000003547,,Tenzin,Alex,Alex Tenzin,tenzin.3547@example.com,(312) 555-7661,2015,8,2,2025-09-08,active
@@ -3749,7 +3749,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 3748,20000000003748,Jakub,Murphy,,Jakub Murphy,jakub.3748@example.com,(312) 555-3827,1973,7,6,2021-07-01,active
 3749,20000000003749,,Tenzin,,Tenzin,,(312) 555-0797,1942,7,6,2026-07-20,active
 3750,20000000003750,Darnell,Smith,,Darnell Smith,,(312) 555-3306,,7,6,2019-12-23,active
-3751,20000000003751,Jakub,Mensah,Sam,Sam Mensah,,(312) 555-7483,2001,4,4,2013-05-24,active
+3751,20000000003751,Jakub,Mensah,Sam,Sam Mensah,,(312) 555-7483,2001,4,4,2013-05-24,expired
 3752,20000000003752,Grace,Novak,,Grace Novak,grace.3752@example.com,(312) 555-2312,1967,4,4,2014-02-14,active
 3753,20000000003753,David,Yamamoto,,David Yamamoto,david.3753@example.com,(312) 555-4107,2009,6,6,2009-12-03,active
 3754,20000000003754,Noah,Wiśniewski,,Noah Wiśniewski,noah.3754@example.com,(312) 555-3084,1942,8,2,2024-09-08,active
@@ -3805,7 +3805,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 3804,20000000003804,Chiara,Brown,,Chiara Brown,,(312) 555-2775,1977,8,6,2011-08-13,active
 3805,20000000003805,Keisha,Chen,,Keisha Chen,keisha.3805@example.com,(312) 555-2893,2006,4,4,2025-08-22,active
 3806,20000000003806,Michael,Johnson,,Michael Johnson,michael.3806@example.com,(312) 555-6411,1977,5,5,2022-01-04,active
-3807,20000000003807,Michael,Novak,,Michael Novak,michael.3807@example.com,(312) 555-1484,2012,5,5,2014-06-17,expired
+3807,20000000003807,Michael,Novak,,Michael Novak,michael.3807@example.com,(312) 555-1484,2012,5,5,2014-06-17,active
 3808,20000000003808,Olumide,Johnson,,Olumide Johnson,olumide.3808@example.com,(312) 555-1157,2015,2,2,2012-03-21,active
 3809,20000000003809,Dmitri,Johnson,,Dmitri Johnson,dmitri.3809@example.com,(312) 555-2636,1943,1,1,2013-04-05,active
 3810,20000000003810,Sarah,Thompson,,Sarah Thompson,,(312) 555-7895,,2,2,2009-12-27,active
@@ -3957,7 +3957,7 @@ patron_id,card_number,given_name,family_name,preferred_name,display_name,email,p
 3956,20000000003956,Sofía,Haddad,,Sofía Haddad,sofia.3956@example.com,(312) 555-6067,1986,3,3,2023-09-05,active
 3957,20000000003957,Sofía,Washington,,Sofía Washington,sofia.3957@example.com,(312) 555-1788,1981,1,1,2018-01-03,active
 3958,20000000003958,Aaliyah,Rossi,,Aaliyah Rossi,aaliyah.3958@example.com,(312) 555-2587,1970,2,2,2017-09-06,active
-3959,20000000003959,David,Chen,,David Chen,david.3959@example.com,(312) 555-1533,2002,6,3,2019-04-09,active
+3959,20000000003959,David,Chen,,David Chen,david.3959@example.com,(312) 555-1533,2002,6,3,2019-04-09,blocked
 3960,20000000003960,Olumide,Wiśniewski,,Olumide Wiśniewski,,(312) 555-4587,2015,5,5,2016-02-21,active
 3961,20000000003961,Ava,Wiśniewski,,Ava Wiśniewski,ava.3961@example.com,(312) 555-5700,1951,5,5,2014-04-04,active
 3962,20000000003962,Priya,Muñoz,,Priya Muñoz,priya.3962@example.com,(312) 555-4182,2012,1,1,2017-04-02,active
