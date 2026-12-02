@@ -53,6 +53,17 @@ def pages():
 
 
 # ------------------------------------------------------------------ segmentation
+def triple_quote_mask(lines):
+    """True for lines that start inside, or open/close, a Python triple-quoted string."""
+    mask, inside = [], False
+    for line in lines:
+        n = line.count('"""') + line.count("'''")
+        mask.append(inside or n > 0)
+        if n % 2 == 1:
+            inside = not inside
+    return mask
+
+
 def comment_split(line, lang):
     """Return (code_part, comment_text) for a line with a translatable comment, else None."""
     if lang in ("sql", ""):
@@ -125,8 +136,9 @@ def segment_markdown(text):
             else:
                 lang = info.split()[0].lower() if info else ""
                 parts.append(("raw", line + "\n"))
-                for bl in body:
-                    cs = comment_split(bl, lang) if lang in ("sql", "python", "bash", "ipython", "") else None
+                mask = triple_quote_mask(body) if lang in ("python", "ipython") else [False] * len(body)
+                for bl, in_str in zip(body, mask):
+                    cs = None if in_str else (comment_split(bl, lang) if lang in ("sql", "python", "bash", "ipython", "") else None)
                     if cs:
                         parts.append(("raw", cs[0]))
                         parts.append(("seg_inline", cs[1]))
@@ -183,8 +195,10 @@ def notebook_parts(path):
         else:
             parts = []
             lang = "sql" if src.lstrip().startswith("%%sql") or src.lstrip().startswith("%sql") else "python"
-            for k, bl in enumerate(src.split("\n")):
-                cs = comment_split(bl, "sql" if (lang == "sql" and k > 0) else "python")
+            src_lines = src.split("\n")
+            mask = triple_quote_mask(src_lines) if lang == "python" else [False] * len(src_lines)
+            for k, bl in enumerate(src_lines):
+                cs = None if mask[k] else comment_split(bl, "sql" if (lang == "sql" and k > 0) else "python")
                 if cs:
                     parts += [("raw", cs[0]), ("seg_inline", cs[1]), ("raw", "\n")]
                 else:

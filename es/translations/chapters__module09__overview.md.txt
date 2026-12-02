@@ -1,0 +1,31 @@
+### 1 5576d451
+# Módulo 9: Bases de datos en la nube
+
+### 3 6ea0aca0
+Muchas bases de datos ya no se ejecutan en un servidor dentro del edificio. Este módulo examina los servicios de bases de datos en la nube, sus beneficios y costos, cómo conectarse a ellos de forma segura y qué significa trasladar datos a la nube en términos de control y privacidad.
+
+### 6 fb04139c
+- Comparar las bases de datos autoadministradas, administradas (DBaaS) y sin servidor (*serverless*)
+- Identificar los principales servicios de PostgreSQL en la nube
+- Conectarte de forma segura a una base de datos en la nube
+- Sopesar el costo, el control y la privacidad al trasladarse a la nube
+
+### 8 705982f1
+1. Por qué usar bases de datos en la nube
+2. Proveedores y servicios
+3. Seguridad, costo y migración
+
+### 11 1e69fd28
+- [Bases de datos en la nube](cloud-databases.md)
+
+### 14 a926fc61
+- Entrega del **Ejercicio 5**
+- Comienza la **Tarea 2**: Planificación de una interfaz web con PostgreSQL
+- **Foro de discusión semanal**
+
+### 17 ed100cfc
+- Rob & Coronel, capítulo 15, "Database Connectivity and Web Technologies". (En Canvas).
+- WeAreBrain. [Cloud-based vs traditional databases: Which one should you choose?](https://wearebrain.com/blog/cloud-based-vs-traditional-databases-comparison) (en inglés)
+
+### 18 067d63a9
+Comienza con [Bases de datos en la nube](cloud-databases.md).

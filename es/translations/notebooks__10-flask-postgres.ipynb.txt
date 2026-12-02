@@ -1,0 +1,351 @@
+### 1 e93d290f
+# Práctica: integración de Flask y PostgreSQL
+
+### 2 c10b8e38
+En este cuaderno aprenderás a construir aplicaciones web que se conectan a bases de datos PostgreSQL usando el marco de trabajo Flask de Python.
+
+### 4 24d88b78
+- Configurar una aplicación web con Flask
+- Conectar Flask con PostgreSQL usando SQLAlchemy
+- Crear modelos de base de datos (ORM)
+- Implementar las operaciones CRUD
+- Construir plantillas HTML con Jinja2
+- Manejar formularios y la entrada de los usuarios de forma segura
+
+### 7 c0996dff
+Instalar los paquetes necesarios
+
+### 8 7592fa83
+### Paso 2: Crear la base de datos
+
+### 9 3a6a7178
+Primero, creemos una base de datos para nuestra aplicación Flask.
+
+### 10 4d1e0903
+Conectarse al servidor PostgreSQL: ¡CAMBIA LA CONTRASEÑA!
+
+### 11 d09bad22
+autocommit=True es obligatorio: CREATE DATABASE no se puede ejecutar dentro de una transacción
+
+### 12 819c239b
+⚠️ ¡CAMBIA ESTO!
+
+### 13 a60933cc
+Eliminar y crear la base de datos
+
+### 14 0e222078
+## Parte 1: Fundamentos de Flask
+
+### 15 9fc8fc12
+### 1.1 Tu primera aplicación Flask
+
+### 16 e7328baa
+Crear la aplicación Flask
+
+### 17 fe59e79f
+Definir una ruta
+
+### 18 4bd33273
+### 1.2 Rutas con parámetros
+
+### 19 7f7e0f7d
+Ruta con un parámetro en la URL
+
+### 20 c0d7b611
+Ruta con un parámetro de texto
+
+### 21 a1019c4c
+### 1.3 Métodos HTTP
+
+### 22 43b754fc
+Ruta que maneja tanto GET como POST
+
+### 23 279dc0e0
+## Parte 2: Conectar Flask con PostgreSQL
+
+### 24 f675589f
+### 2.1 Configurar SQLAlchemy
+
+### 25 b1aac8a1
+Crear una nueva aplicación Flask con la configuración de la base de datos
+
+### 26 e2a8eab4
+Configuración de la base de datos: ¡CAMBIA LA CONTRASEÑA!
+
+### 27 4bd7a666
+Para la seguridad de los formularios
+
+### 28 454cb76b
+Inicializar SQLAlchemy
+
+### 29 f13c02ce
+### 2.2 Definir los modelos de la base de datos
+
+### 30 0c8c21c6
+Definir el modelo Category
+
+### 31 9f3fe2b7
+Relación con los productos
+
+### 32 82e11304
+Definir el modelo Product
+
+### 33 5f321455
+Definir el modelo Customer
+
+### 34 227d3e73
+Relación con los pedidos
+
+### 35 79fda0fc
+Definir el modelo Order
+
+### 36 ea6fc8a8
+Relación con las líneas del pedido
+
+### 37 58ff2a54
+Definir el modelo OrderItem
+
+### 38 95a4b6df
+Relación con el producto
+
+### 39 a17109e8
+### 2.3 Crear las tablas y cargar los datos de ejemplo
+
+### 40 4a62833c
+Crear todas las tablas
+
+### 41 5fbb5335
+Comprobar si ya existen datos
+
+### 42 633f975e
+Agregar las categorías
+
+### 43 25a9fb7e
+Agregar los productos
+
+### 44 dee96e38
+Agregar los clientes
+
+### 45 02b9497b
+## Parte 3: Operaciones CRUD con SQLAlchemy
+
+### 46 24a06b28
+### 3.1 CREATE: agregar registros
+
+### 47 48e2e613
+Crear un producto nuevo
+
+### 48 6ab518c1
+Agregarlo a la sesión y confirmar
+
+### 49 6bc576e3
+### 3.2 READ: consultar registros
+
+### 50 eeff4b4c
+Obtener todos los productos
+
+### 51 792d8874
+Mostrar los primeros 5
+
+### 52 877399b9
+Consultas más complejas
+
+### 53 89ec9508
+### 3.3 UPDATE: modificar registros
+
+### 54 a4803e57
+Actualizar un solo registro
+
+### 55 99d045b8
+Actualización masiva
+
+### 56 c609bd82
+### 3.4 DELETE: eliminar registros
+
+### 57 8a627e80
+Primero, creemos un producto para eliminarlo
+
+### 58 05f47158
+Eliminar el producto
+
+### 59 3c738a93
+Verificar la eliminación
+
+### 60 6366a479
+## Parte 4: Construir rutas de Flask para CRUD
+
+### 61 e20a7cdd
+### 4.1 Rutas de productos
+
+### 62 54f2a382
+Plantilla base
+
+### 63 91c17978
+Ruta de inicio
+
+### 64 af037392
+Ruta de la lista de productos
+
+### 65 b66454e6
+Ruta del detalle de un producto
+
+### 66 aacb51b2
+Ruta para crear un producto
+
+### 67 f539833f
+Ruta para editar un producto
+
+### 68 26216101
+Ruta para eliminar un producto
+
+### 69 f8443a35
+### 4.2 Rutas de categorías
+
+### 70 c284866d
+Ruta de la lista de categorías
+
+### 71 82a578d2
+Ruta del detalle de una categoría
+
+### 72 20556ccc
+### 4.3 Rutas de clientes
+
+### 73 e6bfd55e
+Ruta de la lista de clientes
+
+### 74 ef996183
+Ruta para crear un cliente
+
+### 75 cfad60ab
+Ruta del detalle de un cliente
+
+### 76 e80cd44d
+### 4.4 Rutas de pedidos
+
+### 77 2b801974
+Ruta de la lista de pedidos
+
+### 78 1119f59a
+Ruta del detalle de un pedido
+
+### 79 3ad7f3a9
+Ruta para un pedido nuevo
+
+### 80 f69ddb3c
+Crear el pedido
+
+### 81 be9dd8dd
+Obtener el order_id
+
+### 82 d5103e5b
+Agregar las líneas
+
+### 83 ec96cd38
+## Parte 5: Puntos de acceso de la API (JSON)
+
+### 84 e315f0f4
+Crea puntos de acceso (*endpoints*) de una API RESTful para el acceso desde otros programas.
+
+### 85 958f80de
+API: obtener todos los productos
+
+### 86 8b23d263
+API: obtener un producto
+
+### 87 a9e6dc32
+API: buscar productos
+
+### 88 4120572b
+API: obtener los productos de una categoría
+
+### 89 350b4438
+## Parte 6: Ejecutar la aplicación
+
+### 90 561e4745
+### Opción 1: ejecutarla en el cuaderno (para hacer pruebas)
+
+### 91 df17456e
+Probar las rutas llamándolas directamente
+
+### 92 5507d72a
+Probar la página de inicio
+
+### 93 40c1e029
+Probar la página de productos
+
+### 94 991f339d
+Probar la API
+
+### 95 126a1abd
+### Opción 2: guardarla como aplicación independiente
+
+### 96 70e2f4bf
+Ejecuta la celda de abajo para crear un archivo de aplicación Flask completo.
+
+### 97 41afa4c0
+## 🎯 Ejercicios
+
+### 98 e581b263
+### Ejercicio 1: Agregar una ruta para editar clientes
+
+### 99 42713d79
+Crea una ruta `/customers/<int:customer_id>/edit` que permita editar la información de un cliente.
+
+### 101 9698448b
+### Ejercicio 2: Actualizar el estado de un pedido
+
+### 102 e4455492
+Crea una ruta `/orders/<int:order_id>/status` (POST) que actualice el estado de un pedido.
+
+### 104 183b6f66
+### Ejercicio 3: Agregar una ruta de informe de ventas
+
+### 105 f9ec9d51
+Crea una ruta `/reports/sales` que muestre:
+- Los ingresos totales
+- El número de pedidos
+- Los 5 productos con más ingresos
+- Los ingresos por categoría
+
+### 108 801677ef
+### Fundamentos de Flask
+
+### 109 3c89711d
+### El ORM de SQLAlchemy
+
+### 110 dcb8f06f
+Definir un modelo
+
+### 111 4e583926
+Operaciones CRUD
+
+### 112 d14d5938
+Leer todos
+
+### 113 acddbe32
+Leer uno
+
+### 114 d7decf1a
+Filtrar
+
+### 115 6e157c5d
+Crear
+
+### 116 efc007a3
+Guardar
+
+### 117 f6fdbe48
+Eliminar
+
+### 118 24b8aced
+### Patrones de rutas
+| Ruta | Método | Acción |
+|-------|--------|--------|
+| `/items` | GET | Listar todos |
+| `/items/<id>` | GET | Mostrar uno |
+| `/items/new` | GET/POST | Formulario para crear |
+| `/items/<id>/edit` | GET/POST | Formulario para editar |
+| `/items/<id>/delete` | POST | Eliminar |
+
+### 119 73ab2e1c
+**¡Felicidades!** ¡Aprendiste a construir una aplicación web completa con Flask y PostgreSQL!
