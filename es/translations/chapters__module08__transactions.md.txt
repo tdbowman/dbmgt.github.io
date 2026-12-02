@@ -1,0 +1,192 @@
+### 1 b7b6446b
+# Transacciones
+
+### 2 41c5022e
+## ¿Qué es una transacción?
+
+### 3 bf8037fb
+Una **transacción** es un grupo de cambios que deben tener éxito o fallar **juntos**.
+
+### 4 c9bbe193
+Prestar un libro que un usuario tenía reservado implica varios cambios:
+
+### 5 29194f4f
+1. Registrar el préstamo (`INSERT INTO loans`).
+2. Marcar el ejemplar como prestado (`UPDATE items`).
+3. Marcar como cumplida la reserva del usuario (`UPDATE holds`).
+
+### 6 25a27f0b
+Si el sistema falla después del paso 1, la biblioteca tiene un préstamo de un ejemplar que todavía aparece como *disponible*, y una reserva que sigue esperando. Alguien más podría llevarse el mismo ejemplar. Una transacción garantiza que ocurran los tres cambios o ninguno.
+
+### 7 bebb76cf
+## ACID
+
+### 8 ea6bdf92
+Las transacciones ofrecen cuatro garantías, conocidas por las siglas en inglés **ACID**:
+
+### 9 a77d1b48
+| Propiedad | Significado | En el ejemplo del préstamo |
+|---|---|---|
+| **Atomicidad** (*Atomicity*) | Todo o nada | El préstamo, el estado del ejemplar y la reserva cambian juntos o no cambian |
+| **Consistencia** (*Consistency*) | Cada transacción lleva la base de datos de un estado válido a otro; las restricciones siempre se cumplen | Un préstamo no puede hacer referencia a un usuario que no existe |
+| **Aislamiento** (*Isolation*) | Las transacciones simultáneas no ven el trabajo a medias de las demás | Dos personas del personal no pueden prestar las dos el último ejemplar |
+| **Durabilidad** (*Durability*) | Una vez confirmados, los cambios sobreviven a fallas y cortes de luz | El préstamo sigue ahí después de reiniciar |
+
+### 10 23384a2e
+## Los comandos
+
+### 11 693cf62c
+| Comando | Qué hace |
+|---|---|
+| `BEGIN` (o `START TRANSACTION`) | Inicia una transacción |
+| `COMMIT` | Hace permanentes todos sus cambios y los vuelve visibles para los demás |
+| `ROLLBACK` | Deshace todos los cambios desde el `BEGIN` |
+| `SAVEPOINT nombre` | Marca un punto al que puedes regresar |
+| `ROLLBACK TO nombre` | Deshace hasta el punto de guardado, conservando los cambios anteriores |
+
+### 12 ac8bc8c5
+## Un préstamo bien hecho
+
+### 13 dffe9490
+1. Registrar el préstamo; RETURNING muestra el nuevo loan_id
+
+### 14 e41a3ab2
+2. El ejemplar ahora está prestado
+
+### 15 8cc83664
+3. Dar por cumplida la reserva abierta más antigua del usuario 42 para este título, si la hay
+
+### 16 c40e825c
+Hasta el `COMMIT`, las demás sesiones no ven ninguno de estos cambios. Después, los ven todos a la vez.
+
+### 17 0d1fd9d7
+## Cambiar de opinión: `ROLLBACK`
+
+### 18 4b05885e
+uy, quería eliminar un solo programa
+
+### 19 842e7ad9
+0: ya no están (en esta transacción)
+
+### 20 54a73ab5
+todos de vuelta
+
+### 21 3737d020
+Esta es la red de seguridad que se describe en [Introducción a SQL](../module05/sql-intro.md): cuando estés por ejecutar un `UPDATE` o un `DELETE` arriesgado, empieza con `BEGIN`, revisa el resultado y solo entonces haz `COMMIT`.
+
+### 22 cebe4097
+## Puntos de guardado
+
+### 23 74721474
+Un punto de guardado (*savepoint*) te permite deshacer parte de una transacción:
+
+### 24 9e51f448
+ejemplar equivocado
+
+### 25 4ee25d2b
+deshacer solo este
+
+### 26 e4a7375f
+los ejemplares 20 y 22 quedan dados de baja; el 21 no se toca
+
+### 27 28a5fff7
+## Cuando algo falla
+
+### 28 88283d61
+En PostgreSQL, en cuanto falla cualquier sentencia de una transacción, **toda la transacción queda abortada**. Todas las sentencias posteriores se rechazan hasta que la termines:
+
+### 29 51446a38
+viola CHECK (cost >= 0)
+
+### 30 0baecc07
+ERROR:  new row for relation "items" violates check constraint "items_cost_check"
+
+### 31 de0aeb79
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+
+### 32 a168670b
+Eso es la atomicidad en acción: el primer `UPDATE` también se deshace. Aunque escribas `COMMIT`, PostgreSQL hace un rollback.
+
+### 33 c193286b
+## Autocommit: transacciones que no sabías que tenías
+
+### 34 d6e34885
+Sin `BEGIN`, PostgreSQL ejecuta **cada sentencia como su propia transacción** y la confirma de inmediato. Esto se llama **autocommit** (confirmación automática), y es el comportamiento predeterminado en psql y en DBeaver.
+
+### 35 e60c6396
+**DBeaver** muestra el modo en su barra de herramientas principal: **Auto** (autocommit) o **Manual** (tienes que confirmar tú). En modo manual, DBeaver muestra los botones **Commit** y **Rollback**, y tus cambios son invisibles para las demás conexiones, y se pierden si cierras DBeaver, hasta que los confirmes.
+
+### 36 663cc746
+**Para el Ejercicio 5:** para demostrar `COMMIT` y `ROLLBACK`, escribe `BEGIN;` explícitamente y ejecuta tus sentencias en el modo de script de DBeaver (Alt+X), o cambia la barra de herramientas al modo de confirmación **Manual**. Toma capturas de pantalla que muestren los datos *antes*, *durante* (dentro de la transacción) y *después* de un `ROLLBACK`, y lo mismo para un `COMMIT`; luego explica qué muestra cada una.
+
+### 37 01f72dc9
+## Aislamiento: cuando las transacciones se traslapan
+
+### 38 3d5610cb
+Mucha gente usa la base de datos al mismo tiempo. Los **niveles de aislamiento** controlan qué puede ver una transacción del trabajo de otra:
+
+### 39 46b606d2
+| Nivel | Evita | Notas sobre PostgreSQL |
+|---|---|---|
+| Read Uncommitted | Nada | En PostgreSQL se comporta exactamente como Read Committed |
+| **Read Committed** (predeterminado) | Lecturas sucias | Cada sentencia ve los datos confirmados antes de que empezara *esa sentencia* |
+| Repeatable Read | + lecturas no repetibles, fantasmas | Toda la transacción ve una sola instantánea |
+| Serializable | + todas las anomalías | Como si las transacciones se ejecutaran de una en una; puede fallar con un error y tendrás que reintentar |
+
+### 40 b3fb28c9
+Las anomalías:
+
+### 41 b72dcaee
+- **Lectura sucia** (*dirty read*): ver los cambios de otra transacción antes de que se confirmen. PostgreSQL nunca lo permite.
+- **Lectura no repetible** (*non-repeatable read*): leer la misma fila dos veces en una transacción y obtener valores distintos, porque alguien confirmó un cambio en medio.
+- **Lectura fantasma** (*phantom read*): ejecutar la misma consulta dos veces y obtener filas nuevas la segunda vez.
+
+### 42 dddb6dd8
+...aunque otras sesiones presten ejemplares ahora, esta transacción sigue viendo la misma instantánea
+
+### 43 41e79b28
+Para los informes que ejecutan varias consultas que deben concordar entre sí, `REPEATABLE READ` es una buena opción. Para el trabajo de todos los días, el nivel predeterminado está bien.
+
+### 44 c59c27ff
+## Bloqueos e interbloqueos
+
+### 45 87964a5c
+Cuando una transacción actualiza una fila, **bloquea** esa fila hasta que se confirma o se revierte. Otra transacción que quiera actualizar la misma fila espera.
+
+### 46 9b1e3f7f
+Un **interbloqueo** (*deadlock*) ocurre cuando dos transacciones se esperan mutuamente:
+
+### 47 cf49c0fc
+| Momento | Sesión A | Sesión B |
+|---|---|---|
+| 1 | `BEGIN; UPDATE items SET status='on_loan' WHERE item_id = 1;` (bloquea el ejemplar 1) | |
+| 2 | | `BEGIN; UPDATE items SET status='on_loan' WHERE item_id = 2;` (bloquea el ejemplar 2) |
+| 3 | `UPDATE items ... WHERE item_id = 2;` espera a B | |
+| 4 | | `UPDATE items ... WHERE item_id = 1;` espera a A: **interbloqueo** |
+
+### 48 a09430f5
+PostgreSQL lo detecta en más o menos un segundo y cancela una de las transacciones con `ERROR: deadlock detected`. La otra continúa.
+
+### 49 36b6ba30
+**Prevención:** haz que todas las transacciones bloqueen las filas en el mismo orden (por ejemplo, siempre por `item_id` ascendente) y mantén las transacciones cortas.
+
+### 50 9dfbe6c0
+## ¿Quién controla la transacción?
+
+### 51 40ff9f2a
+Una transacción pertenece a quien la inició: tu script SQL, DBeaver o tu programa en Python. Las funciones y los disparadores se ejecutan *dentro* de esa transacción y no deben intentar terminarla. Consulta la sección "Error 2" de [Disparadores](triggers.md): un `COMMIT` dentro de un procedimiento llamado por un disparador provoca `invalid transaction termination`.
+
+### 53 ab604037
+1. En una transacción, renueva el préstamo 500 (suma 21 días a `due_on` y 1 a `renewals`) y luego reviértela. Demuestra que nada cambió.
+2. Escribe una transacción para "devolver un ejemplar": pon `returned_at` en el préstamo abierto y cambia el estado del ejemplar a `'available'`. ¿Qué debería pasar si no hay un préstamo abierto?
+3. Abre dos editores SQL de DBeaver en modo Manual. En el primero, actualiza el `public_computers` de una sucursal sin confirmar. ¿Qué ve el segundo editor? ¿Qué pasa si el segundo intenta actualizar la misma fila?
+
+### 55 aa713186
+La atomicidad protege a las personas además de a los datos. Un préstamo hecho a medias podría dejar a un usuario con un ejemplar que el sistema dice que no tiene, lo que después puede convertirse en un cargo por "ejemplar perdido" o en una tarjeta bloqueada. Cuando los registros de un sistema están mal, normalmente lo paga la persona que está del otro lado del mostrador.
+
+### 57 67c6580e
+- Documentación de PostgreSQL: [Transactions (tutorial)](https://www.postgresql.org/docs/current/tutorial-transactions.html), [Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html), [Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 10, "Transaction Management and Concurrency Control" (en Canvas)
+
+### 58 5c798f50
+**Siguiente:** [Procedimientos almacenados y funciones](stored-procedures.md)

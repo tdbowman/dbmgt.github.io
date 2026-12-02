@@ -168,4 +168,4 @@ We focus on **relational databases** because:
 
 ---
 
-**Next:** [Setting Up PostgreSQL](setup-postgresql.md)
+**Next:** [Why Databases Matter](why-databases-matter.md)

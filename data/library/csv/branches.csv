@@ -1,0 +1,7 @@
+branch_id,name,neighborhood_id,street_address,opened_on,public_computers
+1,Central Library,1,400 State Street,1962-09-15,60
+2,Northfield Branch,2,2210 Lincoln Avenue,1998-04-11,16
+3,Riverbend Branch,3,3555 River Road,1974-06-01,18
+4,Eastgate Branch,4,1840 Ogden Avenue,1981-02-20,24
+5,Westlake Branch,5,5170 Irving Park Road,2005-10-03,14
+6,Southside Branch,6,9301 Halsted Street,1969-11-08,26

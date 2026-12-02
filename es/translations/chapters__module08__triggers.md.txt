@@ -1,0 +1,184 @@
+### 1 c2a91d4e
+# Disparadores
+
+### 2 be560f38
+Un **disparador** (*trigger*) le dice a PostgreSQL: *cada vez que le pase esto a esta tabla, ejecuta también esta función.* Los disparadores permiten que la propia base de datos haga cumplir reglas y lleve registros, sin importar qué aplicación, script o persona hizo el cambio.
+
+### 3 edcc18ac
+Usos típicos:
+
+### 4 776d4a6f
+- **Llenar valores automáticamente**: fijar la fecha de vencimiento de un préstamo según el formato del ejemplar.
+- **Mantener sincronizados los datos relacionados**: marcar un ejemplar como `on_loan` cuando se presta y como `available` cuando se devuelve.
+- **Llevar una bitácora de auditoría**: registrar quién cambió el registro de un usuario, cuándo y cómo estaba antes.
+- **Hacer cumplir reglas demasiado complejas para una restricción `CHECK`.**
+
+### 5 bb8e91a8
+Prueba los ejemplos de este capítulo dentro de una transacción (`BEGIN;` ... `ROLLBACK;`) para que los disparadores y los cambios de prueba desaparezcan cuando termines. Si no, vuelve a cargar `library_db.sql` después.
+
+### 6 4d895fee
+## Dos partes: una función y un disparador
+
+### 7 f9c1e22c
+En PostgreSQL un disparador tiene dos piezas:
+
+### 8 5a4d132a
+1. Una **función de disparador**, escrita en PL/pgSQL, que `RETURNS trigger`.
+2. Una sentencia **`CREATE TRIGGER`** que vincula la función a una tabla y dice *cuándo* se activa.
+
+### 9 f05a2a63
+Dentro de una función de disparador tienes variables especiales:
+
+### 10 e41e2403
+| Variable | Significado |
+|---|---|
+| `NEW` | La fila tal como quedará después de un `INSERT` o un `UPDATE` (NULL en un `DELETE`) |
+| `OLD` | La fila tal como estaba antes de un `UPDATE` o un `DELETE` (NULL en un `INSERT`) |
+| `TG_OP` | Qué operación lo activó: `'INSERT'`, `'UPDATE'` o `'DELETE'` |
+| `TG_TABLE_NAME` | Qué tabla |
+
+### 11 7ca49895
+Y tú eliges **cuándo** se activa:
+
+### 12 71ff34c6
+| Elección | Opciones |
+|---|---|
+| Momento | `BEFORE` (puede cambiar o cancelar la fila) o `AFTER` (ve el cambio ya hecho) |
+| Evento | `INSERT`, `UPDATE` (opcionalmente `UPDATE OF columna`), `DELETE`, o varios con `OR` |
+| Nivel | `FOR EACH ROW` (una vez por fila) o `FOR EACH STATEMENT` (una vez por sentencia) |
+
+### 13 fa4da6bf
+## Ejemplo 1: un disparador `BEFORE` que llena un valor
+
+### 14 57eaf6b6
+El personal no debería tener que calcular las fechas de vencimiento. Los DVD se prestan por 7 días, los puntos de acceso Wi-Fi por 84 y todo lo demás por 21. Un disparador `BEFORE INSERT` puede fijar `due_on` siempre que se deje vacío:
+
+### 15 e891c4ef
+un disparador BEFORE debe devolver la fila que se va a guardar
+
+### 16 35ed237c
+Ahora funciona una inserción sin fecha de vencimiento, aunque `due_on` sea `NOT NULL`, porque los disparadores `BEFORE` se ejecutan antes de que se comprueben las restricciones:
+
+### 17 75d301fc
+En un disparador `BEFORE`, lo que devuelves decide lo que pasa:
+
+### 18 d96d70da
+- `RETURN NEW;` guarda la fila (con cualquier cambio que le hayas hecho a `NEW`).
+- `RETURN NULL;` **omite sin avisar** la operación para esta fila.
+
+### 19 13b5a826
+## Ejemplo 2: un disparador `AFTER` que mantiene sincronizadas las tablas
+
+### 20 4e1dfd1b
+`items.status` debería decir `on_loan` mientras un ejemplar está prestado. En lugar de confiar en que cada programa lo recuerde, deja que lo haga la base de datos:
+
+### 21 f175093c
+el valor que devuelve un disparador AFTER se ignora
+
+### 22 f1c10184
+`UPDATE OF returned_at` significa que el disparador se activa solo cuando esa columna forma parte del `UPDATE`, no cuando alguien renueva un préstamo.
+
+### 23 15f47cbf
+Pruébalo: presta un ejemplar, mira su estado, devuélvelo y vuelve a mirar.
+
+### 24 b6ef90ff
+on_loan
+
+### 25 7b231a50
+available
+
+### 26 9b4c939e
+## Ejemplo 3: una bitácora de auditoría
+
+### 27 159a33d1
+Cuando se bloquea la tarjeta de un usuario, tanto el personal como el usuario querrán saber: ¿quién lo hizo, cuándo y qué decía el registro antes? Un disparador de auditoría registra cada cambio en una tabla aparte. Guardar las filas completas como `JSONB` significa que la tabla de auditoría no tiene que cambiar cuando `patrons` gana una columna.
+
+### 28 5efd937b
+| patron_id | action | changed_by | old_status | new_status |
+|---|---|---|---|---|
+| 42 | UPDATE | postgres | active | blocked |
+
+### 30 fa4a9574
+Una bitácora de auditoría es una herramienta de **rendición de cuentas**: permite que un usuario impugne un bloqueo y que la biblioteca averigüe si alguien del personal consultó registros que no debía. Pero una bitácora de auditoría también es una copia de datos personales que vive para siempre, a menos que decidas otra cosa. Copiar filas completas significa copiar nombres, correos y números de teléfono. Decide qué necesita realmente la bitácora y cuánto tiempo conservarla. (Recuerda la "base de datos de pandillas" de Chicago del módulo 1: no tenía forma de revisar ni corregir los registros. Una bitácora de auditoría es parte de lo que hace posible la corrección).
+
+### 31 457c2bd0
+## Dos errores que debes evitar
+
+### 32 467dd7fe
+Estos dos errores aparecieron una y otra vez en las entregas del Ejercicio 5 de semestres anteriores.
+
+### 33 069aa940
+### Error 1: devolver `NEW` en un disparador de `DELETE`
+
+### 34 ab5cb08f
+Durante un `DELETE` no hay fila nueva, así que `NEW` es `NULL`. En un disparador `BEFORE DELETE`, devolver `NULL` significa "omite esta fila". Así que este disparador **cancela sin avisar todas las eliminaciones**:
+
+### 35 28e74de9
+INCORRECTO para DELETE: NEW es NULL, así que se omite la eliminación
+
+### 36 9a5aa60c
+informa DELETE 0, sin error
+
+### 37 9809d11c
+siguen siendo 2
+
+### 38 428701fa
+Ni error ni advertencia: la fila simplemente no desaparece. **En un `DELETE`, devuelve `OLD`.** Si una función maneja varias operaciones, revisa `TG_OP`, como hace la función de auditoría de arriba.
+
+### 39 4e7cb13f
+(mistake-2-commit-inside-a-trigger-or-a-procedure-a-trigger-calls)=
+### Error 2: `COMMIT` dentro de un disparador (o de un procedimiento que llama un disparador)
+
+### 40 84164864
+Un disparador se ejecuta **dentro** de la transacción de la sentencia que lo activó. No puede terminar esa transacción, porque la sentencia todavía no ha terminado. Si un disparador llama a un procedimiento que contiene `COMMIT`:
+
+### 41 f28b084f
+...insertar una fila en la bitácora...
+
+### 42 bffe4569
+INCORRECTO cuando se llama desde un disparador
+
+### 43 e11594ec
+ERROR:  invalid transaction termination
+
+### 44 651d54a6
+La regla: **quien inicia la transacción decide cuándo termina.** Deja `COMMIT` y `ROLLBACK` a quien hace la llamada (tu aplicación o tu bloque `BEGIN ... COMMIT`). Los procedimientos que confirman están bien cuando tú los llamas con `CALL` en el nivel superior, pero no cuando se llaman desde un disparador o una función.
+
+### 45 7684c8ec
+## Cuándo *no* usar un disparador
+
+### 46 986ae3d0
+Los disparadores son invisibles: alguien que ejecuta `INSERT INTO loans ...` puede no saber que otras tres tablas también están cambiando. Úsalos para las reglas que deben cumplirse **siempre** y que pertenecen a los datos mismos (sincronización, auditoría, integridad). Prefiere las restricciones simples (`CHECK`, `FOREIGN KEY`, `DEFAULT`, columnas generadas) cuando puedan hacer el trabajo, porque son más sencillas y más rápidas. Evita las cadenas largas de disparadores que activan otros disparadores.
+
+### 47 7b942cb3
+## Administrar los disparadores
+
+### 48 a74d7249
+Listar los disparadores de una tabla
+
+### 49 95d89182
+Desactivar uno temporalmente (por ejemplo, durante una carga masiva) y luego reactivarlo
+
+### 50 a9d6cef9
+Eliminar un disparador y luego su función
+
+### 51 5d8bcb48
+## Para el Ejercicio 5
+
+### 52 b865ca2b
+Cuando agregues un disparador a tu propia base de datos, tu informe debe indicar:
+
+### 53 4580ba55
+1. **El escenario**: qué usuario lo necesita y qué sale mal sin él.
+2. **El momento y el evento** que elegiste (`BEFORE`/`AFTER`, qué operaciones) y por qué.
+3. **Una prueba**: la sentencia que ejecutaste y la evidencia (resultados de consultas) de que el disparador hizo su trabajo.
+
+### 55 afd5781b
+1. Escribe un disparador `BEFORE UPDATE` sobre `loans` que rechace una renovación (lanza una excepción) si `renewals` pasara de 3. (Después fíjate: una restricción `CHECK` ya hace esto. ¿Cuándo seguiría siendo útil el disparador?)
+2. Escribe un disparador `AFTER INSERT` sobre `holds` que cambie el `card_status` del usuario a `'active'` si estaba en `'expired'`. ¿Es buena idea? ¿Quién podría oponerse?
+3. Amplía `patron_audit` para que registre solo las columnas que cambiaron. (Pista: compara `to_jsonb(OLD)` y `to_jsonb(NEW)` clave por clave).
+
+### 57 a51dac46
+- Documentación de PostgreSQL: [Triggers](https://www.postgresql.org/docs/current/triggers.html) y [Trigger Functions in PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql-trigger.html) (en inglés)
+- Documentación de PostgreSQL: [CREATE TRIGGER](https://www.postgresql.org/docs/current/sql-createtrigger.html)
+- Rob & Coronel, *Database Systems*, capítulo 8, sección sobre disparadores (en Canvas)

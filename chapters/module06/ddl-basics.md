@@ -2,204 +2,204 @@
 
 ## What is DDL?
 
-**DDL (Data Definition Language)** commands define and modify database structures:
+**DDL (Data Definition Language)** commands define and change the *structure* of a database: the containers, not the contents.
 
 | Command | Purpose |
 |---------|---------|
-| `CREATE` | Make new objects (tables, databases, indexes) |
-| `ALTER` | Modify existing objects |
-| `DROP` | Delete objects |
-| `TRUNCATE` | Remove all data from a table |
+| `CREATE` | Make new objects: databases, schemas, tables, indexes, views |
+| `ALTER` | Change existing objects |
+| `DROP` | Delete objects (and everything in them) |
+| `TRUNCATE` | Remove all rows from a table, keeping the table |
 
----
+This chapter covers the building blocks: **data types**, **identity columns**, and **constraints**. The next chapter puts them to work.
 
-## PostgreSQL Data Types
+## Choosing data types
 
-### Numeric Types
+Every column has a type. The type decides what values are allowed, how they sort and compare, how much space they take, and what you can do with them. Choosing well prevents whole categories of bugs.
 
-| Type | Description | Range/Size |
-|------|-------------|------------|
-| `SMALLINT` | Small integer | -32,768 to 32,767 |
-| `INTEGER` | Standard integer | -2.1 billion to 2.1 billion |
-| `BIGINT` | Large integer | Very large numbers |
-| `DECIMAL(p,s)` | Exact decimal | p total digits, s after decimal |
-| `NUMERIC(p,s)` | Same as DECIMAL | Alias |
-| `REAL` | 6 decimal precision | Approximate |
-| `DOUBLE PRECISION` | 15 decimal precision | Approximate |
-| `SERIAL` | Auto-increment int | 1 to 2.1 billion |
-| `BIGSERIAL` | Auto-increment bigint | Very large |
+### Numbers
+
+| Type | Use for | Range or precision |
+|------|---------|------------|
+| `SMALLINT` | Small counts (renewals, computers per branch) | −32,768 to 32,767 |
+| `INTEGER` | Most counts and ids | about ±2.1 billion |
+| `BIGINT` | Very large counts and ids | about ±9.2 quintillion |
+| `NUMERIC(p, s)` | **Money** and anything that must be exact | `p` total digits, `s` after the decimal point |
+| `REAL`, `DOUBLE PRECISION` | Scientific measurements where tiny rounding errors are OK | Approximate |
 
 ```sql
-price DECIMAL(10,2)  -- Up to 99999999.99
-quantity INTEGER
-id SERIAL            -- Auto-incrementing
+cost        NUMERIC(7, 2)      -- up to 99999.99, exactly
+renewals    SMALLINT
+pages       INTEGER
 ```
 
-### Character Types
+```{warning}
+Never store money as `REAL` or `DOUBLE PRECISION`. They're approximate: `0.1 + 0.2` gives `0.30000000000000004`. Use `NUMERIC`.
+```
+
+### Text
 
 | Type | Description |
 |------|-------------|
-| `CHAR(n)` | Fixed-length, padded with spaces |
-| `VARCHAR(n)` | Variable-length, max n characters |
-| `TEXT` | Unlimited length |
+| `VARCHAR(n)` | Up to `n` characters; use when there's a real limit |
+| `TEXT` | Any length |
+| `CHAR(n)` | Exactly `n` characters, padded with spaces; rarely worth using |
+
+In PostgreSQL, `TEXT` and `VARCHAR` perform the same. Use `VARCHAR(n)` when the limit is meaningful (a 13-character ISBN, a 2-letter state code) and `TEXT` otherwise.
+
+### Identifiers that look like numbers are text
+
+ISBNs, phone numbers, ZIP codes, card numbers, and barcodes are **identifiers**, not quantities. Store them as text:
+
+| Value | As a number | Problem |
+|---|---|---|
+| ZIP `02134` | `2134` | Leading zero lost |
+| ISBN `9780306406157` | Too big for `INTEGER`; Excel shows `9.78031E+12` | Digits lost, or the load fails |
+| Phone `(312) 555-0142` | Can't store the punctuation | Format lost; nobody adds phone numbers anyway |
+| ISBN-10 `080442957X` | `X` isn't a digit | Load fails |
+
+The test: **would you ever do arithmetic with it?** If not, it's text.
+
+### Dates and times
+
+| Type | Use for | Example |
+|------|---------|---------|
+| `DATE` | A calendar day | `'2026-11-30'` |
+| `TIMESTAMPTZ` | **A moment in time** (recommended) | `'2026-11-30 14:05:00-06'` |
+| `TIMESTAMP` | Date and time with no time zone | Rarely what you want |
+| `INTERVAL` | A length of time | `'21 days'`, `'2 hours'` |
+
+Use `TIMESTAMPTZ` for events (checkouts, logins, sign-ups). PostgreSQL stores them unambiguously and displays them in your session's time zone, so a branch in Chicago and a server in Virginia agree on when something happened.
 
 ```sql
-state CHAR(2)        -- Always 2 characters
-email VARCHAR(255)   -- Up to 255 characters
-description TEXT     -- Any length
+SELECT DATE '2026-11-30' + 21              AS due_date,      -- adding days to a date
+       TIMESTAMPTZ '2026-11-30 14:00' + INTERVAL '2 hours' AS two_hours_later;
 ```
 
-### Date/Time Types
+### Other useful types
 
-| Type | Description | Example |
-|------|-------------|---------|
-| `DATE` | Date only | '2024-01-15' |
-| `TIME` | Time only | '14:30:00' |
-| `TIMESTAMP` | Date and time | '2024-01-15 14:30:00' |
-| `TIMESTAMPTZ` | With timezone | '2024-01-15 14:30:00-05' |
-| `INTERVAL` | Time span | '1 day', '2 hours' |
+| Type | Use for |
+|------|---------|
+| `BOOLEAN` | Yes/no values: `true`, `false` (or `NULL` if unknown) |
+| `UUID` | Random identifiers that are unique across systems |
+| `JSONB` | Flexible, document-style data (Module 12) |
+| Arrays, e.g. `TEXT[]` | Short lists, though a separate table is usually better (1NF) |
+| ENUM, DOMAIN, composite | Your own types ([Custom Data Types](../module08/custom-types.md)) |
+
+## Identity columns: automatic ids
+
+Most tables need a **surrogate key**: a number with no meaning except "this row." PostgreSQL can generate it:
 
 ```sql
-birth_date DATE
-created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+CREATE SCHEMA IF NOT EXISTS practice;   -- your sandbox, next to the library schema
+
+CREATE TABLE practice.branches_demo (
+    branch_id  INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name       VARCHAR(80) NOT NULL
+);
+
+INSERT INTO practice.branches_demo (name) VALUES ('Lakeview'), ('Harbor');   -- ids 1 and 2
 ```
 
-### Boolean Type
+| Option | Behavior |
+|---|---|
+| `GENERATED ALWAYS AS IDENTITY` | PostgreSQL always supplies the value. Inserting your own value is an error unless you write `OVERRIDING SYSTEM VALUE`. **Use this by default.** |
+| `GENERATED BY DEFAULT AS IDENTITY` | PostgreSQL supplies a value only if you don't. Handy when loading data that already has ids. |
 
-| Type | Values |
-|------|--------|
-| `BOOLEAN` | TRUE, FALSE, NULL |
+### What about `SERIAL`?
+
+Older tutorials (and older parts of the PostgreSQL world) use `SERIAL`:
 
 ```sql
-is_active BOOLEAN DEFAULT TRUE
+branch_id SERIAL PRIMARY KEY      -- the old way
 ```
 
-### Other Useful Types
+`SERIAL` still works, but it's a PostgreSQL-only shortcut with quirks: it's not part of the SQL standard, it doesn't stop people from inserting their own ids (which later causes duplicate-key errors), and its permissions and ownership are handled separately from the table. Identity columns, added in PostgreSQL 10 and part of the SQL standard, fix all of that. Recognize `SERIAL` when you see it; write `GENERATED ALWAYS AS IDENTITY` in your own work.
 
-| Type | Description |
-|------|-------------|
-| `UUID` | Universally unique identifier |
-| `JSON` | JSON data |
-| `JSONB` | Binary JSON (faster) |
-| `ARRAY` | Array of values |
-
----
+```{note}
+**Gaps are normal.** If an insert fails or a transaction is rolled back, the number it took is not reused. Ids like 1, 2, 4, 7 are fine: a surrogate key only has to be unique, not consecutive.
+```
 
 ## Constraints
 
-Constraints enforce rules on data:
+**Constraints** are rules the database enforces on every change, no matter who or what makes it. They're your first line of defense for data quality.
 
-### NOT NULL
-Column must have a value.
-```sql
-email VARCHAR(255) NOT NULL
-```
-
-### UNIQUE
-Values must be unique across all rows.
-```sql
-email VARCHAR(255) UNIQUE
-```
-
-### PRIMARY KEY
-Uniquely identifies each row (NOT NULL + UNIQUE).
-```sql
-customer_id SERIAL PRIMARY KEY
-```
-
-### FOREIGN KEY
-References a primary key in another table.
-```sql
-customer_id INTEGER REFERENCES customers(customer_id)
-```
-
-### CHECK
-Custom validation rule.
-```sql
-price DECIMAL(10,2) CHECK (price > 0)
-age INTEGER CHECK (age >= 0 AND age <= 150)
-```
-
-### DEFAULT
-Automatic value when none provided.
-```sql
-created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-status VARCHAR(20) DEFAULT 'pending'
-```
-
----
-
-## Constraint Naming
-
-Name your constraints for clearer error messages:
+| Constraint | Rule | Example |
+|---|---|---|
+| `NOT NULL` | A value is required | `display_name VARCHAR(120) NOT NULL` |
+| `UNIQUE` | No two rows share the value | `card_number VARCHAR(14) UNIQUE` |
+| `PRIMARY KEY` | Identifies each row: `NOT NULL` + `UNIQUE` | `patron_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY` |
+| `FOREIGN KEY` | Value must exist in another table | `home_branch_id INTEGER REFERENCES branches(branch_id)` |
+| `CHECK` | Any true/false rule | `CHECK (renewals BETWEEN 0 AND 3)` |
+| `DEFAULT` | Value used when none is given | `card_status VARCHAR(10) DEFAULT 'active'` |
 
 ```sql
-CREATE TABLE products (
-    product_id SERIAL,
-    name VARCHAR(100) NOT NULL,
-    price DECIMAL(10,2),
-    
-    CONSTRAINT pk_products PRIMARY KEY (product_id),
-    CONSTRAINT chk_price_positive CHECK (price > 0),
-    CONSTRAINT uq_product_name UNIQUE (name)
+CREATE TABLE practice.reading_challenge (
+    entry_id     INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    patron_id    INTEGER NOT NULL REFERENCES library.patrons(patron_id),
+    title_id     INTEGER NOT NULL REFERENCES library.titles(title_id),
+    pages_read   INTEGER CHECK (pages_read >= 0),
+    logged_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (patron_id, title_id)          -- a patron logs each title once
 );
 ```
 
----
+### Name your constraints
 
-## Creating Databases
-
-### Create a Database
-```sql
-CREATE DATABASE coffee_shop;
-```
-
-### Create with Options
-```sql
-CREATE DATABASE coffee_shop
-    ENCODING 'UTF8'
-    LC_COLLATE 'en_US.UTF-8'
-    LC_CTYPE 'en_US.UTF-8';
-```
-
-### Connect to Database
-```sql
-\c coffee_shop
-```
-
-### Drop a Database
-```sql
-DROP DATABASE coffee_shop;
-```
-
----
-
-## Creating Schemas
-
-Schemas organize objects within a database:
+PostgreSQL invents names like `reading_challenge_pages_read_check`. Choosing your own makes error messages clearer and later changes easier:
 
 ```sql
--- Create schema
-CREATE SCHEMA sales;
-
--- Create table in schema
-CREATE TABLE sales.orders (
-    order_id SERIAL PRIMARY KEY,
-    total DECIMAL(10,2)
+CREATE TABLE practice.items_demo (
+    item_id  INTEGER GENERATED ALWAYS AS IDENTITY,
+    barcode  VARCHAR(14) NOT NULL,
+    cost     NUMERIC(7, 2),
+    CONSTRAINT pk_items_demo       PRIMARY KEY (item_id),
+    CONSTRAINT uq_items_demo_barcode UNIQUE (barcode),
+    CONSTRAINT chk_items_demo_cost  CHECK (cost >= 0)
 );
-
--- Query with schema
-SELECT * FROM sales.orders;
 ```
 
----
+## Databases and schemas
 
-## Summary
+A PostgreSQL **server** holds several **databases**. Each database holds **schemas**. Each schema holds tables, views, functions, and other objects.
 
-- DDL defines database structure
-- Choose appropriate data types for your data
-- Use constraints to enforce data integrity
-- Name constraints for clearer error messages
+```text
+server
+└── library_db            (database)
+    ├── library           (schema: the course data)
+    ├── practice          (schema: your experiments)
+    └── public            (schema: the default)
+```
+
+```sql
+-- Databases (you can't create a database inside a transaction)
+CREATE DATABASE my_project;
+DROP DATABASE my_project;       -- deletes everything in it; there is no undo
+
+-- Schemas
+CREATE SCHEMA IF NOT EXISTS practice;
+SET search_path TO practice, library;   -- where unqualified names are looked up
+DROP SCHEMA practice CASCADE;           -- CASCADE drops everything inside it too
+```
+
+Use schemas to group related tables, to separate your work from shared data, and to control permissions (Module 14). For an assignment, one database with one schema of your own is usually right.
+
+## Check your understanding
+
+1. Choose a type for each: a library card's expiration date; a fine amount; the moment a hold was placed; a 10-digit phone number; the number of seats in a meeting room.
+2. Why does PLPL store `card_number` as `VARCHAR(14)` rather than `BIGINT`?
+3. What's the difference between `GENERATED ALWAYS` and `GENERATED BY DEFAULT`? When would you choose each?
+4. Write a `CHECK` constraint that allows a `birth_year` only between 1900 and the current year.
+
+```{admonition} Data & Society
+:class: seealso
+Every constraint is a statement about the world. `birth_year NOT NULL` says everyone knows their birth year (many people born in places without birth registration don't). `phone VARCHAR(10)` says every phone number has ten digits (international numbers don't). Constraints protect data quality, but each one also decides who the system can't represent. Write them with real people in mind.
+```
+
+## Optional Readings
+
+- PostgreSQL Documentation: [Data Types](https://www.postgresql.org/docs/current/datatype.html), [Identity Columns](https://www.postgresql.org/docs/current/ddl-identity-columns.html), [Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html), [Schemas](https://www.postgresql.org/docs/current/ddl-schemas.html)
+- EDUCBA. (2023). PostgreSQL database vs schema. [educba.com](https://www.educba.com/postgresql-database-vs-schema/)
 
 ---
 

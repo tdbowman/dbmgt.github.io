@@ -1,0 +1,237 @@
+### 1 257ff618
+# Guía rápida de SQL
+
+### 2 fe662e59
+Una referencia rápida del SQL más común en PostgreSQL. Las plantillas genéricas usan nombres como `table_name`; los ejemplos resueltos usan el esquema `library` de la PLPL (`SET search_path TO library;`).
+
+### 3 29e9b042
+## Lenguaje de definición de datos (DDL)
+
+### 4 a2f2be80
+### CREATE TABLE
+
+### 5 ade37096
+### Tipos de datos comunes
+
+### 6 b19e2206
+| Tipo | Descripción | Ejemplo |
+|------|-------------|---------|
+| `INTEGER` / `INT` | Números enteros | `42` |
+| `INTEGER GENERATED ALWAYS AS IDENTITY` | Id numerado automáticamente (úsalo en lugar del antiguo `SERIAL`) | `1, 2, 3...` |
+| `NUMERIC(p,s)` / `DECIMAL(p,s)` | Numérico exacto, para el dinero | `19.99` |
+| `VARCHAR(n)` | Cadena de longitud variable | `'Hello'` |
+| `TEXT` | Cadena sin límite | Texto largo |
+| `DATE` | Solo la fecha | `'2024-01-15'` |
+| `TIME` | Solo la hora | `'14:30:00'` |
+| `TIMESTAMPTZ` | Un momento en el tiempo (preferible a `TIMESTAMP`) | `'2026-11-30 14:30:00-06'` |
+| `BOOLEAN` | Verdadero/falso | `TRUE`, `FALSE` |
+
+### 7 60a0da55
+### Restricciones comunes
+
+### 8 9452f718
+| Restricción | Descripción |
+|------------|-------------|
+| `PRIMARY KEY` | Identificador único de la fila |
+| `FOREIGN KEY` | Hace referencia a otra tabla |
+| `NOT NULL` | No puede estar vacío |
+| `UNIQUE` | Debe ser único en todas las filas |
+| `CHECK` | Debe cumplir una condición |
+| `DEFAULT` | Valor predeterminado si no se proporciona ninguno |
+
+### 9 c5c63c43
+### ALTER TABLE
+
+### 10 e77ea691
+Agregar una columna
+
+### 11 eacf2b42
+Eliminar una columna
+
+### 12 eace5c7b
+Cambiar el nombre de una columna
+
+### 13 aa71f94f
+Agregar una restricción
+
+### 14 3072dec0
+### DROP TABLE
+
+### 15 38020a41
+## Lenguaje de manipulación de datos (DML)
+
+### 16 07e2ee76
+### SELECT
+
+### 17 f21ac3f1
+### INSERT
+
+### 18 23a08266
+Una sola fila
+
+### 19 e5512d1f
+Varias filas
+
+### 20 da0b016a
+### UPDATE
+
+### 21 d049a2fc
+### DELETE
+
+### 22 df8fd9fc
+## Operadores de la cláusula WHERE
+
+### 23 2cec8734
+### Operadores de comparación
+
+### 24 51999c32
+| Operador | Significado |
+|----------|---------|
+| `=` | Igual |
+| `<>` o `!=` | Distinto |
+| `<` | Menor que |
+| `>` | Mayor que |
+| `<=` | Menor o igual que |
+| `>=` | Mayor o igual que |
+
+### 25 e5f1a83f
+### Operadores lógicos
+
+### 26 5aec2424
+### Operadores especiales
+
+### 27 4ffdd13b
+Rango (incluye los extremos)
+
+### 28 94727642
+Pertenencia a una lista
+
+### 29 bfda47f1
+Coincidencia de patrones (% = cualquier cantidad de caracteres, _ = un solo carácter)
+
+### 30 33fea519
+sin distinguir mayúsculas y minúsculas
+
+### 31 29767ca2
+Comprobar si es nulo
+
+### 32 8fba9fc8
+## Operaciones JOIN
+
+### 33 9b54b048
+Inner Join (solo las filas que coinciden)
+
+### 34 3aee9a73
+Left Join (todas las de la izquierda, las coincidentes de la derecha)
+
+### 35 5f6ef0da
+Right Join (todas las de la derecha, las coincidentes de la izquierda)
+
+### 36 1b98a938
+Full Outer Join (todas las de ambas)
+
+### 37 7052ad44
+## Funciones de agregación
+
+### 38 3deed391
+| Función | Descripción |
+|----------|-------------|
+| `COUNT(*)` | Número de filas |
+| `COUNT(columna)` | Número de valores no nulos |
+| `SUM(columna)` | Suma de los valores |
+| `AVG(columna)` | Promedio de los valores |
+| `MIN(columna)` | Valor mínimo |
+| `MAX(columna)` | Valor máximo |
+
+### 39 9bbae2b8
+## Subconsultas
+
+### 40 8a1bd910
+En WHERE
+
+### 41 2a05d45b
+En FROM (necesita un alias)
+
+### 42 0d9dd695
+EXISTS / NOT EXISTS (seguro ante NULL, a diferencia de NOT IN)
+
+### 43 47be5691
+## Funciones de ventana
+
+### 44 2a39ffb2
+Total acumulado y cambio respecto de la fila anterior
+
+### 45 6fdc16bc
+sum(x) OVER (ORDER BY month)      x - lag(x) OVER (ORDER BY month)
+
+### 46 45924d79
+Los N primeros por grupo: rank() OVER (PARTITION BY group ORDER BY measure DESC), y luego filtrar en una consulta externa
+
+### 47 c0057dee
+## Extras modernos útiles
+
+### 48 25a74647
+Ver lo que insertaste (o actualizaste, o eliminaste)
+
+### 49 577252a5
+INSERT INTO t (...) VALUES (...) RETURNING id;
+
+### 50 2911e24b
+Omitir las filas que violarían una restricción UNIQUE o de clave primaria (cargas idempotentes)
+
+### 51 ef050cfc
+INSERT INTO t (...) SELECT ... ON CONFLICT DO NOTHING;
+
+### 52 b041d2f3
+Dividir sin riesgo: NULLIF convierte un divisor 0 en NULL en lugar de producir un error
+
+### 53 60a5e452
+El primer valor que no sea NULL
+
+### 54 e7098ac5
+Medir una consulta
+
+### 55 f24872a4
+## Expresiones de tabla comunes (CTE)
+
+### 56 99cce8d8
+## Control de transacciones
+
+### 57 b25bef26
+Iniciar la transacción
+
+### 58 87a2b195
+Aquí van las sentencias SQL
+
+### 59 179359b3
+Guardar los cambios
+
+### 60 e72184f5
+O
+
+### 61 6f5e3125
+Deshacer los cambios
+
+### 62 433e7353
+## Comandos útiles de PostgreSQL
+
+### 63 a0a334e3
+Listar todas las tablas
+
+### 64 ed522e0c
+Describir la estructura de una tabla
+
+### 65 4d1ee0fa
+Listar las bases de datos
+
+### 66 53be3096
+Conectarse a una base de datos
+
+### 67 9917bc7b
+(Las líneas que empiezan con \ son comandos de psql; no funcionan en DBeaver).
+
+### 68 ad571de2
+Mostrar el usuario actual
+
+### 69 a95df86c
+Mostrar la base de datos actual

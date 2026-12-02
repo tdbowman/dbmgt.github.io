@@ -1,0 +1,33 @@
+### 1 e92e795f
+# Módulo 11: Planificar una aplicación web
+
+### 3 f7ad0bf9
+Este módulo recorre la planificación de una aplicación web completa respaldada por una base de datos, desde los usuarios y sus necesidades de datos hasta el diagrama entidad-relación, el SQL de las operaciones CRUD, la interfaz y los riesgos, en el mismo orden que pide la Tarea 2.
+
+### 6 c6c11a0c
+- Convertir las necesidades de los usuarios en requisitos de datos
+- Diseñar un esquema en 3FN para una aplicación, incluidas las tablas de unión
+- Escribir y explicar un ejemplo de SQL de cada operación CRUD
+- Describir una interfaz accesible y cómo se relaciona con la base de datos
+- Identificar los riesgos de seguridad, privacidad, integridad y equidad
+
+### 8 a29a4643
+1. Objetivos, usuarios y datos
+2. Diagrama entidad-relación y esquema
+3. Ejemplos CRUD e interfaz
+4. Riesgos y preocupaciones
+
+### 11 7758966e
+- [Planificar una aplicación web respaldada por una base de datos](web-app-project.md)
+
+### 14 09b291d3
+- Entrega de la **Tarea 2**
+- Continúa la **Tarea 3**
+- **Foro de discusión semanal**
+
+### 17 a61258d1
+- Rob & Coronel, capítulo 15. (En Canvas).
+- W3C Web Accessibility Initiative. [Introducción a la accesibilidad web](https://www.w3.org/WAI/fundamentals/accessibility-intro/es) (disponible en español)
+
+### 18 9f17d59a
+Comienza con [Planificar una aplicación web respaldada por una base de datos](web-app-project.md).

@@ -1,0 +1,89 @@
+### 1 1fe4c7a6
+## Lecturas opcionales
+
+### 2 5653cc41
+Datos y sociedad
+
+### 3 bcdc415e
+## Práctica
+
+### 4 0ade3de4
+## Descripción general
+
+### 5 3b0fcdca
+## Temas
+
+### 6 1f95fcff
+## Objetivos de aprendizaje
+
+### 7 970f475f
+Al terminar este módulo, podrás:
+
+### 8 79d4ccc4
+## Lectura obligatoria
+
+### 9 dd4ab946
+Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas está en este libro; consulta la [Guía de tareas](../../appendices/assignment-guide.md) para ver qué capítulos usa cada una.
+
+### 10 04f938df
+Todo lo que necesitas está en este libro:
+
+### 11 75b3036b
+## El trabajo de este módulo
+
+### 12 4b641ab3
+Ofrecen otra explicación o más profundidad. No son obligatorias.
+
+### 13 cf146c40
+## Resumen
+
+### 14 8e5b6165
+## Comprueba lo que aprendiste
+
+### 15 a18997d0
+Versión en texto de la animación
+
+### 16 a313f66e
+### Paso 1: Instalar los paquetes necesarios
+
+### 17 a99dd4d5
+**Objetivos de aprendizaje:**
+
+### 18 fa7b05b0
+ESCRIBE TU CÓDIGO AQUÍ
+
+### 19 736d9ebf
+### Paso 3: Conectarse a PostgreSQL
+
+### 20 a3fd5f97
+### Paso 2: Cargar la extensión SQL
+
+### 21 213f3674
+Ejecuta esta celda una sola vez. **Después de ejecutarla, reinicia el kernel** (Kernel → Restart).
+
+### 22 8dfaecab
+## Parte 0: Configuración
+
+### 23 50e432ef
+## 🏆 Ejercicios de desafío
+
+### 24 29e13829
+Configurar la extensión SQL
+
+### 25 654eaab7
+Conectarse a nuestra nueva base de datos: ¡CAMBIA LA CONTRASEÑA!
+
+### 26 b98bd88f
+**⚠️ ¡DEBES ejecutar esta celda antes de cualquier celda %%sql!**
+
+### 27 dbf59a6c
+Conectarse a PostgreSQL: ¡CAMBIA LA CONTRASEÑA!
+
+### 28 2f29abee
+**⚠️ Reemplaza `yourpassword` por tu contraseña real de PostgreSQL.**
+
+### 29 82065988
+Cargar la extensión SQL: ¡EJECUTA ESTO PRIMERO!
+
+### 30 ef340410
+Instalar los paquetes necesarios (una sola vez; después reinicia el kernel)

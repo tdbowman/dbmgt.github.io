@@ -1,0 +1,183 @@
+### 1 da62472a
+# Bases de datos en la nube
+
+### 2 c8d11048
+## ¿Por qué bases de datos en la nube?
+
+### 3 daf1881c
+Las bases de datos tradicionales en las instalaciones propias (*on-premises*) requieren:
+- Comprar y mantener el hardware
+- Instalar y actualizar el software
+- Administrar los respaldos
+- Planificar la recuperación ante desastres
+- Escalar para el crecimiento
+
+### 4 389c3575
+Las **bases de datos en la nube** se encargan de todo esto por ti.
+
+### 5 ec5526e0
+## Beneficios de las bases de datos en la nube
+
+### 6 4303045d
+| Beneficio | Descripción |
+|---------|-------------|
+| **Sin hardware** | El proveedor administra los servidores |
+| **Escalabilidad** | Crecen o se reducen según la demanda |
+| **Alta disponibilidad** | Replicación automática |
+| **Respaldo y recuperación** | Respaldos automatizados |
+| **Pago por uso** | Pagas solo lo que usas |
+| **Alcance global** | Puedes desplegarlas en cualquier parte del mundo |
+
+### 7 4ced3e7a
+## Principales proveedores de bases de datos en la nube
+
+### 8 b892a264
+### Amazon Web Services (AWS)
+
+### 9 daf34446
+**Amazon RDS (Relational Database Service)**
+- Admite PostgreSQL, MySQL, SQL Server y Oracle
+- Respaldos y actualizaciones automáticos
+- Despliegue Multi-AZ para alta disponibilidad
+
+### 10 b4051df3
+**Amazon Aurora**
+- Compatible con MySQL y PostgreSQL
+- 5 veces más rápido que MySQL estándar
+- Almacenamiento que escala automáticamente
+
+### 11 3857e02d
+### Google Cloud Platform (GCP)
+
+### 12 24b6868e
+**Cloud SQL**
+- Admite PostgreSQL, MySQL y SQL Server
+- Migración sencilla desde las instalaciones propias
+- Replicación automática
+
+### 13 cd794cfd
+**Cloud Spanner**
+- Distribuida globalmente
+- Escalable horizontalmente
+- Consistencia fuerte
+
+### 14 99158b7a
+### Microsoft Azure
+
+### 15 fe319922
+**Azure SQL Database**
+- Compatible con SQL Server
+- Optimización integrada con IA
+- Opción sin servidor
+
+### 16 ca628925
+**Azure Database for PostgreSQL**
+- PostgreSQL administrado
+- Opciones de servidor flexibles
+
+### 17 15fb2def
+## Base de datos como servicio (DBaaS)
+
+### 18 df456abe
+A las bases de datos en la nube a menudo se les llama **DBaaS** (*Database as a Service*); el proveedor administra:
+
+### 19 3061b83f
+| El proveedor administra | Tú administras |
+|------------------|------------|
+| El hardware | El diseño del esquema |
+| El sistema operativo | Los datos |
+| El software de la base de datos | Las consultas |
+| Los respaldos | Las políticas de seguridad |
+| Las actualizaciones | El código de la aplicación |
+| La supervisión | El control de acceso |
+
+### 20 a12257fc
+## Conectarse a bases de datos en la nube
+
+### 21 c9d115fd
+La conexión es parecida a la de las bases de datos locales, pero a través de internet:
+
+### 22 5ebb8755
+Ejemplo: conectarse a PostgreSQL en AWS RDS
+
+### 23 52491918
+### Consideraciones de seguridad
+
+### 24 5dbededb
+- Usa **SSL/TLS** para cifrar las conexiones
+- Configura **reglas de firewall** (Security Groups, listas de IP permitidas)
+- Usa **contraseñas robustas** o autenticación IAM
+- Activa los **registros de auditoría**
+
+### 25 873242b3
+## Consideraciones de costo
+
+### 26 09148152
+El precio de las bases de datos en la nube normalmente incluye:
+
+### 27 59162809
+| Componente | Descripción |
+|-----------|-------------|
+| **Horas de instancia** | Tiempo de cómputo |
+| **Almacenamiento** | GB por mes |
+| **E/S** | Operaciones de lectura y escritura |
+| **Almacenamiento de respaldos** | Lo que exceda la cantidad incluida |
+| **Transferencia de datos** | Tráfico de salida |
+
+### 28 0ad11faf
+### Consejos para optimizar el costo
+
+### 29 60aad25c
+1. **Elige el tamaño adecuado de las instancias**: no aprovisiones de más
+2. **Usa instancias reservadas**: comprométete a cambio de descuentos
+3. **Pausa automática**: detenlas cuando no se usen
+4. **Supervisa el uso**: dale seguimiento y ajusta
+
+### 30 e0acf8ba
+## Estrategias de migración
+
+### 31 dc81f843
+### Trasladar sin cambios (*lift and shift*)
+Mover la base de datos existente tal como está a la nube.
+- El enfoque más rápido
+- Requiere cambios mínimos
+
+### 32 73d63793
+### Cambiar de plataforma (*re-platform*)
+Hacer optimizaciones menores durante la migración.
+- Usar servicios administrados
+- Actualizar las cadenas de conexión
+
+### 33 2ae5f0bd
+### Rediseñar (*re-architect*)
+Rediseñar para aprovechar las funciones propias de la nube.
+- Arquitectura de microservicios
+- Bases de datos sin servidor
+- El mayor esfuerzo y el mayor beneficio
+
+### 34 9d7bcac3
+## Enfoques híbridos
+
+### 35 d5f7f7db
+Muchas organizaciones usan un modelo **híbrido**:
+- Los datos críticos en las instalaciones propias
+- El desarrollo y las pruebas en la nube
+- La recuperación ante desastres en la nube
+- Las aplicaciones nuevas, nativas de la nube
+
+### 37 2e213062
+- Las bases de datos en la nube eliminan la administración de la infraestructura
+- Proveedores principales: AWS, Google Cloud, Azure
+- Beneficios: escalabilidad, disponibilidad, eficiencia de costos
+- Considera la seguridad, el cumplimiento normativo y los factores de costo
+- La migración puede ser gradual o de una sola vez
+
+### 39 3acb6ec2
+Trasladar la base de datos de usuarios de una biblioteca a la nube la lleva al edificio de otra organización, a veces en otro estado o país, bajo un contrato que los usuarios nunca ven. Preguntas para cualquier proveedor: ¿Dónde se guardan los datos? ¿Quién en la empresa puede leerlos? ¿Qué pasa con ellos si termina el contrato? ¿Nos avisarán si las autoridades los solicitan? (El módulo 14 trata la Ley de Confidencialidad de los Registros de Bibliotecas de Illinois).
+
+### 41 6dd1ed95
+- Rob & Coronel, *Database Systems*, capítulo 15, "Database Connectivity and Web Technologies" (en Canvas)
+- WeAreBrain. [Cloud-based vs traditional databases: Which one should you choose?](https://wearebrain.com/blog/cloud-based-vs-traditional-databases-comparison) (en inglés)
+
+### 42 c359691c
+**Siguiente módulo:** [Integración de Python y PostgreSQL](../module10/overview.md)

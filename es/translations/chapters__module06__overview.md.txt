@@ -1,0 +1,36 @@
+### 1 8c79b24f
+# Módulo 6: Crear y modificar tablas
+
+### 3 f7dcbd74
+Este módulo trata el lenguaje de definición de datos (DDL): cómo elegir los tipos de datos, generar identificadores con columnas de identidad, escribir restricciones y crear, modificar y eliminar tablas, esquemas y bases de datos.
+
+### 6 2feaf74b
+- Elegir los tipos de datos adecuados en PostgreSQL, incluido el texto para los identificadores
+- Usar GENERATED ALWAYS AS IDENTITY para las claves sustitutas
+- Escribir restricciones NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK y DEFAULT
+- Elegir de manera deliberada las acciones ON DELETE de las claves foráneas
+- Escribir un script de construcción que se pueda volver a ejecutar
+
+### 8 c67ea427
+1. Tipos de datos, columnas de identidad, restricciones
+2. CREATE, ALTER, DROP, TRUNCATE
+3. Bases de datos y esquemas
+
+### 11 66390156
+- [Fundamentos del DDL](ddl-basics.md)
+- [CREATE, ALTER, DROP](create-alter-drop.md)
+- [Práctica: DDL (cuaderno)](../../notebooks/06-ddl-practice.ipynb)
+
+### 14 aa270c12
+- Continúa el **Ejercicio 4** y la **Tarea 1**
+- **Foro de discusión semanal**
+
+### 17 539202c5
+- [PostgreSQL: CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html) (en inglés)
+- [PostgreSQL: Modifying Tables](https://www.postgresql.org/docs/current/ddl-alter.html)
+- PostgreSQL Tutorial: [ALTER TABLE](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-alter-table/) y [Temporary Tables](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-temporary-table/)
+- dev.to. (2023, 6 de agosto). [Postgres temporary tables: A guide to data manipulation](https://dev.to/0xog_pg/postgres-temporary-tables-a-guide-to-data-manipulation-2c7d)
+- EDUCBA. (2023, 3 de mayo). [PostgreSQL database vs schema](https://www.educba.com/postgresql-database-vs-schema/)
+
+### 18 a7092a57
+Comienza con [Fundamentos del DDL](ddl-basics.md).

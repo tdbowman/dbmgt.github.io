@@ -1,0 +1,207 @@
+### 1 a7a5e06e
+# Fundamentos del DDL
+
+### 2 3e2e4316
+## ¿Qué es el DDL?
+
+### 3 a52a62d5
+Los comandos del **DDL (*Data Definition Language*, lenguaje de definición de datos)** definen y modifican la *estructura* de una base de datos: los recipientes, no el contenido.
+
+### 4 d2a5577e
+| Comando | Propósito |
+|---------|---------|
+| `CREATE` | Crear objetos nuevos: bases de datos, esquemas, tablas, índices, vistas |
+| `ALTER` | Modificar objetos existentes |
+| `DROP` | Eliminar objetos (y todo lo que contienen) |
+| `TRUNCATE` | Quitar todas las filas de una tabla, conservando la tabla |
+
+### 5 e53f040b
+Este capítulo trata las piezas básicas: los **tipos de datos**, las **columnas de identidad** y las **restricciones**. El siguiente capítulo las pone a trabajar.
+
+### 6 f8011f7c
+## Elegir los tipos de datos
+
+### 7 7ac61972
+Cada columna tiene un tipo. El tipo decide qué valores se permiten, cómo se ordenan y comparan, cuánto espacio ocupan y qué puedes hacer con ellos. Elegir bien evita categorías enteras de errores.
+
+### 8 2c4caf8d
+### Números
+
+### 9 8691d9d6
+| Tipo | Úsalo para | Rango o precisión |
+|------|---------|------------|
+| `SMALLINT` | Conteos pequeños (renovaciones, computadoras por sucursal) | −32,768 a 32,767 |
+| `INTEGER` | La mayoría de los conteos e identificadores | unos ±2,100 millones |
+| `BIGINT` | Conteos e identificadores muy grandes | unos ±9.2 trillones |
+| `NUMERIC(p, s)` | **Dinero** y todo lo que deba ser exacto | `p` dígitos en total, `s` después del punto decimal |
+| `REAL`, `DOUBLE PRECISION` | Mediciones científicas donde se aceptan pequeños errores de redondeo | Aproximado |
+
+### 10 8ea19404
+hasta 99999.99, de forma exacta
+
+### 11 a27746c5
+Nunca guardes dinero como `REAL` o `DOUBLE PRECISION`. Son aproximados: `0.1 + 0.2` da `0.30000000000000004`. Usa `NUMERIC`.
+
+### 12 e3d3a56d
+### Texto
+
+### 13 1ceb4a55
+| Tipo | Descripción |
+|------|-------------|
+| `VARCHAR(n)` | Hasta `n` caracteres; úsalo cuando haya un límite real |
+| `TEXT` | Cualquier longitud |
+| `CHAR(n)` | Exactamente `n` caracteres, rellenado con espacios; rara vez vale la pena |
+
+### 14 d48ed064
+En PostgreSQL, `TEXT` y `VARCHAR` rinden igual. Usa `VARCHAR(n)` cuando el límite tenga sentido (un ISBN de 13 caracteres, un código de estado de 2 letras) y `TEXT` en los demás casos.
+
+### 15 9845ae1d
+### Los identificadores que parecen números son texto
+
+### 16 9bc8ab8a
+Los ISBN, los números de teléfono, los códigos postales, los números de tarjeta y los códigos de barras son **identificadores**, no cantidades. Guárdalos como texto:
+
+### 17 83767a2d
+| Valor | Como número | Problema |
+|---|---|---|
+| Código postal `02134` | `2134` | Se pierde el cero inicial |
+| ISBN `9780306406157` | Demasiado grande para `INTEGER`; Excel muestra `9.78031E+12` | Se pierden dígitos o la carga falla |
+| Teléfono `(312) 555-0142` | No se puede guardar la puntuación | Se pierde el formato; además, nadie suma números de teléfono |
+| ISBN-10 `080442957X` | `X` no es un dígito | La carga falla |
+
+### 18 5c445350
+La prueba: **¿alguna vez harías operaciones aritméticas con él?** Si no, es texto.
+
+### 19 7af2e459
+### Fechas y horas
+
+### 20 1c8675a0
+| Tipo | Úsalo para | Ejemplo |
+|------|---------|---------|
+| `DATE` | Un día del calendario | `'2026-11-30'` |
+| `TIMESTAMPTZ` | **Un momento en el tiempo** (recomendado) | `'2026-11-30 14:05:00-06'` |
+| `TIMESTAMP` | Fecha y hora sin zona horaria | Rara vez es lo que quieres |
+| `INTERVAL` | Una duración | `'21 days'`, `'2 hours'` |
+
+### 21 c82f0f8f
+Usa `TIMESTAMPTZ` para los eventos (préstamos, inicios de sesión, inscripciones). PostgreSQL los guarda sin ambigüedad y los muestra en la zona horaria de tu sesión, así que una sucursal en Chicago y un servidor en Virginia coinciden en cuándo ocurrió algo.
+
+### 22 d79d1592
+sumar días a una fecha
+
+### 23 b39ad60e
+### Otros tipos útiles
+
+### 24 deb4be55
+| Tipo | Úsalo para |
+|------|---------|
+| `BOOLEAN` | Valores de sí o no: `true`, `false` (o `NULL` si se desconoce) |
+| `UUID` | Identificadores aleatorios únicos entre sistemas |
+| `JSONB` | Datos flexibles con forma de documento (módulo 12) |
+| Arreglos, p. ej. `TEXT[]` | Listas cortas, aunque normalmente es mejor una tabla aparte (1FN) |
+| ENUM, DOMAIN, compuestos | Tus propios tipos ([Tipos de datos personalizados](../module08/custom-types.md)) |
+
+### 25 07bb7b66
+## Columnas de identidad: identificadores automáticos
+
+### 26 a0561fa2
+La mayoría de las tablas necesitan una **clave sustituta**: un número sin otro significado que "esta fila". PostgreSQL puede generarla:
+
+### 27 7a378a0e
+tu espacio de pruebas, junto al esquema library
+
+### 28 689fdfee
+ids 1 y 2
+
+### 29 a8bcc4c0
+| Opción | Comportamiento |
+|---|---|
+| `GENERATED ALWAYS AS IDENTITY` | PostgreSQL siempre proporciona el valor. Insertar tu propio valor es un error, a menos que escribas `OVERRIDING SYSTEM VALUE`. **Úsala por defecto.** |
+| `GENERATED BY DEFAULT AS IDENTITY` | PostgreSQL proporciona un valor solo si tú no lo das. Es útil al cargar datos que ya traen identificadores. |
+
+### 30 d7cd163f
+### ¿Y `SERIAL`?
+
+### 31 851614a1
+Los tutoriales antiguos (y las partes más antiguas del mundo PostgreSQL) usan `SERIAL`:
+
+### 32 e0a3755d
+la forma antigua
+
+### 33 1e365259
+`SERIAL` sigue funcionando, pero es un atajo exclusivo de PostgreSQL con peculiaridades: no forma parte del estándar SQL, no impide que la gente inserte sus propios identificadores (lo que más adelante provoca errores de clave duplicada) y sus permisos y su propietario se manejan aparte de la tabla. Las columnas de identidad, añadidas en PostgreSQL 10 y parte del estándar SQL, corrigen todo eso. Aprende a reconocer `SERIAL` cuando lo veas; en tu propio trabajo, escribe `GENERATED ALWAYS AS IDENTITY`.
+
+### 34 c4fac416
+**Los huecos son normales.** Si una inserción falla o una transacción se revierte, el número que tomó no se vuelve a usar. Identificadores como 1, 2, 4, 7 están bien: una clave sustituta solo tiene que ser única, no consecutiva.
+
+### 35 3cd8681c
+## Restricciones
+
+### 36 0a4ce437
+Las **restricciones** (*constraints*) son reglas que la base de datos hace cumplir en cada cambio, sin importar quién o qué lo haga. Son tu primera línea de defensa para la calidad de los datos.
+
+### 37 0786ca4b
+| Restricción | Regla | Ejemplo |
+|---|---|---|
+| `NOT NULL` | El valor es obligatorio | `display_name VARCHAR(120) NOT NULL` |
+| `UNIQUE` | No hay dos filas con el mismo valor | `card_number VARCHAR(14) UNIQUE` |
+| `PRIMARY KEY` | Identifica cada fila: `NOT NULL` + `UNIQUE` | `patron_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY` |
+| `FOREIGN KEY` | El valor debe existir en otra tabla | `home_branch_id INTEGER REFERENCES branches(branch_id)` |
+| `CHECK` | Cualquier regla de verdadero o falso | `CHECK (renewals BETWEEN 0 AND 3)` |
+| `DEFAULT` | El valor que se usa cuando no se da ninguno | `card_status VARCHAR(10) DEFAULT 'active'` |
+
+### 38 f3e05501
+un usuario registra cada título una sola vez
+
+### 39 3080a002
+### Ponles nombre a tus restricciones
+
+### 40 6ac29f00
+PostgreSQL inventa nombres como `reading_challenge_pages_read_check`. Elegir los tuyos hace más claros los mensajes de error y facilita los cambios posteriores:
+
+### 41 3fedff11
+## Bases de datos y esquemas
+
+### 42 ed16cfb5
+Un **servidor** de PostgreSQL contiene varias **bases de datos**. Cada base de datos contiene **esquemas**. Cada esquema contiene tablas, vistas, funciones y otros objetos.
+
+### 43 6ac4c2f2
+servidor
+└── library_db            (base de datos)
+    ├── library           (esquema: los datos del curso)
+    ├── practice          (esquema: tus experimentos)
+    └── public            (esquema: el predeterminado)
+
+### 44 07b3c326
+Bases de datos (no puedes crear una base de datos dentro de una transacción)
+
+### 45 4d1716bd
+borra todo lo que contiene; no hay forma de deshacerlo
+
+### 46 db77ed06
+Esquemas
+
+### 47 a475da4f
+dónde se buscan los nombres sin calificar
+
+### 48 c25e7b96
+CASCADE también elimina todo lo que hay dentro
+
+### 49 95b2d7d1
+Usa los esquemas para agrupar tablas relacionadas, separar tu trabajo de los datos compartidos y controlar los permisos (módulo 14). Para una tarea, normalmente lo adecuado es una base de datos con un esquema propio.
+
+### 51 dc14e5cb
+1. Elige un tipo para cada uno: la fecha de vencimiento de una tarjeta de la biblioteca; el importe de una multa; el momento en que se hizo una reserva; un número de teléfono de 10 dígitos; el número de asientos de una sala de reuniones.
+2. ¿Por qué la PLPL guarda `card_number` como `VARCHAR(14)` y no como `BIGINT`?
+3. ¿Cuál es la diferencia entre `GENERATED ALWAYS` y `GENERATED BY DEFAULT`? ¿Cuándo elegirías cada uno?
+4. Escribe una restricción `CHECK` que permita un `birth_year` solo entre 1900 y el año actual.
+
+### 53 dbf0e4eb
+Cada restricción es una afirmación sobre el mundo. `birth_year NOT NULL` dice que todo el mundo sabe su año de nacimiento (muchas personas nacidas en lugares sin registro de nacimientos no lo saben). `phone VARCHAR(10)` dice que todos los números de teléfono tienen diez dígitos (los números internacionales no). Las restricciones protegen la calidad de los datos, pero cada una también decide a quién no puede representar el sistema. Escríbelas pensando en personas reales.
+
+### 55 f4985ddb
+- Documentación de PostgreSQL: [Data Types](https://www.postgresql.org/docs/current/datatype.html), [Identity Columns](https://www.postgresql.org/docs/current/ddl-identity-columns.html), [Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html), [Schemas](https://www.postgresql.org/docs/current/ddl-schemas.html) (en inglés)
+- EDUCBA. (2023). PostgreSQL database vs schema. [educba.com](https://www.educba.com/postgresql-database-vs-schema/)
+
+### 56 0e4031d1
+**Siguiente:** [CREATE, ALTER, DROP](create-alter-drop.md)

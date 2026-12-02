@@ -1,0 +1,297 @@
+### 1 e56a8d6f
+# Formas normales
+
+### 3 e7908a8f
+Las formas normales son una serie de pruebas para las tablas de una base de datos. Cada forma elimina un tipo concreto de redundancia.
+
+### 4 cd345baf
+## Primera forma normal (1FN)
+
+### 5 b9b32ff4
+### Regla
+> Cada celda contiene solo valores **atómicos** (indivisibles), y cada registro es único.
+
+### 6 4144667f
+### Violaciones de la 1FN
+
+### 7 b8565925
+**Atributos multivaluados:**
+| order_id | products |
+|----------|----------|
+| 1 | Café, Muffin, Scone |
+
+### 8 6c433f21
+**Grupos repetidos:**
+| student_id | course1 | grade1 | course2 | grade2 |
+|------------|---------|--------|---------|--------|
+| 101 | Matemáticas | A | Inglés | B |
+
+### 9 2f6f3838
+### Cómo llevar a la 1FN
+
+### 10 1c39213d
+**Multivaluado → filas separadas:**
+| order_id | product |
+|----------|---------|
+| 1 | Café |
+| 1 | Muffin |
+| 1 | Scone |
+
+### 11 93d7b7b7
+**Grupos repetidos → tabla separada:**
+
+### 12 c5ff6256
+**Students (estudiantes):**
+| student_id | name |
+|------------|------|
+| 101 | Alice |
+
+### 13 5c468154
+**Enrollments (inscripciones):**
+| student_id | course | grade |
+|------------|--------|-------|
+| 101 | Matemáticas | A |
+| 101 | Inglés | B |
+
+### 14 3f3eb68e
+### Lista de comprobación de la 1FN
+- ✅ Todas las columnas tienen valores atómicos
+- ✅ No hay grupos repetidos
+- ✅ Cada fila es única (tiene clave primaria)
+
+### 15 e41db693
+## Segunda forma normal (2FN)
+
+### 16 39f8e0b9
+### Regla
+> Debe estar en 1FN Y no tener **dependencias parciales**.
+
+### 17 f26f0cc1
+Existe una dependencia parcial cuando una columna que no es clave depende solo de UNA PARTE de una clave primaria compuesta.
+
+### 18 bfd92a1c
+### ¿Cuándo se aplica la 2FN?
+Solo importa cuando tienes una **clave primaria compuesta** (de varias columnas).
+
+### 19 372f0eb8
+### Ejemplo de violación
+
+### 20 c78a2395
+**OrderItems** (PK: order_id, product_id)
+
+### 21 bc91042a
+| order_id | product_id | quantity | **product_name** | **product_price** |
+|----------|------------|----------|------------------|-------------------|
+| 1 | 101 | 2 | Café | 3.50 |
+| 1 | 102 | 1 | Muffin | 2.50 |
+| 2 | 101 | 1 | Café | 3.50 |
+
+### 22 de7af3c0
+**Problema:**
+- product_name depende solo de product_id, no de toda la clave primaria
+- product_price depende solo de product_id
+
+### 23 6a91f460
+### Cómo llevar a la 2FN
+
+### 24 ea29dffb
+**OrderItems:**
+| order_id | product_id | quantity |
+|----------|------------|----------|
+| 1 | 101 | 2 |
+| 1 | 102 | 1 |
+| 2 | 101 | 1 |
+
+### 25 e1446bc5
+**Products:**
+| product_id | product_name | product_price |
+|------------|--------------|---------------|
+| 101 | Café | 3.50 |
+| 102 | Muffin | 2.50 |
+
+### 26 d255ae15
+### Lista de comprobación de la 2FN
+- ✅ Está en 1FN
+- ✅ Todas las columnas que no son clave dependen de TODA la clave primaria
+- ✅ (Solo importa con claves compuestas)
+
+### 27 fc464318
+## Tercera forma normal (3FN)
+
+### 28 9b58df24
+### Regla
+> Debe estar en 2FN Y no tener **dependencias transitivas**.
+
+### 29 9d6dc8b3
+Una dependencia transitiva es A → B → C, donde A es la clave primaria y C depende de B en lugar de depender directamente de A.
+
+### 31 3b676a4c
+**Employees** (PK: emp_id)
+
+### 32 88c29c9e
+| emp_id | emp_name | dept_id | **dept_name** | **dept_location** |
+|--------|----------|---------|---------------|-------------------|
+| 1 | Alice | 10 | Ventas | Edificio A |
+| 2 | Bob | 10 | Ventas | Edificio A |
+| 3 | Carol | 20 | Mercadotecnia | Edificio B |
+
+### 33 fa28aed9
+**Problema:**
+- emp_id → dept_id → dept_name (¡transitiva!)
+- emp_id → dept_id → dept_location (¡transitiva!)
+
+### 34 6151ed49
+dept_name y dept_location dependen de dept_id, no directamente de emp_id.
+
+### 35 57359559
+### Cómo llevar a la 3FN
+
+### 36 a535f578
+**Employees:**
+| emp_id | emp_name | dept_id |
+|--------|----------|---------|
+| 1 | Alice | 10 |
+| 2 | Bob | 10 |
+| 3 | Carol | 20 |
+
+### 37 dccfab6e
+**Departments (departamentos):**
+| dept_id | dept_name | dept_location |
+|---------|-----------|---------------|
+| 10 | Ventas | Edificio A |
+| 20 | Mercadotecnia | Edificio B |
+
+### 38 3d99a0d9
+### Lista de comprobación de la 3FN
+- ✅ Está en 2FN
+- ✅ Ninguna columna que no es clave depende de otra columna que no es clave
+- ✅ Todas las columnas que no son clave dependen DIRECTAMENTE de la clave primaria
+
+### 39 cd6898f6
+**Regla mnemotécnica para la 3FN:** "Cada atributo que no es clave debe decir algo sobre la clave, sobre toda la clave y sobre nada más que la clave".
+
+### 40 19de4f0a
+## Forma normal de Boyce-Codd (FNBC)
+
+### 41 e3a30d80
+### Regla
+> Para cada dependencia funcional A → B, A debe ser una **superclave**.
+
+### 42 86e98540
+La FNBC es más estricta que la 3FN. Resuelve casos especiales con varias claves candidatas.
+
+### 43 405d444e
+### ¿Cuándo importa la FNBC?
+
+### 44 0744adb2
+Cuando tienes:
+- Varias claves candidatas
+- Claves candidatas que se traslapan
+- Determinantes que no son claves candidatas
+
+### 46 14987392
+**CourseInstructors**
+
+### 47 0c049b69
+| student | course | instructor |
+|---------|--------|------------|
+| Alice | Bases de datos | Dr. Smith |
+| Bob | Bases de datos | Dr. Smith |
+| Alice | Python | Dr. Jones |
+| Carol | Python | Dr. Brown |
+
+### 48 25f0f99f
+**Restricciones:**
+- Cada estudiante toma cada curso una vez
+- Cada instructor imparte UN solo curso
+- Un curso puede tener varios instructores
+
+### 49 eb05dac3
+**Claves candidatas:** (student, course) y (student, instructor)
+
+### 50 7260df46
+**Problema:** instructor → course, pero instructor no es una superclave
+
+### 51 8c4a0245
+### Cómo llevar a la FNBC
+
+### 52 63a67472
+**StudentInstructors:**
+| student | instructor |
+|---------|------------|
+| Alice | Dr. Smith |
+| Bob | Dr. Smith |
+| Alice | Dr. Jones |
+| Carol | Dr. Brown |
+
+### 53 cb2c4812
+**InstructorCourses:**
+| instructor | course |
+|------------|--------|
+| Dr. Smith | Bases de datos |
+| Dr. Jones | Python |
+| Dr. Brown | Python |
+
+### 54 d8f9150e
+### FNBC frente a 3FN
+
+### 55 05ac7c56
+| Aspecto | 3FN | FNBC |
+|--------|-----|------|
+| Rigor | Menos estricta | Más estricta |
+| Conserva todas las dependencias | Siempre | A veces no |
+| Uso práctico | La más común | Cuando hace falta |
+
+### 56 c687d2e4
+## Tabla resumen
+
+### 57 4c27c334
+| FN | Regla | Elimina |
+|----|------|------------|
+| **1FN** | Valores atómicos, filas únicas | Grupos repetidos |
+| **2FN** | 1FN + sin dependencias parciales | Dependencias de una parte de la clave |
+| **3FN** | 2FN + sin dependencias transitivas | Dependencias entre columnas que no son clave |
+| **FNBC** | Cada determinante es una superclave | Las anomalías restantes |
+
+### 58 2be73d86
+## Pasos prácticos para normalizar
+
+### 59 7fb513ed
+1. **Empieza con todos los datos en una tabla** (sin normalizar)
+2. **Aplica la 1FN:** elimina los valores múltiples y los grupos repetidos
+3. **Identifica todas las dependencias funcionales**
+4. **Aplica la 2FN:** elimina las dependencias parciales (crea tablas nuevas)
+5. **Aplica la 3FN:** elimina las dependencias transitivas (crea tablas nuevas)
+6. **Comprueba la FNBC:** si quedan problemas con las claves candidatas, descompón más
+
+### 60 dcd4975d
+## Guía rápida de decisión
+
+### 61 bea9a3c9
+¿Los datos son atómicos? ─No→ Corrige para la 1FN
+        │
+       Sí
+        ↓
+¿Clave primaria compuesta con dependencias parciales? ─Sí→ Corrige para la 2FN
+        │
+       No
+        ↓
+¿Dependencias transitivas? ─Sí→ Corrige para la 3FN
+        │
+       No
+        ↓
+¿Determinantes que no son superclaves? ─Sí→ Corrige para la FNBC
+        │
+       No
+        ↓
+     ¡Listo! ✓
+
+### 63 68ba9add
+En el [módulo 13](../module13/databases-justice.md) verás la recompensa de la 3FN en una controversia real: como la PLPL guarda los encabezamientos de materia una sola vez, en su propia tabla, reemplazar un encabezamiento obsoleto o dañino es un cambio de una sola fila que todos los títulos vinculados reflejan de inmediato. En un catálogo desnormalizado, el mismo cambio implica editar miles de registros, y siempre se escapa alguno.
+
+### 65 8e3a8962
+- Gomede, E. (2023, 30 de noviembre). Understanding database normalization: From first to sixth normal forms. *Medium*. (En Canvas).
+- Silberschatz, Korth y Sudarshan, *Database System Concepts* (7.ª ed.), capítulo 7, "Relational Database Design" (en Canvas)
+
+### 66 d7259a2e
+**Siguiente:** [Cargar, limpiar y exportar datos](loading-data.md)

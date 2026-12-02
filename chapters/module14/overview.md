@@ -1,40 +1,52 @@
-# Module 14: Security & Privacy
+# Module 14: Security and Privacy
 
 ## Overview
 
-Our final module covers the critical topics of **database security** and **privacy**. As a database professional, protecting data is one of your most important responsibilities.
+The last module covers protecting the data we keep, and deciding what not to keep: authentication, roles and privileges, row-level security, SQL injection, password hashing, encryption, and privacy law, including Illinois's Library Records Confidentiality Act.
 
 ## Learning Objectives
 
 By the end of this module, you will be able to:
 
-- Implement authentication and authorization
-- Prevent SQL injection attacks
-- Apply encryption basics
-- Understand privacy regulations (GDPR, CCPA)
+- Distinguish authentication from authorization
+- Create roles and grant least privilege, including column- and row-level security
+- Prevent SQL injection with parameterized queries
+- Store passwords as salted, slow hashes
+- Apply data minimization and retention to a library database
+- Explain the Illinois Library Records Confidentiality Act and other privacy laws
 
 ## Topics Covered
 
-1. **Security**
-   - Authentication and authorization
-   - SQL injection prevention
-   - Encryption
+1. Authentication and authorization
+2. Roles, privileges, views, and row-level security
+3. SQL injection, hashing, and encryption
+4. Privacy: law, minimization, retention, auditing
 
-2. **Privacy**
-   - Data protection regulations
-   - Privacy by design
-   - Data governance
+## Required Reading
 
-## Readings
+Everything you need is in this book:
 
-See Canvas for resources.
+- [Database Security and Privacy](security-privacy.md)
 
+## This Module's Work
 
+```{note}
+Due dates are on Canvas. Everything you need for these is in this book; see the [Assignment Guide](../../appendices/assignment-guide.md) for which chapters each one uses.
+```
 
-## Assignments
+- **Assignment 3** due
+- **Final Personal Reflection**
+- **Weekly Discussion**
 
-- **Assignment 3** - Advanced Database Features and Performance Tuning
+## Optional Readings
+
+These offer another explanation or more depth. They're not required.
+
+- Illinois Compiled Statutes, [75 ILCS 70: Library Records Confidentiality Act](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=1004)
+- American Library Association. [Library Bill of Rights](https://www.ala.org/advocacy/intfreedom/librarybill)
+- OWASP. [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+- [PostgreSQL: Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
 
 ---
 
-Let's begin with [Security and Privacy](security-privacy.md)
+Begin with [Database Security and Privacy](security-privacy.md).

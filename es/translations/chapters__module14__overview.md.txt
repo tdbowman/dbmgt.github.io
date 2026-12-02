@@ -1,0 +1,36 @@
+### 1 7e664a86
+# Módulo 14: Seguridad y privacidad
+
+### 3 b7342a2b
+El último módulo trata de proteger los datos que conservamos y de decidir qué no conservar: autenticación, roles y privilegios, seguridad a nivel de fila, inyección de SQL, hash de contraseñas, cifrado y leyes de privacidad, incluida la Ley de Confidencialidad de los Registros de Bibliotecas de Illinois.
+
+### 6 0c8949b5
+- Distinguir entre autenticación y autorización
+- Crear roles y otorgar privilegios mínimos, incluida la seguridad a nivel de columna y de fila
+- Prevenir la inyección de SQL con consultas parametrizadas
+- Guardar las contraseñas como hashes lentos y con sal
+- Aplicar la minimización y la retención de datos a la base de datos de una biblioteca
+- Explicar la Ley de Confidencialidad de los Registros de Bibliotecas de Illinois y otras leyes de privacidad
+
+### 8 d181f64a
+1. Autenticación y autorización
+2. Roles, privilegios, vistas y seguridad a nivel de fila
+3. Inyección de SQL, hash y cifrado
+4. Privacidad: leyes, minimización, retención, auditoría
+
+### 11 d1c73816
+- [Seguridad y privacidad de las bases de datos](security-privacy.md)
+
+### 14 b4eaaad6
+- Entrega de la **Tarea 3**
+- **Reflexión personal final**
+- **Foro de discusión semanal**
+
+### 17 33a4ceac
+- Illinois Compiled Statutes, [75 ILCS 70: Library Records Confidentiality Act](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=1004) (en inglés)
+- American Library Association. [Library Bill of Rights](https://www.ala.org/advocacy/intfreedom/librarybill)
+- OWASP. [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+- [PostgreSQL: Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
+
+### 18 54292fe9
+Comienza con [Seguridad y privacidad de las bases de datos](security-privacy.md).

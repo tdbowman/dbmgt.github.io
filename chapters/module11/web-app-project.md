@@ -1,301 +1,232 @@
-# Web Application Example
+# Planning a Database-Backed Web Application
 
-## Project Overview
+Assignment 2 asks you to **plan** a web site or application that runs on PostgreSQL: what data it needs, a 3NF ERD, SQL for each CRUD operation, a description of the interface, and your concerns. This chapter walks through a complete example plan, in the same order, so you can see what each part looks like. Your own project can be anything (e-commerce, music, art, a club, a small business); the process is the same.
 
-Examine a web-based application **Coffee Shop Management System** with Flask and PostgreSQL.
+**The example: a makerspace equipment booking app for PLPL.** Patrons reserve 3D printers, sewing machines, and laptops at their branch; staff check equipment out and back in.
 
-**Features:**
-- Product management (CRUD)
-- Customer management
-- Order tracking
-- Sales reports
+## Step 1: Goals and users
 
----
+Start with people, not tables. Who uses the app, and what must each of them be able to do?
 
-## Project Structure
+| User | Needs to... |
+|---|---|
+| **Patron** | Browse equipment at a branch; see when it's free; book a time slot; cancel a booking; see their bookings |
+| **Staff** | See today's bookings; check equipment out and in; record required training; mark equipment out of service |
+| **Manager** | See usage by branch and equipment type; spot equipment that's never used |
 
-```
-coffee_shop_app/
-├── app.py              # Main application
-├── config.py           # Configuration
-├── models.py           # Database models
-├── templates/
-│   ├── base.html       # Base template
-│   ├── index.html      # Home page
-│   ├── products/
-│   │   ├── list.html
-│   │   ├── detail.html
-│   │   └── form.html
-│   ├── customers/
-│   │   └── ...
-│   └── orders/
-│       └── ...
-├── static/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-└── requirements.txt
-```
+Write each need as a short **user story**: *"As a patron, I want to see which sewing machines are free on Saturday so I can book one."* Every story will need data, and that tells you what to store.
 
----
+## Step 2: What the data must contain
 
-## Configuration
+List the facts the app needs, story by story:
 
-`config.py`:
-```python
-import os
+- **Equipment**: type (3D printer...), which branch, an asset tag, status (in service or not), whether training is required.
+- **Patrons**: already in `library.patrons`, so reuse them rather than duplicating names and cards.
+- **Bookings**: who, which piece of equipment, start and end time, status (booked, checked out, returned, cancelled, no-show).
+- **Training**: which patrons are trained on which equipment types, and when.
 
-class Config:
-    SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key'
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
-        'postgresql://postgres:password@localhost/coffee_shop_db'
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
-```
+And, just as important, what you will **not** store. The app doesn't need patrons' addresses, birth dates, or what they made with the 3D printer.
 
----
+## Step 3: The ERD (3NF)
 
-## Models
-
-`models.py`:
-```python
-from flask_sqlalchemy import SQLAlchemy
-from datetime import datetime
-
-db = SQLAlchemy()
-
-class Customer(db.Model):
-    __tablename__ = 'customers'
-    customer_id = db.Column(db.Integer, primary_key=True)
-    first_name = db.Column(db.String(50), nullable=False)
-    last_name = db.Column(db.String(50), nullable=False)
-    email = db.Column(db.String(100), unique=True, nullable=False)
-    loyalty_points = db.Column(db.Integer, default=0)
-    orders = db.relationship('Order', backref='customer', lazy=True)
-
-class Product(db.Model):
-    __tablename__ = 'products'
-    product_id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), nullable=False)
-    category = db.Column(db.String(50))
-    price = db.Column(db.Numeric(10, 2), nullable=False)
-    description = db.Column(db.Text)
-    is_available = db.Column(db.Boolean, default=True)
-
-class Order(db.Model):
-    __tablename__ = 'orders'
-    order_id = db.Column(db.Integer, primary_key=True)
-    customer_id = db.Column(db.Integer, db.ForeignKey('customers.customer_id'))
-    order_date = db.Column(db.DateTime, default=datetime.utcnow)
-    total = db.Column(db.Numeric(10, 2))
-    status = db.Column(db.String(20), default='pending')
-    items = db.relationship('OrderItem', backref='order', lazy=True)
-
-class OrderItem(db.Model):
-    __tablename__ = 'order_items'
-    order_id = db.Column(db.Integer, db.ForeignKey('orders.order_id'), primary_key=True)
-    product_id = db.Column(db.Integer, db.ForeignKey('products.product_id'), primary_key=True)
-    quantity = db.Column(db.Integer, nullable=False)
-    unit_price = db.Column(db.Numeric(10, 2), nullable=False)
-    product = db.relationship('Product')
+```{mermaid}
+erDiagram
+    BRANCHES ||--o{ EQUIPMENT : "houses"
+    EQUIPMENT_TYPES ||--o{ EQUIPMENT : "classifies"
+    EQUIPMENT ||--o{ BOOKINGS : "is reserved in"
+    PATRONS ||--o{ BOOKINGS : "makes"
+    PATRONS ||--o{ TRAININGS : "completes"
+    EQUIPMENT_TYPES ||--o{ TRAININGS : "requires"
+    EQUIPMENT_TYPES {
+        int equipment_type_id PK
+        varchar name UK
+        boolean requires_training
+        smallint max_hours
+    }
+    EQUIPMENT {
+        int equipment_id PK
+        int equipment_type_id FK
+        int branch_id FK
+        varchar asset_tag UK
+        boolean in_service
+    }
+    BOOKINGS {
+        int booking_id PK
+        int equipment_id FK
+        int patron_id FK
+        tstzrange during
+        varchar status
+    }
+    TRAININGS {
+        int patron_id PK, FK
+        int equipment_type_id PK, FK
+        date completed_on
+    }
 ```
 
----
+Design notes, the kind your write-up should include:
 
-## Base Template
+- `trainings` is a **junction table** (patrons ↔ equipment types, many-to-many) with a composite primary key.
+- `requires_training` and `max_hours` belong to the **type**, not to each machine; storing them on `equipment` would repeat them and break 3NF.
+- `during` uses a **range type** so an exclusion constraint can prevent double-booking (see [Custom Data Types](../module08/custom-types.md#range-types-a-built-in-bonus)).
 
-`templates/base.html`:
-```html
-<!DOCTYPE html>
-<html>
-<head>
-    <title>{% block title %}Coffee Shop{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-    <nav>
-        <a href="{{ url_for('index') }}">Home</a>
-        <a href="{{ url_for('product_list') }}">Products</a>
-        <a href="{{ url_for('customer_list') }}">Customers</a>
-        <a href="{{ url_for('order_list') }}">Orders</a>
-    </nav>
-    
-    <main>
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }}">{{ message }}</div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-        
-        {% block content %}{% endblock %}
-    </main>
-</body>
-</html>
+## Step 4: The schema
+
+```sql
+CREATE SCHEMA IF NOT EXISTS makerspace;
+SET search_path TO makerspace, library;
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+
+CREATE TABLE equipment_types (
+    equipment_type_id  INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name               VARCHAR(60) NOT NULL UNIQUE,
+    requires_training  BOOLEAN     NOT NULL DEFAULT false,
+    max_hours          SMALLINT    NOT NULL DEFAULT 2 CHECK (max_hours BETWEEN 1 AND 8)
+);
+
+CREATE TABLE equipment (
+    equipment_id       INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    equipment_type_id  INTEGER     NOT NULL REFERENCES equipment_types,
+    branch_id          INTEGER     NOT NULL REFERENCES library.branches,
+    asset_tag          VARCHAR(12) NOT NULL UNIQUE,
+    in_service         BOOLEAN     NOT NULL DEFAULT true
+);
+
+CREATE TABLE bookings (
+    booking_id    INTEGER     GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    equipment_id  INTEGER     NOT NULL REFERENCES equipment,
+    patron_id     INTEGER     NOT NULL REFERENCES library.patrons,
+    during        TSTZRANGE   NOT NULL,
+    status        VARCHAR(12) NOT NULL DEFAULT 'booked'
+                  CHECK (status IN ('booked', 'checked_out', 'returned', 'cancelled', 'no_show')),
+    EXCLUDE USING gist (equipment_id WITH =, during WITH &&) WHERE (status <> 'cancelled')
+);
+
+CREATE TABLE trainings (
+    patron_id          INTEGER NOT NULL REFERENCES library.patrons,
+    equipment_type_id  INTEGER NOT NULL REFERENCES equipment_types,
+    completed_on       DATE    NOT NULL,
+    PRIMARY KEY (patron_id, equipment_type_id)
+);
+
+CREATE INDEX ON bookings (patron_id);
+CREATE INDEX ON equipment (branch_id);
+
+INSERT INTO equipment_types (name, requires_training, max_hours)
+VALUES ('3D printer', true, 4), ('Sewing machine', false, 2), ('Laptop', false, 3);
+
+INSERT INTO equipment (equipment_type_id, branch_id, asset_tag)
+VALUES (1, 1, 'MK-0001'), (2, 6, 'MK-0002'), (2, 6, 'MK-0003'), (3, 3, 'MK-0004');
 ```
 
----
+## Step 5: One example of each CRUD operation
 
-## Main Application
+For each operation, say what the user does, which tables are involved, and show the SQL.
 
-`app.py`:
-```python
-from flask import Flask, render_template, request, redirect, url_for, flash
-from config import Config
-from models import db, Customer, Product, Order, OrderItem
+### Create: a patron books a sewing machine
 
-app = Flask(__name__)
-app.config.from_object(Config)
-db.init_app(app)
+*The patron picks a machine and a time on the booking page and clicks **Book**.* Tables: `bookings` (insert), checked against `equipment_types` and `trainings`.
 
-# Create tables
-with app.app_context():
-    db.create_all()
-
-@app.route('/')
-def index():
-    product_count = Product.query.count()
-    customer_count = Customer.query.count()
-    recent_orders = Order.query.order_by(Order.order_date.desc()).limit(5).all()
-    return render_template('index.html', 
-                           product_count=product_count,
-                           customer_count=customer_count,
-                           recent_orders=recent_orders)
-
-# --- PRODUCTS ---
-@app.route('/products')
-def product_list():
-    products = Product.query.all()
-    return render_template('products/list.html', products=products)
-
-@app.route('/products/<int:id>')
-def product_detail(id):
-    product = Product.query.get_or_404(id)
-    return render_template('products/detail.html', product=product)
-
-@app.route('/products/new', methods=['GET', 'POST'])
-def product_new():
-    if request.method == 'POST':
-        product = Product(
-            name=request.form['name'],
-            category=request.form['category'],
-            price=request.form['price'],
-            description=request.form.get('description', '')
-        )
-        db.session.add(product)
-        db.session.commit()
-        flash('Product created successfully!', 'success')
-        return redirect(url_for('product_list'))
-    return render_template('products/form.html')
-
-@app.route('/products/<int:id>/edit', methods=['GET', 'POST'])
-def product_edit(id):
-    product = Product.query.get_or_404(id)
-    if request.method == 'POST':
-        product.name = request.form['name']
-        product.category = request.form['category']
-        product.price = request.form['price']
-        product.description = request.form.get('description', '')
-        db.session.commit()
-        flash('Product updated!', 'success')
-        return redirect(url_for('product_detail', id=id))
-    return render_template('products/form.html', product=product)
-
-@app.route('/products/<int:id>/delete', methods=['POST'])
-def product_delete(id):
-    product = Product.query.get_or_404(id)
-    db.session.delete(product)
-    db.session.commit()
-    flash('Product deleted!', 'info')
-    return redirect(url_for('product_list'))
-
-# --- CUSTOMERS (similar pattern) ---
-# --- ORDERS (similar pattern) ---
-
-if __name__ == '__main__':
-    app.run(debug=True)
+```sql
+INSERT INTO bookings (equipment_id, patron_id, during)
+VALUES (2, 42, '[2027-02-13 10:00, 2027-02-13 12:00)')
+RETURNING booking_id;
 ```
 
----
+If someone else already has that machine at an overlapping time, the exclusion constraint refuses it, and the app shows "That time is taken; try another slot":
 
-## Best Practices
-
-### Input Validation
-```python
-@app.route('/products/new', methods=['POST'])
-def product_new():
-    name = request.form.get('name', '').strip()
-    if not name:
-        flash('Name is required', 'error')
-        return redirect(url_for('product_new'))
-    
-    try:
-        price = float(request.form['price'])
-        if price <= 0:
-            raise ValueError
-    except ValueError:
-        flash('Invalid price', 'error')
-        return redirect(url_for('product_new'))
-    
-    # Continue with valid data...
+```sql
+INSERT INTO bookings (equipment_id, patron_id, during)
+VALUES (2, 77, '[2027-02-13 11:00, 2027-02-13 13:00)');
+-- ERROR:  conflicting key value violates exclusion constraint "bookings_equipment_id_during_excl"
 ```
 
-### Error Handling
-```python
-@app.errorhandler(404)
-def not_found(e):
-    return render_template('errors/404.html'), 404
+### Read: what's free at a branch on Saturday morning
 
-@app.errorhandler(500)
-def server_error(e):
-    return render_template('errors/500.html'), 500
+*The patron chooses a branch and a time window.* Tables: `equipment`, `equipment_types`, `bookings`.
+
+```sql
+SELECT e.asset_tag, t.name AS equipment_type
+FROM equipment AS e
+JOIN equipment_types AS t ON t.equipment_type_id = e.equipment_type_id
+WHERE e.branch_id = 6
+  AND e.in_service
+  AND NOT EXISTS (
+        SELECT 1 FROM bookings AS b
+        WHERE b.equipment_id = e.equipment_id
+          AND b.status <> 'cancelled'
+          AND b.during && tstzrange('2027-02-13 09:00', '2027-02-13 12:00')
+      )
+ORDER BY t.name, e.asset_tag;
 ```
 
-### Security
-```python
-# CSRF Protection (use Flask-WTF)
-from flask_wtf.csrf import CSRFProtect
-csrf = CSRFProtect(app)
+### Update: staff check equipment out
 
-# SQL Injection Prevention
-# Always use ORM or parameterized queries
-# NEVER: f"SELECT * FROM users WHERE name = '{user_input}'"
+*At the desk, staff scan the asset tag and click **Check out**.*
+
+```sql
+UPDATE bookings
+SET status = 'checked_out'
+WHERE booking_id = 1 AND status = 'booked'
+RETURNING booking_id, status;
 ```
 
----
+### Delete (or not): cancelling a booking
 
-## Running the Application
+*The patron clicks **Cancel** on their bookings page.* Rather than deleting the row, we mark it cancelled. The time slot frees up (the exclusion constraint ignores cancelled bookings) and the library can still count cancellations.
 
-```bash
-# Set environment variables
-export FLASK_APP=app.py
-export FLASK_ENV=development
-
-# Run
-flask run
-
-# Or
-python app.py
+```sql
+UPDATE bookings
+SET status = 'cancelled'
+WHERE booking_id = 1 AND patron_id = 42 AND status = 'booked';
 ```
 
----
+Real deletes are for data you've decided not to keep, for example, a retention rule removing bookings older than a year:
 
-## Summary
+```sql
+DELETE FROM bookings
+WHERE upper(during) < TIMESTAMPTZ '2027-02-01' - INTERVAL '1 year';
+```
 
-**Project Components:**
-- Configuration management
-- Database models with relationships
-- CRUD operations for all entities
-- Templates with inheritance
-- Flash messages for feedback
-- Error handling
-- Input validation
+## Step 6: The interface
 
-**Key Patterns:**
-- Model-View-Controller (MVC)
-- Create → List → Detail → Edit → Delete
-- Form handling with POST/Redirect/GET
+Describe each screen in a sentence or two and how it maps to the SQL above. Sketches (even photos of paper drawings) help.
 
----
+| Screen | Shows | Actions | SQL |
+|---|---|---|---|
+| **Find equipment** | Branch and date pickers; list of free equipment | Book | Read query; Create |
+| **My bookings** | Patron's upcoming bookings | Cancel | Read (by `patron_id`); Update (cancel) |
+| **Desk view** (staff) | Today's bookings at this branch | Check out / Check in / No-show | Update `status` |
+| **Usage report** (manager) | Bookings per type per branch per month | Export | Aggregate query |
 
-**Next Module:** [Review & Consolidation](../module12/overview.md)
+For the **login**, describe the form (card number and PIN), and remember that PINs and passwords are stored only as **salted hashes** (see [Security and Privacy](../module14/security-privacy.md#passwords-hash-dont-encrypt)), and that the form submits over HTTPS.
+
+## Step 7: Concerns
+
+Your plan should close with what could go wrong. For this app:
+
+- **Security**: every query is parameterized; patrons can only see and cancel their own bookings (check `patron_id` in every `UPDATE`); staff pages require a staff role; the app connects to PostgreSQL as a limited role, not as `postgres`.
+- **Privacy**: bookings reveal when a patron is at the library and what they're working on. Keep only what's needed, and purge old bookings by policy (the Illinois Library Records Confidentiality Act likely covers this data).
+- **Data integrity**: double bookings are prevented by the database itself, not just the app; training requirements could be enforced by a trigger.
+- **Accessibility and equity**: the booking page must work on phones and with screen readers. Patrons without internet need a way to book at the desk. If 3D printers sit only at Central Library, is that fair to Southside patrons?
+- **Performance**: indexes on `bookings(patron_id)` and the exclusion constraint's index keep lookups fast as bookings accumulate.
+
+## Your Assignment 2 plan: checklist
+
+- [ ] Goals and users, with a few user stories
+- [ ] The data your app needs, and what it deliberately won't collect
+- [ ] A 3NF ERD with keys, cardinality, and at least one junction table if your design calls for one
+- [ ] At least one SQL example of each CRUD operation, each with the user action, the tables involved, and the change it makes
+- [ ] A description (and sketch) of the interface
+- [ ] Concerns: security, privacy, integrity, accessibility, equity
+
+```{admonition} Data & Society
+:class: seealso
+Notice that cancelling a booking *updates* a status instead of deleting the row. That choice keeps useful history (how often are bookings cancelled, and by whom?), and it also keeps personal data longer. Most design decisions in a web app are trade-offs like this one. Name them in your plan, and say why you chose what you did.
+```
+
+## Optional Readings
+
+- Rob & Coronel, *Database Systems*, Chapter 15, "Database Connectivity and Web Technologies" (on Canvas)
+- Nielsen Norman Group. [User stories](https://www.nngroup.com/articles/user-stories/) and other articles on planning user-centered interfaces
+- W3C Web Accessibility Initiative. [Introduction to Web Accessibility](https://www.w3.org/WAI/fundamentals/accessibility-intro/)

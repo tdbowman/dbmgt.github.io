@@ -1,0 +1,174 @@
+### 1 e9834945
+# Python y PostgreSQL
+
+### 2 f2cb138a
+Hasta ahora te has comunicado con PostgreSQL a través de DBeaver y psql. Las aplicaciones reales (el sitio web de una biblioteca, un quiosco de autopréstamo, un informe nocturno) se comunican con él desde el código. Este capítulo conecta **Python** con la base de datos de la PLPL.
+
+### 3 24030c34
+| Biblioteca | Qué es | Úsala para |
+|---|---|---|
+| **psycopg** (versión 3) | El controlador (*driver*) estándar de PostgreSQL para Python | Ejecutar SQL directamente desde Python |
+| **SQLAlchemy** | Un conjunto de herramientas y un ORM construidos sobre un controlador | Aplicaciones más grandes; Flask (siguiente capítulo) |
+| **pandas** | Biblioteca de análisis de datos | Llevar los resultados de las consultas a una tabla para analizarlos y graficarlos |
+
+### 4 44e6d1be
+Los tutoriales antiguos usan **psycopg2**. Su sucesor, **psycopg 3** (que se importa como `psycopg`), es el que debe usar el código nuevo, y el que usa el libro *Programming in Python*. Los dos se ven casi iguales; abajo se señalan las diferencias principales.
+
+### 5 ae195bf7
+## Configuración
+
+### 6 af99087b
+(Con Anaconda: `conda install -c conda-forge psycopg sqlalchemy pandas`).
+
+### 7 97d7a4cc
+Todos los ejemplos se conectan a la base de datos del curso con esta **cadena de conexión**:
+
+### 8 e672f95a
+options='-c search_path=library' equivale a ejecutar SET search_path TO library
+
+### 9 fa72d273
+Fíjate en que no tiene contraseña. Nunca escribas una contraseña en tu código, donde termina en cada archivo que compartes o entregas. En su lugar, ponla en la **variable de entorno `PGPASSWORD`** antes de iniciar Python o Jupyter, y la biblioteca cliente de PostgreSQL la tomará automáticamente:
+
+### 10 6ad9b857
+- macOS/Linux: `export PGPASSWORD=yourpassword`
+- Windows (Símbolo del sistema): `set PGPASSWORD=yourpassword`
+
+### 11 c57c6a02
+(Un [archivo `.pgpass`](https://www.postgresql.org/docs/current/libpq-pgpass.html) es una opción más permanente).
+
+### 12 54134254
+## Fundamentos de psycopg
+
+### 13 4a8bf5ae
+### Conectarse, consultar, obtener resultados
+
+### 15 3192a49c
+El bloque `with` cierra la conexión cuando termina y **confirma** si no hubo errores (o revierte si los hubo).
+
+### 16 a8b1d44b
+| Método | Devuelve |
+|---|---|
+| `.fetchone()` | Una fila (una tupla), o `None` |
+| `.fetchmany(n)` | Hasta `n` filas |
+| `.fetchall()` | Todas las filas restantes, como una lista de tuplas |
+
+### 17 073e386d
+Por defecto, las filas son tuplas. Para obtener diccionarios (`row["name"]`), usa una fábrica de filas (*row factory*):
+
+### 18 a90ea23c
+### Parámetros: siempre
+
+### 19 24ae5b82
+Pasa los valores **por separado** del SQL, usando marcadores `%s`. Nunca construyas SQL con f-strings o con `+`:
+
+### 20 fc760f69
+INCORRECTO: inyección de SQL (consulta el módulo 14)
+
+### 22 95253203
+CORRECTO
+
+### 23 ab2f35c9
+una tupla, incluso para un solo valor: fíjate en la coma
+
+### 24 dc47884b
+El marcador siempre es `%s`, sea cual sea el tipo: números, fechas y texto por igual. psycopg convierte por ti los valores de Python (`int`, `str`, `datetime`, `Decimal`, `None`) a tipos de SQL.
+
+### 25 55e07e2a
+### Insertar, actualizar, eliminar
+
+### 26 2fee5947
+INSERT ... RETURNING te da el nuevo id
+
+### 27 8ccd0113
+al salir del bloque with se confirman los dos cambios juntos
+
+### 28 93438cae
+Todo lo que está dentro de un bloque `with psycopg.connect(...)` es **una sola transacción**. Si alguna sentencia produce un error, no se confirma nada: la misma atomicidad que viste en [Transacciones](../module08/transactions.md).
+
+### 29 03dc6f46
+### Manejar los errores
+
+### 30 cd6c0ce9
+Muestra a los usuarios un mensaje útil, no el error crudo de la base de datos, que puede revelar los nombres de las tablas y columnas a un atacante.
+
+### 31 20ae054f
+## Análisis con pandas
+
+### 32 7313f4a1
+Para informes y gráficas, lleva una consulta directamente a un **DataFrame** de pandas:
+
+### 33 b2049041
+requiere matplotlib
+
+### 34 41645598
+Deja que la base de datos haga el trabajo pesado (combinar, filtrar, agrupar) y usa pandas para el último paso: reorganizar, graficar y calcular estadísticas.
+
+### 35 7c48484e
+## SQLAlchemy
+
+### 36 fc428422
+**SQLAlchemy** funciona sobre psycopg. Tiene dos capas:
+
+### 37 b6d18533
+- **Core**: escribe SQL (o constrúyelo en Python) y ejecútalo con un grupo de conexiones (*connection pooling*) y otras comodidades.
+- **ORM** (*object-relational mapper*, mapeador objeto-relacional): asocia las tablas con clases de Python, para que las filas se conviertan en objetos.
+
+### 38 c4492d11
+Las URL de conexión nombran el controlador: `postgresql+psycopg://usuario:contraseña@host/base_de_datos`.
+
+### 39 e56e59e1
+### Core: SQL simple con parámetros con nombre
+
+### 40 41d43682
+### ORM: las tablas como clases (estilo de SQLAlchemy 2.0)
+
+### 41 c38fa52d
+El ORM escribe el SQL por ti. Es cómodo, pero aun así necesitas entender lo que genera, porque un ciclo descuidado del ORM puede enviar cientos de consultas donde bastaría un JOIN. Activa `create_engine(..., echo=True)` para ver el SQL.
+
+### 42 a08b1b21
+El código antiguo usa `from sqlalchemy.ext.declarative import declarative_base` y `session.query(Model)`. Ambos siguen funcionando, pero son heredados (*legacy*) en SQLAlchemy 2.x. El código nuevo usa `DeclarativeBase`, `Mapped` y `select()`, como se muestra.
+
+### 43 6bbb3785
+## Un ejemplo pequeño y completo: un servicio de renovación
+
+### 44 9bf01963
+Esto junta las piezas: una función que una aplicación o un quiosco podría llamar para renovar un préstamo, reutilizando el procedimiento `renew_loan` de [Procedimientos almacenados](../module08/stored-procedures.md) si lo creaste, o haciendo el trabajo directamente:
+
+### 45 cfa93c54
+Fíjate en que se comprueba el número de tarjeta del usuario antes de hacer nada, para que un usuario no pueda renovar el préstamo de otro adivinando los identificadores de los préstamos.
+
+### 46 ab47111a
+## De psycopg2 a psycopg 3 de un vistazo
+
+### 47 5c84cba6
+| psycopg2 | psycopg 3 |
+|---|---|
+| `import psycopg2` | `import psycopg` |
+| `psycopg2.connect(database="x")` | `psycopg.connect(dbname="x")` o una cadena de conexión |
+| `cur = conn.cursor(); cur.execute(...)` | Igual, o simplemente `conn.execute(...)` |
+| `with conn:` confirma pero **no cierra** | `with psycopg.connect(...)` confirma **y** cierra |
+| URL de SQLAlchemy `postgresql://` (usa psycopg2 por defecto) | `postgresql+psycopg://` |
+
+### 49 13512cde
+1. Escribe una función de Python `branch_report()` que imprima el nombre de cada sucursal, su número de ejemplares y su número de préstamos de 2026.
+2. Escribe `place_hold(card_number, title_id, pickup_branch_id)` que inserte una reserva, usando parámetros, y devuelva el nuevo `hold_id`.
+3. Usa pandas para cargar los préstamos mensuales por `format` y graficar una línea por formato.
+
+### 51 af1a3d92
+En el código es donde las políticas de privacidad funcionan o fracasan. Una base de datos puede restringir quién lee la tabla `patrons`, pero si la aplicación se conecta como superusuario y registra cada consulta (incluidos los números de tarjeta) en un archivo, las protecciones desaparecen. Conéctate con un rol de privilegios mínimos, no registres datos personales y mantén los secretos, como las contraseñas, fuera de tu código fuente.
+
+### 53 b9d16275
+- Documentación de psycopg 3: [Getting started](https://www.psycopg.org/psycopg3/docs/basic/usage.html), [Passing parameters](https://www.psycopg.org/psycopg3/docs/basic/params.html), [Differences from psycopg2](https://www.psycopg.org/psycopg3/docs/basic/from_pg2.html) (en inglés)
+- SQLAlchemy: [Unified Tutorial](https://docs.sqlalchemy.org/en/20/tutorial/index.html)
+- pandas: [read_sql](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html)
+- Rob & Coronel, *Database Systems*, capítulo 15, "Database Connectivity and Web Technologies" (en Canvas)
+
+### 54 f0195350
+**Siguiente:** [Fundamentos de Flask](flask-basics.md)
+### 14 9ea8aca9
+Central Library: 60 public computers
+Eastgate Branch: 24 public computers
+...
+
+### 21 63bd99fb
+conn.execute(f"SELECT * FROM patrons WHERE card_number = '{card}'")

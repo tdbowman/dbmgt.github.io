@@ -1,0 +1,167 @@
+### 1 22d86784
+# Agregación
+
+### 2 b60678e1
+## ¿Qué es la agregación?
+
+### 3 e333920a
+La **agregación** resume muchas filas en un solo valor: cuántos préstamos, la multa promedio, el préstamo más antiguo. Combinada con `GROUP BY`, produce una fila de resumen por grupo: préstamos *por sucursal*, sesiones *por mes*. Casi todas las preguntas que hace el consejo directivo de una biblioteca son preguntas de agregación.
+
+### 4 5ec29e7f
+## Funciones de agregación
+
+### 5 1707e65f
+| Función | Devuelve |
+|---|---|
+| `count(*)` | El número de filas |
+| `count(columna)` | El número de valores no `NULL` de la columna |
+| `count(DISTINCT columna)` | El número de valores distintos no `NULL` |
+| `sum(columna)` | El total |
+| `avg(columna)` | La media |
+| `min(columna)`, `max(columna)` | El menor y el mayor (funciona con números, fechas y texto) |
+| `string_agg(columna, ', ')` | Los valores unidos en una sola cadena |
+
+### 6 fddf6988
+los NULL (todavía prestados) no se cuentan
+
+### 7 04fa2221
+## `GROUP BY`
+
+### 8 e3fd3b86
+`GROUP BY` divide las filas en grupos y calcula los agregados **para cada grupo**:
+
+### 9 0e80792d
+Ejemplares por sucursal
+
+### 10 434b610a
+**La regla:** cada columna del `SELECT` debe estar dentro de una función de agregación o aparecer en `GROUP BY`. Si no, PostgreSQL no puede saber cuál de los muchos valores del grupo mostrar:
+
+### 11 476e7df8
+Error: column "items.barcode" must appear in the GROUP BY clause or be used in an aggregate function
+
+### 12 63e43af9
+### Agrupar por varias columnas
+
+### 13 d89ee389
+Títulos por formato y público
+
+### 14 e7bfb907
+### Agrupar por un valor calculado
+
+### 15 6ea3c43e
+Préstamos por mes
+
+### 16 c5b672f4
+`date_trunc('month', ...)` redondea una marca de tiempo hacia abajo al primer día de su mes. Es la forma estándar de agrupar por mes, por semana (`'week'`), por año (`'year'`), etc.
+
+### 17 bc7ff910
+### Agrupar con un JOIN
+
+### 18 db4f28d6
+Para mostrar nombres en lugar de identificadores, primero combina y después agrupa:
+
+### 19 d368dfc4
+## Filtrar grupos con `HAVING`
+
+### 20 6ff97646
+`WHERE` filtra **filas** antes de agrupar. `HAVING` filtra **grupos** después de agregar:
+
+### 21 6e7806f6
+Usuarios con 50 préstamos o más
+
+### 22 4b50eec1
+Con ambos: solo entre los préstamos de 2026 (WHERE), las sucursales con más de 6,000 (HAVING)
+
+### 23 c77e7771
+| | `WHERE` | `HAVING` |
+|---|---|---|
+| Filtra | Filas | Grupos |
+| Se ejecuta | Antes de `GROUP BY` | Después de `GROUP BY` |
+| ¿Puede usar agregados? | No | Sí |
+
+### 24 28267d50
+Si una condición no usa un agregado, ponla en `WHERE`: es más claro y se agrupan menos filas.
+
+### 25 c06fbaf0
+## Conteos condicionales con `FILTER`
+
+### 26 754f422e
+A menudo quieres varios conteos lado a lado, cada uno con su propia condición. `FILTER (WHERE ...)` aplica una condición a un solo agregado:
+
+### 27 4720bcf1
+En SQL más antiguo se escribe lo mismo como `sum(CASE WHEN ... THEN 1 ELSE 0 END)`. Lo verás en otros libros y bases de datos. `FILTER` es más claro y forma parte del estándar SQL.
+
+### 28 4c84b5f7
+## Porcentajes y promedios: darles sentido a los números
+
+### 29 0a4297f3
+Un conteo a secas rara vez le dice mucho a quien lo lee. Compáralo con algo:
+
+### 30 b5288508
+La proporción de cada formato en el total de títulos
+
+### 31 4ccbf9b6
+Acuérdate del `100.0`. `100 * count(*) / total` es división entera en PostgreSQL, así que 2/3 se vuelve 0. Las funciones de ventana ofrecen otra manera de calcular proporciones; consulta [Funciones de ventana](window-functions.md).
+
+### 32 8b70b1ff
+## Subtotales con `ROLLUP`
+
+### 33 21f3823d
+`GROUP BY ROLLUP (...)` agrega filas de subtotal y de total general:
+
+### 34 d460cd00
+Las filas donde `audience` es `NULL` son el subtotal de ese formato; la fila donde ambos son `NULL` es el total general.
+
+### 35 e1b9d56f
+## Listas con `string_agg`
+
+### 36 8ee672f7
+Cada título con todas sus materias en una línea
+
+### 37 5fdf9352
+## Los agregados y `NULL`
+
+### 38 0fa06754
+- `count(*)` cuenta filas; `count(columna)` omite los `NULL`.
+- `sum`, `avg`, `min` y `max` ignoran los `NULL`.
+- Si **todos** los valores son `NULL` (o no hay filas), `sum` devuelve `NULL`, no 0. Usa `COALESCE(sum(x), 0)` cuando necesites un 0.
+
+### 39 3e7a2c40
+avg() ignora la asistencia NULL (programas que todavía no se han realizado)
+
+### 40 017ddf5d
+Ignorar los `NULL` suele ser lo correcto, pero piénsalo: si los valores faltantes no son aleatorios (por ejemplo, programas pequeños donde nadie registró la asistencia), el promedio estará sesgado.
+
+### 41 0903e9b1
+## El orden en que se ejecutan las cláusulas
+
+### 42 bf73fb90
+| Paso | Cláusula |
+|---:|---|
+| 1 | `FROM`, `JOIN` |
+| 2 | `WHERE` |
+| 3 | `GROUP BY` |
+| 4 | `HAVING` |
+| 5 | `SELECT` (se calculan los agregados y los alias) |
+| 6 | `ORDER BY` |
+| 7 | `LIMIT` |
+
+### 43 4fe85575
+Por eso `HAVING count(*) > 50` funciona, pero `HAVING loans > 50` (con el alias) no funciona en SQL estándar, mientras que `ORDER BY loans` sí.
+
+### 45 4afa14cc
+1. ¿Cuántos usuarios hay en cada `card_status`? ¿Qué porcentaje representa cada uno?
+2. El importe total y promedio de las multas por año (`date_trunc('year', assessed_on)`).
+3. Para cada sucursal, el número de sesiones de computadora y el total de horas de uso (`sum(minutes) / 60.0`).
+4. Las materias asignadas a más de 100 títulos.
+5. Para cada barrio, la proporción de usuarios sin correo electrónico registrado.
+
+### 47 87bda254
+Un promedio describe a todos y a nadie. La espera promedio por una reserva en todo el sistema de la PLPL es de unos 18 días, lo cual no suena alarmante, pero `GROUP BY pickup_branch_id` muestra que los usuarios de Eastgate y Southside esperan más de tres semanas, mientras que los de Central Library esperan nueve días. **Desagregar** (descomponer un número por grupos) es la manera de hacer visibles las desigualdades. Siempre que reportes una cifra general, pregúntate cómo se ve grupo por grupo.
+
+### 49 8edd094d
+- Documentación de PostgreSQL: [Aggregate Functions (tutorial)](https://www.postgresql.org/docs/current/tutorial-agg.html), [Aggregate Functions (reference)](https://www.postgresql.org/docs/current/functions-aggregate.html), [GROUPING SETS, CUBE, and ROLLUP](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 7, secciones sobre funciones de agregación y agrupamiento (en Canvas)
+
+### 50 4c1f094b
+**Siguiente:** [Funciones de ventana](window-functions.md)

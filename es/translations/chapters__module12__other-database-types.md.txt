@@ -1,0 +1,202 @@
+### 1 8647b1e4
+# Más allá de un servidor y más allá de las tablas
+
+### 2 dccbe7a6
+El capítulo anterior presentó las cuatro familias de bases de datos NoSQL y el teorema CAP. Este capítulo examina dos piezas más del panorama:
+
+### 3 f8c2822e
+1. **Las bases de datos distribuidas**: qué cambia cuando una base de datos se ejecuta en muchas máquinas.
+2. **Las funciones no relacionales dentro de PostgreSQL**: documentos (`JSONB`), búsqueda de texto completo, consultas sobre grafos y búsqueda por similitud vectorial. No siempre necesitas un producto NoSQL aparte; muchas veces PostgreSQL puede hacer el trabajo.
+
+### 4 9c2dc1c3
+## Parte 1: Bases de datos distribuidas
+
+### 5 51831541
+Hasta ahora, tu base de datos ha vivido en una sola computadora. Las organizaciones grandes (un consorcio nacional de bibliotecas, un banco, un servicio de streaming) superan la capacidad de una máquina, o no pueden permitirse que la falla de una máquina lo tire todo. Una **base de datos distribuida** guarda y procesa los datos en varias computadoras (**nodos**) que trabajan juntas y, para el usuario, parecen una sola base de datos.
+
+### 6 ceabbc68
+### Replicación: copias de los mismos datos
+
+### 7 1882cdca
+La **replicación** mantiene copias de los datos en varios nodos.
+
+### 8 0fadf68f
+- **Primaria–réplica** (líder–seguidora): todas las escrituras van a un nodo primario; las réplicas reciben una copia de cada cambio y atienden las lecturas. Si el primario falla, una réplica puede ascender. PostgreSQL lo admite de forma nativa con la *replicación en streaming*.
+- **Por qué**: para sobrevivir a fallas del hardware (disponibilidad) y repartir el tráfico de lectura entre máquinas (escala).
+- **El inconveniente**: las réplicas pueden ir atrasadas respecto del primario por milisegundos o más. Un usuario que hace una reserva y recarga la página de inmediato podría leer de una réplica que todavía no recibe la reserva. (PostgreSQL 19 agregó un comando `WAIT FOR LSN` para que una aplicación pueda esperar a que una réplica se ponga al día, lo que da consistencia de "leer tus propias escrituras").
+
+### 9 79a7f775
+### Sharding: dividir los datos
+
+### 10 06f4ee9e
+El **sharding** (particionamiento horizontal entre máquinas) reparte las filas entre los nodos: los usuarios de la A a la M en un servidor y de la N a la Z en otro, o cada sistema de bibliotecas de un consorcio en su propio servidor. Es la misma idea que el particionamiento de tablas que viste en [Ajuste del rendimiento](../module08/performance-tuning.md), pero entre computadoras.
+
+### 11 43f5c1f9
+- **Por qué**: ninguna máquina tiene que guardar ni procesar todos los datos.
+- **El inconveniente**: las consultas que necesitan datos de varios *shards* son más lentas y complejas, y una transacción que cambia datos en dos *shards* necesita un protocolo de coordinación (como la *confirmación en dos fases*, *two-phase commit*) para seguir siendo atómica.
+
+### 12 26910fce
+### Ventajas y desventajas
+
+### 13 05757c98
+| Aspecto | Un servidor | Distribuida |
+|---|---|---|
+| Sencillez | Sencilla | Muchas piezas móviles |
+| Sobrevive a la falla de una máquina | No (a menos que esté replicada) | Sí |
+| Escala de lectura | Limitada | Agregar réplicas |
+| Escala de escritura y almacenamiento | Limitada | Agregar *shards* |
+| Consistencia | Fácil: una sola copia de la verdad | Hay que elegir entre consistencia y disponibilidad durante las fallas de red (CAP) |
+
+### 14 48734dc0
+La mayoría de los sistemas con los que trabajarás, incluida la mayoría de los sistemas de bibliotecas, funcionan sin problemas en un solo servidor PostgreSQL bien ajustado, con una réplica por seguridad. Recurre al sharding solo cuando hayas medido que lo necesitas.
+
+### 15 201e86cf
+## Parte 2: Documentos en PostgreSQL con `JSONB`
+
+### 16 c42b1a8a
+Las bases de datos de documentos como MongoDB guardan cada registro como un documento JSON autocontenido. El tipo `JSONB` de PostgreSQL te da la misma flexibilidad dentro de una base de datos relacional.
+
+### 17 bf468a1f
+Los registros del catálogo encajan de forma natural. Cada formato tiene detalles distintos (un DVD tiene duración y clasificación, un audiolibro tiene narrador y duración, un punto de acceso Wi-Fi tiene una compañía telefónica), y los estándares bibliotecarios como MARC tienen cientos de campos opcionales. Construyamos una versión en documento de cada título:
+
+### 18 de2112f1
+COALESCE(..., '[]') les da a los títulos sin creadores (como los puntos de acceso) un arreglo
+
+### 19 1d86cfb4
+vacío en lugar de un null de JSON, para que las funciones de arreglos de abajo funcionen en todas las filas.
+
+### 20 8de32e35
+### Consultar JSONB
+
+### 21 94992cbe
+| Operador | Significado | Ejemplo |
+|---|---|---|
+| `->` | Obtiene un campo como JSON | `record -> 'creators'` |
+| `->>` | Obtiene un campo como texto | `record ->> 'title'` |
+| `@>` | Contiene | `record @> '{"format": "dvd"}'` |
+| `jsonb_array_elements()` | Convierte un arreglo JSON en filas | ver abajo |
+
+### 22 62d92b2b
+Títulos con la materia "Immigration"; un índice GIN hace rápido a @>
+
+### 23 eb2d96ac
+Todos los traductores, una fila por creador
+
+### 24 652f38f7
+### Cuándo usar JSONB y cuándo no
+
+### 25 1eee2e6f
+Usa `JSONB` para los datos cuya forma varía o que casi siempre guardas y devuelves completos: registros de metadatos, configuraciones, respuestas de API web. No lo uses para evitar diseñar un esquema. Si vas a combinar por un valor, necesitas una clave foránea hacia él o una restricción sobre él, ese valor debe estar en una columna de verdad. Un buen patrón es el híbrido: columnas normales para lo que consultas y restringes, más una columna `JSONB` para todo lo demás.
+
+### 26 2a68a411
+## Búsqueda de texto completo
+
+### 27 fb3d54c2
+Las bibliotecas se dedican a la búsqueda. `LIKE '%garden%'` encuentra las letras "garden", pero no encuentra "gardening" ni "gardens", no puede clasificar los resultados y no puede usar un índice común. PostgreSQL tiene **búsqueda de texto completo** integrada:
+
+### 28 08deee02
+- `to_tsvector()` convierte un texto en una lista de palabras normalizadas (**lexemas**), sin las palabras comunes y sin las terminaciones: "The Gardening Seasons" se convierte en `'garden':2 'season':3`.
+- `websearch_to_tsquery()` convierte lo que escribe un usuario en una consulta de búsqueda, con una sintaxis parecida a la de Google (`"frase exacta"`, `-excluir`, `or`).
+- `@@` significa "coincide", y `ts_rank()` califica qué tan bien coincide.
+
+### 29 13a45663
+Una columna generada mantiene actualizado automáticamente el documento de búsqueda
+
+### 30 1aff9739
+La búsqueda de "gardens history" encuentra *Gardening: A History*, aunque ninguna de las dos palabras aparece exactamente como se escribió.
+
+### 32 a8e70494
+Fíjate en el `'english'` de cada llamada. Las reglas para quitar terminaciones dependen del idioma, así que un título en español buscado con reglas del inglés da malos resultados. Cerca del 13% de los títulos de la PLPL están en español. Un catálogo que busca todo con reglas del inglés atiende peor, sin que nadie lo note, a los usuarios hispanohablantes. PostgreSQL tiene una configuración `'spanish'`; ¿cómo elegirías la correcta para cada título?
+
+### 33 12b7a4ce
+## Consultas sobre grafos con CTE recursivas
+
+### 34 61f4105e
+Las bases de datos de grafos se especializan en seguir relaciones: amigos de amigos, cadenas de citas, "los usuarios que tomaron prestado esto también tomaron prestado". PostgreSQL puede seguir relaciones con una **expresión de tabla común recursiva** (`WITH RECURSIVE`), que sigue combinando un resultado consigo mismo hasta que ya no encuentra nada nuevo.
+
+### 35 3c5c0c72
+Esta es una red de coautoría: dos autores están conectados si escribieron un título juntos. Empezando por el autor 1, ¿a cuántos autores podemos llegar en uno, dos o tres pasos?
+
+### 36 b06d7e6e
+las aristas del grafo
+
+### 37 61d2a320
+inicio: el autor 1
+
+### 38 19227abe
+paso: seguir una arista más
+
+### 39 2c600e4e
+no dar vueltas en círculo
+
+### 40 26076c74
+| depth | authors |
+|---:|---:|
+| 0 | 1 |
+| 1 | 3 |
+| 2 | 7 |
+| 3 | 14 |
+
+### 41 81ae3133
+El estándar SQL ya incluye un lenguaje de consulta de grafos dedicado (SQL/PGQ). Se agregó a PostgreSQL 19 durante las pruebas, pero se retiró antes de la versión final; puede volver en PostgreSQL 20. Mientras tanto, las herramientas son las CTE recursivas o una base de datos de grafos dedicada, como Neo4j.
+
+### 42 b0f55b35
+## Bases de datos vectoriales y búsqueda con IA
+
+### 43 c0e3c901
+Las aplicaciones de IA, como los chatbots que responden preguntas a partir de los documentos de una biblioteca, necesitan encontrar texto por su **significado**, no por coincidencia de palabras. La técnica:
+
+### 44 248365c6
+1. Un modelo de IA convierte cada fragmento de texto en un ***embedding***: una lista de varios cientos de números (un *vector*) que representa su significado. Los textos con significados parecidos obtienen vectores que apuntan en direcciones parecidas.
+2. Los vectores se guardan en una base de datos.
+3. La pregunta del usuario también se convierte en un vector, y la base de datos encuentra los vectores guardados **más cercanos** a él.
+
+### 45 0bafa2be
+Una **base de datos vectorial** está optimizada para el paso 3: la búsqueda de los vecinos más cercanos entre millones de vectores. Existen productos dedicados (Pinecone, Weaviate, Milvus, Qdrant), pero muchas veces la opción más común es una extensión de una base de datos que ya tienes: **pgvector** para PostgreSQL.
+
+### 46 fadb4dcb
+Requiere la extensión pgvector (no se instala por defecto; consulta su documentación)
+
+### 47 03cdf859
+384 números por título, de un modelo de embeddings
+
+### 48 34ecb2f5
+Un índice aproximado de vecinos más cercanos
+
+### 49 363cfe84
+Los 5 títulos más cercanos en significado a un vector de consulta ($1, calculado con el mismo modelo)
+
+### 50 64f693b5
+<=> es la distancia coseno
+
+### 51 6d9879d2
+Esta es la mitad de "recuperación" de la **generación aumentada por recuperación (RAG)**: encontrar los pasajes más relevantes y luego dárselos a un modelo de lenguaje para que escriba una respuesta a partir de ellos.
+
+### 53 4b130144
+Los modelos de embeddings aprenden de enormes cantidades de texto de la web y trasladan los sesgos de ese texto a lo que cuenta como "parecido". Una búsqueda semántica en el catálogo podría colocar los libros sobre una comunidad más cerca de "crimen" o "pobreza" que los libros sobre otra. Si una biblioteca implementa búsqueda con IA, alguien tiene que comprobar qué materiales aparecen para qué preguntas, y ese alguien podrías ser tú. El módulo 13 retoma este tema.
+
+### 54 2df1d849
+## Elegir la herramienta adecuada
+
+### 55 ed721ef1
+| Necesitas... | Considera |
+|---|---|
+| Datos estructurados, integridad, transacciones | Relacional (PostgreSQL) |
+| Registros cuya forma varía | Columnas `JSONB`, o una base de datos de documentos a muy gran escala |
+| Buscar texto por palabras | La búsqueda de texto completo de PostgreSQL, o un motor de búsqueda como Elasticsearch/OpenSearch |
+| Seguir relaciones a muchos pasos de distancia | CTE recursivas, o una base de datos de grafos |
+| Buscar por significado (IA) | pgvector, o una base de datos vectorial dedicada |
+| Consultas analíticas enormes sobre el historial | Un almacén de datos (siguiente capítulo) |
+| Más tráfico del que puede atender un servidor | Replicación y, después, sharding |
+
+### 57 b5701cee
+1. Agrega un campo `"runtime_minutes"` al registro JSONB de cada DVD (usa cualquier valor). Escribe una consulta que devuelva los DVD de más de 120 minutos.
+2. Busca "bridge" en el catálogo con la búsqueda de texto completo y con `ILIKE '%bridge%'`. Compara los resultados y los tiempos de `EXPLAIN ANALYZE`.
+3. Con una CTE recursiva, encuentra el camino de coautoría más corto entre dos autores que elijas.
+
+### 59 5b62b31a
+- Documentación de PostgreSQL: [JSON Types](https://www.postgresql.org/docs/current/datatype-json.html), [Full Text Search](https://www.postgresql.org/docs/current/textsearch.html), [WITH Queries (recursive)](https://www.postgresql.org/docs/current/queries-with.html) (en inglés)
+- pgvector: [github.com/pgvector/pgvector](https://github.com/pgvector/pgvector)
+- Microsoft. (2024). *What is a vector database?* [learn.microsoft.com](https://learn.microsoft.com/en-us/semantic-kernel/memories/vector-db)
+- Rob & Coronel, *Database Systems*, capítulo 12 (Distributed Database Management Systems) y capítulo 14 (Big Data and NoSQL) (en Canvas)
+- Garcia-Molina, Ullman y Widom, *Database Systems: The Complete Book*, capítulo 20 (Parallel and Distributed Databases) (en Canvas)

@@ -1,0 +1,175 @@
+### 1 3d73999b
+# Inteligencia de negocios y almacenes de datos
+
+### 2 d2b58565
+## ¿Qué es la inteligencia de negocios?
+
+### 3 d4bdbdcf
+La **inteligencia de negocios** (*business intelligence*, BI) es la práctica de convertir los datos de una organización en información con la que las personas puedan actuar: informes, tableros y análisis que responden preguntas como *¿Está creciendo la circulación? ¿Qué sucursales necesitan más computadoras? ¿Eliminar las multas hizo que volvieran los usuarios?*
+
+### 4 40197601
+"Negocios" es un término histórico. Las bibliotecas, los hospitales, las escuelas y los gobiernos también hacen BI; las bibliotecas a menudo lo llaman *evaluación* o *toma de decisiones basada en datos*.
+
+### 5 ead450e5
+## OLTP frente a OLAP
+
+### 6 ae51482b
+La base de datos de la PLPL que has usado todo el semestre está hecha para **operar** la biblioteca: registrar cada préstamo, devolución y reserva en el momento en que ocurren. Los informes tienen necesidades distintas.
+
+### 7 cdcc17e6
+| | **OLTP** (procesamiento de transacciones en línea) | **OLAP** (procesamiento analítico en línea) |
+|---|---|---|
+| Propósito | Operar el día a día | Analizar e informar |
+| Consulta típica | "Prestar el ejemplar 12 al usuario 42" | "Préstamos por sucursal y por trimestre, 2024–2026" |
+| Filas que toca | Unas cuantas, por clave | Millones, recorridas y resumidas |
+| Escrituras | Constantes y pequeñas | Cargas masivas periódicas |
+| Diseño | Normalizado (3FN): sin redundancia | Desnormalizado (esquema en estrella): rápido de resumir |
+| Usuarios | Personal, usuarios, aplicaciones | Analistas, gerentes, consejos directivos |
+| Ejemplo | El esquema `library` | Un almacén de datos |
+
+### 8 94db84a2
+Ejecutar informes pesados directamente sobre la base de datos OLTP hace más lento el trabajo de quienes prestan libros. Por eso las organizaciones copian los datos en un **almacén de datos** (*data warehouse*) aparte, diseñado para el análisis.
+
+### 9 25b82856
+## Almacenes de datos
+
+### 10 b4b66c16
+Un **almacén de datos** es una base de datos hecha para el análisis. Es:
+
+### 11 25939648
+- **integrado**: combina datos de muchas fuentes (el catálogo, el sistema de reserva de computadoras, los contadores de las puertas, las inscripciones a programas) en un solo lugar, con nombres y códigos coherentes;
+- **histórico**: conserva años de historia, incluso después de que el sistema operativo haya seguido adelante o borrado los detalles;
+- **orientado a temas**: se organiza en torno a temas como *circulación* o *programas*, no en torno a aplicaciones;
+- **de lectura casi siempre**: se carga por lotes y luego se consulta.
+
+### 12 e0cca44b
+Un **lago de datos** (*data lake*) es un pariente menos estructurado: archivos crudos de todo tipo (CSV, JSON, registros, imágenes) guardados a bajo costo para estructurarlos después. Muchas organizaciones usan ambos.
+
+### 13 f6857a80
+## ETL: extraer, transformar, cargar
+
+### 14 607a3027
+Los datos pasan de los sistemas operativos al almacén mediante un proceso **ETL** (*Extract, Transform, Load*):
+
+### 15 b7f3fb03
+1. **Extraer**: leer los datos de sus fuentes.
+2. **Transformar**: limpiarlos, hacer coherentes los códigos, combinarlos y reorganizarlos, calcular valores como "días en préstamo". Las técnicas de [Cargar, limpiar y exportar datos](../module04/loading-data.md) son técnicas de ETL.
+3. **Cargar**: insertarlos en el almacén, normalmente según un calendario (cada noche, cada hora).
+
+### 16 35745d60
+Los almacenes modernos en la nube a menudo hacen **ELT**: primero cargan los datos crudos y luego los transforman dentro del almacén con SQL.
+
+### 17 6d1e9485
+## Modelado dimensional: el esquema en estrella
+
+### 18 82bbdd30
+Los almacenes suelen organizarse como un **esquema en estrella** (*star schema*):
+
+### 19 575a5cf2
+- Una **tabla de hechos** en el centro registra eventos o mediciones: una fila por préstamo, con **medidas** numéricas (días en préstamo, renovaciones) y claves foráneas hacia las dimensiones.
+- Las **tablas de dimensiones** a su alrededor describen el contexto: *cuándo* (fecha), *dónde* (sucursal), *qué* (título). Están desnormalizadas a propósito: la fila de una sucursal incluye el nombre y el ingreso de su barrio, para que los informes no necesiten combinaciones adicionales.
+
+### 20 dfdb9eab
+erDiagram
+    DIM_DATE   ||--o{ FACT_LOANS : "cuándo"
+    DIM_BRANCH ||--o{ FACT_LOANS : "dónde"
+    DIM_TITLE  ||--o{ FACT_LOANS : "qué"
+    FACT_LOANS {
+        int loan_id
+        int date_key
+        int branch_key
+        int title_key
+        int loan_days
+        bool returned_late
+        int renewals
+    }
+
+### 21 721bac25
+Un **esquema en copo de nieve** (*snowflake*) normaliza las dimensiones (p. ej., una tabla `dim_neighborhood` aparte). Ahorra un poco de espacio, pero necesita más combinaciones; los esquemas en estrella son más comunes.
+
+### 22 f833c42e
+## Construir un pequeño almacén a partir de la PLPL
+
+### 23 3539b698
+Construyamos un esquema en estrella en un nuevo esquema `warehouse`, llenándolo desde `library` con `INSERT ... SELECT` (un pequeño trabajo de ETL).
+
+### 24 886c55bd
+Dimensión de fechas: una fila por día del calendario, con atributos útiles ya calculados
+
+### 25 60689db6
+p. ej. 20261130
+
+### 26 ee15dbe3
+Dimensión de sucursales, desnormalizada con los atributos del barrio
+
+### 27 8bd99caf
+Dimensión de títulos
+
+### 28 b685716f
+Tabla de hechos: una fila por préstamo, con las medidas calculadas durante la carga
+
+### 29 7ed1518f
+NULL mientras siga prestado
+
+### 30 3e131415
+## Consultas OLAP
+
+### 31 2f12bae7
+Las consultas analíticas combinan la tabla de hechos con las dimensiones que necesite la pregunta y luego agrupan.
+
+### 32 27ef85a6
+### Tendencias en el tiempo, con subtotales
+
+### 33 56749aa8
+`ROLLUP` agrega un subtotal por año y un total general:
+
+### 34 11797e56
+### Rebanar y cortar en cubos
+
+### 35 8371147f
+**Rebanar** (*slice*): fijar una dimensión (solo los DVD). **Cortar en cubos** (*dice*): seleccionar un subcubo (DVD y audiolibros, en dos sucursales). **Profundizar** (*drill down*): del año al trimestre y al mes. **Agregar** (*roll up*): lo contrario.
+
+### 36 d369bc3c
+Rebanada: tasa de devoluciones tardías por sucursal, solo DVD
+
+### 37 fb3da87a
+### Todas las combinaciones con `CUBE`
+
+### 38 5e152220
+`CUBE` calcula subtotales para **todas las combinaciones** de las columnas agrupadas, que es lo que muestra una tabla dinámica:
+
+### 39 b09f0442
+### Preguntas que las dimensiones facilitan
+
+### 40 621869a7
+Como `dim_branch` incluye los atributos del barrio, una pregunta de equidad no necesita combinaciones adicionales:
+
+### 41 332aec31
+## Herramientas y tableros de BI
+
+### 42 0c22ee3a
+Poca gente lee la salida de SQL. Las herramientas de BI se conectan a un almacén y convierten las consultas en gráficas y tableros interactivos:
+
+### 43 81ef7273
+| Herramienta | Notas |
+|---|---|
+| **Power BI** (Microsoft), **Tableau** (Salesforce), **Looker** (Google) | Líderes comerciales |
+| **Metabase**, **Apache Superset** | De código abierto; ambas se conectan a PostgreSQL |
+| Tablas dinámicas de **Excel / Google Sheets** | Siguen siendo la herramienta de BI más usada de todas |
+| **Python** (pandas, matplotlib, Plotly) y **R** | Para analistas que programan; consulta el módulo 10 |
+
+### 44 093a454d
+Un buen tablero responde unas cuantas preguntas concretas para un público concreto, muestra comparaciones y tendencias en lugar de conteos crudos, e indica de dónde vienen sus datos y cuándo se actualizaron por última vez. Los consejos de [Redactar informes técnicos](../../appendices/technical-reports.md) también se aplican a los tableros.
+
+### 46 07a366d7
+1. Agrega una dimensión `dim_patron_area` (nombre del barrio, rango de ingresos) y una columna `patron_area_key` a `fact_loans`. ¿Qué preguntas de privacidad plantea eso? (Consulta el módulo 14).
+2. Construye `fact_computer_sessions` con `dim_date` y `dim_branch`. ¿Qué sucursal tiene la duración promedio de sesión más alta los fines de semana?
+3. Para practicar más, construye un esquema en estrella para el conjunto de datos de la **cafetería** (`data/coffee_shop_data.csv`): ¿cuál es el hecho y cuáles son las dimensiones?
+
+### 48 900d5885
+Los tableros moldean las decisiones, y lo que es fácil de medir es lo que se administra. Un tablero de circulación cuenta los préstamos, pero no al usuario que pasó tres horas en una computadora pública buscando empleo, ni a la persona que aprende inglés y nunca toma un libro en préstamo. Antes de confiar en un tablero, pregúntate qué *no* mide y a quién deja fuera de lo que cuenta como uso de la biblioteca.
+
+### 50 0c79b0c5
+- Kimball, R., & Ross, M. (2013). *The data warehouse toolkit: The definitive guide to dimensional modeling* (3.ª ed.). Wiley.
+- Documentación de PostgreSQL: [GROUPING SETS, CUBE, and ROLLUP](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 13, "Business Intelligence and Data Warehouses" (en Canvas)

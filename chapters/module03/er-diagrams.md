@@ -186,6 +186,120 @@ Let's design a database for our coffee shop:
 
 ---
 
+## A note on the junction table above
+
+`TRANS_ITEM` shows two foreign keys but no primary key. In the real table, the pair `(trans_id, product_id)` should be the **composite primary key**, with both columns `NOT NULL`. Otherwise the same product can appear twice on one transaction and totals double-count. Mark composite keys on your diagrams as `PK, FK`.
+
+## Worked example: from ERD to PostgreSQL
+
+Exercise 2 asks you to draw an ERD and translate it into a PostgreSQL schema. Here's the process on a slice of the PLPL library: branches own copies of titles, and titles have authors.
+
+**1. The ERD**
+
+```{mermaid}
+erDiagram
+    BRANCH ||--o{ ITEM : "owns"
+    TITLE ||--|{ ITEM : "has copies"
+    TITLE ||--o{ TITLE_AUTHOR : ""
+    AUTHOR ||--o{ TITLE_AUTHOR : ""
+    BRANCH {
+        int branch_id PK
+        varchar name
+        smallint public_computers
+    }
+    TITLE {
+        int title_id PK
+        varchar title
+        varchar isbn13 UK
+        smallint publication_year
+    }
+    ITEM {
+        int item_id PK
+        int title_id FK
+        int branch_id FK
+        varchar barcode UK
+    }
+    AUTHOR {
+        int author_id PK
+        varchar display_name
+    }
+    TITLE_AUTHOR {
+        int title_id PK, FK
+        int author_id PK, FK
+        varchar role
+    }
+```
+
+Read the relationships aloud to check them: *a branch owns zero or many items; each item belongs to exactly one branch. A title has one or more items. Titles and authors are many-to-many, resolved by `TITLE_AUTHOR`.*
+
+**2. Translation rules**
+
+| ERD | PostgreSQL |
+|---|---|
+| Entity | `CREATE TABLE` |
+| Attribute | Column with a data type: identifiers like ISBNs as `VARCHAR`, money as `NUMERIC`, moments as `TIMESTAMPTZ` |
+| Primary key | `GENERATED ALWAYS AS IDENTITY PRIMARY KEY` (surrogate), or a natural key |
+| 1:N relationship | A foreign key column on the **many** side |
+| Mandatory participation | `NOT NULL` on that foreign key |
+| M:N relationship | A junction table with two foreign keys and a composite primary key |
+| Unique attribute | `UNIQUE` |
+
+**3. The schema**
+
+```sql
+CREATE SCHEMA IF NOT EXISTS erd_example;
+SET search_path TO erd_example;
+
+CREATE TABLE branch (
+    branch_id         INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name              VARCHAR(80) NOT NULL UNIQUE,
+    public_computers  SMALLINT    NOT NULL DEFAULT 0 CHECK (public_computers >= 0)
+);
+
+CREATE TABLE title (
+    title_id          INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title             VARCHAR(200) NOT NULL,
+    isbn13            VARCHAR(13) UNIQUE,
+    publication_year  SMALLINT
+);
+
+CREATE TABLE item (
+    item_id    INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title_id   INTEGER NOT NULL REFERENCES title (title_id),    -- many side of 1:N, mandatory
+    branch_id  INTEGER NOT NULL REFERENCES branch (branch_id),
+    barcode    VARCHAR(14) NOT NULL UNIQUE
+);
+
+CREATE TABLE author (
+    author_id     INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    display_name  VARCHAR(120) NOT NULL
+);
+
+CREATE TABLE title_author (                                      -- resolves M:N
+    title_id   INTEGER NOT NULL REFERENCES title (title_id),
+    author_id  INTEGER NOT NULL REFERENCES author (author_id),
+    role       VARCHAR(12) NOT NULL DEFAULT 'author',
+    PRIMARY KEY (title_id, author_id, role)
+);
+```
+
+Parent tables come first, so each foreign key has something to refer to. Compare this with the full PLPL [`schema.sql`](https://github.com/tdbowman/dbmgt.github.io/blob/main/data/library/schema.sql).
+
+**4. In your write-up**, explain each design choice: why a relationship is 1:N or M:N, why a foreign key is or isn't `NOT NULL`, and why you chose each data type.
+
+```{admonition} Data & Society
+:class: seealso
+Cardinality is a claim about the world. `TITLE ||--|{ ITEM` says every title has at least one copy, which is true of a physical collection but not of a catalog that also lists items on order or available only by interlibrary loan. `PATRON ||--|| HOME_BRANCH` says every patron belongs to exactly one branch, which doesn't fit someone who works near Central and lives near Southside. Diagram the world you actually serve.
+```
+
+## Optional Readings
+
+- Rob & Coronel, *Database Systems*, Chapter 4, "Entity Relationship (ER) Modeling" (on Canvas)
+- Silberschatz, Korth, & Sudarshan, *Database System Concepts* (7th ed.), Chapter 6, "Database Design Using the E-R Model" (on Canvas)
+- Watt, A. (2014). *Database design* (2nd ed.), Chapter 8, "The Entity Relationship Data Model." [Free online](https://opentextbc.ca/dbdesign01/)
+
+---
+
 ## Tools for Creating ER Diagrams
 
 | Tool | Type | Notes |
@@ -247,4 +361,4 @@ Each entity becomes a table:
 
 ---
 
-**Next Module:** [Database Normalization](../module04/overview.md)
+**Next Module:** [Normalization](../module04/overview.md)

@@ -1,0 +1,367 @@
+### 1 2d88bcef
+# Práctica: DDL
+
+### 2 413e1063
+¡Te damos la bienvenida al laboratorio de práctica de DDL (lenguaje de definición de datos)! En este cuaderno aprenderás a crear, modificar y administrar las estructuras de una base de datos.
+
+### 4 72bbbb57
+Al completar este cuaderno podrás:
+- Crear tablas con distintos tipos de datos
+- Definir claves primarias y claves foráneas
+- Agregar restricciones (NOT NULL, UNIQUE, CHECK, DEFAULT)
+- Modificar tablas existentes con ALTER TABLE
+- Eliminar tablas de forma segura con DROP TABLE
+
+### 12 1bafa1bd
+Configurar la extensión SQL para obtener una salida más limpia
+
+### 16 24e744d0
+### Paso 4: Crear una base de datos de práctica
+
+### 17 6ecea112
+Crearemos una base de datos nueva para este laboratorio.
+
+### 18 3df9b105
+Eliminarla si existe (para poder volver a ejecutar este cuaderno)
+
+### 19 efd4e38c
+Crear la base de datos nueva
+
+### 21 ca240371
+## ✅ ¡Configuración terminada! ¡A crear tablas!
+
+### 22 a78f593a
+## Parte 1: Tipos de datos de PostgreSQL
+
+### 23 1d8e5d2a
+Antes de crear tablas, repasemos los tipos de datos más comunes:
+
+### 24 ae0b1e35
+| Tipo | Descripción | Ejemplo |
+|------|-------------|--------|
+| `INTEGER` | Números enteros | 42, -17 |
+| `INTEGER GENERATED ALWAYS AS IDENTITY` | Entero numerado automáticamente (reemplaza a `SERIAL`) | 1, 2, 3... |
+| `DECIMAL(p,s)` | Decimal exacto (p dígitos, s después del punto) | 19.99 |
+| `VARCHAR(n)` | Texto variable de hasta n caracteres | 'Hello' |
+| `TEXT` | Texto sin límite | Descripciones largas |
+| `DATE` | Solo la fecha | '2024-01-15' |
+| `TIMESTAMP` | Fecha y hora | '2024-01-15 14:30:00' |
+| `BOOLEAN` | Verdadero/falso | TRUE, FALSE |
+
+### 25 ba60a3cd
+## Parte 2: Fundamentos de CREATE TABLE
+
+### 26 ccc91147
+### Ejemplo 1: Una tabla sencilla
+
+### 27 3ec713d9
+Creemos una tabla básica `categories`.
+
+### 28 d44a272a
+**Lo que hicimos:**
+- `INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY`: un ID numerado automáticamente que identifica de forma única cada fila (el reemplazo moderno de `SERIAL`)
+- `VARCHAR(50) NOT NULL`: texto de hasta 50 caracteres, obligatorio
+- `TEXT`: texto sin límite, opcional (sin NOT NULL)
+
+### 29 eb2cbdb8
+Ver la estructura de la tabla
+
+### 30 2e9c8cbb
+### Ejemplo 2: Una tabla con varias restricciones
+
+### 31 ad77d793
+Ahora creemos una tabla `products` más compleja.
+
+### 32 e7185aba
+**Restricciones que usamos:**
+- `PRIMARY KEY`: identificador único
+- `NOT NULL`: valor obligatorio
+- `UNIQUE`: no se permiten duplicados (SKU)
+- `REFERENCES`: clave foránea hacia categories
+- `CHECK`: validación personalizada (price > 0)
+- `DEFAULT`: valor automático si no se proporciona
+
+### 33 619b77f5
+### 🎯 Ejercicio 1: Crear una tabla de clientes
+
+### 34 1f3d1fac
+Crea una tabla `customers` con:
+- `customer_id`: clave primaria que se incrementa automáticamente
+- `first_name`: obligatorio, hasta 50 caracteres
+- `last_name`: obligatorio, hasta 50 caracteres
+- `email`: obligatorio, único, hasta 100 caracteres
+- `phone`: opcional, hasta 20 caracteres
+- `created_at`: marca de tiempo, con la hora actual como valor predeterminado
+
+### 35 f44a0ccc
+ESCRIBE TU CÓDIGO AQUÍ: crea la tabla customers
+
+### 36 5688e10a
+Verifica la estructura de tu tabla
+
+### 37 42f5ecf8
+## Parte 3: Claves foráneas y relaciones
+
+### 38 81fd4b06
+### Ejemplo 3: Una tabla con clave foránea
+
+### 39 f4230ce2
+Creemos una tabla `orders` que haga referencia a `customers`.
+
+### 40 f95cac0d
+Restricción de clave foránea con nombre
+
+### 41 2a89bb63
+**Opciones de las claves foráneas:**
+- `ON DELETE RESTRICT`: impide eliminar a un cliente si tiene pedidos
+- `ON UPDATE CASCADE`: si cambia customer_id, también se actualizan los pedidos
+
+### 42 7e5cbddd
+Otras opciones: `SET NULL`, `SET DEFAULT`, `CASCADE`, `NO ACTION`
+
+### 43 b099f1cc
+### Ejemplo 4: Tabla de unión (muchos a muchos)
+
+### 44 a3edf9fe
+Un pedido puede tener muchos productos, y un producto puede estar en muchos pedidos. ¡Necesitamos una tabla de unión!
+
+### 45 6f718c12
+Clave primaria compuesta
+
+### 46 59ede0e2
+Claves foráneas
+
+### 47 efae91e2
+**Puntos clave:**
+- **Clave primaria compuesta**: order_id Y product_id juntos identifican cada fila
+- `ON DELETE CASCADE` en order_id: si se elimina el pedido, se eliminan sus líneas
+- `ON DELETE RESTRICT` en product_id: no se puede eliminar un producto que esté en algún pedido
+
+### 48 761d3746
+### 🎯 Ejercicio 2: Crear una tabla de reseñas
+
+### 49 75f51c73
+Crea una tabla `reviews` con:
+- `review_id`: clave primaria que se incrementa automáticamente
+- `product_id`: clave foránea hacia products (obligatoria)
+- `customer_id`: clave foránea hacia customers (obligatoria)
+- `rating`: entero, obligatorio, entre 1 y 5
+- `comment`: texto opcional
+- `created_at`: marca de tiempo, con la hora actual como valor predeterminado
+
+### 50 db7c24e9
+**Extra:** asegúrate de que cada cliente pueda reseñar cada producto una sola vez (pista: una restricción UNIQUE sobre la combinación)
+
+### 51 74ec6e62
+ESCRIBE TU CÓDIGO AQUÍ: crea la tabla reviews
+
+### 52 eb198e90
+## Parte 4: ALTER TABLE, modificar tablas
+
+### 53 763a5d35
+### Agregar una columna
+
+### 54 0b438a87
+Agregar una columna loyalty_points a customers
+
+### 55 e32ef05f
+Verificar que se agregó la columna
+
+### 56 cd3e95da
+### Eliminar una columna
+
+### 57 88fb7db0
+Quitar una columna
+
+### 58 a0e3f388
+### Cambiar el nombre de una columna
+
+### 59 ae97ffa5
+Primero agregamos una columna para cambiarle el nombre
+
+### 60 dafd7323
+Cambiar el nombre de la columna
+
+### 61 ff8d0fb8
+### Cambiar el tipo de datos
+
+### 62 a7e33133
+Cambiar price para que admita más decimales
+
+### 63 d7a3b0d8
+### Agregar y quitar restricciones
+
+### 64 e0baf3b5
+Agregar una restricción CHECK
+
+### 65 6de415bd
+Quitar una restricción por su nombre
+
+### 66 002248ad
+### Poner y quitar NOT NULL
+
+### 67 a303ff93
+Hacer obligatoria la descripción
+
+### 68 9ac3c52b
+Volver a hacerla opcional
+
+### 69 ef5f8610
+### 🎯 Ejercicio 3: Modificar la tabla de productos
+
+### 70 93c60aad
+Haz los siguientes cambios en la tabla `products`:
+1. Agrega una columna `weight` (DECIMAL(8,2), opcional)
+2. Agrega una columna `discontinued` (BOOLEAN, con FALSE como valor predeterminado)
+3. Agrega una restricción CHECK llamada `chk_weight_positive` que garantice weight > 0 (cuando no sea nulo)
+
+### 71 4f181164
+ESCRIBE TU CÓDIGO AQUÍ: agrega la columna weight
+
+### 72 ff6198a0
+ESCRIBE TU CÓDIGO AQUÍ: agrega la columna discontinued
+
+### 73 6336935e
+ESCRIBE TU CÓDIGO AQUÍ: agrega la restricción CHECK para weight
+
+### 74 b7d7149d
+Verificar los cambios
+
+### 75 8d58c902
+## Parte 5: DROP TABLE
+
+### 76 662706ac
+### DROP básico
+
+### 77 4caea5c8
+Crear una tabla temporal para eliminarla
+
+### 78 6778fe0a
+Eliminar la tabla
+
+### 79 614aba38
+Eliminación segura (no da error si la tabla no existe)
+
+### 80 8053117a
+### DROP con dependencias
+
+### 81 88d6ad46
+Si una tabla es referenciada por claves foráneas, necesitas CASCADE.
+
+### 82 3039ac80
+Esto fallaría si order_items hace referencia a products:
+
+### 83 35ac29e2
+DROP TABLE products;
+
+### 84 1381976a
+Usa CASCADE para eliminar también los objetos dependientes:
+
+### 85 b68a49cb
+DROP TABLE products CASCADE;
+
+### 86 62fadfc9
+No lo ejecutaremos de verdad; solo mostramos la sintaxis
+
+### 87 dfd00088
+## Parte 6: Probar las restricciones
+
+### 88 daaec567
+¡Insertemos algunos datos y comprobemos que nuestras restricciones funcionan!
+
+### 89 40cd0ac1
+Insertar una categoría
+
+### 90 1bd52d4d
+Insertar un producto (debería funcionar)
+
+### 91 e80e9e3d
+Intentar insertar un precio negativo (debería FALLAR: restricción CHECK)
+
+### 92 504bf5d9
+Intentar insertar un SKU duplicado (debería FALLAR: restricción UNIQUE)
+
+### 93 6a1f5ebd
+Intentar insertar una categoría inválida (debería FALLAR: restricción FOREIGN KEY)
+
+### 94 3c6ae96a
+Revisar lo que tenemos
+
+### 95 e9f6df97
+## 🏆 Ejercicio de desafío: construir un esquema completo
+
+### 96 ba4a5123
+Crea un esquema para un **sistema de gestión de bibliotecas** con las siguientes tablas:
+
+### 97 cc2c7ee2
+### 1. `authors`
+- author_id (PK, autoincremental)
+- first_name (obligatorio, varchar 50)
+- last_name (obligatorio, varchar 50)
+- birth_year (entero, opcional)
+
+### 98 0cedf111
+### 2. `books`
+- book_id (PK, autoincremental)
+- title (obligatorio, varchar 200)
+- isbn (único, varchar 20)
+- author_id (FK hacia authors)
+- publication_year (entero)
+- genre (varchar 50)
+- copies_available (entero, valor predeterminado 1, debe ser >= 0)
+
+### 99 b067e07a
+### 3. `members`
+- member_id (PK, autoincremental)
+- name (obligatorio, varchar 100)
+- email (obligatorio, único)
+- membership_date (fecha, con la fecha actual como valor predeterminado)
+- is_active (booleano, valor predeterminado true)
+
+### 100 913e7192
+### 4. `loans`
+- loan_id (PK, autoincremental)
+- book_id (FK hacia books, obligatorio)
+- member_id (FK hacia members, obligatorio)
+- loan_date (fecha, con la fecha actual como valor predeterminado)
+- due_date (fecha, obligatorio)
+- return_date (fecha, opcional)
+- Asegúrate de que due_date > loan_date
+
+### 101 29e4a653
+ESCRIBE TU CÓDIGO AQUÍ: crea la tabla authors
+
+### 102 7f107aec
+ESCRIBE TU CÓDIGO AQUÍ: crea la tabla books
+
+### 103 ae1dd994
+ESCRIBE TU CÓDIGO AQUÍ: crea la tabla members
+
+### 104 37ac998c
+ESCRIBE TU CÓDIGO AQUÍ: crea la tabla loans
+
+### 105 46e507a6
+Verificar que se crearon todas las tablas
+
+### 107 a2f2be80
+### CREATE TABLE
+
+### 108 06b31431
+### Restricciones comunes
+| Restricción | Propósito |
+|------------|--------|
+| `PRIMARY KEY` | Identificador único |
+| `FOREIGN KEY` | Hace referencia a otra tabla |
+| `NOT NULL` | Valor obligatorio |
+| `UNIQUE` | Sin duplicados |
+| `CHECK` | Validación personalizada |
+| `DEFAULT` | Valor automático |
+
+### 109 c5c63c43
+### ALTER TABLE
+
+### 110 3072dec0
+### DROP TABLE
+
+### 111 a2fa99eb
+**¡Felicidades!** Completaste el laboratorio de práctica de DDL. ¡Ahora puedes crear y modificar estructuras de bases de datos con confianza!

@@ -1,24 +1,22 @@
-# Jupyter Book requirements
-jupyter-book>=0.15.0,<1.0.0
-myst-parser>=0.18.0,<1.0.0
-sphinx-design>=0.3.0,<1.0.0
+# Python packages for running this book's notebooks and examples.
+# (The website itself is built with Jupyter Book 2, a Node.js tool:
+#  npm install -g jupyter-book   then   jupyter-book build --html)
 
-# For building the book
-ghp-import>=2.1.0
-
-# For interactive SQL notebooks
+# Notebooks
 jupyter>=1.0.0
 ipython-sql>=0.5.0
+prettytable<3.10          # ipython-sql 0.5 needs an older prettytable
 sqlalchemy>=2.0.0
-psycopg2-binary>=2.9.0
+psycopg[binary]>=3.1      # psycopg 3 (the successor to psycopg2)
 
-# For data analysis examples
+# Data analysis examples
 pandas>=2.0.0
 matplotlib>=3.7.0
 
-# For web integration chapters
+# Web chapters (Modules 10-11)
 flask>=3.0.0
 flask-sqlalchemy>=3.1.0
+python-dotenv>=1.0.0
 
-# Optional: For PDF export
-# pyppeteer>=1.0.0
+# Maintenance scripts (scripts/make_cover.py)
+pillow>=10.0.0

@@ -2,14 +2,117 @@
 version: 1
 project:
   id: 8b524184-434a-41d4-b3e2-3f825cfac9df
-  # title:
-  # description:
-  # keywords: []
-  # authors: []
-  # github:
-  # To autogenerate a Table of Contents, run "jupyter book init --write-toc"
+  title: Introduction to Database Management
+  description: The course textbook for INF 251 / IM 751 / LIS 751 at Dominican University's School of Information Studies.
+  keywords: [databases, PostgreSQL, SQL, data modeling, information ethics]
+  authors:
+    - name: Timothy D. Bowman
+      affiliations:
+        - School of Information Studies, Dominican University
+  github: https://github.com/tdbowman/dbmgt.github.io
+  copyright: "2027 Timothy D. Bowman"
+  bibliography:
+    - references.bib
+  exclude:
+    - es/**
+  toc:
+    - file: intro.md
+    - title: 01 - Getting Started
+      children:
+        - file: chapters/module01/overview.md
+        - file: chapters/module01/what-is-database.md
+        - file: chapters/module01/why-databases-matter.md
+        - file: chapters/module01/setup-postgresql.md
+        - file: chapters/module01/setup-dbeaver.md
+        - file: chapters/module01/course-database.md
+    - title: 02 - Relational Database Foundations
+      children:
+        - file: chapters/module02/overview.md
+        - file: chapters/module02/relational-model.md
+        - file: chapters/module02/keys-constraints.md
+    - title: 03 - Entity-Relationship Modeling
+      children:
+        - file: chapters/module03/overview.md
+        - file: chapters/module03/er-modeling.md
+        - file: chapters/module03/er-diagrams.md
+    - title: 04 - Normalization
+      children:
+        - file: chapters/module04/overview.md
+        - file: chapters/module04/normalization-basics.md
+        - file: chapters/module04/normal-forms.md
+        - file: chapters/module04/loading-data.md
+    - title: 05 - Basic SQL
+      children:
+        - file: chapters/module05/overview.md
+        - file: chapters/module05/sql-intro.md
+        - file: chapters/module05/select-statements.md
+        - file: chapters/module05/sql-practice.ipynb
+    - title: 06 - Creating and Changing Tables
+      children:
+        - file: chapters/module06/overview.md
+        - file: chapters/module06/ddl-basics.md
+        - file: chapters/module06/create-alter-drop.md
+        - file: notebooks/06-ddl-practice.ipynb
+    - title: 07 - Advanced SQL I
+      children:
+        - file: chapters/module07/overview.md
+        - file: chapters/module07/joins.md
+        - file: chapters/module07/subqueries.md
+        - file: chapters/module07/aggregation.md
+        - file: chapters/module07/window-functions.md
+        - file: notebooks/07-joins-subqueries.ipynb
+    - title: 08 - Advanced SQL II
+      children:
+        - file: chapters/module08/overview.md
+        - file: chapters/module08/views-indexes.md
+        - file: chapters/module08/performance-tuning.md
+        - file: chapters/module08/transactions.md
+        - file: chapters/module08/stored-procedures.md
+        - file: chapters/module08/triggers.md
+        - file: chapters/module08/custom-types.md
+        - file: notebooks/08-advanced-practice.ipynb
+    - title: 09 - Cloud Databases
+      children:
+        - file: chapters/module09/overview.md
+        - file: chapters/module09/cloud-databases.md
+    - title: 10 - Python & PostgreSQL Integration
+      children:
+        - file: chapters/module10/overview.md
+        - file: chapters/module10/python-postgresql.md
+        - file: chapters/module10/flask-basics.md
+        - file: notebooks/10-flask-postgres.ipynb
+    - title: 11 - Planning a Web Application
+      children:
+        - file: chapters/module11/overview.md
+        - file: chapters/module11/web-app-project.md
+    - title: 12 - Beyond the Relational Database
+      children:
+        - file: chapters/module12/overview.md
+        - file: chapters/module12/nosql-intro.md
+        - file: chapters/module12/other-database-types.md
+        - file: chapters/module12/business-intelligence.md
+    - title: 13 - Databases, Equity, and Justice
+      children:
+        - file: chapters/module13/overview.md
+        - file: chapters/module13/databases-justice.md
+        - file: chapters/module13/justice-lab.md
+    - title: 14 - Security and Privacy
+      children:
+        - file: chapters/module14/overview.md
+        - file: chapters/module14/security-privacy.md
+    - title: Appendices
+      children:
+        - file: appendices/assignment-guide.md
+        - file: appendices/technical-reports.md
+        - file: appendices/sql-cheat-sheet.md
+        - file: appendices/glossary.md
+        - file: appendices/resources.md
 site:
   template: book-theme
-  # options:
-  #   favicon: favicon.ico
-  #   logo: site_logo.png
+  nav:
+    - title: Español
+      url: https://tdbowman.github.io/dbmgt.github.io/es/
+  options:
+    favicon: images/favicon.ico
+    logo: images/logo.png
+    logo_text: Database Management

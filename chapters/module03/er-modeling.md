@@ -205,6 +205,16 @@ The child entity can exist independently. The parent's key is just a foreign key
 - Customer **makes** Transaction (1:N)
 - Transaction **includes** Product (M:N → needs junction table)
 
+```{admonition} Data & Society
+:class: seealso
+Choosing entities is choosing what the system can see. A library that models PATRON but not HOUSEHOLD can't offer family cards; one that models only BOOKs can't track the Wi-Fi hotspots and laptops many patrons depend on. Before drawing boxes, ask who will use the system and whose needs the boxes leave out.
+```
+
+## Optional Readings
+
+- Rob & Coronel, *Database Systems*, Chapter 4, "Entity Relationship (ER) Modeling" (on Canvas)
+- Vidhya, Jeyaram, & Ishwarya, *Database Management Systems*, Chapter 2, "Data Models" ([ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/reader.action?docID=5248352&ppg=10#ppg=36))
+
 ---
 
 **Next:** [Drawing ER Diagrams](er-diagrams.md)

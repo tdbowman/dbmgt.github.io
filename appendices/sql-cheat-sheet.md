@@ -1,6 +1,6 @@
 # SQL Cheat Sheet
 
-A quick reference guide to common SQL commands in PostgreSQL.
+A quick reference to common SQL in PostgreSQL. Generic templates use names like `table_name`; worked examples use the PLPL `library` schema (`SET search_path TO library;`).
 
 ## Data Definition Language (DDL)
 
@@ -21,13 +21,13 @@ CREATE TABLE table_name (
 | Type | Description | Example |
 |------|-------------|---------|
 | `INTEGER` / `INT` | Whole numbers | `42` |
-| `SERIAL` | Auto-incrementing integer | `1, 2, 3...` |
-| `DECIMAL(p,s)` | Exact numeric | `19.99` |
+| `INTEGER GENERATED ALWAYS AS IDENTITY` | Auto-numbered id (use instead of the older `SERIAL`) | `1, 2, 3...` |
+| `NUMERIC(p,s)` / `DECIMAL(p,s)` | Exact numeric, for money | `19.99` |
 | `VARCHAR(n)` | Variable-length string | `'Hello'` |
 | `TEXT` | Unlimited string | Long text |
 | `DATE` | Date only | `'2024-01-15'` |
 | `TIME` | Time only | `'14:30:00'` |
-| `TIMESTAMP` | Date and time | `'2024-01-15 14:30:00'` |
+| `TIMESTAMPTZ` | A moment in time (preferred over `TIMESTAMP`) | `'2026-11-30 14:30:00-06'` |
 | `BOOLEAN` | True/False | `TRUE`, `FALSE` |
 
 ### Common Constraints
@@ -186,13 +186,14 @@ FULL OUTER JOIN table2 ON table1.col = table2.col;
 | `MAX(column)` | Maximum value |
 
 ```sql
-SELECT 
-    category,
-    COUNT(*) as num_products,
-    AVG(price) as avg_price
-FROM products
-GROUP BY category
-HAVING COUNT(*) > 5;
+SELECT format,
+       count(*)                                  AS titles,
+       count(*) FILTER (WHERE audience = 'teen') AS teen_titles,
+       min(publication_year)                     AS oldest
+FROM titles
+GROUP BY format
+HAVING count(*) > 50
+ORDER BY titles DESC;
 ```
 
 ---
@@ -200,18 +201,54 @@ HAVING COUNT(*) > 5;
 ## Subqueries
 
 ```sql
--- In WHERE clause
-SELECT * FROM products
-WHERE price > (SELECT AVG(price) FROM products);
+-- In WHERE
+SELECT barcode, cost FROM items
+WHERE cost > (SELECT avg(cost) FROM items);
 
--- In FROM clause
-SELECT * FROM (SELECT * FROM products WHERE active = true) AS active_products;
+-- In FROM (needs an alias)
+SELECT avg(n) FROM (SELECT patron_id, count(*) AS n FROM loans GROUP BY patron_id) AS per_patron;
 
--- In SELECT clause
-SELECT 
-    product_name,
-    (SELECT AVG(price) FROM products) as avg_price
-FROM products;
+-- EXISTS / NOT EXISTS (NULL-safe, unlike NOT IN)
+SELECT count(*) FROM patrons AS p
+WHERE NOT EXISTS (SELECT 1 FROM loans AS l WHERE l.patron_id = p.patron_id);
+```
+
+---
+
+## Window Functions
+
+```sql
+SELECT checkout_branch_id,
+       count(*)                                                   AS loans,
+       round(100.0 * count(*) / sum(count(*)) OVER (), 1)         AS pct_of_total,
+       rank() OVER (ORDER BY count(*) DESC)                       AS rnk
+FROM loans
+GROUP BY checkout_branch_id;
+
+-- Running total and change from the previous row
+-- sum(x) OVER (ORDER BY month)      x - lag(x) OVER (ORDER BY month)
+-- Top N per group: rank() OVER (PARTITION BY group ORDER BY measure DESC), then filter in an outer query
+```
+
+---
+
+## Useful Modern Extras
+
+```sql
+-- See what you inserted (or updated, or deleted)
+-- INSERT INTO t (...) VALUES (...) RETURNING id;
+
+-- Skip rows that would violate a UNIQUE/PK constraint (idempotent loads)
+-- INSERT INTO t (...) SELECT ... ON CONFLICT DO NOTHING;
+
+-- Divide safely: NULLIF turns a 0 divisor into NULL instead of an error
+SELECT 100.0 * 5 / NULLIF(0, 0) AS safe_ratio;
+
+-- First non-NULL value
+SELECT COALESCE(NULL, 'fallback') AS value;
+
+-- Measure a query
+EXPLAIN ANALYZE SELECT * FROM loans WHERE patron_id = 42;
 ```
 
 ---
@@ -256,6 +293,8 @@ ROLLBACK;  -- Undo changes
 
 -- Connect to database
 \c database_name
+
+-- (Lines starting with \ are psql commands; they don't work in DBeaver.)
 
 -- Show current user
 SELECT current_user;

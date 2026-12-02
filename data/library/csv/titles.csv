@@ -1,0 +1,901 @@
+title_id,title,isbn13,publication_year,format,language_code,audience
+1,Gardening for Everyone,9780000079190,2016,book,eng,adult
+2,The Last Lantern,9780000158383,2003,book,eng,adult
+3,Getting Started with Personal Finance,9780000237576,1976,book,eng,juvenile
+4,The Little Signal,9780000316769,2013,book,eng,juvenile
+5,The Northern Library: A Novel,9780000395955,1992,book,eng,juvenile
+6,The Northern Kitchen,9780000475145,2019,book,eng,teen
+7,Personal Finance for Everyone,9780000554338,1972,book,eng,adult
+8,The Broken Harbor: A Novel,9780000633521,1995,book,eng,adult
+9,The Paper Prairie,9780000712714,1994,ebook,eng,adult
+10,Small Business for Everyone,9780000791900,1974,book,eng,adult
+11,Understanding Chicago Neighborhoods,9780000871091,1956,book,eng,teen
+12,The Broken Bridge: A Novel,9780000950284,1978,book,eng,teen
+13,The Broken Map,,1993,dvd,eng,juvenile
+14,The Small Bridge,9780001108660,1976,ebook,spa,adult
+15,The Iron Harbor,9780001187856,1989,book,eng,teen
+16,The Long Index,9780001267046,1955,book,eng,adult
+17,The Small Lantern,9780001346239,1975,book,eng,adult
+18,Getting Started with Job Interviews,9780001425422,1992,ebook,spa,adult
+19,The Golden Prairie: A Novel,9780001504615,1985,book,eng,adult
+20,A Field Guide to Job Interviews,9780001583801,2001,book,eng,adult
+21,The Wild Kitchen,9780001662995,1988,book,spa,adult
+22,The Little Orchard,9780001742185,1965,book,eng,adult
+23,The Wild Station,9780001821378,1958,book,eng,adult
+24,The Wild Archive,9780001900561,1990,ebook,eng,adult
+25,The Lost Kitchen: A Novel,9780001979758,1964,ebook,eng,adult
+26,The Distant Orchard: A Novel,9780002058940,1987,audiobook,pol,adult
+27,Understanding Parenting,9780002138130,1978,book,eng,adult
+28,The Open Archive,9780002217323,2008,book,eng,juvenile
+29,The Second Shore,,1986,dvd,eng,adult
+30,The Story of Data,9780002375702,1964,book,eng,adult
+31,Civil Rights: A History,9780002454896,2016,book,eng,adult
+32,The Distant Shore,9780002534086,1965,book,spa,juvenile
+33,Getting Started with Job Interviews,,1993,audiobook,eng,adult
+34,The Bright Harbor,9780002692465,1997,book,eng,adult
+35,The Second Archive,9780002771658,2003,book,spa,adult
+36,The Quiet Bridge,9780002850841,1979,book,eng,adult
+37,Immigration Law: A History,9780002930031,2003,book,eng,adult
+38,The Story of Data,9780003009224,1964,book,eng,adult
+39,The Story of Jazz,9780003088410,1995,book,eng,adult
+40,The Second Shore,,1970,dvd,eng,adult
+41,the Great Lakes: A History,9780003246797,1988,book,eng,adult
+42,Data: A History,9780003325980,1992,book,spa,adult
+43,The Story of Civil Rights,9780003405170,2011,audiobook,eng,adult
+44,The Story of Personal Finance,9780003484366,1984,book,eng,juvenile
+45,Understanding Job Interviews,9780003563559,1993,book,eng,adult
+46,Job Interviews for Everyone,9780003642742,2011,book,eng,adult
+47,The Lost River: A Novel,9780003721935,1964,book,spa,adult
+48,The Bright Signal: A Novel,9780003801125,2002,audiobook,eng,adult
+49,The Open Bridge: A Novel,9780003880311,1956,ebook,eng,juvenile
+50,The Long Index: A Novel,9780003959505,1956,book,spa,adult
+51,The Silent Archive,9780004038698,1983,book,ara,adult
+52,Understanding Spanish Grammar,9780004117881,1993,ebook,eng,juvenile
+53,The Silent Station: A Novel,9780004197074,1995,book,eng,adult
+54,A Field Guide to Gardening,,1967,dvd,eng,adult
+55,The Open Library: A Novel,,2016,dvd,spa,adult
+56,The Quiet Window: A Novel,,1993,ebook,eng,juvenile
+57,A Field Guide to Parenting,9780004513836,1969,book,eng,adult
+58,Understanding Climate,9780004593029,1986,book,eng,adult
+59,The Silent Library,9780004672212,2006,book,chi,adult
+60,The Quiet Window,9780004751405,2001,book,eng,adult
+61,The Golden Season,9780004830599,1989,book,eng,teen
+62,Understanding Baseball,9780004909783,2025,book,eng,adult
+63,The Small Harbor,9780004988979,2002,book,chi,teen
+64,A Field Guide to Civil Rights,9780005068168,2022,audiobook,eng,adult
+65,The Little Signal: A Novel,9780005147351,2025,book,eng,teen
+66,Getting Started with Climate,9780005226544,2021,book,eng,adult
+67,The Distant Season,9780005305737,2006,book,eng,adult
+68,Understanding Gardening,9780005384923,2023,book,eng,adult
+69,Chicago Neighborhoods for Everyone,9780005464113,1993,book,eng,adult
+70,The Golden Bridge: A Novel,9780005543306,2000,book,eng,adult
+71,The Bright River,9780005622490,2005,ebook,eng,juvenile
+72,Getting Started with Spanish Grammar,9780005701683,1979,ebook,eng,adult
+73,The Broken Window,9780005780879,2022,book,ara,adult
+74,The Story of the Great Lakes,9780005860069,1975,book,eng,adult
+75,The Wild Garden,9780005939253,2005,ebook,eng,adult
+76,Understanding Immigration Law,9780006018445,1988,book,eng,teen
+77,The Hidden Orchard,9780006097631,1963,book,pol,adult
+78,The Quiet Season,,1995,book,eng,adult
+79,Understanding Healthy Cooking,9780006256014,1977,book,eng,adult
+80,The Broken Kitchen: A Novel,,1965,dvd,spa,adult
+81,The Hidden Lantern: A Novel,9780006414391,2021,book,eng,adult
+82,The Lost Map,9780006493587,1964,book,pol,teen
+83,The Broken Kitchen,9780006572770,1976,book,eng,adult
+84,Understanding Job Interviews,9780006651963,2009,ebook,eng,adult
+85,A Field Guide to Chicago Neighborhoods,9780006731153,1978,ebook,eng,adult
+86,The Hidden Kitchen,9780006810346,1955,book,eng,adult
+87,The Little Station,9780006889533,1965,book,eng,adult
+88,Python: A History,9780006968726,1994,book,eng,adult
+89,The Story of Parenting,9780007047918,1989,book,eng,adult
+90,The Story of Healthy Cooking,9780007127108,1983,book,eng,adult
+91,Personal Finance: A History,9780007206292,2009,book,eng,adult
+92,The Broken Lantern: A Novel,9780007285488,2020,book,eng,adult
+93,Job Interviews for Everyone,9780007364671,1993,book,eng,juvenile
+94,The Story of Parenting,9780007443864,1976,book,eng,juvenile
+95,Getting Started with Baseball,9780007523054,1989,audiobook,eng,adult
+96,Data for Everyone,9780007602247,1999,ebook,eng,juvenile
+97,The Quiet Orchard: A Novel,9780007681433,2011,book,eng,adult
+98,The Second Harbor,9780007760626,2019,book,eng,adult
+99,Understanding Jazz,9780007839810,1998,book,spa,teen
+100,The Second Index,9780007919000,1997,book,eng,juvenile
+101,The Story of Climate,9780007998197,1974,book,eng,adult
+102,The Long Orchard,,1956,dvd,spa,teen
+103,The Quiet Garden,9780008156572,1955,ebook,eng,adult
+104,Spanish Grammar for Everyone,9780008235765,2006,book,eng,teen
+105,The Iron Station: A Novel,9780008314958,1992,book,eng,adult
+106,The Lost Map,9780008394141,1955,book,eng,adult
+107,Understanding Healthy Cooking,9780008473334,1973,audiobook,eng,adult
+108,The Broken Library,9780008552527,2001,book,eng,adult
+109,The Northern Kitchen,9780008631710,1999,book,eng,adult
+110,The Silent Prairie,,2004,book,eng,adult
+111,The Open Signal,9780008790097,1979,book,eng,juvenile
+112,Getting Started with Baseball,9780008869281,1971,book,eng,juvenile
+113,The Distant Prairie,9780008948474,2022,book,eng,adult
+114,The Second Prairie: A Novel,9780009027666,1985,book,eng,teen
+115,The Distant Harbor,9780009106859,1956,book,eng,adult
+116,The Distant Garden: A Novel,,1986,book,eng,juvenile
+117,The Bright Shore,9780009265235,1967,book,eng,teen
+118,Wi-Fi Hotspot (12-week loan),,,hotspot,eng,adult
+119,Understanding Job Interviews,9780009423611,1986,book,eng,adult
+120,The Paper Window: A Novel,,2006,dvd,eng,juvenile
+121,The Northern Orchard,,1962,dvd,eng,teen
+122,The Distant Lantern,9780009661181,1961,ebook,eng,adult
+123,The Story of Small Business,9780009740374,1969,ebook,chi,juvenile
+124,Civil Rights for Everyone,9780009819568,2015,book,eng,adult
+125,A Field Guide to Personal Finance,9780009898754,1995,book,eng,adult
+126,Data for Everyone,,2026,book,eng,juvenile
+127,The Broken Shore,9780010057133,1971,book,eng,adult
+128,The Golden Station,,2016,dvd,eng,teen
+129,Getting Started with Job Interviews,9780010215519,1969,audiobook,eng,adult
+130,Immigration Law for Everyone,9780010294705,1960,book,eng,adult
+131,Climate: A History,9780010373899,2020,book,eng,adult
+132,Jazz for Everyone,9780010453089,1977,book,eng,teen
+133,The Open Library,9780010532272,2020,book,eng,adult
+134,The Second Index: A Novel,9780010611465,2009,book,eng,adult
+135,A Field Guide to Personal Finance,,1997,audiobook,eng,adult
+136,Spanish Grammar: A History,9780010769845,1955,book,eng,juvenile
+137,Getting Started with the Great Lakes,,1976,dvd,eng,adult
+138,The Broken Garden: A Novel,9780010928228,1992,book,eng,juvenile
+139,Personal Finance for Everyone,9780011007410,1998,audiobook,eng,teen
+140,The Small Archive: A Novel,9780011086606,2020,book,eng,adult
+141,The Distant Archive,9780011165790,1967,book,eng,juvenile
+142,The Golden River: A Novel,9780011244983,1985,book,eng,adult
+143,Chicago Neighborhoods: A History,9780011324173,1986,ebook,eng,adult
+144,The Paper Season: A Novel,9780011403366,1984,book,eng,adult
+145,Understanding Data,,1974,dvd,spa,juvenile
+146,The Distant Kitchen,9780011561745,1994,book,spa,adult
+147,The Long Bridge,9780011640938,2003,book,eng,adult
+148,The Wild Kitchen,9780011720128,1955,book,eng,adult
+149,The Story of Spanish Grammar,9780011799315,1968,book,eng,adult
+150,Healthy Cooking for Everyone,9780011878508,1994,book,eng,adult
+151,The Silent Station,9780011957692,1961,book,spa,adult
+152,Getting Started with Jazz,9780012036884,1991,book,eng,adult
+153,The Story of Spanish Grammar,9780012116074,1972,book,eng,teen
+154,Jazz: A History,,2003,dvd,eng,adult
+155,The Northern Index: A Novel,9780012274453,1977,book,eng,adult
+156,Baseball: A History,9780012353646,1976,book,eng,adult
+157,Understanding Job Interviews,9780012432839,1958,book,eng,adult
+158,The Silent Library: A Novel,9780012512029,1985,book,ara,juvenile
+159,The Bright Lantern,9780012591215,1962,book,eng,juvenile
+160,The Second Season,9780012670408,1990,book,eng,adult
+161,The Northern Signal,9780012749593,1970,ebook,ara,teen
+162,Getting Started with Climate,9780012828786,1962,book,spa,adult
+163,The Iron Prairie,9780012907979,1956,book,eng,adult
+164,The Bright Window: A Novel,9780012987162,1999,audiobook,eng,adult
+165,Data for Everyone,9780013066354,2012,book,eng,juvenile
+166,A Field Guide to Small Business,,1955,dvd,eng,adult
+167,The Long Station: A Novel,9780013224730,1967,ebook,spa,juvenile
+168,The Story of Python,9780013303923,2011,book,eng,teen
+169,Jazz: A History,9780013383116,1981,book,eng,adult
+170,Spanish Grammar for Everyone,9780013462309,1998,book,eng,adult
+171,The Golden Prairie: A Novel,9780013541493,2000,ebook,eng,adult
+172,The Quiet Prairie,9780013620686,1974,book,spa,juvenile
+173,Getting Started with Gardening,9780013699873,1990,ebook,eng,adult
+174,The Bright Archive,9780013779063,1974,book,eng,adult
+175,The Second Season,9780013858256,2017,book,eng,adult
+176,The Distant Index,9780013937449,1971,book,eng,adult
+177,Wi-Fi Hotspot (12-week loan),,,hotspot,eng,adult
+178,The Silent Bridge,9780014095827,2015,book,eng,juvenile
+179,The Second Orchard,9780014175017,2011,book,eng,adult
+180,Jazz: A History,,1972,book,eng,teen
+181,A Field Guide to Data,9780014333394,1987,audiobook,spa,adult
+182,The Silent Harbor: A Novel,9780014412587,2004,book,eng,juvenile
+183,Getting Started with Climate,9780014491773,1979,book,spa,teen
+184,Gardening for Everyone,9780014570966,1988,book,eng,adult
+185,Data: A History,9780014650156,1989,ebook,eng,adult
+186,Understanding Job Interviews,9780014729340,2012,book,pol,juvenile
+187,A Field Guide to Chicago Neighborhoods,,1982,dvd,eng,adult
+188,The Second Garden,9780014887729,2010,book,eng,juvenile
+189,A Field Guide to Personal Finance,9780014966912,1988,book,eng,teen
+190,The Northern Window: A Novel,9780015046101,1973,book,eng,adult
+191,The Little Map: A Novel,9780015125295,1982,book,eng,juvenile
+192,Getting Started with Immigration Law,9780015204488,1991,ebook,eng,adult
+193,The Story of Healthy Cooking,9780015283674,2002,audiobook,eng,adult
+194,A Field Guide to Immigration Law,9780015362867,2007,book,eng,adult
+195,Getting Started with Healthy Cooking,9780015442057,2001,ebook,eng,adult
+196,Getting Started with Job Interviews,9780015521240,1980,book,eng,adult
+197,The Small Shore: A Novel,9780015600433,2020,book,eng,adult
+198,The Story of Climate,,1996,dvd,eng,adult
+199,The Small Index,9780015758813,1993,audiobook,eng,adult
+200,The Iron Index: A Novel,9780015838003,2018,book,eng,adult
+201,Understanding Data,9780015917197,1960,ebook,eng,juvenile
+202,Chicago Neighborhoods: A History,9780015996383,1981,ebook,eng,juvenile
+203,The Broken Lantern,9780016075575,1971,book,spa,adult
+204,The Story of Spanish Grammar,9780016154768,2025,book,spa,adult
+205,Job Interviews: A History,9780016233951,1998,book,spa,teen
+206,A Field Guide to Immigration Law,9780016313141,2014,audiobook,eng,adult
+207,The Lost Station,9780016392337,2023,book,eng,teen
+208,The Quiet Library,,2023,dvd,eng,adult
+209,The Small Map,9780016550713,1998,book,eng,juvenile
+210,The Paper Prairie: A Novel,9780016629907,2018,book,spa,juvenile
+211,Climate for Everyone,9780016709098,2001,book,eng,adult
+212,Python: A History,9780016788284,2004,book,eng,juvenile
+213,Getting Started with Chicago Neighborhoods,9780016867477,2021,book,eng,adult
+214,The Hidden Window,9780016946660,1960,book,eng,adult
+215,The Broken Garden,9780017025852,1995,ebook,eng,adult
+216,The Iron Index,9780017105042,2008,book,eng,teen
+217,The Wild Station,9780017184238,2008,book,eng,juvenile
+218,The Paper Signal: A Novel,9780017263421,2012,book,eng,adult
+219,The Long Garden,9780017342614,2019,book,eng,teen
+220,Chicago Neighborhoods for Everyone,,1960,audiobook,eng,adult
+221,Civil Rights: A History,9780017500991,1997,book,eng,adult
+222,The Small Station: A Novel,9780017580184,2006,audiobook,eng,adult
+223,The Long Season: A Novel,9780017659378,1983,ebook,eng,adult
+224,Understanding Spanish Grammar,,1956,dvd,eng,adult
+225,The Golden Kitchen,9780017817754,1959,book,eng,juvenile
+226,The Long Lantern,9780017896940,1992,book,spa,adult
+227,The Story of Baseball,9780017976130,1962,book,eng,teen
+228,Understanding Immigration Law,9780018055322,1960,ebook,eng,adult
+229,The Paper Map,9780018134515,1980,book,eng,juvenile
+230,The Silent Signal,9780018213708,1957,book,eng,adult
+231,The Small Season,,2025,dvd,eng,adult
+232,Getting Started with Data,,1991,dvd,eng,adult
+233,The Hidden Orchard: A Novel,,1973,dvd,eng,adult
+234,A Field Guide to Chicago Neighborhoods,9780018530461,1974,ebook,eng,adult
+235,The Open Lantern: A Novel,9780018609655,1971,book,eng,juvenile
+236,The Second Shore: A Novel,9780018688841,1979,audiobook,eng,adult
+237,The Long Lantern,9780018768031,1955,book,eng,juvenile
+238,The Paper Window: A Novel,9780018847224,1967,ebook,eng,teen
+239,The Wild Harbor,9780018926417,2022,book,eng,adult
+240,Getting Started with Data,,2002,dvd,chi,adult
+241,Job Interviews for Everyone,9780019084796,1993,book,spa,juvenile
+242,The Bright Library,9780019163989,1974,book,eng,juvenile
+243,The Second Map: A Novel,9780019243179,1956,book,eng,adult
+244,The Long Season: A Novel,9780019322362,1979,book,eng,adult
+245,The Little Map: A Novel,9780019401555,1974,book,eng,adult
+246,The Last Station: A Novel,9780019480741,1963,audiobook,eng,juvenile
+247,Getting Started with Immigration Law,9780019559935,2001,book,eng,teen
+248,The Iron Prairie,9780019639125,1989,book,eng,adult
+249,The Story of Parenting,9780019718318,2016,book,eng,teen
+250,Small Business: A History,9780019797504,1972,book,eng,adult
+251,The Lost Station,9780019876698,1970,audiobook,eng,teen
+252,The Lost Archive,9780019955881,2019,book,eng,juvenile
+253,The Hidden Orchard,9780020035077,1987,book,spa,adult
+254,Getting Started with Baseball,9780020114260,2009,book,eng,adult
+255,The Golden Kitchen,9780020193456,1980,book,eng,juvenile
+256,Wi-Fi Hotspot (12-week loan),,,hotspot,eng,adult
+257,The Broken Window,9780020351832,2001,book,eng,juvenile
+258,The Quiet Station: A Novel,9780020431022,2016,book,eng,adult
+259,The Bright Shore,9780020510215,1991,ebook,eng,adult
+260,The Hidden Archive,9780020589402,2004,book,spa,adult
+261,Understanding the Great Lakes,9780020668596,1970,book,eng,adult
+262,A Field Guide to Healthy Cooking,9780020747789,1963,book,eng,adult
+263,The Lost Index,9780020826972,2013,book,eng,adult
+264,Getting Started with Gardening,9780020906162,1983,ebook,spa,juvenile
+265,The Second Signal,9780020985358,2025,book,eng,adult
+266,The Little Orchard,9780021064540,1958,book,eng,adult
+267,The Lost Shore,9780021143733,1986,book,eng,teen
+268,The Story of Immigration Law,9780021222926,2024,book,eng,adult
+269,Data: A History,9780021302116,1970,book,eng,juvenile
+270,The Wild Map: A Novel,,1961,dvd,spa,adult
+271,The Lost Window,,1994,dvd,eng,adult
+272,Getting Started with Small Business,9780021539680,2024,book,eng,juvenile
+273,The Broken Lantern: A Novel,9780021618873,1996,book,eng,adult
+274,Getting Started with Civil Rights,9780021698066,2006,audiobook,eng,adult
+275,The Small Orchard,9780021777259,1969,ebook,spa,adult
+276,The Hidden Library: A Novel,9780021856442,1991,book,eng,juvenile
+277,Small Business for Everyone,9780021935635,1958,book,eng,juvenile
+278,The Northern Station,9780022014827,1967,book,eng,teen
+279,The Open Bridge,9780022094010,1992,book,spa,adult
+280,The Iron Harbor,9780022173203,1979,audiobook,spa,juvenile
+281,The Story of Immigration Law,9780022252397,2024,book,eng,adult
+282,Getting Started with Chicago Neighborhoods,9780022331580,1962,book,eng,adult
+283,The Story of Python,9780022410773,2017,book,eng,adult
+284,Understanding Data,,1956,book,eng,juvenile
+285,Understanding Gardening,,1999,dvd,eng,adult
+286,The Northern Garden,9780022648343,2025,book,eng,juvenile
+287,Immigration Law for Everyone,9780022727536,1980,book,spa,adult
+288,The Story of Civil Rights,9780022806729,1984,book,spa,adult
+289,Getting Started with Civil Rights,9780022885915,1991,book,spa,adult
+290,The Quiet Garden,9780022965105,1997,book,eng,teen
+291,Climate for Everyone,9780023044298,2021,book,eng,adult
+292,The Quiet Station,9780023123481,2013,book,eng,adult
+293,The Long Map: A Novel,9780023202674,2010,book,eng,juvenile
+294,The Silent Map,9780023281860,2007,book,eng,adult
+295,Jazz for Everyone,9780023361050,2022,book,eng,adult
+296,The Quiet Season,9780023440243,1955,book,chi,adult
+297,The Hidden Station,9780023519437,1998,book,eng,adult
+298,Spanish Grammar for Everyone,9780023598623,2010,book,eng,teen
+299,A Field Guide to Gardening,9780023677816,2024,audiobook,eng,adult
+300,The Paper Kitchen,9780023757006,2011,ebook,eng,juvenile
+301,Understanding Job Interviews,9780023836190,1990,book,eng,adult
+302,Civil Rights for Everyone,9780023915383,1993,book,eng,teen
+303,The Iron Station,9780023994579,1997,book,eng,adult
+304,Personal Finance: A History,9780024073761,2017,book,spa,juvenile
+305,Parenting: A History,9780024152954,1975,book,eng,adult
+306,The Broken Window,9780024232144,1970,book,eng,juvenile
+307,The Last Kitchen,9780024311337,1978,book,eng,adult
+308,Getting Started with Immigration Law,9780024390523,1976,book,eng,adult
+309,The Second Kitchen,9780024469717,2007,audiobook,eng,juvenile
+310,Getting Started with Chicago Neighborhoods,9780024548900,2018,ebook,spa,adult
+311,Getting Started with Baseball,9780024628091,1986,book,eng,juvenile
+312,The Second Station,9780024707284,2013,ebook,eng,adult
+313,A Field Guide to Healthy Cooking,9780024786470,1995,book,eng,adult
+314,The Northern Shore,9780024865663,2017,book,eng,adult
+315,The Second Harbor,9780024944856,1960,book,eng,adult
+316,Understanding Gardening,9780025024045,1989,ebook,eng,juvenile
+317,The Wild Archive,9780025103238,2017,ebook,eng,adult
+318,The Lost Orchard,9780025182424,2015,book,eng,adult
+319,The Bright Prairie: A Novel,9780025261617,2009,book,eng,juvenile
+320,The Long Prairie,9780025340800,1973,book,eng,juvenile
+321,Spanish Grammar for Everyone,9780025419995,1958,book,eng,adult
+322,Getting Started with Job Interviews,9780025499188,1965,book,eng,juvenile
+323,The Second Shore: A Novel,9780025578371,1984,ebook,eng,adult
+324,The Paper River,9780025657564,1981,book,eng,juvenile
+325,The Little Window,9780025736757,1985,book,eng,adult
+326,The Northern Window,9780025815940,1979,book,eng,juvenile
+327,The Silent Library,,2026,book,eng,juvenile
+328,A Field Guide to Job Interviews,9780025974326,1973,ebook,eng,adult
+329,The Story of Job Interviews,9780026053518,1976,book,eng,adult
+330,A Field Guide to Data,9780026132701,1960,book,spa,adult
+331,The Quiet Season,9780026211895,1990,audiobook,eng,adult
+332,The Little Prairie: A Novel,9780026291088,1980,book,eng,juvenile
+333,Understanding Job Interviews,9780026370271,2020,book,ara,juvenile
+334,The Lost Window,9780026449465,2025,ebook,eng,adult
+335,The Open Index: A Novel,9780026528658,1958,book,eng,adult
+336,The Last River: A Novel,9780026607841,2011,book,pol,adult
+337,The Last Library,,2013,book,eng,teen
+338,A Field Guide to Civil Rights,9780026766227,1977,book,eng,adult
+339,The Story of Job Interviews,9780026845410,1987,ebook,spa,adult
+340,The Golden Shore,,1987,dvd,eng,adult
+341,A Field Guide to Climate,9780027003796,1973,book,eng,adult
+342,The Story of Gardening,9780027082982,1994,book,spa,teen
+343,The Hidden Archive,9780027162172,2004,book,eng,juvenile
+344,Understanding Civil Rights,9780027241365,1997,book,eng,juvenile
+345,The Distant Archive,9780027320558,1992,audiobook,eng,adult
+346,A Field Guide to Civil Rights,9780027399745,1976,book,eng,adult
+347,The Distant Season: A Novel,9780027478938,2025,book,eng,teen
+348,The Last Index: A Novel,9780027558128,1992,audiobook,eng,juvenile
+349,Personal Finance for Everyone,9780027637311,1982,ebook,eng,adult
+350,The Last Orchard,9780027716504,1970,book,chi,juvenile
+351,The Distant Harbor,9780027795691,1962,book,eng,adult
+352,The Northern Kitchen,9780027874884,1987,audiobook,eng,adult
+353,The Second River,9780027954074,1970,book,eng,adult
+354,The Open Harbor: A Novel,9780028033266,1996,book,eng,juvenile
+355,The Paper Library,9780028112459,1987,book,eng,adult
+356,The Small Index,9780028191645,2005,book,eng,juvenile
+357,Baseball for Everyone,9780028270838,1984,book,eng,adult
+358,the Great Lakes: A History,9780028350028,1989,ebook,eng,adult
+359,Data for Everyone,9780028429212,2015,audiobook,eng,adult
+360,The Distant Lantern,9780028508405,1995,book,eng,adult
+361,The Story of Immigration Law,9780028587592,1999,ebook,eng,adult
+362,Small Business for Everyone,,2013,dvd,eng,adult
+363,The Story of Python,9780028745978,1968,book,eng,teen
+364,The Silent Index: A Novel,9780028825168,2000,book,spa,adult
+365,Understanding Gardening,9780028904351,2014,book,eng,adult
+366,The Story of Civil Rights,9780028983547,2005,ebook,eng,adult
+367,Immigration Law: A History,9780029062739,2021,ebook,eng,juvenile
+368,The Iron Window,9780029141922,2023,book,eng,adult
+369,The Iron Station,9780029221112,1968,book,eng,adult
+370,Understanding Personal Finance,,1977,dvd,pol,adult
+371,The Little Season,9780029379493,1992,book,eng,adult
+372,Getting Started with Immigration Law,9780029458686,2010,book,eng,adult
+373,The Hidden Season: A Novel,9780029537879,2008,book,spa,juvenile
+374,The Northern Season,9780029617069,1955,book,eng,juvenile
+375,The Quiet River,9780029696255,2004,ebook,eng,juvenile
+376,The Open Prairie: A Novel,9780029775448,1986,book,spa,adult
+377,Getting Started with Job Interviews,9780029854631,1973,book,eng,juvenile
+378,The Small Shore: A Novel,9780029933824,2002,book,eng,teen
+379,The Distant Harbor: A Novel,9780030013010,2024,book,eng,adult
+380,Getting Started with Personal Finance,9780030092206,1998,audiobook,spa,adult
+381,The Small Index: A Novel,,1986,dvd,ara,adult
+382,The Hidden Lantern,9780030250583,2014,book,eng,adult
+383,The Distant Station: A Novel,9780030329777,2014,ebook,eng,adult
+384,The Hidden Signal,9780030408960,1993,book,eng,adult
+385,The Quiet Season: A Novel,9780030488153,1965,book,eng,adult
+386,The Little Kitchen: A Novel,9780030567346,1990,audiobook,eng,adult
+387,The Quiet Harbor: A Novel,9780030646539,1981,book,eng,adult
+388,The Northern Station,9780030725722,2024,book,spa,juvenile
+389,Understanding Healthy Cooking,9780030804915,1981,book,eng,adult
+390,Understanding Baseball,9780030884108,1989,book,eng,adult
+391,The Silent Season,9780030963292,2000,book,eng,teen
+392,The Last Lantern,9780031042484,1983,book,eng,adult
+393,A Field Guide to Python,9780031121677,2026,audiobook,eng,juvenile
+394,Climate: A History,9780031200860,1992,book,eng,juvenile
+395,The Second Kitchen: A Novel,9780031280053,2007,book,eng,teen
+396,Understanding Healthy Cooking,9780031359247,1994,audiobook,eng,adult
+397,Getting Started with Python,9780031438430,1996,book,eng,teen
+398,Data: A History,9780031517623,1985,book,eng,adult
+399,The Wild Bridge: A Novel,9780031596819,1972,book,eng,adult
+400,The Bright Orchard: A Novel,9780031676009,2001,book,eng,adult
+401,The Story of Gardening,9780031755193,2013,book,eng,adult
+402,The Bright River,9780031834386,2004,book,ara,adult
+403,Getting Started with the Great Lakes,9780031913579,1972,book,eng,adult
+404,Getting Started with Spanish Grammar,,1961,dvd,eng,adult
+405,A Field Guide to Healthy Cooking,9780032071957,1983,book,eng,teen
+406,The Last Station,9780032151147,1982,ebook,spa,adult
+407,Understanding Climate,9780032230330,2025,book,eng,adult
+408,Understanding Baseball,,1977,dvd,eng,adult
+409,The Story of Spanish Grammar,9780032388710,1988,ebook,eng,adult
+410,The Silent Lantern: A Novel,9780032467903,1981,ebook,eng,teen
+411,The Broken River,9780032547094,1989,book,eng,adult
+412,The Wild Prairie,9780032626287,1957,book,eng,adult
+413,The Long Season,9780032705470,1998,book,eng,teen
+414,Chicago Neighborhoods for Everyone,9780032784666,2007,ebook,eng,adult
+415,The Bright Library,9780032863859,1959,book,eng,adult
+416,Understanding the Great Lakes,9780032943049,2013,book,eng,adult
+417,The Broken Kitchen,9780033022231,2016,book,eng,teen
+418,The Small River,9780033101424,2021,book,eng,juvenile
+419,The Open Map,9780033180610,2012,book,ara,juvenile
+420,The Paper Lantern,9780033259804,2012,audiobook,spa,juvenile
+421,The Silent Window,9780033338998,2005,book,ara,adult
+422,The Silent Index,9780033418188,1993,book,spa,adult
+423,Climate: A History,9780033497374,1974,book,eng,teen
+424,Getting Started with Civil Rights,9780033576567,1959,book,eng,adult
+425,The Distant River,9780033655750,1988,book,eng,juvenile
+426,The Broken Kitchen: A Novel,9780033734943,1968,book,eng,adult
+427,The Quiet Shore,9780033814133,1999,audiobook,eng,juvenile
+428,The Wild Bridge,9780033893329,2002,book,spa,teen
+429,Immigration Law for Everyone,9780033972512,2024,book,spa,juvenile
+430,The Bright Archive,9780034051704,1973,book,eng,teen
+431,The Wild River,9780034130898,1998,ebook,eng,adult
+432,The Small Signal,,1977,dvd,ara,adult
+433,Getting Started with Personal Finance,9780034289275,1994,book,spa,teen
+434,Getting Started with Baseball,9780034368468,2001,book,eng,adult
+435,The Silent Index,9780034447651,2023,book,eng,teen
+436,The Last Map: A Novel,,2007,dvd,eng,adult
+437,The Northern Lantern: A Novel,9780034606034,1989,book,eng,juvenile
+438,Getting Started with Civil Rights,9780034685220,1995,book,eng,adult
+439,The Silent Harbor,,1964,book,eng,juvenile
+440,The Second Prairie,9780034843606,1997,book,eng,adult
+441,The Distant Signal,9780034922790,1989,ebook,eng,adult
+442,The Lost Shore: A Novel,9780035001982,1997,book,eng,juvenile
+443,A Field Guide to Personal Finance,9780035081175,2009,book,eng,adult
+444,The Golden Bridge,9780035160368,2005,ebook,spa,juvenile
+445,The Paper Window,9780035239552,1984,book,eng,juvenile
+446,The Lost Lantern,9780035318745,1989,book,eng,adult
+447,The Long Bridge,9780035397931,1993,book,eng,adult
+448,Understanding Job Interviews,,2011,dvd,chi,juvenile
+449,The Hidden Archive,9780035556314,2011,book,eng,adult
+450,The Northern Map,,2012,dvd,eng,adult
+451,The Story of the Great Lakes,,1958,dvd,eng,adult
+452,The Bright Prairie,9780035793887,2001,book,eng,adult
+453,Understanding Small Business,9780035873077,1977,ebook,eng,adult
+454,The Silent Signal,9780035952260,1973,book,eng,adult
+455,The Hidden River,9780036031452,1986,book,eng,adult
+456,The Wild Bridge,9780036110645,1970,book,spa,teen
+457,The Story of Healthy Cooking,9780036189832,1983,book,eng,teen
+458,The Silent Prairie,9780036269022,2002,book,eng,juvenile
+459,A Field Guide to Baseball,9780036348215,1987,book,eng,adult
+460,The Iron Prairie,9780036427408,1970,audiobook,eng,adult
+461,Getting Started with Personal Finance,9780036506592,1993,audiobook,eng,adult
+462,The Story of Job Interviews,9780036585788,2021,ebook,eng,juvenile
+463,The Northern Window,9780036664971,2023,book,eng,juvenile
+464,The Open Season: A Novel,9780036744161,1998,book,eng,juvenile
+465,The Quiet Lantern: A Novel,9780036823354,2011,book,eng,adult
+466,The Small Season: A Novel,9780036902547,1959,ebook,eng,juvenile
+467,The Small Library,9780036981733,2008,book,eng,adult
+468,The Lost Signal,9780037060925,1985,book,eng,adult
+469,The Small Index: A Novel,9780037140115,1999,book,eng,adult
+470,The Silent Season: A Novel,9780037219309,1982,ebook,eng,adult
+471,The Long Lantern,9780037298496,2020,book,eng,adult
+472,The Distant Map,9780037377689,2015,book,eng,adult
+473,The Northern Index: A Novel,9780037456872,1976,book,eng,juvenile
+474,The Quiet Archive: A Novel,9780037536062,2008,book,eng,adult
+475,The Bright Window,,1989,dvd,eng,juvenile
+476,The Golden Season,9780037694441,2026,ebook,eng,adult
+477,A Field Guide to Gardening,9780037773634,1990,book,eng,adult
+478,The Lost Station,,1993,audiobook,chi,adult
+479,The Northern Kitchen,9780037932017,2001,book,eng,adult
+480,The Story of Jazz,9780038011209,1992,book,eng,juvenile
+481,The Bright Station,9780038090396,2000,book,eng,juvenile
+482,The Hidden Bridge,9780038169580,1983,ebook,eng,adult
+483,The Iron Lantern,9780038248773,1987,book,eng,juvenile
+484,The Little Map,9780038327966,1983,ebook,eng,adult
+485,Getting Started with Data,9780038407156,2011,book,spa,adult
+486,The Lost Bridge,9780038486342,2014,ebook,spa,adult
+487,The Bright Index,9780038565535,1965,audiobook,eng,adult
+488,The Silent Season,9780038644728,1982,book,eng,adult
+489,The Little Window: A Novel,,2017,dvd,eng,teen
+490,The Silent Bridge,9780038803101,1962,book,eng,adult
+491,The Small Bridge,9780038882298,1988,ebook,eng,adult
+492,A Field Guide to Climate,9780038961481,1968,ebook,spa,adult
+493,The Distant Shore,9780039040673,1983,audiobook,spa,adult
+494,The Last Window: A Novel,9780039119867,1989,audiobook,eng,adult
+495,The Second Library,,1980,book,spa,teen
+496,The Story of Small Business,9780039278243,1988,book,spa,adult
+497,The Small Garden,9780039357436,1959,book,eng,adult
+498,The Open Prairie,9780039436629,2026,audiobook,spa,adult
+499,the Great Lakes for Everyone,9780039515812,2013,ebook,eng,adult
+500,The Long Garden,9780039595005,2006,book,eng,adult
+501,The Wild Bridge,9780039674199,1997,audiobook,chi,juvenile
+502,A Field Guide to Job Interviews,9780039753382,1976,book,eng,adult
+503,The Wild Window,9780039832575,1955,book,eng,adult
+504,The Quiet Station,9780039911768,1960,book,eng,adult
+505,A Field Guide to Personal Finance,9780039990954,1971,ebook,eng,adult
+506,Immigration Law: A History,,1980,dvd,eng,juvenile
+507,Baseball: A History,9780040149334,1955,audiobook,eng,juvenile
+508,The Second Library,9780040228527,2013,ebook,eng,teen
+509,The Wild Kitchen,9780040307710,1990,ebook,eng,adult
+510,Chicago Neighborhoods for Everyone,9780040386906,1982,book,eng,juvenile
+511,Parenting: A History,9780040466097,2001,ebook,eng,teen
+512,Immigration Law for Everyone,9780040545280,2013,ebook,eng,juvenile
+513,The Last Station,9780040624473,1975,book,eng,adult
+514,The Paper River: A Novel,9780040703666,1987,book,eng,adult
+515,The Hidden Library,9780040782852,1994,book,eng,adult
+516,The Last Orchard: A Novel,,2014,book,eng,adult
+517,The Lost Signal,9780040941235,1959,book,eng,juvenile
+518,The Lost Harbor,9780041020427,1996,book,eng,teen
+519,The Bright Signal,9780041099614,2011,ebook,eng,adult
+520,The Golden Kitchen,9780041178807,1966,book,eng,adult
+521,Parenting for Everyone,9780041257991,1976,book,eng,adult
+522,Jazz for Everyone,9780041337181,1977,book,eng,juvenile
+523,The Lost Bridge,9780041416374,2015,book,eng,adult
+524,The Quiet Window,9780041495560,1986,book,eng,juvenile
+525,The Long Shore: A Novel,9780041574753,2022,ebook,eng,adult
+526,The Golden Library,9780041653946,1968,book,spa,adult
+527,Python for Everyone,9780041733136,1963,ebook,eng,adult
+528,The Silent Shore: A Novel,9780041812329,2001,book,eng,adult
+529,Parenting: A History,9780041891515,2007,book,eng,adult
+530,A Field Guide to Jazz,,2001,dvd,eng,juvenile
+531,Getting Started with Chicago Neighborhoods,9780042049892,1987,audiobook,eng,adult
+532,Python: A History,9780042129082,1964,book,eng,adult
+533,The Lost Window,9780042208275,2004,book,spa,adult
+534,The Silent Orchard,,1981,dvd,eng,adult
+535,Getting Started with Parenting,9780042366654,1995,book,spa,teen
+536,The Hidden Station,9780042445847,1981,book,eng,adult
+537,The Long Station: A Novel,9780042525037,2017,book,eng,adult
+538,The Small Archive,9780042604220,1976,book,eng,juvenile
+539,The Second Window,9780042683416,2002,book,pol,adult
+540,The Wild Window: A Novel,9780042762609,1979,audiobook,eng,adult
+541,A Field Guide to Small Business,9780042841793,2002,book,ara,adult
+542,Understanding Jazz,9780042920986,1956,book,eng,juvenile
+543,Getting Started with Python,9780043000175,1982,book,eng,adult
+544,Getting Started with the Great Lakes,9780043079362,2024,book,eng,adult
+545,The Little Lantern,9780043158555,1957,book,pol,adult
+546,Healthy Cooking: A History,9780043237748,1990,book,eng,adult
+547,Getting Started with Gardening,9780043316931,1963,book,eng,adult
+548,The Distant Season,9780043396124,1982,book,eng,adult
+549,The Second Archive,9780043475317,1968,book,eng,adult
+550,A Field Guide to Job Interviews,9780043554500,1955,ebook,spa,teen
+551,The Broken Orchard,9780043633694,1967,book,eng,adult
+552,Healthy Cooking: A History,,2024,dvd,spa,adult
+553,The Small Lantern,9780043792070,1999,book,spa,juvenile
+554,The Wild Kitchen: A Novel,9780043871263,2022,book,eng,adult
+555,The Story of Small Business,9780043950456,1957,book,eng,juvenile
+556,The Open River,9780044029649,1989,book,spa,adult
+557,Civil Rights for Everyone,9780044108832,1958,book,spa,adult
+558,Healthy Cooking: A History,,1960,book,eng,adult
+559,A Field Guide to Spanish Grammar,9780044267218,1970,book,spa,juvenile
+560,Getting Started with Healthy Cooking,9780044346401,1986,book,eng,teen
+561,The Bright Signal: A Novel,9780044425595,1961,book,eng,adult
+562,Small Business for Everyone,9780044504788,1991,book,eng,adult
+563,Getting Started with Immigration Law,9780044583974,2002,book,eng,adult
+564,The Paper Shore,9780044663164,2026,book,eng,adult
+565,A Field Guide to Baseball,9780044742357,1964,book,eng,adult
+566,The Last Bridge,9780044821540,1956,book,eng,adult
+567,The Quiet Shore,9780044900733,2023,book,eng,juvenile
+568,The Second Index,9780044979920,2003,audiobook,eng,teen
+569,The Quiet Archive,9780045059119,1991,book,eng,adult
+570,The Bright Index: A Novel,9780045138302,1987,ebook,eng,adult
+571,The Wild Station,9780045217496,1973,book,pol,adult
+572,The Story of Chicago Neighborhoods,9780045296682,1968,ebook,eng,adult
+573,Climate: A History,9780045375875,1987,audiobook,eng,juvenile
+574,The Iron River: A Novel,9780045455065,1969,book,eng,adult
+575,The Golden Map,9780045534258,2024,book,eng,adult
+576,The Broken Map,9780045613441,1967,book,eng,adult
+577,The Golden Archive,9780045692637,1963,book,spa,adult
+578,Understanding Chicago Neighborhoods,9780045771820,2003,book,eng,adult
+579,A Field Guide to the Great Lakes,,1961,dvd,eng,teen
+580,The Paper Harbor,9780045930203,1988,book,eng,adult
+581,Civil Rights for Everyone,9780046009397,1968,book,eng,adult
+582,The Hidden Shore: A Novel,9780046088583,2008,book,eng,juvenile
+583,The Bright Orchard,9780046167776,1964,audiobook,eng,juvenile
+584,The Iron Station,9780046246969,1980,ebook,eng,juvenile
+585,The Little Lantern,9780046326159,1991,book,ara,adult
+586,The Open Bridge,9780046405342,1968,audiobook,eng,adult
+587,Personal Finance for Everyone,,1982,dvd,eng,adult
+588,The Bright Window,9780046563721,1989,book,eng,adult
+589,The Second Map: A Novel,9780046642914,1977,book,eng,adult
+590,Small Business: A History,9780046722104,1955,book,eng,adult
+591,The Northern Bridge,9780046801298,1975,book,pol,teen
+592,The Open Index: A Novel,9780046880484,1990,book,eng,juvenile
+593,The Silent Kitchen,9780046959678,1966,ebook,eng,adult
+594,The Quiet River,9780047038860,1976,book,eng,teen
+595,The Northern Library: A Novel,9780047118050,2012,book,eng,teen
+596,The Little Orchard,9780047197246,2025,book,eng,juvenile
+597,The Story of Healthy Cooking,9780047276439,1993,ebook,eng,juvenile
+598,Understanding Spanish Grammar,9780047355622,1987,book,eng,teen
+599,Spanish Grammar: A History,9780047434815,1991,book,eng,adult
+600,The Small Station,9780047514005,1997,book,eng,adult
+601,The Hidden Season,9780047593192,1976,book,spa,juvenile
+602,The Golden Shore,9780047672385,1985,ebook,eng,adult
+603,The Second River,9780047751578,1977,ebook,eng,adult
+604,Getting Started with Python,9780047830761,2011,book,chi,adult
+605,The Distant Prairie: A Novel,9780047909955,1968,book,eng,juvenile
+606,Gardening: A History,9780047989148,2016,book,eng,adult
+607,The Small Bridge: A Novel,9780048068330,1991,book,eng,adult
+608,The Story of Civil Rights,9780048147523,2007,book,chi,juvenile
+609,The Quiet Season: A Novel,9780048226716,2001,book,eng,adult
+610,The Golden Archive,9780048305909,2016,book,eng,adult
+611,The Small Map: A Novel,9780048385093,2002,book,eng,juvenile
+612,The Hidden Map,9780048464286,2001,book,eng,juvenile
+613,The Open Window,9780048543479,2008,book,eng,juvenile
+614,The Paper Station,9780048622662,1985,audiobook,chi,adult
+615,The Hidden Map: A Novel,9780048701855,2014,book,eng,adult
+616,The Bright Garden,9780048781048,1959,audiobook,eng,adult
+617,Chicago Neighborhoods: A History,9780048860231,2004,book,eng,juvenile
+618,Small Business for Everyone,9780048939425,1971,ebook,spa,teen
+619,The Hidden Signal: A Novel,9780049018617,1973,book,eng,adult
+620,Gardening for Everyone,9780049097803,1977,book,eng,juvenile
+621,Getting Started with Healthy Cooking,9780049176997,1978,book,eng,juvenile
+622,The Wild River,,1998,dvd,eng,adult
+623,Understanding Chicago Neighborhoods,9780049335370,1991,ebook,pol,teen
+624,The Iron Library,9780049414563,2018,book,eng,teen
+625,The Broken Signal,9780049493759,2001,book,spa,adult
+626,Baseball for Everyone,9780049572942,1998,book,eng,adult
+627,The Second Harbor,9780049652132,2004,book,spa,juvenile
+628,The Long Station: A Novel,9780049731325,1984,book,eng,adult
+629,A Field Guide to Python,9780049810518,1997,ebook,eng,adult
+630,Job Interviews for Everyone,9780049889705,1960,audiobook,eng,juvenile
+631,The Bright Kitchen,9780049968899,1977,book,eng,teen
+632,The Open Orchard,9780050048085,2024,ebook,spa,juvenile
+633,A Field Guide to Data,9780050127278,2025,ebook,eng,adult
+634,The Last Shore,9780050206461,1976,book,eng,adult
+635,Understanding Chicago Neighborhoods,9780050285657,1990,book,eng,adult
+636,The Wild Library,9780050364840,2023,audiobook,eng,juvenile
+637,The Golden Harbor,9780050444030,1958,ebook,eng,juvenile
+638,The Story of Spanish Grammar,,1986,dvd,eng,adult
+639,The Distant Index,9780050602416,1959,book,eng,adult
+640,Understanding Data,9780050681602,1959,book,chi,adult
+641,The Hidden Kitchen,9780050760796,1989,audiobook,eng,juvenile
+642,Understanding Job Interviews,9780050839980,2026,book,eng,adult
+643,Small Business: A History,9780050919170,1966,book,spa,adult
+644,Getting Started with Parenting,,1991,dvd,eng,adult
+645,Understanding Climate,9780051077558,1996,ebook,eng,adult
+646,The Distant River,,1998,book,eng,teen
+647,The Iron River,9780051235934,1994,book,eng,juvenile
+648,Personal Finance: A History,9780051315124,1980,book,eng,adult
+649,Chicago Neighborhoods for Everyone,9780051394310,2014,ebook,eng,adult
+650,Understanding Spanish Grammar,9780051473503,1980,audiobook,eng,juvenile
+651,Civil Rights for Everyone,9780051552697,2013,ebook,eng,teen
+652,The Broken Window,9780051631880,1968,ebook,eng,teen
+653,The Small Index: A Novel,9780051711070,1974,book,eng,adult
+654,Getting Started with Chicago Neighborhoods,9780051790266,1991,book,eng,adult
+655,The Hidden Shore,9780051869450,2018,book,eng,adult
+656,The Little Index,9780051948643,2001,ebook,eng,adult
+657,A Field Guide to Healthy Cooking,9780052027835,1985,book,eng,adult
+658,The Open River,9780052107025,2014,book,spa,juvenile
+659,The Northern Garden,9780052186211,1986,book,eng,adult
+660,The Iron Library,9780052265404,1990,ebook,eng,adult
+661,Getting Started with Baseball,,2015,dvd,eng,juvenile
+662,The Little Window,9780052423781,1989,book,eng,adult
+663,The Story of Jazz,9780052502974,1987,book,eng,teen
+664,A Field Guide to Civil Rights,9780052582167,2004,book,spa,teen
+665,Parenting: A History,9780052661350,1991,ebook,spa,adult
+666,The Northern Archive,9780052740543,1994,book,spa,teen
+667,The Lost Orchard,9780052819737,1984,audiobook,chi,adult
+668,The Story of Gardening,9780052898923,1970,ebook,eng,adult
+669,The Bright Season: A Novel,9780052978113,1978,book,eng,adult
+670,The Silent Lantern,9780053057305,1961,book,eng,teen
+671,The Northern Season,,2005,dvd,eng,juvenile
+672,Getting Started with Civil Rights,9780053215682,2025,ebook,eng,adult
+673,Small Business: A History,9780053294878,1979,book,eng,adult
+674,The Little River,9780053374068,2005,book,eng,adult
+675,Chicago Neighborhoods for Everyone,,1994,dvd,eng,adult
+676,The Distant Kitchen,9780053532444,1962,book,eng,teen
+677,Wi-Fi Hotspot (12-week loan),,,hotspot,chi,adult
+678,The Little Prairie,9780053690823,1998,book,eng,juvenile
+679,The Second Season,9780053770013,2010,ebook,eng,adult
+680,The Second River: A Novel,9780053849207,1984,book,eng,adult
+681,Python for Everyone,9780053928391,2018,book,pol,juvenile
+682,Immigration Law for Everyone,9780054007583,1964,book,eng,adult
+683,The Small Kitchen,9780054086779,1990,book,spa,juvenile
+684,The Broken Lantern,9780054165962,2024,book,eng,adult
+685,The Paper Signal,9780054245152,1989,ebook,eng,teen
+686,Understanding Climate,9780054324345,2000,book,spa,juvenile
+687,The Small Bridge: A Novel,9780054403538,1988,book,spa,adult
+688,The Distant Kitchen,9780054482724,2001,book,spa,adult
+689,The Distant Season: A Novel,9780054561917,1969,book,ara,adult
+690,A Field Guide to Civil Rights,9780054641107,1969,book,eng,adult
+691,The Distant Garden,9780054720291,1996,book,eng,adult
+692,Getting Started with Healthy Cooking,9780054799488,2023,book,eng,adult
+693,Python for Everyone,9780054878671,1962,audiobook,eng,adult
+694,The Paper Lantern,9780054957864,2003,book,eng,juvenile
+695,Personal Finance for Everyone,9780055037053,1960,book,pol,adult
+696,The Little Bridge,9780055116246,2008,book,eng,adult
+697,The Lost Station: A Novel,9780055195432,2009,book,pol,teen
+698,The Small Prairie: A Novel,9780055274625,2017,book,spa,adult
+699,The Northern Bridge: A Novel,9780055353818,1982,book,eng,adult
+700,The Distant Season,9780055433008,1962,audiobook,eng,adult
+701,The Bright Garden,9780055512192,1972,book,eng,adult
+702,The Broken Map,,1956,dvd,eng,adult
+703,The Bright Kitchen: A Novel,9780055670571,2004,book,eng,teen
+704,The Second Bridge,9780055749765,1977,audiobook,spa,juvenile
+705,The Quiet Lantern,9780055828958,1971,book,eng,adult
+706,The Story of Gardening,9780055908148,1955,ebook,eng,adult
+707,The Iron Shore,9780055987334,2018,book,eng,adult
+708,The Bright River,,1959,dvd,eng,adult
+709,The Iron Station,9780056145719,1959,book,spa,adult
+710,The Last Garden,9780056224902,1993,audiobook,spa,juvenile
+711,The Wild River,9780056304093,1967,book,eng,adult
+712,The Golden River,9780056383289,1961,book,eng,adult
+713,A Field Guide to Healthy Cooking,9780056462472,1966,ebook,spa,adult
+714,Wi-Fi Hotspot (12-week loan),,,hotspot,chi,adult
+715,Understanding Immigration Law,9780056620858,2001,book,eng,adult
+716,The Golden Archive,9780056700048,1961,book,eng,adult
+717,The Northern Harbor: A Novel,9780056779235,2010,ebook,eng,adult
+718,The Quiet Index,9780056858428,1981,book,eng,adult
+719,The Bright Index,9780056937611,1967,book,eng,adult
+720,Understanding Small Business,9780057016803,2023,book,eng,adult
+721,The Broken Window,9780057095990,1991,ebook,eng,adult
+722,Python for Everyone,,1973,ebook,pol,adult
+723,The Silent Index,,2008,dvd,eng,juvenile
+724,The Last Bridge: A Novel,9780057333566,1973,book,eng,adult
+725,The Open Index: A Novel,9780057412759,1961,book,eng,adult
+726,The Little Bridge: A Novel,9780057491945,1983,book,eng,teen
+727,The Golden Bridge,9780057571135,1958,book,eng,adult
+728,Personal Finance for Everyone,9780057650328,1975,audiobook,eng,adult
+729,Getting Started with Personal Finance,9780057729512,1979,audiobook,eng,juvenile
+730,The Little Season: A Novel,9780057808705,2003,book,eng,teen
+731,The Silent Garden,,1985,book,eng,juvenile
+732,The Last River: A Novel,9780057967082,1958,book,eng,adult
+733,The Quiet Prairie,9780058046274,2024,book,eng,adult
+734,The Story of Gardening,9780058125467,1963,book,eng,juvenile
+735,The Distant Library,9780058204650,2005,book,eng,adult
+736,The Golden Lantern,9780058283846,1979,book,eng,juvenile
+737,The Wild Signal,9780058363036,1975,book,eng,juvenile
+738,The Paper Map,9780058442229,1984,audiobook,eng,juvenile
+739,Understanding Parenting,9780058521412,1967,book,eng,adult
+740,The Quiet Prairie,9780058600605,1976,book,eng,juvenile
+741,The Broken Shore,9780058679793,2016,book,eng,adult
+742,The Hidden Harbor,9780058758986,2001,ebook,eng,adult
+743,Wi-Fi Hotspot (12-week loan),,,hotspot,eng,adult
+744,Understanding Jazz,9780058917369,2023,book,eng,adult
+745,The Iron Library,,1997,dvd,eng,adult
+746,The Hidden Shore,9780059075747,1969,book,eng,adult
+747,The Bright Harbor: A Novel,,1958,ebook,eng,adult
+748,The Silent Archive,9780059234120,2005,audiobook,eng,adult
+749,The Silent Orchard,9780059313313,1999,book,eng,adult
+750,The Wild Library,9780059392509,2005,book,eng,teen
+751,Wi-Fi Hotspot (12-week loan),,,hotspot,eng,adult
+752,The Wild Harbor: A Novel,9780059550886,1997,book,eng,adult
+753,The Iron Window: A Novel,9780059630076,1991,book,eng,adult
+754,Spanish Grammar: A History,9780059709260,1985,book,eng,adult
+755,The Hidden Harbor,9780059788456,2022,book,eng,juvenile
+756,The Little Bridge,9780059867649,1991,ebook,spa,juvenile
+757,The Iron Prairie,9780059946832,1996,audiobook,eng,juvenile
+758,The Hidden Prairie,9780060026028,2025,book,spa,teen
+759,The Golden Season,9780060105211,1957,book,eng,adult
+760,The Open Archive,9780060184407,1962,book,spa,juvenile
+761,The Broken Season,,1959,book,eng,juvenile
+762,Getting Started with Immigration Law,9780060342784,1971,book,spa,adult
+763,The Quiet Garden,9780060421977,1960,ebook,spa,juvenile
+764,The Distant Archive: A Novel,9780060501167,1986,book,pol,adult
+765,The Broken Index,9780060580353,1964,book,spa,adult
+766,The Wild Station: A Novel,9780060659547,2007,book,eng,adult
+767,The Little Library,9780060738730,1992,book,eng,adult
+768,Getting Started with Python,9780060817923,1957,book,eng,juvenile
+769,Python for Everyone,9780060897116,2011,book,spa,adult
+770,Personal Finance for Everyone,9780060976309,1974,audiobook,eng,adult
+771,Understanding Data,9780061055492,1979,book,eng,adult
+772,The Golden Index,9780061134685,2025,book,eng,juvenile
+773,The Paper Map,9780061213878,1963,book,eng,adult
+774,The Small Signal: A Novel,,1971,dvd,eng,juvenile
+775,The Broken Index,9780061372254,2004,book,pol,juvenile
+776,The Little Garden,9780061451447,1993,book,eng,adult
+777,The Little Window: A Novel,9780061530630,1983,audiobook,eng,adult
+778,The Little Archive,,1979,dvd,eng,teen
+779,The Paper Signal,9780061689017,2006,audiobook,eng,adult
+780,The Broken Lantern: A Novel,,2019,dvd,eng,adult
+781,The Broken River,9780061847394,2020,book,eng,adult
+782,The Story of the Great Lakes,9780061926587,1960,audiobook,eng,adult
+783,The Last Signal,9780062005779,1981,ebook,eng,juvenile
+784,The Story of Spanish Grammar,9780062084965,1982,book,spa,juvenile
+785,The Northern Season,9780062164155,1956,ebook,eng,juvenile
+786,The Long Bridge,9780062243348,1964,book,eng,adult
+787,Getting Started with Climate,9780062322531,2004,book,ara,adult
+788,The Iron Lantern,9780062401724,1969,audiobook,eng,teen
+789,Civil Rights: A History,9780062480910,1977,book,eng,juvenile
+790,Chicago Neighborhoods: A History,9780062560100,1994,book,eng,adult
+791,The Broken Orchard: A Novel,9780062639295,1975,book,spa,adult
+792,Understanding the Great Lakes,,1998,book,eng,adult
+793,A Field Guide to the Great Lakes,9780062797674,1995,book,eng,teen
+794,The Story of the Great Lakes,9780062876867,2011,book,eng,juvenile
+795,The Story of Jazz,9780062956057,1984,book,eng,adult
+796,Parenting: A History,9780063035249,1964,book,eng,adult
+797,The Story of Small Business,,1961,dvd,eng,juvenile
+798,The Distant Library: A Novel,9780063193628,1973,book,eng,adult
+799,The Second Signal: A Novel,9780063272811,1993,audiobook,eng,juvenile
+800,The Silent Signal,9780063352001,2013,book,eng,adult
+801,The Long Kitchen: A Novel,9780063431195,1979,book,eng,juvenile
+802,The Quiet Season: A Novel,9780063510388,2018,book,eng,juvenile
+803,Personal Finance: A History,9780063589575,1992,book,eng,juvenile
+804,The Story of Gardening,9780063668768,2002,audiobook,eng,juvenile
+805,Parenting: A History,9780063747951,1991,book,eng,adult
+806,A Field Guide to Parenting,9780063827141,1986,book,eng,adult
+807,The Story of Job Interviews,9780063906334,2011,book,eng,adult
+808,The Northern Lantern,9780063985520,1957,book,eng,adult
+809,Understanding Healthy Cooking,9780064064712,1986,book,eng,teen
+810,Understanding Python,9780064143905,1964,ebook,eng,adult
+811,Civil Rights for Everyone,9780064223096,2008,ebook,eng,adult
+812,Getting Started with Spanish Grammar,9780064302289,2024,book,eng,juvenile
+813,The Small Kitchen,9780064381475,2009,book,eng,adult
+814,A Field Guide to Personal Finance,9780064460668,2006,book,eng,adult
+815,Understanding Gardening,9780064539852,1966,book,eng,juvenile
+816,The Broken Bridge,9780064619042,2016,book,eng,adult
+817,Getting Started with Immigration Law,9780064698238,2019,ebook,eng,juvenile
+818,The Northern Station,9780064777421,2020,book,pol,teen
+819,The Bright Archive,9780064856614,1986,book,eng,juvenile
+820,The Silent Archive,9780064935807,1962,book,spa,adult
+821,The Last Bridge,9780065014990,2016,book,eng,adult
+822,Data: A History,9780065094183,1987,book,eng,adult
+823,The Little Library,9780065173376,1983,book,eng,juvenile
+824,The Lost Map: A Novel,9780065252569,1988,book,eng,adult
+825,The Silent Shore,9780065331752,1974,book,eng,adult
+826,Understanding Job Interviews,9780065410945,2001,book,eng,teen
+827,A Field Guide to Gardening,9780065490138,1979,book,eng,teen
+828,Healthy Cooking: A History,,1972,dvd,eng,adult
+829,The Silent Signal,9780065648515,1971,book,eng,teen
+830,Getting Started with Job Interviews,9780065727708,1975,ebook,eng,adult
+831,The Bright Orchard: A Novel,9780065806892,2013,book,ara,adult
+832,Baseball: A History,9780065886085,2014,book,eng,juvenile
+833,The Lost Shore,9780065965278,2015,audiobook,eng,adult
+834,The Iron Shore: A Novel,,1957,dvd,eng,adult
+835,The Small Shore,9780066123653,2023,ebook,eng,adult
+836,A Field Guide to the Great Lakes,,1969,dvd,ara,juvenile
+837,The Golden Index,9780066282039,2007,book,spa,adult
+838,The Broken Garden,9780066361222,2023,book,eng,adult
+839,The Story of Parenting,9780066440415,1972,book,eng,adult
+840,The Story of Immigration Law,9780066519609,1958,book,eng,teen
+841,The Iron Lantern,,1996,book,eng,adult
+842,The Bright Signal,9780066677989,1978,book,eng,adult
+843,The Quiet Library: A Novel,9780066757179,2014,book,spa,teen
+844,Getting Started with Small Business,9780066836362,2010,book,spa,adult
+845,Understanding Parenting,9780066915555,2000,book,eng,adult
+846,The Second Map: A Novel,9780066994741,2021,book,eng,teen
+847,The Bright River,9780067073933,2010,book,eng,adult
+848,The Iron Signal,9780067153123,1963,ebook,eng,adult
+849,The Silent Signal,9780067232316,2007,book,eng,juvenile
+850,Python: A History,9780067311509,2002,book,eng,adult
+851,Getting Started with Chicago Neighborhoods,,1970,book,eng,teen
+852,The Quiet Shore,9780067469880,2003,ebook,eng,teen
+853,Job Interviews: A History,9780067549070,1995,book,spa,adult
+854,The Story of Healthy Cooking,9780067628263,1973,book,eng,juvenile
+855,Getting Started with Immigration Law,9780067707456,1971,book,eng,adult
+856,Personal Finance: A History,,1955,dvd,eng,adult
+857,The Small River,9780067865835,2013,book,pol,teen
+858,The Golden Bridge: A Novel,,1987,book,eng,adult
+859,Gardening: A History,9780068024217,1970,audiobook,eng,juvenile
+860,The Last Library: A Novel,9780068103400,1997,book,eng,adult
+861,Baseball: A History,9780068182597,1988,book,eng,juvenile
+862,Baseball: A History,9780068261780,1960,audiobook,spa,teen
+863,The Last Lantern,9780068340973,1973,book,spa,adult
+864,The Lost Station,9780068420163,1999,book,eng,adult
+865,A Field Guide to Parenting,9780068499350,2019,book,eng,juvenile
+866,The Paper Archive,9780068578543,1985,book,eng,juvenile
+867,The Story of Chicago Neighborhoods,9780068657736,2015,book,eng,teen
+868,The Paper Bridge,9780068736929,2007,book,spa,adult
+869,The Northern Prairie,9780068816119,2016,book,eng,adult
+870,The Quiet Shore,9780068895305,1977,book,eng,adult
+871,The Distant Harbor: A Novel,9780068974499,1979,book,spa,adult
+872,The Open Library,,2021,dvd,eng,adult
+873,The Long Archive: A Novel,9780069132874,1957,book,spa,adult
+874,Understanding Baseball,9780069212064,2000,book,eng,adult
+875,The Quiet Archive,,2017,dvd,eng,adult
+876,The Story of Climate,9780069370443,1965,audiobook,eng,juvenile
+877,The Story of Civil Rights,9780069449637,1966,book,eng,adult
+878,The Golden Station: A Novel,9780069528820,1968,ebook,eng,adult
+879,The Small Orchard,9780069608010,1978,book,eng,juvenile
+880,Personal Finance: A History,9780069687206,1981,book,spa,adult
+881,The Last Harbor: A Novel,9780069766390,1988,ebook,eng,adult
+882,The Long Archive,9780069845583,1969,ebook,eng,juvenile
+883,The Lost River,9780069924776,1979,ebook,eng,adult
+884,The Broken Prairie,9780070003965,2021,audiobook,spa,adult
+885,Wi-Fi Hotspot (12-week loan),,,hotspot,ara,adult
+886,The Little Harbor,9780070162341,1978,book,spa,juvenile
+887,The Golden Harbor,9780070241534,1956,audiobook,eng,adult
+888,The Paper Map: A Novel,9780070320727,2014,book,pol,adult
+889,The Hidden Index,9780070399914,1958,book,eng,adult
+890,The Long Season,9780070479104,1999,ebook,eng,teen
+891,The Distant Signal,9780070558298,1985,ebook,eng,juvenile
+892,A Field Guide to Personal Finance,9780070637481,2015,book,eng,adult
+893,The Northern Index,9780070716674,2002,book,eng,teen
+894,Getting Started with Job Interviews,9780070795860,2025,ebook,eng,adult
+895,The Small Harbor: A Novel,9780070875050,2019,book,spa,juvenile
+896,The Open Index: A Novel,9780070954243,2025,ebook,eng,juvenile
+897,The Wild Season,9780071033435,2019,ebook,eng,juvenile
+898,Healthy Cooking for Everyone,9780071112628,2014,book,eng,adult
+899,Spanish Grammar for Everyone,9780071191814,1998,book,eng,adult
+900,The Wild Season,9780071271004,2001,book,eng,adult

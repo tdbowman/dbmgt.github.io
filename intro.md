@@ -1,11 +1,22 @@
 # Introduction to Database Management
 
-Welcome to **Introduction to Database Management**, an interactive online textbook for IN 251 / IM 751 / LIS 751 at the School of Information Studies.
+```{image} images/cover.jpg
+:alt: Database Management by Timothy D. Bowman. INF 251 / IM 751 / LIS 751, Spring 2027
+:width: 340px
+:align: center
+```
+
+Welcome to **Introduction to Database Management**, an interactive online textbook for INF 251 / IM 751 / LIS 751 at the School of Information Studies.
+
+```{admonition} Leer en español
+:class: note
+This book is also available in Spanish, with the same SQL, tables, and data: **[Leer este libro en español](https://tdbowman.github.io/dbmgt.github.io/es/)**.
+```
 
 ```{admonition} Course Information
 :class: tip
 **Instructor:** Dr. Timothy D Bowman  
-**Term:** Winter 2025  
+**Term:** Spring 2027  
 **Format:** Hybrid (Online + In-Person Sessions)
 ```
 
@@ -43,13 +54,24 @@ The course is organized into **14 modules** that build upon each other progressi
 
 | Part | Modules | Topics |
 |------|---------|--------|
-| **Foundations** | 1-4 | Introduction, Relational Model, ER Modeling, Normalization |
-| **SQL in Practice** | 5-8 | SQL Basics, DDL, Advanced SQL, Performance |
-| **Applications** | 9-12 | Cloud DBs, Web Integration, CMS, NoSQL |
-| **Security** | 13-14 | Database Security and Privacy |
+| **Foundations** | 1-4 | Introduction, why databases matter, Relational Model, ER Modeling, Normalization, loading data |
+| **SQL in Practice** | 5-8 | SQL Basics, DDL, Advanced SQL, window functions, views, triggers, performance tuning |
+| **Applications** | 9-12 | Cloud DBs, Python and Flask, planning a web application, NoSQL, vector databases, business intelligence |
+| **Databases and Society** | 13-14 | Equity and justice, security, and privacy |
 
 ```{note}
 This course starts slowly and gradually increases pace. If you have previous database experience, the first modules may be review—use this time to experiment beyond the assignments!
+```
+
+## This Book Is Your Required Reading
+
+Everything you need to complete the exercises and assignments is in this book. Each module page ends with **Optional Readings** from other textbooks and the web; read them if you want another explanation or want to go deeper, but you are not required to.
+
+Not sure which chapters an assignment depends on? See the [Assignment Guide](appendices/assignment-guide.md).
+
+```{admonition} Data & Society
+:class: seealso
+Throughout the book, boxes like this one connect the technical material to the people the data describes. Module 13 brings these threads together.
 ```
 
 ## How to Use This Book
@@ -66,8 +88,7 @@ This interactive textbook combines:
 You have several options for running the interactive notebooks:
 
 1. **Google Colab** (Recommended for beginners): Click the rocket icon → "Colab" on any notebook page
-2. **Binder**: Launch a free cloud environment with all dependencies pre-installed
-3. **Local Installation**: Install PostgreSQL and Jupyter on your own machine
+2. **Local Installation**: Install PostgreSQL and Jupyter on your own machine
 
 ## Required Software
 
@@ -79,23 +100,20 @@ Throughout this course, you'll use:
 - **Python** (later modules) - For web integration
 
 ```{seealso}
-See [Setting Up Your Environment](chapters/00-setup.md) for detailed installation instructions.
+See [Setting Up PostgreSQL](chapters/module01/setup-postgresql.md) and [Setting Up DBeaver](chapters/module01/setup-dbeaver.md) for detailed installation instructions.
 ```
 
 ## Sample Data
 
 We'll work with several datasets throughout the course, including:
 
-- **Coffee Shop Database** - Transactions, customers, products, and staff from a multi-location coffee chain
-- **Company Database** - Employees, projects, and departments for learning JOINs
-- **Social Media Data** - Tweet data for real-world data modeling exercises
+- **Prairie Lakes Public Library** (our running example) - branches, patrons, items, loans, holds, programs, and public computer sessions. You build, query, tune, and audit this database across the whole course. See [The Course Database](chapters/module01/course-database.md).
+- **Coffee Shop Database** - Transactions, customers, products, and staff from a multi-location coffee chain, used for business intelligence
+- **Real public datasets** - San Francisco Public Library usage (Assignment 1), Goodreads books (Exercise 4), and others you choose yourself
 
 ## Let's Get Started!
 
-Ready to begin your database journey? Head to [Setting Up Your Environment](chapters/00-setup.md) to set up your environment, or jump straight to [Introduction to Databases](chapters/01-intro-databases.md) if you're already set up.
-
-```{tableofcontents}
-```
+Ready to begin? Start with the [Module 1 Overview](chapters/module01/overview.md).
 
 ---
 

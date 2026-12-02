@@ -1,203 +1,196 @@
 # Keys and Constraints
 
-## Why Keys Matter
+## Why keys matter
 
 In a relational database, **keys** are how we:
-- Uniquely identify each row
-- Connect tables together
-- Enforce data integrity
 
-Without keys, we'd have no reliable way to find specific records or maintain relationships between tables.
+- uniquely identify each row,
+- connect tables to each other, and
+- protect the data's integrity.
 
----
+Without keys, there's no reliable way to say "*this* patron" or "the branch that owns *this* copy."
 
-## Types of Keys
+The examples use the Prairie Lakes Public Library database from [The Course Database](../module01/course-database.md).
 
-### Primary Key
+## Types of keys
+
+### Primary key
 
 A **primary key** uniquely identifies each row in a table.
 
-**Rules for Primary Keys:**
-- Must be unique for every row
-- Cannot be NULL
-- Should rarely (ideally never) change
-- One primary key per table
+**Rules for primary keys:**
 
-**Example:**
+- unique for every row;
+- never `NULL`;
+- rarely, ideally never, changes;
+- one per table (though it may span several columns).
 
-| **employee_id** | first_name | last_name | department |
-|-----------------|------------|-----------|------------|
-| 101 | Alice | Johnson | Sales |
-| 102 | Bob | Smith | Marketing |
-| 103 | Carol | Williams | Sales |
+The `branches` table:
 
-Here, `employee_id` is the primary key—each employee has a unique ID.
+| **branch_id** | name | public_computers |
+|---:|---|---:|
+| 1 | Central Library | 60 |
+| 2 | Northfield Branch | 16 |
+| 6 | Southside Branch | 26 |
 
 ```sql
-CREATE TABLE employees (
-    employee_id INTEGER PRIMARY KEY,
-    first_name VARCHAR(50),
-    last_name VARCHAR(50),
-    department VARCHAR(50)
+-- (simplified; the full definition is in schema.sql)
+CREATE TABLE branches (
+    branch_id         INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name              VARCHAR(80) NOT NULL UNIQUE,
+    public_computers  SMALLINT    NOT NULL
 );
 ```
 
-### Foreign Key
+### Foreign key
 
-A **foreign key** creates a link between two tables. It references the primary key of another table.
+A **foreign key** links a row to a row in another table by storing that row's primary key.
 
-**Example:**
+**branches**
 
-**Departments Table:**
-| **dept_id** | dept_name | manager_id |
-|-------------|-----------|------------|
-| 1 | Sales | 101 |
-| 2 | Marketing | 102 |
+| **branch_id** | name |
+|---:|---|
+| 1 | Central Library |
+| 6 | Southside Branch |
 
-**Employees Table:**
-| employee_id | first_name | **dept_id** |
-|-------------|------------|-------------|
-| 101 | Alice | 1 |
-| 102 | Bob | 2 |
-| 103 | Carol | 1 |
+**items**
 
-The `dept_id` in Employees is a **foreign key** referencing Departments.
+| item_id | barcode | **branch_id** |
+|---:|---|---:|
+| 101 | 30000000000101 | 1 |
+| 102 | 30000000000102 | 6 |
+| 103 | 30000000000103 | 6 |
+
+`items.branch_id` is a foreign key referencing `branches.branch_id`: it says which branch owns each copy.
 
 ```sql
-CREATE TABLE employees (
-    employee_id INTEGER PRIMARY KEY,
-    first_name VARCHAR(50),
-    dept_id INTEGER REFERENCES departments(dept_id)
+-- (simplified; the full definition is in schema.sql)
+CREATE TABLE items (
+    item_id    INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    barcode    VARCHAR(14) NOT NULL UNIQUE,
+    branch_id  INTEGER NOT NULL REFERENCES branches (branch_id)
 );
 ```
 
-### Candidate Key
+### Candidate keys
 
-A **candidate key** is any column (or combination) that *could* be a primary key—it's unique and not null.
+A **candidate key** is any column, or set of columns, that *could* serve as the primary key: unique and never null. In `patrons`, both `patron_id` and `card_number` are candidate keys. We chose `patron_id` as the primary key and made `card_number` `UNIQUE`, because cards get lost and replaced, and a primary key shouldn't change.
 
-**Example:**
-In a Students table, both `student_id` and `email` might be unique. Both are candidate keys, but we choose one as the primary key.
+### Composite keys
 
-### Composite Key
+A **composite key** uses several columns together. Junction tables (also called bridge tables), which represent many-to-many relationships, almost always have one.
 
-A **composite key** uses multiple columns together as the primary key.
+A title can have several subjects, and a subject applies to many titles. `title_subjects` links them:
 
-**Example:** Order Items
+| **title_id** | **subject_id** |
+|---:|---:|
+| 14 | 3 |
+| 14 | 11 |
+| 15 | 3 |
 
-| **order_id** | **product_id** | quantity | price |
-|--------------|----------------|----------|-------|
-| 1001 | 50 | 2 | 19.99 |
-| 1001 | 51 | 1 | 29.99 |
-| 1002 | 50 | 3 | 19.99 |
-
-Neither `order_id` nor `product_id` alone is unique, but together they form a composite primary key.
+Neither column is unique on its own, but the **pair** is: a title can't have the same subject twice.
 
 ```sql
-CREATE TABLE order_items (
-    order_id INTEGER,
-    product_id INTEGER,
-    quantity INTEGER,
-    price DECIMAL(10,2),
-    PRIMARY KEY (order_id, product_id)
+-- (simplified; the full definition is in schema.sql)
+CREATE TABLE title_subjects (
+    title_id   INTEGER NOT NULL REFERENCES titles (title_id),
+    subject_id INTEGER NOT NULL REFERENCES subjects (subject_id),
+    PRIMARY KEY (title_id, subject_id)
 );
 ```
 
-### Natural vs. Surrogate Keys
-
-**Natural Key:** Uses existing, meaningful data
-- Email address, Social Security Number, ISBN
-- Pro: Already exists, meaningful
-- Con: May change, privacy concerns
-
-**Surrogate Key:** System-generated identifier
-- Auto-incrementing ID, UUID
-- Pro: Never changes, no meaning to leak
-- Con: Extra column, no inherent meaning
-
-```{tip}
-Most database designers prefer **surrogate keys** (like auto-incrementing IDs) for primary keys because they never need to change.
+```{important}
+**Junction tables: put a composite primary key on both foreign key columns, and make both `NOT NULL`.** A junction table with its own `id` column and no constraint on the pair will happily store the same link twice, and every count you run afterward will be wrong. (A primary key implies `NOT NULL`, but writing it out makes your intent clear.)
 ```
 
----
+### Natural vs. surrogate keys
 
-## Integrity Constraints
+| | **Natural key** | **Surrogate key** |
+|---|---|---|
+| What it is | Real-world data that happens to be unique: ISBN, email, card number | A generated value with no meaning: 1, 2, 3... or a UUID |
+| Pros | Already exists; meaningful to people | Never needs to change; reveals nothing |
+| Cons | Can change (people change emails); may be missing (DVDs have no ISBN); may expose private information | An extra column; meaningless to people |
 
-Constraints are rules that enforce data quality.
+PLPL uses surrogate primary keys everywhere and keeps natural keys as `UNIQUE` columns (`card_number`, `barcode`, `isbn13`). That's the most common pattern, and a good default.
 
-### Entity Integrity
+```{warning}
+Never use a Social Security number or other government ID as a key. It's sensitive, it's a target for theft, and many people don't have one. If you don't need it, don't collect it at all (Module 14).
+```
 
-**Rule:** Primary key values must be unique and not null.
+## Integrity rules
 
-This ensures every row can be uniquely identified.
+### Entity integrity
 
-### Referential Integrity
+Every primary key value is unique and not null, so every row can be identified.
 
-**Rule:** Foreign key values must match an existing primary key (or be null).
+### Referential integrity
 
-This ensures relationships are valid—you can't assign an employee to a department that doesn't exist.
+Every foreign key value matches an existing primary key (or is `NULL`, if allowed). You can't record a loan for patron 99999 if there's no patron 99999.
 
-**What happens when you delete a referenced row?**
+```sql
+-- Fails: there's no branch 42
+INSERT INTO library.items (title_id, branch_id, barcode, acquired_on)
+VALUES (1, 42, '39999999999999', '2026-11-30');
+-- ERROR:  insert or update on table "items" violates foreign key constraint "items_branch_id_fkey"
+```
+
+What should happen if someone deletes a branch that items still refer to? You decide when you create the foreign key:
 
 | Option | Behavior |
 |--------|----------|
-| `RESTRICT` | Prevent deletion if referenced |
-| `CASCADE` | Delete related rows too |
-| `SET NULL` | Set foreign key to NULL |
-| `SET DEFAULT` | Set to default value |
+| `NO ACTION` / `RESTRICT` (default) | Refuse the delete |
+| `CASCADE` | Delete the referring rows too |
+| `SET NULL` | Set the foreign key to `NULL` |
+| `SET DEFAULT` | Set it to its default value |
+
+For PLPL, refusing is right: you shouldn't be able to delete a branch while it still owns 900 items. Details are in [Create, Alter, Drop](../module06/create-alter-drop.md).
+
+### Domain integrity
+
+Every value fits its column's **domain**: the data type plus any rules.
 
 ```sql
-CREATE TABLE employees (
-    employee_id INTEGER PRIMARY KEY,
-    dept_id INTEGER REFERENCES departments(dept_id)
-        ON DELETE SET NULL
-        ON UPDATE CASCADE
+CREATE TABLE loans_demo (
+    loan_id      INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    renewals     SMALLINT    NOT NULL DEFAULT 0 CHECK (renewals BETWEEN 0 AND 3),
+    due_on       DATE        NOT NULL,
+    returned_at  TIMESTAMPTZ
 );
 ```
-
-### Domain Constraints
-
-**Rule:** Column values must be within the defined domain (data type and restrictions).
-
-Examples:
-- `age INTEGER CHECK (age >= 0 AND age <= 150)`
-- `email VARCHAR(100) NOT NULL`
-- `status VARCHAR(20) CHECK (status IN ('active', 'inactive', 'pending'))`
-
-### Other Constraints
 
 | Constraint | Purpose |
 |------------|---------|
-| `NOT NULL` | Value required |
-| `UNIQUE` | No duplicates allowed |
-| `CHECK` | Custom validation rule |
-| `DEFAULT` | Automatic value if not provided |
-
-```sql
-CREATE TABLE products (
-    product_id SERIAL PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    sku VARCHAR(50) UNIQUE,
-    price DECIMAL(10,2) CHECK (price > 0),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
-
----
+| `NOT NULL` | A value is required |
+| `UNIQUE` | No duplicates |
+| `CHECK` | A custom rule |
+| `DEFAULT` | A value used when none is given |
 
 ## Summary
 
-| Key Type | Purpose |
+| Key type | Purpose |
 |----------|---------|
-| Primary Key | Uniquely identifies each row |
-| Foreign Key | Links to another table |
-| Candidate Key | Could be a primary key |
-| Composite Key | Multiple columns as key |
+| Primary key | Uniquely identifies each row |
+| Foreign key | Links to a row in another table |
+| Candidate key | Could serve as the primary key |
+| Composite key | Several columns together as the key; standard for junction tables |
+| Natural / surrogate | Real-world value vs. generated value |
 
-| Constraint | Purpose |
+| Integrity rule | Guarantees |
 |------------|---------|
-| Entity Integrity | PKs are unique and not null |
-| Referential Integrity | FKs reference valid PKs |
-| Domain Constraints | Values within allowed range |
+| Entity | Every row can be identified |
+| Referential | Every link points to something real |
+| Domain | Every value is the right kind |
+
+```{admonition} Data & Society
+:class: seealso
+Choosing a natural key is a claim that everyone *has* that value. Make email the patron key, and people without email can't get a card. Make a government ID the key, and people without one, or who are afraid to share it, are shut out. A surrogate key makes no assumptions about the person.
+```
+
+## Optional Readings
+
+- Watt, A. (2014). *Database design* (2nd ed.), Chapter 8, "The Entity Relationship Data Model," and Chapter 9, "Integrity Rules and Constraints." BCcampus. [opentextbc.ca/dbdesign01](https://opentextbc.ca/dbdesign01/)
+- Rob & Coronel, *Database Systems*, Chapter 3, "The Relational Database Model" (on Canvas)
+- Silberschatz, Korth, & Sudarshan, *Database System Concepts* (7th ed.), Chapter 2 (on Canvas)
 
 ---
 

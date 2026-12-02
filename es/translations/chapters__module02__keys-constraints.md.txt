@@ -1,0 +1,198 @@
+### 1 c6642eef
+# Claves y restricciones
+
+### 2 a08b93b7
+## Por qué importan las claves
+
+### 3 cc574b17
+En una base de datos relacional, las **claves** (*keys*) son la manera de:
+
+### 4 b57e38d4
+- identificar de forma única cada fila,
+- conectar las tablas entre sí, y
+- proteger la integridad de los datos.
+
+### 5 04c1f309
+Sin claves, no hay una forma confiable de decir "*este* usuario" o "la sucursal a la que pertenece *este* ejemplar".
+
+### 6 5c5e22a4
+Los ejemplos usan la base de datos de la Biblioteca Pública Prairie Lakes de [La base de datos del curso](../module01/course-database.md).
+
+### 7 3c06eef7
+## Tipos de claves
+
+### 8 e9bff0b1
+### Clave primaria
+
+### 9 d216ce05
+Una **clave primaria** (*primary key*) identifica de forma única cada fila de una tabla.
+
+### 10 aeac1c3a
+**Reglas para las claves primarias:**
+
+### 11 c252df35
+- es única para cada fila;
+- nunca es `NULL`;
+- cambia rara vez, idealmente nunca;
+- hay una por tabla (aunque puede abarcar varias columnas).
+
+### 12 1350c208
+La tabla `branches`:
+
+### 13 71e04704
+| **branch_id** | name | public_computers |
+|---:|---|---:|
+| 1 | Central Library | 60 |
+| 2 | Northfield Branch | 16 |
+| 6 | Southside Branch | 26 |
+
+### 14 46e8b6c3
+(simplificado; la definición completa está en schema.sql)
+
+### 15 a0b89fdf
+### Clave foránea
+
+### 16 c2741b78
+Una **clave foránea** (*foreign key*) vincula una fila con una fila de otra tabla guardando la clave primaria de esa fila.
+
+### 17 f62ce089
+**branches**
+
+### 18 c010af34
+| **branch_id** | name |
+|---:|---|
+| 1 | Central Library |
+| 6 | Southside Branch |
+
+### 19 c6955c4e
+**items**
+
+### 20 617ce85d
+| item_id | barcode | **branch_id** |
+|---:|---|---:|
+| 101 | 30000000000101 | 1 |
+| 102 | 30000000000102 | 6 |
+| 103 | 30000000000103 | 6 |
+
+### 21 a77864fd
+`items.branch_id` es una clave foránea que hace referencia a `branches.branch_id`: indica qué sucursal posee cada ejemplar.
+
+### 23 137c2fc6
+### Claves candidatas
+
+### 24 793c0db8
+Una **clave candidata** es cualquier columna, o conjunto de columnas, que *podría* servir como clave primaria: única y nunca nula. En `patrons`, tanto `patron_id` como `card_number` son claves candidatas. Elegimos `patron_id` como clave primaria e hicimos `card_number` `UNIQUE`, porque las tarjetas se pierden y se reponen, y una clave primaria no debería cambiar.
+
+### 25 b4d8f4f8
+### Claves compuestas
+
+### 26 0e90b539
+Una **clave compuesta** usa varias columnas juntas. Las tablas de unión (también llamadas tablas puente), que representan relaciones de muchos a muchos, casi siempre tienen una.
+
+### 27 3bcb57cf
+Un título puede tener varias materias, y una materia se aplica a muchos títulos. `title_subjects` los vincula:
+
+### 28 36453d76
+| **title_id** | **subject_id** |
+|---:|---:|
+| 14 | 3 |
+| 14 | 11 |
+| 15 | 3 |
+
+### 29 7abc845d
+Ninguna de las dos columnas es única por sí sola, pero el **par** sí lo es: un título no puede tener la misma materia dos veces.
+
+### 31 38b072d6
+**Tablas de unión: pon una clave primaria compuesta sobre las dos columnas de clave foránea y haz que ambas sean `NOT NULL`.** Una tabla de unión con su propia columna `id` y sin restricción sobre el par guardará tranquilamente el mismo vínculo dos veces, y todos los conteos que hagas después estarán mal. (Una clave primaria implica `NOT NULL`, pero escribirlo deja clara tu intención).
+
+### 32 833714f6
+### Claves naturales frente a claves sustitutas
+
+### 33 b2cfbb96
+| | **Clave natural** | **Clave sustituta** |
+|---|---|---|
+| Qué es | Datos del mundo real que resultan ser únicos: ISBN, correo electrónico, número de tarjeta | Un valor generado sin significado: 1, 2, 3... o un UUID |
+| Ventajas | Ya existe; tiene significado para las personas | Nunca necesita cambiar; no revela nada |
+| Desventajas | Puede cambiar (la gente cambia de correo); puede faltar (los DVD no tienen ISBN); puede exponer información privada | Una columna más; no significa nada para las personas |
+
+### 34 fd834895
+La PLPL usa claves primarias sustitutas en todas partes y conserva las claves naturales como columnas `UNIQUE` (`card_number`, `barcode`, `isbn13`). Es el patrón más común y un buen punto de partida.
+
+### 35 08753494
+Nunca uses un número de Seguro Social (SSN) ni otra identificación oficial como clave. Es información sensible, es blanco de robos y mucha gente no la tiene. Si no la necesitas, no la recojas en absoluto (módulo 14).
+
+### 36 fa458fce
+## Reglas de integridad
+
+### 37 323184c3
+### Integridad de entidad
+
+### 38 99d0d78e
+Cada valor de clave primaria es único y no nulo, así que cada fila se puede identificar.
+
+### 39 8aacdf83
+### Integridad referencial
+
+### 40 bfd12c16
+Cada valor de clave foránea coincide con una clave primaria existente (o es `NULL`, si se permite). No puedes registrar un préstamo para el usuario 99999 si no existe el usuario 99999.
+
+### 41 900e552e
+Falla: no existe la sucursal 42
+
+### 42 5fb6a94e
+ERROR:  insert or update on table "items" violates foreign key constraint "items_branch_id_fkey"
+
+### 43 70105a37
+¿Qué debería pasar si alguien elimina una sucursal a la que todavía hacen referencia algunos ejemplares? Lo decides cuando creas la clave foránea:
+
+### 44 007cf51e
+| Opción | Comportamiento |
+|--------|----------|
+| `NO ACTION` / `RESTRICT` (predeterminada) | Rechaza la eliminación |
+| `CASCADE` | Elimina también las filas que hacen referencia |
+| `SET NULL` | Pone la clave foránea en `NULL` |
+| `SET DEFAULT` | La pone en su valor predeterminado |
+
+### 45 ab71661c
+Para la PLPL, rechazar es lo correcto: no deberías poder eliminar una sucursal mientras todavía posee 900 ejemplares. Los detalles están en [Crear, modificar y eliminar](../module06/create-alter-drop.md).
+
+### 46 55ed86b4
+### Integridad de dominio
+
+### 47 689ebde4
+Cada valor se ajusta al **dominio** de su columna: el tipo de datos más las reglas que tenga.
+
+### 48 53e8c4dd
+| Restricción | Propósito |
+|------------|---------|
+| `NOT NULL` | El valor es obligatorio |
+| `UNIQUE` | No se permiten duplicados |
+| `CHECK` | Una regla personalizada |
+| `DEFAULT` | Un valor que se usa cuando no se proporciona ninguno |
+
+### 50 9d7ebe9a
+| Tipo de clave | Propósito |
+|----------|---------|
+| Clave primaria | Identifica de forma única cada fila |
+| Clave foránea | Vincula con una fila de otra tabla |
+| Clave candidata | Podría servir como clave primaria |
+| Clave compuesta | Varias columnas juntas forman la clave; lo habitual en las tablas de unión |
+| Natural / sustituta | Valor del mundo real frente a valor generado |
+
+### 51 07639b1a
+| Regla de integridad | Garantiza |
+|------------|---------|
+| De entidad | Cada fila se puede identificar |
+| Referencial | Cada vínculo apunta a algo que existe |
+| De dominio | Cada valor es del tipo correcto |
+
+### 53 ebba13d7
+Elegir una clave natural es afirmar que todo el mundo *tiene* ese valor. Si haces del correo electrónico la clave de los usuarios, las personas sin correo no pueden obtener una tarjeta. Si la clave es una identificación oficial, quedan fuera las personas que no la tienen o que temen compartirla. Una clave sustituta no hace suposiciones sobre la persona.
+
+### 55 39fe0f4c
+- Watt, A. (2014). *Database design* (2.ª ed.), capítulo 8, "The Entity Relationship Data Model", y capítulo 9, "Integrity Rules and Constraints". BCcampus. [opentextbc.ca/dbdesign01](https://opentextbc.ca/dbdesign01/) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 3, "The Relational Database Model" (en Canvas)
+- Silberschatz, Korth y Sudarshan, *Database System Concepts* (7.ª ed.), capítulo 2 (en Canvas)
+
+### 56 92c0ce1a
+**Siguiente módulo:** [Modelado de datos y bases de datos](../module03/overview.md)

@@ -259,6 +259,16 @@ Determinants that aren't superkeys? ─Yes→ Fix for BCNF
      Done! ✓
 ```
 
+```{admonition} Data & Society
+:class: seealso
+In [Module 13](../module13/databases-justice.md) you'll see the payoff of 3NF in a real controversy: because PLPL stores subject headings once, in their own table, replacing an outdated or harmful heading is a one-row change that every linked title picks up immediately. In a denormalized catalog, the same change means editing thousands of records, and some always get missed.
+```
+
+## Optional Readings
+
+- Gomede, E. (2023, Nov 30). Understanding database normalization: From first to sixth normal forms. *Medium.* (On Canvas.)
+- Silberschatz, Korth, & Sudarshan, *Database System Concepts* (7th ed.), Chapter 7, "Relational Database Design" (on Canvas)
+
 ---
 
-**Next Module:** [SQL Statements](../module05/overview.md)
+**Next:** [Loading, Cleaning, and Exporting Data](loading-data.md)

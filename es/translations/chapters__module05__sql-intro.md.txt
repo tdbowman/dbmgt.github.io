@@ -1,0 +1,205 @@
+### 1 a2118356
+# Introducción a SQL
+
+### 2 8a129990
+## ¿Qué es SQL?
+
+### 3 5fb681b8
+**SQL (*Structured Query Language*, lenguaje de consulta estructurado)** es el lenguaje estándar para trabajar con bases de datos relacionales. En inglés se pronuncia "sequel" o "S-Q-L"; en español es común decir "ese-cu-ele". Todas las formas son válidas.
+
+### 4 b0c6a4cc
+Con SQL puedes:
+
+### 5 5b9aadd0
+- **Recuperar** datos (consultas)
+- **Insertar, actualizar y eliminar** datos
+- **Crear y modificar** las estructuras de la base de datos
+- **Controlar** quién puede ver y cambiar qué
+
+### 6 526a68bc
+## Un poco de historia
+
+### 7 96fe49a8
+| Año | Hito |
+|------|-----------|
+| 1970 | E. F. Codd propone el modelo relacional en IBM |
+| 1974 | Investigadores de IBM crean SEQUEL, que se convierte en SQL |
+| 1979 | Oracle lanza la primera base de datos SQL comercial |
+| 1986 | SQL se convierte en un estándar ANSI (ISO lo adopta en 1987) |
+| 1996 | PostgreSQL recibe su nombre; desciende del proyecto POSTGRES de Berkeley (1986) |
+| Hoy | SQL sigue siendo el lenguaje de datos más usado, más de 50 años después |
+
+### 8 4770eeab
+## Categorías de comandos de SQL
+
+### 9 71c47f5d
+| Categoría | Propósito | Comandos |
+|---|---|---|
+| **DDL**: lenguaje de definición de datos (*Data Definition Language*) | Definir la estructura | `CREATE`, `ALTER`, `DROP`, `TRUNCATE` |
+| **DML**: lenguaje de manipulación de datos (*Data Manipulation Language*) | Trabajar con los datos | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
+| **DCL**: lenguaje de control de datos (*Data Control Language*) | Controlar el acceso | `GRANT`, `REVOKE` |
+| **TCL**: lenguaje de control de transacciones (*Transaction Control Language*) | Agrupar cambios | `BEGIN`, `COMMIT`, `ROLLBACK` |
+
+### 10 f7693693
+A los cuatro comandos DML se les suele llamar **CRUD**, por sus siglas en inglés: **C**reate (crear, `INSERT`), **R**ead (leer, `SELECT`), **U**pdate (actualizar, `UPDATE`), **D**elete (eliminar, `DELETE`). Casi todas las aplicaciones, desde un catálogo de biblioteca hasta Canvas, son CRUD por dentro.
+
+### 11 5d712904
+## SQL es declarativo
+
+### 12 4ee02b9d
+SQL es **declarativo**: describes *qué* quieres, no *cómo* obtenerlo.
+
+### 13 29303599
+**Imperativo (Python):** tú escribes el ciclo.
+
+### 14 1a978cad
+**Declarativo (SQL):** tú describes el resultado.
+
+### 15 18f1dc1a
+El **planificador de consultas** (*query planner*) de PostgreSQL decide cómo encontrar esas filas: si leer toda la tabla, usar un índice, etc. (En el módulo 8 aprenderás a ver sus decisiones).
+
+### 16 7bef7b19
+## Fundamentos de la sintaxis
+
+### 17 fc3535e1
+Todos los ejemplos usan la base de datos del curso (consulta [La base de datos del curso](../module01/course-database.md)):
+
+### 18 46f348a8
+**Las palabras clave no distinguen entre mayúsculas y minúsculas.** Estas consultas son idénticas:
+
+### 19 b007791a
+La convención habitual, que usa este libro, es escribir las palabras clave en MAYÚSCULAS y los nombres de tablas y columnas en minúsculas_con_guiones_bajos.
+
+### 20 924c108b
+**Las sentencias terminan en punto y coma.** En DBeaver, Ctrl+Enter ejecuta la sentencia donde está el cursor; Alt+X ejecuta todo el script.
+
+### 21 deb05c7d
+Los **comentarios** le explican tu intención a la siguiente persona que lea el código, que muchas veces eres tú mismo un mes después:
+
+### 22 2261a32c
+Un comentario de una línea
+
+### 23 a8f9179b
+un comentario al final de una línea
+
+### 24 012ad553
+**Los espacios en blanco no importan**, así que úsalos para que las consultas se lean bien:
+
+### 25 787220e4
+**El texto va entre comillas simples; los nombres pueden ir entre comillas dobles.** `'Southside Branch'` es un valor de texto. `"Branch Name"` es un identificador (el nombre de una columna o tabla), que solo se necesita si el nombre tiene espacios o mayúsculas. Confundirlas es uno de los errores más comunes de quienes empiezan.
+
+### 26 131e7c11
+## CRUD en cuatro sentencias
+
+### 27 7d1ed036
+La mejor manera de aprenderlas es probarlas en una tabla propia. Crea un esquema de práctica para no cambiar los datos de la biblioteca:
+
+### 28 9a2bf1f2
+`GENERATED ALWAYS AS IDENTITY` le dice a PostgreSQL que numere las filas por ti: 1, 2, 3, etc. Aprenderás más en [Fundamentos del DDL](../module06/ddl-basics.md).
+
+### 29 c17546ef
+### Crear: `INSERT`
+
+### 30 76e5f92e
+Una fila; enumera las columnas a las que les das valor
+
+### 31 5c34b146
+Varias filas en una sola sentencia (más rápido que de una en una)
+
+### 32 d0dfdc00
+RETURNING te muestra lo que se acaba de crear, incluido el nuevo id
+
+### 33 186c5400
+Fíjate en las dos comillas simples de `D''Ignazio`: así se pone un apóstrofo dentro de un valor de texto.
+
+### 34 bcf7ffa9
+### Leer: `SELECT`
+
+### 35 da8aecd2
+El siguiente capítulo, [Sentencias SELECT](select-statements.md), trata `SELECT` a fondo.
+
+### 36 92da30f8
+### Actualizar: `UPDATE`
+
+### 37 c5b57a46
+Cambiar una fila: identifícala por su clave primaria
+
+### 38 9c440155
+Cambiar varias filas a la vez
+
+### 39 06d19f38
+### Eliminar: `DELETE`
+
+### 40 85477938
+Eliminar una fila
+
+### 41 cec24e4b
+Eliminar varias filas
+
+### 42 a9d4c539
+**`UPDATE` y `DELETE` sin `WHERE` cambian todas las filas de la tabla.** `DELETE FROM reading_list;` la vacía sin pedir confirmación. Dos hábitos evitan desastres:
+
+### 43 b82fb495
+1. **Escribe primero el `WHERE`, como un `SELECT`.** Ejecuta `SELECT * FROM reading_list WHERE finished = true;`, comprueba que las filas sean las que quieres y después cambia `SELECT *` por `DELETE`.
+2. **Usa una transacción** cuando no estés seguro: `BEGIN;`, ejecuta el cambio, revisa el resultado y luego `COMMIT;` para conservarlo o `ROLLBACK;` para deshacerlo. (Más en [Transacciones](../module08/transactions.md)).
+
+### 44 3f8940a6
+## Explorar una base de datos
+
+### 45 e8a5e0d7
+En **psql**:
+
+### 46 aa1b2d5f
+| Comando | Muestra |
+|---|---|
+| `\dn` | Los esquemas |
+| `\dt library.*` | Las tablas del esquema `library` |
+| `\d library.loans` | Las columnas, tipos, claves e índices de una tabla |
+
+### 47 6255030d
+Son comandos de psql, no SQL, así que no funcionan en DBeaver. En DBeaver, despliega el Database Navigator, o haz doble clic en una tabla y abre sus pestañas **Properties** y **ER Diagram**. En cualquier herramienta funciona este SQL:
+
+### 48 05d2d7b2
+Columnas de la tabla loans
+
+### 49 905e21ba
+## Buenas prácticas
+
+### 50 3ea0a214
+1. **Usa nombres con significado**: `checked_out_at`, no `cdt` ni `x1`.
+2. **Sé coherente**: palabras clave en MAYÚSCULAS, nombres en minúsculas_con_guiones_bajos.
+3. **Una cláusula por línea** en todo lo que ocupe más de una línea.
+4. **Comenta el porqué**, no el qué: `-- excluir los libros electrónicos, que no pueden tener retraso`.
+5. **Usa alias de tabla** al combinar tablas: `FROM loans AS l JOIN patrons AS p ON ...`.
+6. **Ejecuta todo tu script de principio a fin en una base de datos nueva** antes de entregarlo.
+
+### 51 2c8819d8
+## Errores comunes
+
+### 52 6e8a5bc7
+| Error | Causa habitual | Solución |
+|-------|-------|-----|
+| `relation "loans" does not exist` | Nombre de tabla mal escrito o esquema equivocado | `SET search_path TO library;` o escribe `library.loans` |
+| `column "Southside Branch" does not exist` | Texto entre comillas dobles | Usa comillas simples para los valores |
+| `syntax error at or near ...` | Falta una coma o un paréntesis justo *antes* del lugar que se indica | Revisa la línea de arriba |
+| `null value in column ... violates not-null constraint` | Se omitió una columna obligatoria | Proporciona un valor o revisa el valor predeterminado de la columna |
+| `duplicate key value violates unique constraint` | Ya existe un valor que debe ser único | Compruébalo antes con un `SELECT` o usa `ON CONFLICT` |
+| `permission denied` | Tu usuario no puede hacer eso | Consulta el módulo 14 |
+
+### 54 9c4c6810
+1. Clasifica cada uno como DDL, DML, DCL o TCL: `ALTER TABLE`, `INSERT`, `ROLLBACK`, `GRANT`, `TRUNCATE`.
+2. Escribe un `INSERT` que agregue tres libros a `reading_list` en una sola sentencia.
+3. Escribe el `SELECT` que ejecutarías antes de `DELETE FROM reading_list WHERE author IS NULL;`. ¿Por qué?
+4. ¿Qué agrega `RETURNING` y cuándo lo necesitaría una aplicación?
+
+### 56 07bb332b
+`DELETE` quita una fila de la tabla, pero no necesariamente del mundo: los respaldos, los registros (*logs*), las réplicas y las exportaciones todavía pueden conservarla. Cuando un usuario le pide a una biblioteca que borre su registro, "ejecutamos un `DELETE`" puede no ser toda la verdad. El módulo 14 vuelve a este tema.
+
+### 58 6fe3b099
+- Documentación de PostgreSQL: [The SQL Language: Getting Started](https://www.postgresql.org/docs/current/tutorial-sql.html) y [Data Manipulation](https://www.postgresql.org/docs/current/dml.html) (en inglés)
+- Rob & Coronel, *Database Systems*, capítulo 7, "Introduction to Structured Query Language" (en Canvas)
+- Vidhya, Jeyaram e Ishwarya, *Database Management Systems*, capítulo 4, "SQL Fundamentals" ([ProQuest Ebook Central](https://ebookcentral.proquest.com/lib/dom/detail.action?docID=5248352))
+- W3Schools: [PostgreSQL Tutorial](https://www.w3schools.com/postgresql/postgresql_intro.php) (en inglés)
+
+### 59 520a1a99
+**Siguiente:** [Sentencias SELECT](select-statements.md)
