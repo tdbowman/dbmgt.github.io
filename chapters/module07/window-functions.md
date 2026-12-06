@@ -185,6 +185,15 @@ That's why you can put a window function *around* an aggregate (`sum(count(*)) O
 Rankings and percentages flatten context. Southside handles nearly a quarter of all loans with the smallest collection in the system. A "top branches by circulation" chart would show Southside as a success story; a chart of hold wait times by branch (try it with `avg()` and `rank()` on the `holds` table) shows the same branch under strain. Which number a report leads with is a choice.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI writes rankings and percentages for reports, sometimes with integer division that quietly rounds everything down.
+
+**What you need to know to check them.** How `OVER` works, and why `100.0` and `100` give different answers.
+
+**Try it.** Ask an AI for each branch's share of all loans. Check whether it multiplies by `100` or `100.0`, and whether the shares add up to 100. (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [Tutorial: Window Functions](https://www.postgresql.org/docs/current/tutorial-window.html)

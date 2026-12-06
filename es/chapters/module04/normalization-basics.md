@@ -188,6 +188,15 @@ La clave es entender las ventajas y desventajas:
 Las anomalías de actualización lastiman a personas, no solo a tablas. Si la dirección de un usuario se copia en cada registro de préstamo y se muda, una actualización que no alcance algunas filas hace que los avisos de retraso lleguen a la dirección vieja, el usuario nunca los ve y las multas (y una tarjeta bloqueada) lo siguen. La normalización es una práctica de calidad de los datos, y la calidad de los datos es una cuestión de justicia.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA puede explicar las anomalías y encontrar dependencias, pero solo ve las filas que le muestras.
+
+**Lo que necesitas saber para revisarlas.** Las dependencias funcionales salen de cómo funciona el mundo, no de una muestra. Un patrón en cinco filas no es una regla.
+
+**Pruébalo.** Muéstrale a una IA cinco filas inventadas en las que cada usuario tiene, por casualidad, un solo número de teléfono. ¿Concluye que el teléfono depende del usuario? ¿Es cierto para personas reales? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Watt, A. (2014). *Database design* (2.ª ed.), capítulo 12, "Normalization". [Gratis en línea](https://opentextbc.ca/dbdesign01/chapter/chapter-12-normalization/) (en inglés)

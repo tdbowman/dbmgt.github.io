@@ -37,6 +37,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - Continúa el **Ejercicio 4** y la **Tarea 1**
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+La IA escribe scripts `CREATE TABLE` al instante. Los tipos de datos, las restricciones y las decisiones de `ON DELETE` son donde sus valores por defecto necesitan tu criterio. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

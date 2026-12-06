@@ -173,3 +173,12 @@ Fíjate en que cancelar una reserva *actualiza* un estado en lugar de eliminar l
 - Rob & Coronel, *Database Systems*, capítulo 15, "Database Connectivity and Web Technologies" (en Canvas)
 - Nielsen Norman Group. [User stories](https://www.nngroup.com/articles/user-stories/) y otros artículos sobre la planificación de interfaces centradas en el usuario (en inglés)
 - W3C Web Accessibility Initiative. [Introducción a la accesibilidad web](https://www.w3.org/WAI/fundamentals/accessibility-intro/es)
+
+### 42 5b6ec0bd
+**Qué hacen aquí las herramientas de IA.** La IA redacta historias de usuario, listas de datos, DER y planes de aplicación completos.
+
+### 43 85098dd1
+**Lo que necesitas saber para revisarlas.** La minimización de datos y quiénes son tus usuarios. Los planes hechos con IA tienden a recopilar todo lo que algún día podría servir.
+
+### 44 49f8a7f7
+**Pruébalo.** Pregúntale a una IA qué datos necesita una aplicación de reserva de salas. Tacha cada campo que tus historias de usuario no requieran. ¿Qué riesgo de privacidad eliminaste? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

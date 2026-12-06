@@ -251,6 +251,15 @@ ERROR:  schema "library" does not exist
 
 The `signup_patrons` table has a foreign key to `library.branches`, but we only exported the `practice` schema. The fix is to export every schema your tables depend on (`-n practice -n library`), or to design your assignment database so it's self-contained.
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI writes import and cleaning scripts quickly, including the separate `SELECT DISTINCT` lists that break the connections between columns.
+
+**What you need to know to check them.** Staging tables, cleaning with SQL, the `SELECT DISTINCT` trap, and loads that are safe to run twice.
+
+**Try it.** Ask an AI to load a CSV into normalized tables. Does it keep each row's values together? Is the script safe to run twice? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Check your understanding
 
 1. Why load into a staging table with all-`TEXT` columns instead of straight into your final tables?

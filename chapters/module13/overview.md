@@ -64,6 +64,10 @@ By the end of this module, you will be able to:
 - **Complete** the [Justice Lab](justice-lab.md) and write the one-page memo to the PLPL Board
 - **Discussion**: Bring one form, website, or system you've used that didn't fit you or someone you know. What database design choice was behind it, and how would you change it?
 
+## Foundations First: AI and This Module
+
+AI systems learn from data and act on people. Disaggregation, proxies, and provenance are the questions to ask before trusting them. Each chapter in this module ends with an **AI check**.
+
 ## What's Next?
 
 Module 14 covers security and privacy: protecting the data we've decided to keep, and deciding what not to keep at all.

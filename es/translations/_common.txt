@@ -87,3 +87,9 @@ Cargar la extensión SQL: ¡EJECUTA ESTO PRIMERO!
 
 ### 30 ef340410
 Instalar los paquetes necesarios (una sola vez; después reinicia el kernel)
+
+### 34 c07e8082
+## Primero los fundamentos: la IA y este módulo
+
+### 35 79371b04
+Comprobación de IA

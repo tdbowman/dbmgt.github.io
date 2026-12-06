@@ -169,3 +169,12 @@ Usa estas preguntas cuando diseñes o evalúes cualquier base de datos, incluido
 - Baron, J., & Broadley, S. (Directores). (2019). *Change the subject* [Documental]. Dartmouth Digital Library Program.
 - Golebiewski, M., & boyd, d. (2019). *Data voids: Where missing data can easily be exploited.* Data & Society.
 - McKenzie, P. (2010). *Falsehoods programmers believe about names.* [kalzumeus.com](https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/)
+
+### 45 c4c16eb0
+**Qué hacen aquí las herramientas de IA.** Los sistemas de IA recomiendan, clasifican y resumen datos de personas, y aprenden los sesgos que contienen.
+
+### 46 e014894a
+**Lo que necesitas saber para revisarlas.** La desagregación, las variables sustitutas (*proxies*) y la procedencia de los datos. Son las herramientas para auditar los datos de un sistema de IA, no solo tus propias consultas.
+
+### 47 c1988214
+**Pruébalo.** El proveedor de tu biblioteca ofrece una función de IA "recomendado para ti" entrenada con el historial de préstamos. Con este capítulo, enumera tres cosas que revisarías primero. (No es para trabajos calificados; consulta la política de uso de IA del curso.)

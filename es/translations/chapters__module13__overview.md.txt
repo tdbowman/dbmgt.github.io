@@ -79,3 +79,6 @@ El capítulo termina con una lista completa. Si solo lees una cosa, lee el capí
 
 ### 29 e47a5a07
 Comienza con [Bases de datos, equidad y justicia](databases-justice.md).
+
+### 26 38420766
+Los sistemas de IA aprenden de los datos y actúan sobre las personas. La desagregación, las variables sustitutas y la procedencia son las preguntas que hay que hacer antes de confiar en ellos. Cada capítulo de este módulo termina con una **comprobación de IA**.

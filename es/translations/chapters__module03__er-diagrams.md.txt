@@ -265,3 +265,12 @@ Cada entidad se convierte en una tabla:
 
 ### 61 767ff426
 **Siguiente módulo:** [Normalización](../module04/overview.md)
+
+### 48 5b3eb468
+**Qué hacen aquí las herramientas de IA.** Las herramientas de IA dibujan diagramas ER, a menudo como código Mermaid, que se ven terminados y profesionales.
+
+### 49 8194beb8
+**Lo que necesitas saber para revisarlas.** La cardinalidad y la participación. Un diagrama limpio puede afirmar algo falso sobre el mundo, y los errores de la IA se esconden en las marcas de pata de gallo.
+
+### 50 3568907b
+**Pruébalo.** Pídele a una IA el diagrama de un pequeño sistema de inscripción a eventos. Lee en voz alta cada relación en ambas direcciones. ¿Cuál cambiarías? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

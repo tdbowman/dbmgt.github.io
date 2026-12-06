@@ -35,6 +35,10 @@ Due dates are on Canvas. Everything you need for these is in this book; see the 
 - Begin **Assignment 2**: Planning a Web Interface with PostgreSQL
 - **Weekly Discussion**
 
+## Foundations First: AI and This Module
+
+Cloud services now bundle AI assistants and automatic tuning. Knowing where data goes is how you decide whether to turn them on. Each chapter in this module ends with an **AI check**.
+
 ## Optional Readings
 
 These offer another explanation or more depth. They're not required.

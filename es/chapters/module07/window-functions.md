@@ -185,6 +185,15 @@ Por eso puedes poner una función de ventana *alrededor* de un agregado (`sum(co
 Las clasificaciones y los porcentajes aplanan el contexto. Southside atiende casi la cuarta parte de todos los préstamos con la colección más pequeña del sistema. Una gráfica de "sucursales con más circulación" mostraría a Southside como un caso de éxito; una gráfica de los tiempos de espera de las reservas por sucursal (pruébalo con `avg()` y `rank()` sobre la tabla `holds`) muestra a la misma sucursal bajo presión. Con qué número abre un informe es una decisión.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA escribe clasificaciones y porcentajes para informes, a veces con división entera que redondea todo hacia abajo sin avisar.
+
+**Lo que necesitas saber para revisarlas.** Cómo funciona `OVER`, y por qué `100.0` y `100` dan respuestas distintas.
+
+**Pruébalo.** Pídele a una IA el porcentaje de todos los préstamos que corresponde a cada sucursal. Revisa si multiplica por `100` o por `100.0`, y si los porcentajes suman 100. (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [Tutorial: Window Functions](https://www.postgresql.org/docs/current/tutorial-window.html) (en inglés)

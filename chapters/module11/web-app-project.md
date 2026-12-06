@@ -225,6 +225,15 @@ Your plan should close with what could go wrong. For this app:
 Notice that cancelling a booking *updates* a status instead of deleting the row. That choice keeps useful history (how often are bookings cancelled, and by whom?), and it also keeps personal data longer. Most design decisions in a web app are trade-offs like this one. Name them in your plan, and say why you chose what you did.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI drafts user stories, data lists, ERDs, and whole application plans.
+
+**What you need to know to check them.** Data minimization and who your users are. AI plans tend to collect everything that might be useful someday.
+
+**Try it.** Ask an AI what data a room-booking app needs. Strike every field your user stories don't require. What privacy risk did that remove? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - Rob & Coronel, *Database Systems*, Chapter 15, "Database Connectivity and Web Technologies" (on Canvas)

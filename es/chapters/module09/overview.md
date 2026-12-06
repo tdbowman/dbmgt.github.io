@@ -35,6 +35,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - Comienza la **Tarea 2**: Planificación de una interfaz web con PostgreSQL
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+Los servicios en la nube ya incluyen asistentes de IA y ajuste automático. Saber a dónde van los datos es lo que te permite decidir si activarlos. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

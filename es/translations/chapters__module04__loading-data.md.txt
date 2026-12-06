@@ -217,3 +217,12 @@ Las decisiones de limpieza no son neutrales. Nuestra consulta trata el nombre co
 - Documentación de PostgreSQL: [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
 - Documentación de PostgreSQL: [INSERT ... ON CONFLICT](https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT)
 - Broman, K. W., & Woo, K. H. (2018). Data organization in spreadsheets. *The American Statistician, 72*(1), 2–10.
+
+### 62 674a3743
+**Qué hacen aquí las herramientas de IA.** La IA escribe rápido scripts de importación y limpieza, incluidas las listas separadas con `SELECT DISTINCT` que rompen las conexiones entre columnas.
+
+### 63 0cae047e
+**Lo que necesitas saber para revisarlas.** Las tablas de preparación (*staging*), la limpieza con SQL, la trampa de `SELECT DISTINCT` y las cargas que se pueden ejecutar dos veces sin peligro.
+
+### 64 9db662a5
+**Pruébalo.** Pídele a una IA que cargue un CSV en tablas normalizadas. ¿Mantiene juntos los valores de cada fila? ¿Se puede ejecutar el script dos veces sin peligro? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

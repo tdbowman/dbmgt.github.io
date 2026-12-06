@@ -186,6 +186,15 @@ CREATE TABLE loans_demo (
 Choosing a natural key is a claim that everyone *has* that value. Make email the patron key, and people without email can't get a card. Make a government ID the key, and people without one, or who are afraid to share it, are shut out. A surrogate key makes no assumptions about the person.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI tools propose primary keys without asking, frequently a natural key such as an email address.
+
+**What you need to know to check them.** Keys and integrity rules, and the claim every natural key makes: that everyone has that value.
+
+**Try it.** Ask an AI to design a `patron` table. What did it choose as the primary key, and who would that key leave out? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - Watt, A. (2014). *Database design* (2nd ed.), Chapter 8, "The Entity Relationship Data Model," and Chapter 9, "Integrity Rules and Constraints." BCcampus. [opentextbc.ca/dbdesign01](https://opentextbc.ca/dbdesign01/)

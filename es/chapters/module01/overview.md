@@ -43,6 +43,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - **Ejercicio 1**: Configuración básica de una base de datos PostgreSQL
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+Los asistentes de IA pueden explicar estas ideas y escribir tus pasos de instalación en segundos. Saber qué son una base de datos y un SGBD es lo que te permite juzgar si sus respuestas se ajustan a tu situación. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

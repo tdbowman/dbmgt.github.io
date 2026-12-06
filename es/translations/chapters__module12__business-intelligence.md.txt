@@ -173,3 +173,12 @@ Los tableros moldean las decisiones, y lo que es fácil de medir es lo que se ad
 - Kimball, R., & Ross, M. (2013). *The data warehouse toolkit: The definitive guide to dimensional modeling* (3.ª ed.). Wiley.
 - Documentación de PostgreSQL: [GROUPING SETS, CUBE, and ROLLUP](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS) (en inglés)
 - Rob & Coronel, *Database Systems*, capítulo 13, "Business Intelligence and Data Warehouses" (en Canvas)
+
+### 50 52a04758
+**Qué hacen aquí las herramientas de IA.** Las herramientas de BI ya permiten que cualquiera "le pregunte a los datos" en lenguaje natural y reciba una gráfica.
+
+### 51 2efa3794
+**Lo que necesitas saber para revisarlas.** Los hechos, las dimensiones y lo que realmente cuenta una medida. Una respuesta fluida puede comparar meses con datos faltantes o sucursales que estuvieron cerradas.
+
+### 52 6da36287
+**Pruébalo.** Pregúntale a una IA si la circulación está creciendo, con un resumen mensual de préstamos. ¿Su respuesta toma en cuenta los meses o sucursales sin datos? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

@@ -117,3 +117,6 @@ Las preguntas reales cruzan varias tablas y resumen los datos. Este módulo trat
 
 ### 46 b20252eb
 Comienza con [Combinaciones en SQL (JOIN)](joins.md).
+
+### 44 93a1459d
+Los informes escritos por IA usan `INNER JOIN` y un solo promedio global por defecto. Los tipos de JOIN y la desagregación son la forma de detectar lo que descartan y esconden. Cada capítulo de este módulo termina con una **comprobación de IA**.

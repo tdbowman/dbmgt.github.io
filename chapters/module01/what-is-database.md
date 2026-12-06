@@ -169,3 +169,13 @@ We focus on **relational databases** because:
 ---
 
 **Next:** [Why Databases Matter](why-databases-matter.md)
+
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** An AI assistant will define *database*, *DBMS*, and *schema* fluently, and often blurs them together.
+
+**What you need to know to check them.** The distinctions in this chapter: a database is the data, a DBMS is the software that manages it, and a spreadsheet is neither.
+
+**Try it.** Ask an AI assistant, "Is a spreadsheet a database?" Compare its answer with this chapter's "Problems with File-Based Systems" and "Advantages of DBMS." Where would you push back? (Not for graded work; see the course's AI Use Policy.)
+```
+

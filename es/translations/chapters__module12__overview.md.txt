@@ -34,3 +34,6 @@ Las bases de datos relacionales no son el único tipo. Este módulo repasa las f
 
 ### 18 c4dfeb11
 Comienza con [Introducción a NoSQL](nosql-intro.md).
+
+### 16 3c0ad2c9
+La búsqueda vectorial y la generación aumentada por recuperación son la forma en que los chatbots de IA usan las bases de datos. Una respuesta de IA es tan buena como los datos que la respaldan. Cada capítulo de este módulo termina con una **comprobación de IA**.

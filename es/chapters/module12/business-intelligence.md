@@ -233,6 +233,15 @@ Un buen tablero responde unas cuantas preguntas concretas para un público concr
 Los tableros moldean las decisiones, y lo que es fácil de medir es lo que se administra. Un tablero de circulación cuenta los préstamos, pero no al usuario que pasó tres horas en una computadora pública buscando empleo, ni a la persona que aprende inglés y nunca toma un libro en préstamo. Antes de confiar en un tablero, pregúntate qué *no* mide y a quién deja fuera de lo que cuenta como uso de la biblioteca.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Las herramientas de BI ya permiten que cualquiera "le pregunte a los datos" en lenguaje natural y reciba una gráfica.
+
+**Lo que necesitas saber para revisarlas.** Los hechos, las dimensiones y lo que realmente cuenta una medida. Una respuesta fluida puede comparar meses con datos faltantes o sucursales que estuvieron cerradas.
+
+**Pruébalo.** Pregúntale a una IA si la circulación está creciendo, con un resumen mensual de préstamos. ¿Su respuesta toma en cuenta los meses o sucursales sin datos? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Kimball, R., & Ross, M. (2013). *The data warehouse toolkit: The definitive guide to dimensional modeling* (3.ª ed.). Wiley.

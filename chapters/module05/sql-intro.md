@@ -221,6 +221,15 @@ ORDER BY ordinal_position;
 | `duplicate key value violates unique constraint` | A value that must be unique already exists | Check with a `SELECT` first, or use `ON CONFLICT` |
 | `permission denied` | Your user can't do that | See Module 14 |
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI writes `UPDATE` and `DELETE` statements that run immediately and do exactly what they say.
+
+**What you need to know to check them.** Write the `WHERE` as a `SELECT` first, and wrap risky changes in a transaction. An AI-written `DELETE` deserves the same habit as your own.
+
+**Try it.** Ask an AI to "delete expired patrons." Before running it, turn its `WHERE` into a `SELECT`. Then run the `DELETE` inside `BEGIN` ... `ROLLBACK`. (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Check your understanding
 
 1. Classify each as DDL, DML, DCL, or TCL: `ALTER TABLE`, `INSERT`, `ROLLBACK`, `GRANT`, `TRUNCATE`.

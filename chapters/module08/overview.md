@@ -122,6 +122,10 @@ Due dates are on Canvas. Everything you need for these is in this book; see the 
 - Continue **Exercise 5**
 - **Weekly Discussion**
 
+## Foundations First: AI and This Module
+
+AI recommends indexes, rewrites queries, and writes triggers. `EXPLAIN ANALYZE` and an understanding of transactions are how you prove whether any of it works. Each chapter in this module ends with an **AI check**.
+
 ## Optional Readings
 
 These offer another explanation or more depth. They're not required.

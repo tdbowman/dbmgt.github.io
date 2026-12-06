@@ -79,3 +79,15 @@ This file is for whoever reviews the Spanish edition. It is not part of the publ
 | exercise / assignment | ejercicio / tarea | |
 | discussion (Canvas) | foro de discusión | |
 | personal reflection | reflexión personal | |
+
+## AI terms (added for the "Foundations first" theme)
+
+| English | Español | Notes |
+|---|---|---|
+| AI / AI assistant | IA / asistente de IA | |
+| AI check (box title) | Comprobación de IA | |
+| prompt | instrucción (*prompt*) | English term in parentheses on first use |
+| text-to-SQL | texto a SQL (*text-to-SQL*) | |
+| prompt injection | inyección de instrucciones (*prompt injection*) | |
+| retrieval-augmented generation (RAG) | generación aumentada por recuperación (RAG) | |
+| proxy variable | variable sustituta (*proxy*) | |

@@ -250,6 +250,15 @@ Consulta el apéndice [Informes técnicos](../../appendices/technical-reports.md
 El rendimiento también es una cuestión de equidad. Una búsqueda en el catálogo que tarda ocho segundos con una conexión rápida en casa puede agotar el tiempo de espera en la computadora pública más usada de la biblioteca, o en un teléfono con poca señal, y esos suelen ser los usuarios que no tienen otra opción. "Suficientemente rápido" depende de con quién lo pruebes.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA reescribe consultas lentas y promete que ahora son más rápidas.
+
+**Lo que necesitas saber para revisarlas.** Cómo medir: `EXPLAIN ANALYZE` antes y después, un cambio a la vez. Una afirmación no es evidencia.
+
+**Pruébalo.** Pídele a una IA que acelere una consulta lenta de PLPL. Mide antes y después. ¿Tenía razón, y por cuánto? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) (en inglés)

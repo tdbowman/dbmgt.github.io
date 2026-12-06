@@ -190,3 +190,12 @@ La atomicidad protege a las personas además de a los datos. Un préstamo hecho 
 
 ### 58 5c798f50
 **Siguiente:** [Procedimientos almacenados y funciones](stored-procedures.md)
+
+### 57 c40579ee
+**Qué hacen aquí las herramientas de IA.** Los scripts escritos por IA suelen ejecutar cada sentencia por separado, así que una falla a la mitad deja los datos cambiados a medias.
+
+### 58 b4a20d0a
+**Lo que necesitas saber para revisarlas.** La atomicidad: qué sentencias deben tener éxito o fallar juntas.
+
+### 59 1f066915
+**Pruébalo.** Pídele a una IA el SQL que registra el pago de una multa y desbloquea la credencial del usuario. ¿Están ambos cambios dentro de una sola transacción? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

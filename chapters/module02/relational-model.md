@@ -92,6 +92,15 @@ Because every operation returns a table, you can feed one result into the next. 
 
 Other kinds of databases (document, graph, vector) solve problems relational databases handle poorly; you'll meet them in Module 12. But most of the world's important data, including nearly every library's, still lives in tables.
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** Asked to "make a table for library loans," an AI will produce one quickly, often repeating titles and patron names in every row.
+
+**What you need to know to check them.** One fact, one place. A design that repeats facts will eventually disagree with itself.
+
+**Try it.** Ask an AI to design a table for library loans. Does it store the title or the patron's name in the loans table? What goes wrong when a title is corrected? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Check your understanding
 
 1. In PLPL's `items` table, what is a tuple? An attribute? What's the domain of `status`?

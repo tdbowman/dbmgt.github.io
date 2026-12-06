@@ -109,6 +109,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - Comienza el **Ejercicio 5**: Operaciones avanzadas con tablas en PostgreSQL
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+Los informes escritos por IA usan `INNER JOIN` y un solo promedio global por defecto. Los tipos de JOIN y la desagregación son la forma de detectar lo que descartan y esconden. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

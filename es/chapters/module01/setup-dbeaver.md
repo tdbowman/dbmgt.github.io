@@ -251,3 +251,13 @@ Ya configuraste DBeaver y puedes:
 Ahora que tus herramientas están listas, ¡puedes aprender sobre el modelo relacional de datos en el [módulo 2](../module02/overview.md)!
 
 Pero antes, completa el **Ejercicio 1** en Canvas para practicar lo que aprendiste.
+
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Muchas herramientas de SQL ya ofrecen asistentes de IA que escriben consultas a partir de una descripción de lo que quieres.
+
+**Lo que necesitas saber para revisarlas.** Qué envía ese asistente a un servicio externo: nombres de tablas y columnas, tus consultas y, a veces, tus resultados. Sábelo antes de activarlo.
+
+**Pruébalo.** Revisa la configuración de DBeaver en busca de funciones de IA. Si activaras una, ¿qué saldría de tu computadora? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+

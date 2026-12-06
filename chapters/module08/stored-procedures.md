@@ -292,6 +292,15 @@ Pick a stored procedure that does a real job for the user group in your scenario
 Putting rules like "no renewal if someone is waiting" into the database makes them consistent: every patron gets the same treatment. It also makes them invisible: patrons and front-line staff may never see the rule, only the refusal. Good systems pair enforced rules with clear messages ("Another patron is waiting for this title") and a way for staff to make humane exceptions.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI writes PL/pgSQL functions and procedures quickly, sometimes building SQL from strings inside them.
+
+**What you need to know to check them.** What belongs in the database, and why dynamic SQL built by concatenation opens the door to injection.
+
+**Try it.** Ask an AI for a function that searches titles by keyword. Does it use `EXECUTE` with string concatenation? How would you fix it? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql.html), [CREATE FUNCTION](https://www.postgresql.org/docs/current/sql-createfunction.html), [CREATE PROCEDURE](https://www.postgresql.org/docs/current/sql-createprocedure.html)

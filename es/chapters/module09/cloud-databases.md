@@ -170,6 +170,15 @@ Muchas organizaciones usan un modelo **híbrido**:
 Trasladar la base de datos de usuarios de una biblioteca a la nube la lleva al edificio de otra organización, a veces en otro estado o país, bajo un contrato que los usuarios nunca ven. Preguntas para cualquier proveedor: ¿Dónde se guardan los datos? ¿Quién en la empresa puede leerlos? ¿Qué pasa con ellos si termina el contrato? ¿Nos avisarán si las autoridades los solicitan? (El módulo 14 trata la Ley de Confidencialidad de los Registros de Bibliotecas de Illinois).
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Los servicios de bases de datos en la nube ya incluyen asistentes de IA, ajuste automático y consultas en lenguaje natural.
+
+**Lo que necesitas saber para revisarlas.** A dónde van los datos. Una función de IA puede enviar tu esquema, tus consultas o tus datos al modelo de otra empresa.
+
+**Pruébalo.** Agrega preguntas sobre IA a tu lista para un proveedor de nube: ¿qué se envía al modelo, se guarda y se usa para entrenarlo? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Rob & Coronel, *Database Systems*, capítulo 15, "Database Connectivity and Web Technologies" (en Canvas)

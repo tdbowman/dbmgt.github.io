@@ -264,6 +264,15 @@ Cuando tienes:
 En el [módulo 13](../module13/databases-justice.md) verás la recompensa de la 3FN en una controversia real: como la PLPL guarda los encabezamientos de materia una sola vez, en su propia tabla, reemplazar un encabezamiento obsoleto o dañino es un cambio de una sola fila que todos los títulos vinculados reflejan de inmediato. En un catálogo desnormalizado, el mismo cambio implica editar miles de registros, y siempre se escapa alguno.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Las herramientas de IA "normalizan a 3FN" y etiquetan las formas normales con seguridad, y a veces se equivocan.
+
+**Lo que necesitas saber para revisarlas.** Qué comprueba cada forma normal. Por ejemplo, una tabla cuya clave es una sola columna no puede violar la 2FN.
+
+**Pruébalo.** Pídele a una IA un ejemplo de violación de la 2FN. Revisa su clave: si es una sola columna, el ejemplo está mal. (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Gomede, E. (2023, 30 de noviembre). Understanding database normalization: From first to sixth normal forms. *Medium*. (En Canvas).

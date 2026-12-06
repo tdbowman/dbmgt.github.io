@@ -251,6 +251,15 @@ Escribe una consulta para cada inciso. Inténtalo antes de revisar el [cuaderno 
 `WHERE email IS NOT NULL` parece un filtro inofensivo. Pero si una biblioteca envía su encuesta solo a los usuarios con correo electrónico, deja fuera sin decirlo al 16% de los usuarios de la PLPL que no tienen uno, que probablemente son los que menos acceso a internet tienen. Cada cláusula `WHERE` decide quién aparece en tus resultados. Pregúntate a quién deja fuera.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Las herramientas de texto a SQL (*text-to-SQL*) convierten preguntas en lenguaje natural en consultas. El SQL suele ejecutarse; el riesgo es que responda una pregunta ligeramente distinta.
+
+**Lo que necesitas saber para revisarlas.** `SELECT`, `WHERE`, `NULL` y el orden lógico de una consulta.
+
+**Pruébalo.** Dale a una IA la definición de la tabla `patrons` y pídele "los usuarios sin correo electrónico". ¿Usa `IS NULL`? ¿Su conteo coincide con el tuyo? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [Querying a Table](https://www.postgresql.org/docs/current/tutorial-select.html), [SELECT](https://www.postgresql.org/docs/current/sql-select.html), [Pattern Matching](https://www.postgresql.org/docs/current/functions-matching.html) (en inglés)

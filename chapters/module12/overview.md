@@ -38,6 +38,10 @@ Due dates are on Canvas. Everything you need for these is in this book; see the 
 - Continue **Assignment 3**
 - **Weekly Discussion**
 
+## Foundations First: AI and This Module
+
+Vector search and retrieval-augmented generation are how AI chatbots use databases. An AI answer is only as good as the data behind it. Each chapter in this module ends with an **AI check**.
+
 ## Optional Readings
 
 These offer another explanation or more depth. They're not required.

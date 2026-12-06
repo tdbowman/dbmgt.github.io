@@ -251,6 +251,15 @@ LIMIT 3;
 Elegir entre `INNER JOIN` y `LEFT JOIN` decide quién aparece en tus resultados. Una combinación interna de barrios con sucursales hace desaparecer del informe a los dos barrios sin biblioteca, y con ellos, la evidencia más fuerte para construir una. Cuando las personas o los lugares *sin* coincidencia forman parte de la historia, usa un `LEFT JOIN` y mira los `NULL`.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Los informes escritos por IA usan `INNER JOIN` por defecto, que descarta en silencio las filas sin coincidencia.
+
+**Lo que necesitas saber para revisarlas.** Los tipos de JOIN, y cuándo las filas sin coincidencia son justamente la noticia.
+
+**Pruébalo.** Pídele a una IA "los préstamos por vecindario". ¿Aparecen los vecindarios sin sucursal? Reescribe la consulta para que aparezcan. (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [Joins Between Tables](https://www.postgresql.org/docs/current/tutorial-join.html), [Joined Tables](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN) (en inglés)

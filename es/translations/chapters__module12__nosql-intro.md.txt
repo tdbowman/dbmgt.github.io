@@ -181,3 +181,12 @@ Las bases de datos "sin esquema" igual tienen un esquema: solo que está en el c
 
 ### 49 cd2129a1
 **Siguiente:** [Más allá de un servidor y más allá de las tablas](other-database-types.md)
+
+### 48 7bb6ce22
+**Qué hacen aquí las herramientas de IA.** Cuando se les pregunta qué base de datos usar, los asistentes de IA suelen recomendar un sistema NoSQL por "escalabilidad".
+
+### 49 d415126b
+**Lo que necesitas saber para revisarlas.** Para qué sirve cada familia de bases de datos, y que la mayoría de los sistemas de biblioteca funcionan bien en un solo servidor relacional.
+
+### 50 5d31f89b
+**Pruébalo.** Pregúntale a una IA qué base de datos debería usar una biblioteca con seis sucursales. Juzga su razonamiento con este capítulo. (No es para trabajos calificados; consulta la política de uso de IA del curso.)

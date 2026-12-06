@@ -36,6 +36,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - Entrega del **Ejercicio 2**: Diseño de diagramas entidad-relación para PostgreSQL
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+La IA dibuja diagramas ER que se ven terminados. La cardinalidad y la participación son la forma de comprobar si un diagrama dice la verdad sobre el mundo. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

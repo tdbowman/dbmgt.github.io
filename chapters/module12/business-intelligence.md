@@ -233,6 +233,15 @@ A good dashboard answers a few specific questions for a specific audience, shows
 Dashboards shape decisions, and what's easy to measure gets managed. A circulation dashboard counts checkouts, but not the patron who spent three hours at a public computer applying for jobs, or the ESL learner who never borrows a book. Before trusting a dashboard, ask what it *doesn't* measure, and whose use of the library that leaves out.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** BI tools now let anyone "ask the data" in plain English and get a chart back.
+
+**What you need to know to check them.** Facts, dimensions, and what a measure actually counts. A fluent answer can compare months with missing data or branches that were closed.
+
+**Try it.** Ask an AI whether circulation is growing, using a monthly loans summary. Does its answer account for months or branches with no data? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - Kimball, R., & Ross, M. (2013). *The data warehouse toolkit: The definitive guide to dimensional modeling* (3rd ed.). Wiley.

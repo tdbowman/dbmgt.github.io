@@ -120,6 +120,15 @@ Usa estas preguntas cuando diseñes o evalúes cualquier base de datos, incluido
 3. El proveedor de tu biblioteca ofrece una función de IA de "recomendado para ti" entrenada con el historial de préstamos. ¿Qué querrías saber antes de activarla?
 4. ¿En qué parte de tu propio diseño de la Tarea 2 podría quedar excluida alguien por una restricción, un campo obligatorio o un tipo de datos?
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Los sistemas de IA recomiendan, clasifican y resumen datos de personas, y aprenden los sesgos que contienen.
+
+**Lo que necesitas saber para revisarlas.** La desagregación, las variables sustitutas (*proxies*) y la procedencia de los datos. Son las herramientas para auditar los datos de un sistema de IA, no solo tus propias consultas.
+
+**Pruébalo.** El proveedor de tu biblioteca ofrece una función de IA "recomendado para ti" entrenada con el historial de préstamos. Con este capítulo, enumera tres cosas que revisarías primero. (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Bowker, G. C., & Star, S. L. (1999). *Sorting things out: Classification and its consequences.* MIT Press.

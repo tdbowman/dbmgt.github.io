@@ -221,6 +221,15 @@ DROP INDEX IF EXISTS idx_loans_checked_out_at;
 2. Crea una vista materializada de las sesiones de computadora por sucursal y por mes (total de sesiones y total de minutos), dale un índice único y actualízala de forma concurrente.
 3. ¿Cuáles de estas columnas indexarías y por qué? `patrons.email`, `patrons.card_status`, `holds.patron_id`, `programs.category`.
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA recomienda índices con generosidad, a veces uno para cada columna.
+
+**Lo que necesitas saber para revisarlas.** Lo que cuesta un índice (escrituras más lentas, más almacenamiento) y cuándo una vista o una vista materializada es la mejor herramienta.
+
+**Pruébalo.** Pídele a una IA que indexe la tabla `loans`. Para cada índice, nombra la consulta que aceleraría. ¿Cuáles conservarías? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [CREATE VIEW](https://www.postgresql.org/docs/current/sql-createview.html), [Materialized Views](https://www.postgresql.org/docs/current/rules-materializedviews.html), [Indexes](https://www.postgresql.org/docs/current/indexes.html) (en inglés)

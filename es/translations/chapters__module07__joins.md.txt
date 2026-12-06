@@ -198,3 +198,12 @@ Elegir entre `INNER JOIN` y `LEFT JOIN` decide quién aparece en tus resultados.
 
 ### 63 8b0c5064
 **Siguiente:** [Subconsultas](subqueries.md)
+
+### 62 ea46edec
+**Qué hacen aquí las herramientas de IA.** Los informes escritos por IA usan `INNER JOIN` por defecto, que descarta en silencio las filas sin coincidencia.
+
+### 63 d8619fb5
+**Lo que necesitas saber para revisarlas.** Los tipos de JOIN, y cuándo las filas sin coincidencia son justamente la noticia.
+
+### 64 d77e77db
+**Pruébalo.** Pídele a una IA "los préstamos por vecindario". ¿Aparecen los vecindarios sin sucursal? Reescribe la consulta para que aparezcan. (No es para trabajos calificados; consulta la política de uso de IA del curso.)

@@ -251,6 +251,15 @@ Write a query for each. Try them before checking the [interactive notebook](sql-
 `WHERE email IS NOT NULL` looks like a harmless filter. But if a library sends its survey only to patrons with an email address, it silently leaves out the 16% of PLPL patrons without one, who are likely to be the patrons with the least internet access. Every `WHERE` clause decides who is in your results. Ask who it leaves out.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** Text-to-SQL tools turn plain-English questions into queries. The SQL usually runs; the risk is that it answers a slightly different question.
+
+**What you need to know to check them.** `SELECT`, `WHERE`, `NULL`, and the logical order of a query.
+
+**Try it.** Give an AI the `patrons` table definition and ask for "patrons without an email address." Does it use `IS NULL`? Does its count match yours? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [Querying a Table](https://www.postgresql.org/docs/current/tutorial-select.html), [SELECT](https://www.postgresql.org/docs/current/sql-select.html), [Pattern Matching](https://www.postgresql.org/docs/current/functions-matching.html)

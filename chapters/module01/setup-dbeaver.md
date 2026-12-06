@@ -251,3 +251,13 @@ You've set up DBeaver and can:
 Now that your tools are set up, you're ready to learn about the relational data model in [Module 2](../module02/overview.md)!
 
 But first, complete **Exercise 1** on Canvas to practice what you've learned.
+
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** Many SQL tools now offer AI assistants that write queries from a description of what you want.
+
+**What you need to know to check them.** What such an assistant sends to an outside service: table and column names, your queries, sometimes your results. Know that before you turn one on.
+
+**Try it.** Look through DBeaver's settings for any AI features. If you turned one on, what would leave your computer? (Not for graded work; see the course's AI Use Policy.)
+```
+

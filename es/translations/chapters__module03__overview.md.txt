@@ -31,3 +31,6 @@ Antes de construir las tablas, quienes diseñan bases de datos las dibujan. Este
 
 ### 18 dbedf583
 Comienza con [Modelado entidad-relación](er-modeling.md).
+
+### 16 2230d840
+La IA dibuja diagramas ER que se ven terminados. La cardinalidad y la participación son la forma de comprobar si un diagrama dice la verdad sobre el mundo. Cada capítulo de este módulo termina con una **comprobación de IA**.

@@ -38,6 +38,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - Continúa la **Tarea 3**
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+La búsqueda vectorial y la generación aumentada por recuperación son la forma en que los chatbots de IA usan las bases de datos. Una respuesta de IA es tan buena como los datos que la respaldan. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

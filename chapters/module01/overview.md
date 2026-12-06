@@ -43,6 +43,10 @@ Due dates are on Canvas. Everything you need for these is in this book; see the 
 - **Exercise 1**: Basic PostgreSQL Database Setup
 - **Weekly Discussion**
 
+## Foundations First: AI and This Module
+
+AI assistants can explain these ideas and write your installation steps in seconds. Knowing what a database and a DBMS are is how you tell whether their answers fit your situation. Each chapter in this module ends with an **AI check**.
+
 ## Optional Readings
 
 These offer another explanation or more depth. They're not required.

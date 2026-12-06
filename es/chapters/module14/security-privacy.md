@@ -257,6 +257,15 @@ Recuerda la concesión del módulo 8: un registro de auditoría es en sí mismo 
 3. ¿Qué columnas de la PLPL clasificarías como "registros de inscripción" y cuáles como "registros de circulación" según la ley de Illinois? ¿Qué informes podría publicar la biblioteca?
 4. Diseña una política de retención para `computer_sessions`. ¿Qué se debe conservar, por cuánto tiempo y en qué forma?
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Los agentes de IA ya pueden leer y modificar bases de datos en nombre de alguien, y los atacantes pueden esconder instrucciones en el texto que lee el agente (*inyección de instrucciones*, o *prompt injection*).
+
+**Lo que necesitas saber para revisarlas.** Los roles, el mínimo privilegio y las leyes de confidencialidad. Una herramienta de IA nunca debe tener más acceso a la base de datos del que su tarea requiere, y los registros de usuarios nunca deben pegarse en una herramienta de IA pública.
+
+**Pruébalo.** Enumera las columnas de PLPL que nunca pegarías en un chat de IA y luego escribe las sentencias `GRANT` para un rol de solo lectura que una herramienta de informes con IA pueda usar sin peligro. (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Illinois Compiled Statutes, [75 ILCS 70: Library Records Confidentiality Act](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=1004) (en inglés)

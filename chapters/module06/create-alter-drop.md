@@ -244,6 +244,15 @@ Wrapping it in `BEGIN ... COMMIT` means a mistake halfway through leaves nothing
 `ON DELETE CASCADE` and `DROP ... CASCADE` are efficient, and they're also how data disappears without anyone noticing. Think about records that matter to people, such as a patron's registration history or proof that a fine was waived: should deleting one row really erase the rest automatically? Sometimes the more responsible design is to mark a row inactive (`retired = true`) rather than delete it.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI suggests `ALTER` and `DROP` commands, and reaches for `CASCADE` when something is in the way.
+
+**What you need to know to check them.** What `CASCADE` removes, and how to choose `ON DELETE` behavior on purpose.
+
+**Try it.** Ask an AI how to drop a column that a view depends on. Does it suggest `CASCADE`? What else would disappear? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html), [Modifying Tables](https://www.postgresql.org/docs/current/ddl-alter.html), [Foreign Keys](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK)

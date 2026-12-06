@@ -114,3 +114,12 @@ Las pequeñas decisiones de interfaz deciden quién puede usar el sitio web de u
 
 ### 39 1a0c142a
 **Siguiente:** [Flask y PostgreSQL: cuaderno de Jupyter](../../notebooks/10-flask-postgres.ipynb)
+
+### 38 39f485d2
+**Qué hacen aquí las herramientas de IA.** La IA genera aplicaciones Flask completas en una sola respuesta.
+
+### 39 e0391ae0
+**Lo que necesitas saber para revisarlas.** Los parámetros, el patrón POST, redirección, GET y los ajustes que nunca deben llegar a un servidor público, como `debug=True` y las claves secretas escritas en el código.
+
+### 40 2a91e43e
+**Pruébalo.** Pídele a una IA una ruta de Flask que haga una reserva. Revisa los parámetros, `debug=True` y la redirección después del POST. (No es para trabajos calificados; consulta la política de uso de IA del curso.)

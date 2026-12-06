@@ -127,3 +127,13 @@ El esquema toma algunas decisiones a propósito, y los capítulos siguientes las
 - **Los autores y los títulos se vinculan mediante una tabla de unión**, `title_authors`, porque un título puede tener varios autores y un autor puede escribir muchos títulos. (Módulo 3)
 - **Los usuarios tienen `given_name`, `family_name` y un `display_name` obligatorio**, y los dos primeros pueden estar vacíos. No todos los nombres siguen el formato "nombre, apellido". (Módulo 13)
 - **La biblioteca no registra el género ni la raza de sus usuarios.** Lo que un sistema *no* recoge también es una decisión de diseño. (Módulo 13)
+
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Una IA solo puede escribir SQL para la base de datos de PLPL si se la describes, y adivinará con gusto las tablas que no mencionaste.
+
+**Lo que necesitas saber para revisarlas.** El esquema: qué tablas existen, cómo se conectan y qué significa cada columna. Describirlo bien *es* saber de bases de datos.
+
+**Pruébalo.** Escribe una instrucción (*prompt*) que describa `loans`, `items` y `titles` lo bastante bien como para que una IA escriba una consulta correcta de "títulos más prestados". Fíjate en cuánto tuviste que entender para escribirla. Nunca pegues datos de usuarios en una instrucción. (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+

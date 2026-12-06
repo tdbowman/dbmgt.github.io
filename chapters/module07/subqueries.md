@@ -247,6 +247,15 @@ For top *N* per group (not just top 1), use `rank()` in a window function; see [
 The `NOT IN` trap is a small example of a big pattern: **`NULL`s represent people too.** The `NULL` patron ids in `computer_sessions` are guest-pass users: often people without a library card, and often the people the library most wants to reach. A query that mishandles `NULL` doesn't just return a wrong number; it erases them from the analysis.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI writes nested subqueries and CTEs that look correct and sometimes return nothing at all.
+
+**What you need to know to check them.** How `NOT IN` behaves when the list contains a `NULL`, and why `NOT EXISTS` is safer.
+
+**Try it.** Ask an AI for "patrons who never used a library computer." If it uses `NOT IN` on `computer_sessions.patron_id`, run it. How many rows come back? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [Subquery Expressions](https://www.postgresql.org/docs/current/functions-subquery.html), [WITH Queries (Common Table Expressions)](https://www.postgresql.org/docs/current/queries-with.html)

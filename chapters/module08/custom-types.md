@@ -212,6 +212,15 @@ Pick a custom type that **solves a problem in your scenario**, and explain the p
 2. Create an ENUM for program age groups (`'all_ages'`, `'children'`, `'teens'`, `'adults'`, `'seniors'`). Would a lookup table be better here? Why?
 3. Use `room_bookings` to book three non-overlapping events and one overlapping one. Then write a query listing bookings for one day using the `@>` ("contains") operator.
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI picks types and categories for you: an enum here, a `CHECK` list there.
+
+**What you need to know to check them.** Custom types enforce categories, and every category list decides who fits. Enums are also hard to change later.
+
+**Try it.** Ask an AI for a column type for a patron's gender or pronouns. What categories did it assume, and who doesn't fit? (Module 13 returns to this.) (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [Enumerated Types](https://www.postgresql.org/docs/current/datatype-enum.html), [CREATE DOMAIN](https://www.postgresql.org/docs/current/sql-createdomain.html), [Composite Types](https://www.postgresql.org/docs/current/rowtypes.html), [Range Types](https://www.postgresql.org/docs/current/rangetypes.html)

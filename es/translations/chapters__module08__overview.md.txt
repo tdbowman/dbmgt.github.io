@@ -135,3 +135,6 @@ Este módulo trata las funciones que hacen que una base de datos sea rápida, se
 
 ### 50 b09a0196
 Comienza con [Vistas, vistas materializadas e índices](views-indexes.md).
+
+### 48 dd9a9700
+La IA recomienda índices, reescribe consultas y escribe disparadores. `EXPLAIN ANALYZE` y la comprensión de las transacciones son la forma de demostrar si algo de eso funciona. Cada capítulo de este módulo termina con una **comprobación de IA**.

@@ -182,3 +182,12 @@ Cuando agregues un disparador a tu propia base de datos, tu informe debe indicar
 - Documentación de PostgreSQL: [Triggers](https://www.postgresql.org/docs/current/triggers.html) y [Trigger Functions in PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql-trigger.html) (en inglés)
 - Documentación de PostgreSQL: [CREATE TRIGGER](https://www.postgresql.org/docs/current/sql-createtrigger.html)
 - Rob & Coronel, *Database Systems*, capítulo 8, sección sobre disparadores (en Canvas)
+
+### 57 60a85858
+**Qué hacen aquí las herramientas de IA.** La IA escribe disparadores que compilan y parecen razonables, incluidos los dos errores contra los que advierte este capítulo.
+
+### 58 270c317f
+**Lo que necesitas saber para revisarlas.** Cuándo existen `NEW` y `OLD`, y qué hace el valor que devuelve un disparador `BEFORE`.
+
+### 59 981408b5
+**Pruébalo.** Pídele a una IA un disparador `BEFORE DELETE` que registre los préstamos eliminados. ¿Devuelve `OLD`? Pruébalo: ¿se siguen eliminando las filas? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

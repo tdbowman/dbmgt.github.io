@@ -292,6 +292,15 @@ Las tablas padre van primero, para que cada clave foránea tenga a qué hacer re
 La cardinalidad es una afirmación sobre el mundo. `TITLE ||--|{ ITEM` dice que cada título tiene al menos un ejemplar, lo cual es cierto en una colección física, pero no en un catálogo que también incluye materiales pedidos o disponibles solo por préstamo interbibliotecario. `PATRON ||--|| HOME_BRANCH` dice que cada usuario pertenece exactamente a una sucursal, lo cual no se ajusta a alguien que trabaja cerca de Central y vive cerca de Southside. Haz el diagrama del mundo al que realmente atiendes.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Las herramientas de IA dibujan diagramas ER, a menudo como código Mermaid, que se ven terminados y profesionales.
+
+**Lo que necesitas saber para revisarlas.** La cardinalidad y la participación. Un diagrama limpio puede afirmar algo falso sobre el mundo, y los errores de la IA se esconden en las marcas de pata de gallo.
+
+**Pruébalo.** Pídele a una IA el diagrama de un pequeño sistema de inscripción a eventos. Lee en voz alta cada relación en ambas direcciones. ¿Cuál cambiarías? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Rob & Coronel, *Database Systems*, capítulo 4, "Entity Relationship (ER) Modeling" (en Canvas)

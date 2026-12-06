@@ -246,3 +246,12 @@ Elegir las entidades es elegir lo que el sistema puede ver. Una biblioteca que m
 
 ### 65 f2d4ff9d
 **Siguiente:** [Dibujar diagramas entidad-relación](er-diagrams.md)
+
+### 64 9e7be1bc
+**Qué hacen aquí las herramientas de IA.** Dale a una IA un párrafo sobre una biblioteca y te listará entidades y relaciones, a menudo sin las que el párrafo solo da a entender.
+
+### 65 5fc582b6
+**Lo que necesitas saber para revisarlas.** Cómo leer una descripción en busca de entidades, relaciones y las distinciones que importan, como un *título* frente a los *ejemplares* físicos en el estante.
+
+### 66 384d02f7
+**Pruébalo.** Describe a una IA las reservas de PLPL en unas cuantas oraciones. ¿Su modelo separa TITLE de ITEM? ¿La reserva apunta a la entidad correcta? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

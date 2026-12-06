@@ -62,6 +62,15 @@ Librarians and information professionals have long-standing commitments to acces
 
 That's the goal of this course: to make you someone who can build databases **and** judge them.
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI systems are built on databases. A recommendation, a risk score, or a chatbot answer usually rests on records someone decided to collect.
+
+**What you need to know to check them.** Who chose what to record, and who is missing from it. Those questions apply to the data behind an AI system just as much as to a library catalog.
+
+**Try it.** Pick one AI feature you use (recommendations, autocomplete, a "smart" inbox). What records does it probably depend on, and who decided what they hold? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Check your understanding
 
 1. Name three databases you've appeared in this week that weren't listed above. For one of them, what decision might be made using your record?

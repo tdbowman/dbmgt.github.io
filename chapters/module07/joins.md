@@ -251,6 +251,15 @@ LIMIT 3;
 The choice between `INNER JOIN` and `LEFT JOIN` decides who appears in your results. An inner join from neighborhoods to branches makes the two neighborhoods with no library disappear from the report, and with them the strongest evidence for building one. When the people or places with *no* match are part of the story, use a `LEFT JOIN` and look at the `NULL`s.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI-written reports default to `INNER JOIN`, which silently drops the rows with no match.
+
+**What you need to know to check them.** Join types, and when the unmatched rows are the story.
+
+**Try it.** Ask an AI for "loans per neighborhood." Do neighborhoods with no branch appear? Rewrite the query so they do. (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [Joins Between Tables](https://www.postgresql.org/docs/current/tutorial-join.html), [Joined Tables](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN)

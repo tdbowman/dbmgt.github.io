@@ -244,6 +244,15 @@ Envolverlo en `BEGIN ... COMMIT` significa que, si hay un error a la mitad, no q
 `ON DELETE CASCADE` y `DROP ... CASCADE` son eficientes, y también son la forma en que los datos desaparecen sin que nadie se dé cuenta. Piensa en los registros que importan a las personas, como el historial de inscripciones de un usuario o la constancia de que se le perdonó una multa: ¿de verdad eliminar una fila debería borrar todo lo demás de forma automática? A veces el diseño más responsable es marcar una fila como inactiva (`retired = true`) en lugar de eliminarla.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA sugiere comandos `ALTER` y `DROP`, y recurre a `CASCADE` cuando algo estorba.
+
+**Lo que necesitas saber para revisarlas.** Qué elimina `CASCADE` y cómo elegir a propósito el comportamiento `ON DELETE`.
+
+**Pruébalo.** Pregúntale a una IA cómo eliminar una columna de la que depende una vista. ¿Sugiere `CASCADE`? ¿Qué más desaparecería? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html), [Modifying Tables](https://www.postgresql.org/docs/current/ddl-alter.html), [Foreign Keys](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK) (en inglés)

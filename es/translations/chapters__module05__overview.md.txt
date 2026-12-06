@@ -36,3 +36,6 @@ SQL es la manera de comunicarte con una base de datos relacional. Este módulo p
 
 ### 18 bf287d9d
 Comienza con [Introducción a SQL](sql-intro.md).
+
+### 16 d9d58c18
+Aquí viven las herramientas de texto a SQL. El SQL escrito por IA suele ejecutarse; tu trabajo es saber si responde la pregunta que hiciste. Cada capítulo de este módulo termina con una **comprobación de IA**.

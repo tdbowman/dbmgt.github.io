@@ -67,6 +67,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - Comienza el **Ejercicio 2**: Diseño de diagramas entidad-relación para PostgreSQL
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+Las herramientas de IA diseñan tablas y eligen claves sin preguntar. Las claves y reglas de integridad de este módulo son la forma de juzgar lo que eligen, y a quién dejan fuera. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

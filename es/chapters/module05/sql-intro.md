@@ -221,6 +221,15 @@ ORDER BY ordinal_position;
 | `duplicate key value violates unique constraint` | Ya existe un valor que debe ser único | Compruébalo antes con un `SELECT` o usa `ON CONFLICT` |
 | `permission denied` | Tu usuario no puede hacer eso | Consulta el módulo 14 |
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA escribe sentencias `UPDATE` y `DELETE` que se ejecutan de inmediato y hacen exactamente lo que dicen.
+
+**Lo que necesitas saber para revisarlas.** Escribe primero el `WHERE` como un `SELECT`, y envuelve los cambios riesgosos en una transacción. Un `DELETE` escrito por una IA merece el mismo hábito que uno tuyo.
+
+**Pruébalo.** Pídele a una IA que "elimine a los usuarios con credencial vencida". Antes de ejecutarlo, convierte su `WHERE` en un `SELECT`. Luego ejecuta el `DELETE` dentro de `BEGIN` ... `ROLLBACK`. (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Comprueba lo que aprendiste
 
 1. Clasifica cada uno como DDL, DML, DCL o TCL: `ALTER TABLE`, `INSERT`, `ROLLBACK`, `GRANT`, `TRUNCATE`.

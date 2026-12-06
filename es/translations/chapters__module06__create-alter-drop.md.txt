@@ -168,3 +168,12 @@ Envolverlo en `BEGIN ... COMMIT` significa que, si hay un error a la mitad, no q
 
 ### 55 e8fabb2b
 **Siguiente:** [Práctica de DDL: cuaderno de Jupyter](../../notebooks/06-ddl-practice.ipynb)
+
+### 54 3682b089
+**Qué hacen aquí las herramientas de IA.** La IA sugiere comandos `ALTER` y `DROP`, y recurre a `CASCADE` cuando algo estorba.
+
+### 55 578a0888
+**Lo que necesitas saber para revisarlas.** Qué elimina `CASCADE` y cómo elegir a propósito el comportamiento `ON DELETE`.
+
+### 56 eac7ed67
+**Pruébalo.** Pregúntale a una IA cómo eliminar una columna de la que depende una vista. ¿Sugiere `CASCADE`? ¿Qué más desaparecería? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

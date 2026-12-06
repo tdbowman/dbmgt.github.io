@@ -37,6 +37,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - Continúa la **Tarea 3**
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+La IA redacta planes de aplicación completos. La minimización de datos y conocer a tus usuarios son la forma de decidir lo que el plan no debe recopilar. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

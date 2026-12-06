@@ -275,6 +275,15 @@ Cualquiera de los dos enfoques sirve para la Tarea 2. Escribir SQL directamente 
 Las pequeñas decisiones de interfaz deciden quién puede usar el sitio web de una biblioteca: etiquetas para los lectores de pantalla, formularios que funcionen en un teléfono barato y con una conexión lenta, mensajes de error en lenguaje claro (y en español, en una biblioteca donde el 13% de los títulos están en español). La base de datos detrás del sitio puede ser perfecta y el servicio, aun así, quedar fuera de alcance. Prueba tus páginas como las usarán tus usuarios con menos ventajas.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA genera aplicaciones Flask completas en una sola respuesta.
+
+**Lo que necesitas saber para revisarlas.** Los parámetros, el patrón POST, redirección, GET y los ajustes que nunca deben llegar a un servidor público, como `debug=True` y las claves secretas escritas en el código.
+
+**Pruébalo.** Pídele a una IA una ruta de Flask que haga una reserva. Revisa los parámetros, `debug=True` y la redirección después del POST. (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de Flask: [Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) y [Tutorial](https://flask.palletsprojects.com/en/stable/tutorial/) (en inglés)

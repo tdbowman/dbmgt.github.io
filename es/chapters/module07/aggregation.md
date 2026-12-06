@@ -229,6 +229,15 @@ Por eso `HAVING count(*) > 50` funciona, pero `HAVING loans > 50` (con el alias)
 Un promedio describe a todos y a nadie. La espera promedio por una reserva en todo el sistema de la PLPL es de unos 18 días, lo cual no suena alarmante, pero `GROUP BY pickup_branch_id` muestra que los usuarios de Eastgate y Southside esperan más de tres semanas, mientras que los de Central Library esperan nueve días. **Desagregar** (descomponer un número por grupos) es la manera de hacer visibles las desigualdades. Siempre que reportes una cifra general, pregúntate cómo se ve grupo por grupo.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA resume los datos con un solo número global: un total, un promedio, una tasa.
+
+**Lo que necesitas saber para revisarlas.** `GROUP BY`, `HAVING`, `FILTER` y el hábito de desglosar un resumen por los grupos a los que sirves.
+
+**Pruébalo.** Pídele a una IA el promedio de días que tarda en cumplirse una reserva. Luego agrúpalo por sucursal de recogida. ¿Qué escondía el número único? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [Aggregate Functions (tutorial)](https://www.postgresql.org/docs/current/tutorial-agg.html), [Aggregate Functions (reference)](https://www.postgresql.org/docs/current/functions-aggregate.html), [GROUPING SETS, CUBE, and ROLLUP](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS) (en inglés)

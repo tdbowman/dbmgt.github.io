@@ -282,6 +282,15 @@ Cuando agregues un disparador a tu propia base de datos, tu informe debe indicar
 2. Escribe un disparador `AFTER INSERT` sobre `holds` que cambie el `card_status` del usuario a `'active'` si estaba en `'expired'`. ¿Es buena idea? ¿Quién podría oponerse?
 3. Amplía `patron_audit` para que registre solo las columnas que cambiaron. (Pista: compara `to_jsonb(OLD)` y `to_jsonb(NEW)` clave por clave).
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA escribe disparadores que compilan y parecen razonables, incluidos los dos errores contra los que advierte este capítulo.
+
+**Lo que necesitas saber para revisarlas.** Cuándo existen `NEW` y `OLD`, y qué hace el valor que devuelve un disparador `BEFORE`.
+
+**Pruébalo.** Pídele a una IA un disparador `BEFORE DELETE` que registre los préstamos eliminados. ¿Devuelve `OLD`? Pruébalo: ¿se siguen eliminando las filas? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [Triggers](https://www.postgresql.org/docs/current/triggers.html) y [Trigger Functions in PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql-trigger.html) (en inglés)

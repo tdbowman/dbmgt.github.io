@@ -227,3 +227,12 @@ El rendimiento también es una cuestión de equidad. Una búsqueda en el catálo
    Group Key: sessions_by_year.branch_id
    ->  Seq Scan on sessions_2026 sessions_by_year
          Filter: ((started_at >= ...) AND (started_at < ...))
+
+### 62 68db22e8
+**Qué hacen aquí las herramientas de IA.** La IA reescribe consultas lentas y promete que ahora son más rápidas.
+
+### 63 5f224093
+**Lo que necesitas saber para revisarlas.** Cómo medir: `EXPLAIN ANALYZE` antes y después, un cambio a la vez. Una afirmación no es evidencia.
+
+### 64 aa6b8a52
+**Pruébalo.** Pídele a una IA que acelere una consulta lenta de PLPL. Mide antes y después. ¿Tenía razón, y por cuánto? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

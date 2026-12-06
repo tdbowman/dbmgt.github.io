@@ -67,6 +67,10 @@ Due dates are on Canvas. Everything you need for these is in this book; see the 
 - Begin **Exercise 2**: Designing ER Diagrams for PostgreSQL
 - **Weekly Discussion**
 
+## Foundations First: AI and This Module
+
+AI tools design tables and pick keys without asking. This module's keys and integrity rules are how you judge what they choose, and who their choices leave out. Each chapter in this module ends with an **AI check**.
+
 ## Optional Readings
 
 These offer another explanation or more depth. They're not required.
