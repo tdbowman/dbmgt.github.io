@@ -91,10 +91,12 @@ Este libro interactivo combina:
 
 ### Cómo ejecutar los ejemplos de código
 
-Tienes varias opciones para ejecutar los cuadernos interactivos:
+Todos los ejemplos de SQL de los capítulos se ejecutan en **DBeaver** (o en `psql`) sobre la base de datos del curso en tu propia computadora.
 
-1. **Google Colab** (recomendado para principiantes): haz clic en el ícono del cohete → "Colab" en cualquier página de cuaderno
-2. **Instalación local**: instala PostgreSQL y Jupyter en tu propia computadora
+Los cuadernos prácticos funcionan en dos lugares, y sus celdas de configuración detectan cuál estás usando:
+
+1. **En tu propia computadora** (Jupyter, JupyterLab o VS Code), con el servidor PostgreSQL que instalaste en el Módulo 1. La celda de configuración te pide tu contraseña de PostgreSQL, crea la base de datos de práctica del cuaderno, y todo lo que crea se ve en DBeaver. Usa esta opción para los ejercicios y las tareas.
+2. **En Google Colab**: haz clic en **Open in Colab** al principio de cualquier cuaderno. La celda de configuración instala un servidor PostgreSQL temporal dentro de tu sesión de Colab (alrededor de un minuto). No se instala nada en tu computadora, pero DBeaver no puede ver esa base de datos, y desaparece cuando termina la sesión.
 
 ## Software necesario
 
