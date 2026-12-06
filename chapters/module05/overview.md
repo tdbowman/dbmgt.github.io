@@ -39,6 +39,10 @@ Due dates are on Canvas. Everything you need for these is in this book; see the 
 - Begin **Assignment 1**: SQL Data Manipulation and Querying
 - **Weekly Discussion**
 
+## Foundations First: AI and This Module
+
+This is where text-to-SQL tools live. AI-written SQL usually runs; your job is to know whether it answers the question you asked. Each chapter in this module ends with an **AI check**.
+
 ## Optional Readings
 
 These offer another explanation or more depth. They're not required.

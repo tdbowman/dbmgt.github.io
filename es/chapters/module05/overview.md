@@ -39,6 +39,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - Comienza la **Tarea 1**: Manipulación y consulta de datos con SQL
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+Aquí viven las herramientas de texto a SQL. El SQL escrito por IA suele ejecutarse; tu trabajo es saber si responde la pregunta que hiciste. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

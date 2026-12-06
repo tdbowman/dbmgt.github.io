@@ -256,6 +256,15 @@ Remember the trade-off from Module 8: an audit log is itself sensitive data. Pro
 3. Which PLPL columns would you classify as "registration records" and which as "circulation records" under the Illinois Act? Which reports could the library publish?
 4. Design a retention policy for `computer_sessions`. What should be kept, for how long, and in what form?
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI agents can now read and change databases on someone's behalf, and attackers can hide instructions in text the agent reads (*prompt injection*).
+
+**What you need to know to check them.** Roles, least privilege, and confidentiality law. An AI tool should never hold more database access than its job needs, and patron records must never be pasted into a public AI tool.
+
+**Try it.** List the PLPL columns you would never paste into an AI chat, then write the `GRANT` statements for a read-only role an AI reporting tool could safely use. (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - Illinois Compiled Statutes, [75 ILCS 70: Library Records Confidentiality Act](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=1004)

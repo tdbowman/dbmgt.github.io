@@ -186,6 +186,15 @@ A transaction belongs to whoever started it: your SQL script, DBeaver, or your P
 Atomicity protects people as well as data. A half-finished checkout could leave a patron with an item the system says they don't have, which can later turn into a "lost item" charge or a blocked card. When a system's records are wrong, the person on the other side of the desk usually pays for it.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI-written scripts often run each statement on its own, so a failure halfway leaves the data half-changed.
+
+**What you need to know to check them.** Atomicity: which statements must succeed or fail together.
+
+**Try it.** Ask an AI for SQL that records a fine payment and unblocks the patron's card. Are both changes inside one transaction? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [Transactions (tutorial)](https://www.postgresql.org/docs/current/tutorial-transactions.html), [Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html), [Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html)

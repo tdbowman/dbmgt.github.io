@@ -38,6 +38,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - **Reflexión personal final**
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+Los agentes de IA pueden leer y modificar bases de datos. Los roles, el mínimo privilegio y las leyes de confidencialidad deciden qué se les debe permitir tocar. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

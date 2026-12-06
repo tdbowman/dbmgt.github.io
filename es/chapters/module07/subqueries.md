@@ -247,6 +247,15 @@ Para los *N* primeros de cada grupo (no solo el primero), usa `rank()` en una fu
 La trampa de `NOT IN` es un ejemplo pequeño de un patrón grande: **los `NULL` también representan personas.** Los id de usuario `NULL` en `computer_sessions` son usuarios con pase de invitado: a menudo personas sin tarjeta de la biblioteca, y a menudo las personas a las que la biblioteca más quiere llegar. Una consulta que maneja mal los `NULL` no solo devuelve un número equivocado; las borra del análisis.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA escribe subconsultas y CTE que parecen correctas y a veces no devuelven nada.
+
+**Lo que necesitas saber para revisarlas.** Cómo se comporta `NOT IN` cuando la lista contiene un `NULL`, y por qué `NOT EXISTS` es más seguro.
+
+**Pruébalo.** Pídele a una IA "los usuarios que nunca usaron una computadora de la biblioteca". Si usa `NOT IN` sobre `computer_sessions.patron_id`, ejecútala. ¿Cuántas filas devuelve? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [Subquery Expressions](https://www.postgresql.org/docs/current/functions-subquery.html), [WITH Queries (Common Table Expressions)](https://www.postgresql.org/docs/current/queries-with.html) (en inglés)

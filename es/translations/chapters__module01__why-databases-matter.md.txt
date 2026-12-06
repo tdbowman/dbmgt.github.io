@@ -88,3 +88,12 @@ Ese es el objetivo de este curso: convertirte en alguien capaz de construir base
 ### 27 9ac061df
 - City of Chicago Office of Inspector General. (2019, 11 de abril). *Review of the Chicago Police Department's "gang database."* [igchicago.org](https://igchicago.org/publications/review-of-cpds-gang-database/) (en inglés)
 - D'Ignazio, C., & Klein, L. F. (2020). *Data feminism*, capítulo 1, "The Power Chapter". MIT Press. Gratis en línea en [data-feminism.mitpress.mit.edu](https://data-feminism.mitpress.mit.edu/) (en inglés)
+
+### 25 44c393f3
+**Qué hacen aquí las herramientas de IA.** Los sistemas de IA se construyen sobre bases de datos. Una recomendación, una puntuación de riesgo o la respuesta de un chatbot casi siempre se apoya en registros que alguien decidió recopilar.
+
+### 26 820bb8aa
+**Lo que necesitas saber para revisarlas.** Quién decidió qué registrar y quién falta en esos datos. Esas preguntas valen tanto para los datos detrás de un sistema de IA como para un catálogo de biblioteca.
+
+### 27 56bcb753
+**Pruébalo.** Elige una función de IA que uses (recomendaciones, autocompletado, una bandeja de entrada "inteligente"). ¿De qué registros depende probablemente, y quién decidió qué contienen? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

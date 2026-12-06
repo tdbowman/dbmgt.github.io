@@ -188,6 +188,15 @@ The key is understanding the trade-offs:
 Update anomalies hurt people, not just tables. If a patron's address is copied into every loan record and they move, an update that misses some rows means overdue notices go to the old address, the patron never sees them, and the fines (and a blocked card) follow. Normalization is a data-quality practice, and data quality is a fairness issue.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI can explain anomalies and find dependencies, but it only sees the rows you show it.
+
+**What you need to know to check them.** Functional dependencies come from how the world works, not from a sample. A pattern in five rows is not a rule.
+
+**Try it.** Show an AI five invented rows in which every patron happens to have one phone number. Does it conclude that phone depends on patron? Is that true of real people? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - Watt, A. (2014). *Database design* (2nd ed.), Chapter 12, "Normalization." [Free online](https://opentextbc.ca/dbdesign01/chapter/chapter-12-normalization/)

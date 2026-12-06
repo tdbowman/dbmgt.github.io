@@ -225,6 +225,15 @@ Tu plan debe cerrar con lo que podría salir mal. Para esta aplicación:
 Fíjate en que cancelar una reserva *actualiza* un estado en lugar de eliminar la fila. Esa decisión conserva un historial útil (¿con qué frecuencia se cancelan las reservas, y quién las cancela?), y también conserva los datos personales por más tiempo. La mayoría de las decisiones de diseño de una aplicación web son concesiones como esta. Nómbralas en tu plan y explica por qué elegiste lo que elegiste.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA redacta historias de usuario, listas de datos, DER y planes de aplicación completos.
+
+**Lo que necesitas saber para revisarlas.** La minimización de datos y quiénes son tus usuarios. Los planes hechos con IA tienden a recopilar todo lo que algún día podría servir.
+
+**Pruébalo.** Pregúntale a una IA qué datos necesita una aplicación de reserva de salas. Tacha cada campo que tus historias de usuario no requieran. ¿Qué riesgo de privacidad eliminaste? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Rob & Coronel, *Database Systems*, capítulo 15, "Database Connectivity and Web Technologies" (en Canvas)

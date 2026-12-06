@@ -62,6 +62,15 @@ Los bibliotecarios y los profesionales de la información tienen compromisos de 
 
 Ese es el objetivo de este curso: convertirte en alguien capaz de construir bases de datos **y** de evaluarlas con criterio.
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Los sistemas de IA se construyen sobre bases de datos. Una recomendación, una puntuación de riesgo o la respuesta de un chatbot casi siempre se apoya en registros que alguien decidió recopilar.
+
+**Lo que necesitas saber para revisarlas.** Quién decidió qué registrar y quién falta en esos datos. Esas preguntas valen tanto para los datos detrás de un sistema de IA como para un catálogo de biblioteca.
+
+**Pruébalo.** Elige una función de IA que uses (recomendaciones, autocompletado, una bandeja de entrada "inteligente"). ¿De qué registros depende probablemente, y quién decidió qué contienen? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Comprueba lo que aprendiste
 
 1. Menciona tres bases de datos en las que hayas aparecido esta semana y que no estén en la lista anterior. Para una de ellas, ¿qué decisión podría tomarse a partir de tu registro?

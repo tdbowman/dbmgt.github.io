@@ -210,6 +210,15 @@ La entidad hija puede existir de forma independiente. La clave del padre es solo
 Elegir las entidades es elegir lo que el sistema puede ver. Una biblioteca que modela PATRON pero no HOUSEHOLD (hogar) no puede ofrecer tarjetas familiares; una que solo modela BOOK no puede registrar los puntos de acceso Wi-Fi y las laptops de las que dependen muchos usuarios. Antes de dibujar los recuadros, pregúntate quién usará el sistema y qué necesidades dejan fuera esos recuadros.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Dale a una IA un párrafo sobre una biblioteca y te listará entidades y relaciones, a menudo sin las que el párrafo solo da a entender.
+
+**Lo que necesitas saber para revisarlas.** Cómo leer una descripción en busca de entidades, relaciones y las distinciones que importan, como un *título* frente a los *ejemplares* físicos en el estante.
+
+**Pruébalo.** Describe a una IA las reservas de PLPL en unas cuantas oraciones. ¿Su modelo separa TITLE de ITEM? ¿La reserva apunta a la entidad correcta? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Rob & Coronel, *Database Systems*, capítulo 4, "Entity Relationship (ER) Modeling" (en Canvas)

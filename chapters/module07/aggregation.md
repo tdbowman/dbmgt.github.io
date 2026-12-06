@@ -229,6 +229,15 @@ That's why `HAVING count(*) > 50` works but `HAVING loans > 50` (using the alias
 An average describes everyone and no one. PLPL's system-wide average hold wait is about 18 days, which doesn't sound alarming, but `GROUP BY pickup_branch_id` shows patrons at Eastgate and Southside waiting more than three weeks while Central Library patrons wait nine days. **Disaggregating** (breaking a number down by group) is how inequities become visible. Whenever you report an overall figure, ask what it looks like group by group.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI summarizes data with one overall number: a total, an average, a rate.
+
+**What you need to know to check them.** `GROUP BY`, `HAVING`, `FILTER`, and the habit of breaking a summary down by the groups you serve.
+
+**Try it.** Ask an AI for the average number of days a hold takes to fill. Then group it by pickup branch. What did the single number hide? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [Aggregate Functions (tutorial)](https://www.postgresql.org/docs/current/tutorial-agg.html), [Aggregate Functions (reference)](https://www.postgresql.org/docs/current/functions-aggregate.html), [GROUPING SETS, CUBE, and ROLLUP](https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS)

@@ -250,6 +250,15 @@ See the [Technical Reports](../../appendices/technical-reports.md) appendix for 
 Performance is an equity issue too. A catalog search that takes eight seconds on a fast home connection may time out entirely on a library's busiest public computer, or on a phone with a weak signal, and those are often the users with no other option. "Fast enough" depends on who you test with.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI rewrites slow queries and promises they are faster.
+
+**What you need to know to check them.** How to measure: `EXPLAIN ANALYZE` before and after, one change at a time. A claim is not evidence.
+
+**Try it.** Ask an AI to speed up a slow PLPL query. Measure before and after. Was it right, and by how much? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)

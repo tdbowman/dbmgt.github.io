@@ -92,6 +92,15 @@ Como cada operación devuelve una tabla, puedes usar un resultado como entrada d
 
 Otros tipos de bases de datos (de documentos, de grafos, vectoriales) resuelven problemas que las bases de datos relacionales manejan mal; los conocerás en el módulo 12. Pero la mayoría de los datos importantes del mundo, incluidos los de casi todas las bibliotecas, siguen viviendo en tablas.
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Si le pides "una tabla para los préstamos de la biblioteca", una IA la produce enseguida, a menudo repitiendo títulos y nombres de usuarios en cada fila.
+
+**Lo que necesitas saber para revisarlas.** Un dato, un solo lugar. Un diseño que repite datos tarde o temprano se contradice a sí mismo.
+
+**Pruébalo.** Pídele a una IA que diseñe una tabla de préstamos. ¿Guarda el título o el nombre del usuario en la tabla de préstamos? ¿Qué falla cuando se corrige un título? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Comprueba lo que aprendiste
 
 1. En la tabla `items` de la PLPL, ¿qué es una tupla? ¿Y un atributo? ¿Cuál es el dominio de `status`?

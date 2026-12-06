@@ -64,6 +64,10 @@ Al terminar este módulo, podrás:
 - **Completa** el [Laboratorio de justicia](justice-lab.md) y escribe el memorando de una página para el consejo directivo de la PLPL
 - **Foro de discusión**: trae un formulario, un sitio web o un sistema que hayas usado y que no se ajustara a ti o a alguien que conoces. ¿Qué decisión de diseño de la base de datos había detrás y cómo la cambiarías?
 
+## Primero los fundamentos: la IA y este módulo
+
+Los sistemas de IA aprenden de los datos y actúan sobre las personas. La desagregación, las variables sustitutas y la procedencia son las preguntas que hay que hacer antes de confiar en ellos. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## ¿Qué sigue?
 
 El módulo 14 trata la seguridad y la privacidad: proteger los datos que hemos decidido conservar y decidir qué no conservar en absoluto.

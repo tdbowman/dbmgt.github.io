@@ -48,6 +48,12 @@ Build database-driven web applications using Python and Flask.
 
 ::::
 
+## Foundations First: Databases and AI
+
+AI assistants can now design schemas, write SQL, tune queries, and build database applications. They are fast, fluent, and often wrong in ways only someone who knows the foundations will notice: a primary key that excludes people, a join that drops the neighborhoods with no branch, an index that makes nothing faster, a script that builds SQL from user input.
+
+That is why this book teaches the foundations first. You have to understand database management to make full use of AI database tools, and to know when not to trust them. Every chapter ends with an **AI check**: what AI tools do with that chapter's topic, what you need to know to check their work, and a short exercise to try. See the course's AI Use Policy for what is allowed in graded work.
+
 ## Course Structure
 
 The course is organized into **14 modules** that build upon each other progressively:

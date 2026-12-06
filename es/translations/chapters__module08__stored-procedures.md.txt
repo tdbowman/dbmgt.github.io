@@ -144,3 +144,12 @@ Poner reglas como "no se renueva si alguien está esperando" dentro de la base d
 
 ### 49 ab692656
 **Siguiente:** [Disparadores](triggers.md)
+
+### 48 a5cce5c6
+**Qué hacen aquí las herramientas de IA.** La IA escribe funciones y procedimientos en PL/pgSQL con rapidez, a veces construyendo SQL con cadenas de texto dentro de ellos.
+
+### 49 eba895cf
+**Lo que necesitas saber para revisarlas.** Qué conviene guardar en la base de datos, y por qué el SQL dinámico construido por concatenación abre la puerta a la inyección.
+
+### 50 d0ee4d89
+**Pruébalo.** Pídele a una IA una función que busque títulos por palabra clave. ¿Usa `EXECUTE` con concatenación de cadenas? ¿Cómo lo arreglarías? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

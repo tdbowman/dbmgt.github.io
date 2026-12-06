@@ -34,3 +34,6 @@ El último módulo trata de proteger los datos que conservamos y de decidir qué
 
 ### 18 54292fe9
 Comienza con [Seguridad y privacidad de las bases de datos](security-privacy.md).
+
+### 16 fb964103
+Los agentes de IA pueden leer y modificar bases de datos. Los roles, el mínimo privilegio y las leyes de confidencialidad deciden qué se les debe permitir tocar. Cada capítulo de este módulo termina con una **comprobación de IA**.

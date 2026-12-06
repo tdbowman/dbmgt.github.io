@@ -120,6 +120,15 @@ Use these questions when you design or evaluate any database, including your Ass
 3. Your library's vendor offers an AI "recommended for you" feature trained on borrowing history. What would you want to know before turning it on?
 4. Where in your own Assignment 2 design could someone be excluded by a constraint, a required field, or a data type?
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI systems recommend, rank, and summarize people's data, and they learn the biases in it.
+
+**What you need to know to check them.** Disaggregation, proxy variables, and provenance. These are the tools for auditing an AI system's data, not just your own queries.
+
+**Try it.** Your library's vendor offers an AI "recommended for you" feature trained on borrowing history. Using this chapter, list three things you'd check first. (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - Bowker, G. C., & Star, S. L. (1999). *Sorting things out: Classification and its consequences.* MIT Press.

@@ -287,3 +287,13 @@ Write a **one-page memo to the PLPL Board** answering the trustee's question, "D
 :class: seealso
 Notice what made this lab possible: PLPL records neighborhoods, keeps fine history, and logs computer sessions. Every one of those choices also has privacy costs (Module 14). Equity analysis needs data; privacy asks us to collect less. Holding both values at once, and making the trade-off on purpose, is a large part of responsible database work.
 ```
+
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** An AI could write every query in this lab.
+
+**What you need to know to check them.** Which comparison is fair, which limitation to state, and what the numbers do and don't show. No tool can decide those for you.
+
+**Try it.** After you write your memo, ask an AI to answer the trustee's question from a single summary number. Compare its answer with your findings. (Not for graded work; see the course's AI Use Policy.)
+```
+

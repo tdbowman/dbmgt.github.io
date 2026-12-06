@@ -67,3 +67,6 @@ El modelo relacional organiza los datos en tablas conectadas mediante claves. Es
 
 ### 31 5b8a5885
 Comienza con [El modelo relacional](relational-model.md).
+
+### 28 ce0cd95d
+Las herramientas de IA diseñan tablas y eligen claves sin preguntar. Las claves y reglas de integridad de este módulo son la forma de juzgar lo que eligen, y a quién dejan fuera. Cada capítulo de este módulo termina con una **comprobación de IA**.

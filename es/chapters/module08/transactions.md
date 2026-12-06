@@ -186,6 +186,15 @@ Una transacción pertenece a quien la inició: tu script SQL, DBeaver o tu progr
 La atomicidad protege a las personas además de a los datos. Un préstamo hecho a medias podría dejar a un usuario con un ejemplar que el sistema dice que no tiene, lo que después puede convertirse en un cargo por "ejemplar perdido" o en una tarjeta bloqueada. Cuando los registros de un sistema están mal, normalmente lo paga la persona que está del otro lado del mostrador.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Los scripts escritos por IA suelen ejecutar cada sentencia por separado, así que una falla a la mitad deja los datos cambiados a medias.
+
+**Lo que necesitas saber para revisarlas.** La atomicidad: qué sentencias deben tener éxito o fallar juntas.
+
+**Pruébalo.** Pídele a una IA el SQL que registra el pago de una multa y desbloquea la credencial del usuario. ¿Están ambos cambios dentro de una sola transacción? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [Transactions (tutorial)](https://www.postgresql.org/docs/current/tutorial-transactions.html), [Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html), [Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html) (en inglés)

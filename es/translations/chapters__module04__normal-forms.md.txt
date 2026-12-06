@@ -295,3 +295,12 @@ En el [módulo 13](../module13/databases-justice.md) verás la recompensa de la 
 
 ### 66 d7259a2e
 **Siguiente:** [Cargar, limpiar y exportar datos](loading-data.md)
+
+### 65 38c7ac2d
+**Qué hacen aquí las herramientas de IA.** Las herramientas de IA "normalizan a 3FN" y etiquetan las formas normales con seguridad, y a veces se equivocan.
+
+### 66 1bbbb0b7
+**Lo que necesitas saber para revisarlas.** Qué comprueba cada forma normal. Por ejemplo, una tabla cuya clave es una sola columna no puede violar la 2FN.
+
+### 67 37f4ee43
+**Pruébalo.** Pídele a una IA un ejemplo de violación de la 2FN. Revisa su clave: si es una sola columna, el ejemplo está mal. (No es para trabajos calificados; consulta la política de uso de IA del curso.)

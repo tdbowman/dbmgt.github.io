@@ -48,6 +48,12 @@ Crear aplicaciones web basadas en bases de datos con Python y Flask.
 
 ::::
 
+## Primero los fundamentos: bases de datos e IA
+
+Los asistentes de IA ya pueden diseñar esquemas, escribir SQL, ajustar consultas y construir aplicaciones de bases de datos. Son rápidos, fluidos y a menudo se equivocan de maneras que solo nota quien conoce los fundamentos: una clave primaria que excluye a personas, un JOIN que descarta los vecindarios sin sucursal, un índice que no acelera nada, un script que construye SQL con lo que escribe el usuario.
+
+Por eso este libro enseña primero los fundamentos. Tienes que entender la gestión de bases de datos para aprovechar al máximo las herramientas de IA para bases de datos, y para saber cuándo no confiar en ellas. Cada capítulo termina con una **comprobación de IA** (*AI check*): qué hacen las herramientas de IA con el tema del capítulo, qué necesitas saber para revisar su trabajo y un breve ejercicio para probar. Consulta la política de uso de IA del curso para saber qué está permitido en los trabajos calificados.
+
 ## Estructura del curso
 
 El curso está organizado en **14 módulos**, y cada uno se apoya en los anteriores:

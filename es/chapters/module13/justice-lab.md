@@ -287,3 +287,13 @@ Escribe un **memorando de una página para el Consejo de la PLPL** que responda 
 :class: seealso
 Fíjate en lo que hizo posible este laboratorio: la PLPL registra los barrios, conserva el historial de multas y lleva un registro de las sesiones de computadora. Cada una de esas decisiones también tiene costos de privacidad (módulo 14). El análisis de equidad necesita datos; la privacidad nos pide recoger menos. Sostener ambos valores a la vez, y hacer la concesión de manera deliberada, es una parte importante del trabajo responsable con bases de datos.
 ```
+
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Una IA podría escribir todas las consultas de este laboratorio.
+
+**Lo que necesitas saber para revisarlas.** Qué comparación es justa, qué limitación declarar y qué muestran y no muestran los números. Ninguna herramienta puede decidir eso por ti.
+
+**Pruébalo.** Después de escribir tu memorando, pídele a una IA que responda la pregunta del miembro de la junta a partir de un solo número resumen. Compara su respuesta con tus hallazgos. (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+

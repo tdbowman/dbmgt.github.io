@@ -38,6 +38,10 @@ Due dates are on Canvas. Everything you need for these is in this book; see the 
 - **Final Personal Reflection**
 - **Weekly Discussion**
 
+## Foundations First: AI and This Module
+
+AI agents can read and change databases. Roles, least privilege, and confidentiality law decide what they should be allowed to touch. Each chapter in this module ends with an **AI check**.
+
 ## Optional Readings
 
 These offer another explanation or more depth. They're not required.

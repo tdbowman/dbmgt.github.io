@@ -225,3 +225,12 @@ Las anomalías de actualización lastiman a personas, no solo a tablas. Si la di
 
 ### 55 aa2f7935
 **Siguiente:** [Formas normales](normal-forms.md)
+
+### 54 185f2ea5
+**Qué hacen aquí las herramientas de IA.** La IA puede explicar las anomalías y encontrar dependencias, pero solo ve las filas que le muestras.
+
+### 55 b1311739
+**Lo que necesitas saber para revisarlas.** Las dependencias funcionales salen de cómo funciona el mundo, no de una muestra. Un patrón en cinco filas no es una regla.
+
+### 56 37518564
+**Pruébalo.** Muéstrale a una IA cinco filas inventadas en las que cada usuario tiene, por casualidad, un solo número de teléfono. ¿Concluye que el teléfono depende del usuario? ¿Es cierto para personas reales? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

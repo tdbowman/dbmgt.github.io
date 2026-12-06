@@ -122,6 +122,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - Continúa el **Ejercicio 5**
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+La IA recomienda índices, reescribe consultas y escribe disparadores. `EXPLAIN ANALYZE` y la comprensión de las transacciones son la forma de demostrar si algo de eso funciona. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

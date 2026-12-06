@@ -189,3 +189,12 @@ Nos centramos en las **bases de datos relacionales** porque:
 
 ### 43 02c586bf
 **Siguiente:** [Por qué importan las bases de datos](why-databases-matter.md)
+
+### 45 5ce38fb6
+**Qué hacen aquí las herramientas de IA.** Un asistente de IA define *base de datos*, *SGBD* y *esquema* con soltura, y a menudo los confunde.
+
+### 46 41ccdd5c
+**Lo que necesitas saber para revisarlas.** Las distinciones de este capítulo: una base de datos son los datos, un SGBD es el software que los gestiona, y una hoja de cálculo no es ninguna de las dos cosas.
+
+### 47 c84f8174
+**Pruébalo.** Pregúntale a un asistente de IA: "¿Una hoja de cálculo es una base de datos?". Compara su respuesta con las secciones "Problemas de los sistemas basados en archivos" y "Ventajas de un SGBD" de este capítulo. ¿En qué lo contradirías? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

@@ -172,3 +172,12 @@ Eastgate Branch: 24 public computers
 
 ### 21 63bd99fb
 conn.execute(f"SELECT * FROM patrons WHERE card_number = '{card}'")
+
+### 53 b9516788
+**Qué hacen aquí las herramientas de IA.** Los asistentes de programación con IA escriben código de bases de datos en Python. Mucho de lo que aprendieron usa psycopg2 y construye SQL con f-strings.
+
+### 54 340267d0
+**Lo que necesitas saber para revisarlas.** Las consultas parametrizadas, psycopg 3 y la conexión con un rol que tenga solo los permisos que el programa necesita.
+
+### 55 bd935c4f
+**Pruébalo.** Pídele a una IA código en Python que busque a un usuario por número de credencial. ¿Se pasa el número como parámetro? ¿Qué biblioteca importa? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

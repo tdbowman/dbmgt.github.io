@@ -78,3 +78,6 @@ La normalización elimina la redundancia para que cada dato se guarde una sola v
 
 ### 34 a9f02cea
 Comienza con [Fundamentos de la normalización](normalization-basics.md).
+
+### 32 3f457f4f
+La IA normaliza tablas y escribe scripts de carga, pero solo ve las filas que le muestras. Las dependencias funcionales salen del mundo, no de la muestra. Cada capítulo de este módulo termina con una **comprobación de IA**.

@@ -275,6 +275,15 @@ Either approach is fine for Assignment 2. Writing SQL directly keeps you close t
 Small interface choices decide who can use a library's website: labels for screen readers, forms that work on a cheap phone and a slow connection, error messages in plain language (and in Spanish, for a library where 13% of titles are Spanish-language). The database behind the site can be perfect, and the service can still be out of reach. Test your pages the way your least-advantaged patrons will use them.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI generates whole Flask apps in one reply.
+
+**What you need to know to check them.** Parameters, POST-redirect-GET, and settings that must never reach a public server, such as `debug=True` and secret keys written into the code.
+
+**Try it.** Ask an AI for a Flask route that places a hold. Check it for parameters, `debug=True`, and a redirect after the POST. (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - Flask documentation: [Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) and [Tutorial](https://flask.palletsprojects.com/en/stable/tutorial/)

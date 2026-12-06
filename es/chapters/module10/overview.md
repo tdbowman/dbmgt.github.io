@@ -39,6 +39,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - Comienza la **Tarea 3**: Funciones avanzadas de bases de datos y ajuste del rendimiento
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+Los asistentes de programación con IA escriben código de bases de datos rápido, y todavía construyen SQL con f-strings. Las consultas parametrizadas y el mínimo privilegio son la forma de revisarlos. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

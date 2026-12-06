@@ -181,3 +181,12 @@ Trasladar la base de datos de usuarios de una biblioteca a la nube la lleva al e
 
 ### 42 c359691c
 **Siguiente módulo:** [Integración de Python y PostgreSQL](../module10/overview.md)
+
+### 41 586dbcc8
+**Qué hacen aquí las herramientas de IA.** Los servicios de bases de datos en la nube ya incluyen asistentes de IA, ajuste automático y consultas en lenguaje natural.
+
+### 42 d5aa35c7
+**Lo que necesitas saber para revisarlas.** A dónde van los datos. Una función de IA puede enviar tu esquema, tus consultas o tus datos al modelo de otra empresa.
+
+### 43 785bba91
+**Pruébalo.** Agrega preguntas sobre IA a tu lista para un proveedor de nube: ¿qué se envía al modelo, se guarda y se usa para entrenarlo? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

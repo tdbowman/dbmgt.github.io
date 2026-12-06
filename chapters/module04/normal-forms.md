@@ -264,6 +264,15 @@ Determinants that aren't superkeys? ─Yes→ Fix for BCNF
 In [Module 13](../module13/databases-justice.md) you'll see the payoff of 3NF in a real controversy: because PLPL stores subject headings once, in their own table, replacing an outdated or harmful heading is a one-row change that every linked title picks up immediately. In a denormalized catalog, the same change means editing thousands of records, and some always get missed.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI tools "normalize to 3NF" and label normal forms confidently, and sometimes incorrectly.
+
+**What you need to know to check them.** What each normal form tests. For example, a table whose key is a single column cannot violate 2NF.
+
+**Try it.** Ask an AI for an example of a 2NF violation. Check its key: if it is a single column, the example is wrong. (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - Gomede, E. (2023, Nov 30). Understanding database normalization: From first to sixth normal forms. *Medium.* (On Canvas.)

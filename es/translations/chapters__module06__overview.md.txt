@@ -34,3 +34,6 @@ Este módulo trata el lenguaje de definición de datos (DDL): cómo elegir los t
 
 ### 18 a7092a57
 Comienza con [Fundamentos del DDL](ddl-basics.md).
+
+### 16 0d4d19d8
+La IA escribe scripts `CREATE TABLE` al instante. Los tipos de datos, las restricciones y las decisiones de `ON DELETE` son donde sus valores por defecto necesitan tu criterio. Cada capítulo de este módulo termina con una **comprobación de IA**.

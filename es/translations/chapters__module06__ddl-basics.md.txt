@@ -205,3 +205,12 @@ Cada restricción es una afirmación sobre el mundo. `birth_year NOT NULL` dice 
 
 ### 56 0e4031d1
 **Siguiente:** [CREATE, ALTER, DROP](create-alter-drop.md)
+
+### 51 beae6ab3
+**Qué hacen aquí las herramientas de IA.** La IA escribe scripts `CREATE TABLE` al instante, a menudo con `VARCHAR(255)` en todas partes, punto flotante para el dinero y `SERIAL` en lugar de columnas de identidad.
+
+### 52 6ac79851
+**Lo que necesitas saber para revisarlas.** Los tipos de datos y las restricciones, y por qué los identificadores que parecen números son texto.
+
+### 53 53a37399
+**Pruébalo.** Pídele a una IA el DDL de una pequeña tabla de multas. Encuentra tres decisiones que cambiarías y explica por qué con este capítulo. (No es para trabajos calificados; consulta la política de uso de IA del curso.)

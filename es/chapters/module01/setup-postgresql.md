@@ -236,3 +236,13 @@ Ya instalaste PostgreSQL y puedes:
 ---
 
 **Siguiente:** [Instalar DBeaver](setup-dbeaver.md)
+
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Los asistentes de IA escriben pasos de instalación en segundos, a menudo para otro sistema operativo, una versión anterior de PostgreSQL o una configuración que no es la tuya.
+
+**Lo que necesitas saber para revisarlas.** Qué hace cada paso de este capítulo: la versión que instalaste, dónde está `psql`, el puerto 5432 y qué protege la contraseña de `postgres`.
+
+**Pruébalo.** Pregúntale a una IA cómo instalar PostgreSQL en tu computadora. Compara sus pasos con este capítulo y anota uno que haya hecho mal, omitido o agregado. (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+

@@ -281,6 +281,15 @@ When you add a trigger to your own database, your write-up should say:
 2. Write an `AFTER INSERT` trigger on `holds` that sets the patron's `card_status` to `'active'` if it was `'expired'`. Is this a good idea? Who might object?
 3. Extend `patron_audit` so it records only the columns that changed. (Hint: compare `to_jsonb(OLD)` and `to_jsonb(NEW)` key by key.)
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI writes triggers that compile and look reasonable, including the two mistakes this chapter warns about.
+
+**What you need to know to check them.** When `NEW` and `OLD` exist, and what a `BEFORE` trigger's return value does.
+
+**Try it.** Ask an AI for a `BEFORE DELETE` trigger that logs deleted loans. Does it return `OLD`? Test it: do deletes still happen? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [Triggers](https://www.postgresql.org/docs/current/triggers.html) and [Trigger Functions in PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql-trigger.html)

@@ -186,6 +186,15 @@ CREATE TABLE loans_demo (
 Elegir una clave natural es afirmar que todo el mundo *tiene* ese valor. Si haces del correo electrónico la clave de los usuarios, las personas sin correo no pueden obtener una tarjeta. Si la clave es una identificación oficial, quedan fuera las personas que no la tienen o que temen compartirla. Una clave sustituta no hace suposiciones sobre la persona.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Las herramientas de IA proponen claves primarias sin preguntar, con frecuencia una clave natural como el correo electrónico.
+
+**Lo que necesitas saber para revisarlas.** Las claves, las reglas de integridad y lo que afirma toda clave natural: que todo el mundo tiene ese valor.
+
+**Pruébalo.** Pídele a una IA que diseñe una tabla `patron`. ¿Qué eligió como clave primaria, y a quién dejaría fuera esa clave? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Watt, A. (2014). *Database design* (2.ª ed.), capítulo 8, "The Entity Relationship Data Model", y capítulo 9, "Integrity Rules and Constraints". BCcampus. [opentextbc.ca/dbdesign01](https://opentextbc.ca/dbdesign01/) (en inglés)

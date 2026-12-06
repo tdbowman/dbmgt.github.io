@@ -37,6 +37,10 @@ Due dates are on Canvas. Everything you need for these is in this book; see the 
 - Continue **Assignment 3**
 - **Weekly Discussion**
 
+## Foundations First: AI and This Module
+
+AI drafts whole application plans. Data minimization and knowing your users are how you decide what the plan should not collect. Each chapter in this module ends with an **AI check**.
+
 ## Optional Readings
 
 These offer another explanation or more depth. They're not required.

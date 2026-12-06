@@ -184,6 +184,15 @@ DROP SCHEMA practice CASCADE;           -- CASCADE drops everything inside it to
 
 Use schemas to group related tables, to separate your work from shared data, and to control permissions (Module 14). For an assignment, one database with one schema of your own is usually right.
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI writes `CREATE TABLE` scripts instantly, often with `VARCHAR(255)` everywhere, floating point for money, and `SERIAL` instead of identity columns.
+
+**What you need to know to check them.** Data types and constraints, and why identifiers that look like numbers are text.
+
+**Try it.** Ask an AI for the DDL of a small fines table. Find three choices you would change, and explain why using this chapter. (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Check your understanding
 
 1. Choose a type for each: a library card's expiration date; a fine amount; the moment a hold was placed; a 10-digit phone number; the number of seats in a meeting room.

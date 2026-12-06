@@ -198,6 +198,15 @@ loyal_customers = customers.find({"loyalty_points": {"$gte": 100}})
 Las bases de datos "sin esquema" igual tienen un esquema: solo que está en el código de la aplicación en lugar de en la base de datos, donde menos personas pueden verlo o revisarlo. Los documentos flexibles hacen que sea fácil empezar a recoger un dato nuevo sobre las personas sin que nadie decida si se debería. La revisión del diseño importa tanto con NoSQL como con SQL.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Cuando se les pregunta qué base de datos usar, los asistentes de IA suelen recomendar un sistema NoSQL por "escalabilidad".
+
+**Lo que necesitas saber para revisarlas.** Para qué sirve cada familia de bases de datos, y que la mayoría de los sistemas de biblioteca funcionan bien en un solo servidor relacional.
+
+**Pruébalo.** Pregúntale a una IA qué base de datos debería usar una biblioteca con seis sucursales. Juzga su razonamiento con este capítulo. (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Rob & Coronel, *Database Systems*, capítulo 14, "Big Data and NoSQL" (en Canvas)

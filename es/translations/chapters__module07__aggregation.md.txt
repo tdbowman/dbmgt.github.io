@@ -165,3 +165,12 @@ Un promedio describe a todos y a nadie. La espera promedio por una reserva en to
 
 ### 50 4c1f094b
 **Siguiente:** [Funciones de ventana](window-functions.md)
+
+### 49 d7147c2c
+**Qué hacen aquí las herramientas de IA.** La IA resume los datos con un solo número global: un total, un promedio, una tasa.
+
+### 50 9f5c6ddc
+**Lo que necesitas saber para revisarlas.** `GROUP BY`, `HAVING`, `FILTER` y el hábito de desglosar un resumen por los grupos a los que sirves.
+
+### 51 c150213c
+**Pruébalo.** Pídele a una IA el promedio de días que tarda en cumplirse una reserva. Luego agrúpalo por sucursal de recogida. ¿Qué escondía el número único? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

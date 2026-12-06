@@ -285,6 +285,15 @@ Fíjate en que se comprueba el número de tarjeta del usuario antes de hacer nad
 En el código es donde las políticas de privacidad funcionan o fracasan. Una base de datos puede restringir quién lee la tabla `patrons`, pero si la aplicación se conecta como superusuario y registra cada consulta (incluidos los números de tarjeta) en un archivo, las protecciones desaparecen. Conéctate con un rol de privilegios mínimos, no registres datos personales y mantén los secretos, como las contraseñas, fuera de tu código fuente.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Los asistentes de programación con IA escriben código de bases de datos en Python. Mucho de lo que aprendieron usa psycopg2 y construye SQL con f-strings.
+
+**Lo que necesitas saber para revisarlas.** Las consultas parametrizadas, psycopg 3 y la conexión con un rol que tenga solo los permisos que el programa necesita.
+
+**Pruébalo.** Pídele a una IA código en Python que busque a un usuario por número de credencial. ¿Se pasa el número como parámetro? ¿Qué biblioteca importa? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de psycopg 3: [Getting started](https://www.psycopg.org/psycopg3/docs/basic/usage.html), [Passing parameters](https://www.psycopg.org/psycopg3/docs/basic/params.html), [Differences from psycopg2](https://www.psycopg.org/psycopg3/docs/basic/from_pg2.html) (en inglés)

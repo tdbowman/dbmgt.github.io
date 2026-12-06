@@ -127,3 +127,13 @@ The schema makes some choices on purpose, and later chapters explain them:
 - **Authors and titles are linked through a junction table**, `title_authors`, because one title can have several authors and one author can write many titles. (Module 3)
 - **Patrons have `given_name`, `family_name`, and a required `display_name`**, and the first two may be empty. Not everyone's name is "first name, last name". (Module 13)
 - **The library doesn't record patrons' gender or race.** What a system *doesn't* collect is a design decision too. (Module 13)
+
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** An AI can write SQL for the PLPL database only if you describe the database to it, and it will happily guess at tables you didn't mention.
+
+**What you need to know to check them.** The schema: which tables exist, how they connect, and what each column means. Describing it well *is* the database knowledge.
+
+**Try it.** Write a prompt that describes `loans`, `items`, and `titles` well enough for an AI to write a correct "most borrowed titles" query. Notice how much you had to understand to write it. Never paste patron data into a prompt. (Not for graded work; see the course's AI Use Policy.)
+```
+

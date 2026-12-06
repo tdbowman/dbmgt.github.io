@@ -198,6 +198,15 @@ loyal_customers = customers.find({"loyalty_points": {"$gte": 100}})
 "Schema-less" databases still have a schema: it's just in the application code instead of the database, where fewer people can see or check it. Flexible documents make it easy to start collecting a new field about people without anyone deciding whether you should. Design review matters as much with NoSQL as with SQL.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** Asked which database to use, AI assistants often recommend a NoSQL system for "scalability."
+
+**What you need to know to check them.** What each family of databases is good at, and that most library systems run well on one relational server.
+
+**Try it.** Ask an AI which database a six-branch library should use. Judge its reasoning against this chapter. (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - Rob & Coronel, *Database Systems*, Chapter 14, "Big Data and NoSQL" (on Canvas)

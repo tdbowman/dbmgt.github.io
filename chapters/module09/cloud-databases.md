@@ -170,6 +170,15 @@ Many organizations use a **hybrid** model:
 Moving a library's patron database to the cloud moves it into someone else's building, sometimes in another state or country, under a contract the patrons never see. Questions to ask any vendor: Where is the data stored? Who at the company can read it? What happens to it if the contract ends? Will they tell us if law enforcement requests it? (Module 14 covers Illinois's Library Records Confidentiality Act.)
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** Cloud database services now include AI assistants, automatic tuning, and natural-language querying.
+
+**What you need to know to check them.** Where data goes. An AI feature may send your schema, your queries, or your data to another company's model.
+
+**Try it.** Add AI questions to your list for a cloud vendor: what is sent to the model, is it stored, and is it used for training? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - Rob & Coronel, *Database Systems*, Chapter 15, "Database Connectivity and Web Technologies" (on Canvas)

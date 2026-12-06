@@ -144,3 +144,12 @@ Las clasificaciones y los porcentajes aplanan el contexto. Southside atiende cas
 - Documentación de PostgreSQL: [Tutorial: Window Functions](https://www.postgresql.org/docs/current/tutorial-window.html) (en inglés)
 - Documentación de PostgreSQL: [Window Function Calls](https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS) y [la lista de funciones de ventana](https://www.postgresql.org/docs/current/functions-window.html)
 - Silberschatz, Korth y Sudarshan, *Database System Concepts* (7.ª ed.), sección 5.5, "Advanced Aggregation Features"
+
+### 41 7b75a3bd
+**Qué hacen aquí las herramientas de IA.** La IA escribe clasificaciones y porcentajes para informes, a veces con división entera que redondea todo hacia abajo sin avisar.
+
+### 42 500a5868
+**Lo que necesitas saber para revisarlas.** Cómo funciona `OVER`, y por qué `100.0` y `100` dan respuestas distintas.
+
+### 43 6383aa79
+**Pruébalo.** Pídele a una IA el porcentaje de todos los préstamos que corresponde a cada sucursal. Revisa si multiplica por `100` o por `100.0`, y si los porcentajes suman 100. (No es para trabajos calificados; consulta la política de uso de IA del curso.)

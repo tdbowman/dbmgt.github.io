@@ -196,3 +196,12 @@ Elegir una clave natural es afirmar que todo el mundo *tiene* ese valor. Si hace
 
 ### 56 92c0ce1a
 **Siguiente módulo:** [Modelado de datos y bases de datos](../module03/overview.md)
+
+### 55 9e6a994c
+**Qué hacen aquí las herramientas de IA.** Las herramientas de IA proponen claves primarias sin preguntar, con frecuencia una clave natural como el correo electrónico.
+
+### 56 776d9aee
+**Lo que necesitas saber para revisarlas.** Las claves, las reglas de integridad y lo que afirma toda clave natural: que todo el mundo tiene ese valor.
+
+### 57 ac0c3719
+**Pruébalo.** Pídele a una IA que diseñe una tabla `patron`. ¿Qué eligió como clave primaria, y a quién dejaría fuera esa clave? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

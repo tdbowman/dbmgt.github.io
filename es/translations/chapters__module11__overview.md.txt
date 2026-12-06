@@ -31,3 +31,6 @@ Este módulo recorre la planificación de una aplicación web completa respaldad
 
 ### 18 9f17d59a
 Comienza con [Planificar una aplicación web respaldada por una base de datos](web-app-project.md).
+
+### 16 ea6f373f
+La IA redacta planes de aplicación completos. La minimización de datos y conocer a tus usuarios son la forma de decidir lo que el plan no debe recopilar. Cada capítulo de este módulo termina con una **comprobación de IA**.

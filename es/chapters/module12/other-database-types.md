@@ -239,6 +239,15 @@ Los modelos de embeddings aprenden de enormes cantidades de texto de la web y tr
 2. Busca "bridge" en el catálogo con la búsqueda de texto completo y con `ILIKE '%bridge%'`. Compara los resultados y los tiempos de `EXPLAIN ANALYZE`.
 3. Con una CTE recursiva, encuentra el camino de coautoría más corto entre dos autores que elijas.
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** Aquí la IA y las bases de datos se encuentran directamente: los *embeddings*, la búsqueda vectorial y la generación aumentada por recuperación (RAG) son la forma en que los chatbots responden a partir de los documentos de una organización.
+
+**Lo que necesitas saber para revisarlas.** Una respuesta de IA es tan buena como la base de datos que la respalda. Si los documentos están desactualizados o faltan, el chatbot se equivocará con total seguridad.
+
+**Pruébalo.** Elige una pregunta que podría recibir el chatbot de una biblioteca. ¿Qué tablas, documentos o vectores necesitaría para responder bien, y quién los mantiene al día? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [JSON Types](https://www.postgresql.org/docs/current/datatype-json.html), [Full Text Search](https://www.postgresql.org/docs/current/textsearch.html), [WITH Queries (recursive)](https://www.postgresql.org/docs/current/queries-with.html) (en inglés)

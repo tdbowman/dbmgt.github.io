@@ -221,6 +221,15 @@ DROP INDEX IF EXISTS idx_loans_checked_out_at;
 2. Create a materialized view of computer sessions per branch per month (total sessions and total minutes), give it a unique index, and refresh it concurrently.
 3. Which of these would you index, and why? `patrons.email`, `patrons.card_status`, `holds.patron_id`, `programs.category`.
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI recommends indexes freely, sometimes one for every column.
+
+**What you need to know to check them.** What an index costs (slower writes, more storage) and when a view or materialized view is the better tool.
+
+**Try it.** Ask an AI to index the `loans` table. For each index, name the query it would speed up. Which would you keep? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [CREATE VIEW](https://www.postgresql.org/docs/current/sql-createview.html), [Materialized Views](https://www.postgresql.org/docs/current/rules-materializedviews.html), [Indexes](https://www.postgresql.org/docs/current/indexes.html)

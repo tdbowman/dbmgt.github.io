@@ -292,6 +292,15 @@ Elige un procedimiento almacenado que haga un trabajo real para el grupo de usua
 Poner reglas como "no se renueva si alguien está esperando" dentro de la base de datos las hace coherentes: todos los usuarios reciben el mismo trato. También las hace invisibles: es posible que los usuarios y el personal de atención nunca vean la regla, solo el rechazo. Los buenos sistemas acompañan las reglas que hacen cumplir con mensajes claros (por ejemplo, "Otro usuario está esperando este título") y con una forma de que el personal haga excepciones con sentido humano.
 ```
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA escribe funciones y procedimientos en PL/pgSQL con rapidez, a veces construyendo SQL con cadenas de texto dentro de ellos.
+
+**Lo que necesitas saber para revisarlas.** Qué conviene guardar en la base de datos, y por qué el SQL dinámico construido por concatenación abre la puerta a la inyección.
+
+**Pruébalo.** Pídele a una IA una función que busque títulos por palabra clave. ¿Usa `EXECUTE` con concatenación de cadenas? ¿Cómo lo arreglarías? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql.html), [CREATE FUNCTION](https://www.postgresql.org/docs/current/sql-createfunction.html), [CREATE PROCEDURE](https://www.postgresql.org/docs/current/sql-createprocedure.html) (en inglés)

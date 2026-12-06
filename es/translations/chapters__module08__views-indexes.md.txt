@@ -171,3 +171,12 @@ Así que no lo indexes todo. Indexa lo que tus consultas necesitan y después **
 - Documentación de PostgreSQL: [CREATE VIEW](https://www.postgresql.org/docs/current/sql-createview.html), [Materialized Views](https://www.postgresql.org/docs/current/rules-materializedviews.html), [Indexes](https://www.postgresql.org/docs/current/indexes.html) (en inglés)
 - Prakash, J. (2023). Indexing in Postgres: What is indexing? *Geek Culture* (Medium). (En Canvas).
 - Rob & Coronel, *Database Systems*, capítulo 8 (Advanced SQL), secciones sobre vistas (en Canvas)
+
+### 52 5f7bbdd9
+**Qué hacen aquí las herramientas de IA.** La IA recomienda índices con generosidad, a veces uno para cada columna.
+
+### 53 df629a90
+**Lo que necesitas saber para revisarlas.** Lo que cuesta un índice (escrituras más lentas, más almacenamiento) y cuándo una vista o una vista materializada es la mejor herramienta.
+
+### 54 4fc96d5d
+**Pruébalo.** Pídele a una IA que indexe la tabla `loans`. Para cada índice, nombra la consulta que aceleraría. ¿Cuáles conservarías? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

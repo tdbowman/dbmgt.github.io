@@ -203,3 +203,12 @@ Columnas de la tabla loans
 
 ### 59 520a1a99
 **Siguiente:** [Sentencias SELECT](select-statements.md)
+
+### 54 49694895
+**Qué hacen aquí las herramientas de IA.** La IA escribe sentencias `UPDATE` y `DELETE` que se ejecutan de inmediato y hacen exactamente lo que dicen.
+
+### 55 09a05280
+**Lo que necesitas saber para revisarlas.** Escribe primero el `WHERE` como un `SELECT`, y envuelve los cambios riesgosos en una transacción. Un `DELETE` escrito por una IA merece el mismo hábito que uno tuyo.
+
+### 56 0796121b
+**Pruébalo.** Pídele a una IA que "elimine a los usuarios con credencial vencida". Antes de ejecutarlo, convierte su `WHERE` en un `SELECT`. Luego ejecuta el `DELETE` dentro de `BEGIN` ... `ROLLBACK`. (No es para trabajos calificados; consulta la política de uso de IA del curso.)

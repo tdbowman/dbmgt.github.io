@@ -252,6 +252,15 @@ ERROR:  schema "library" does not exist
 
 La tabla `signup_patrons` tiene una clave foránea hacia `library.branches`, pero solo exportamos el esquema `practice`. La solución es exportar todos los esquemas de los que dependen tus tablas (`-n practice -n library`), o diseñar la base de datos de tu tarea para que sea autosuficiente.
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA escribe rápido scripts de importación y limpieza, incluidas las listas separadas con `SELECT DISTINCT` que rompen las conexiones entre columnas.
+
+**Lo que necesitas saber para revisarlas.** Las tablas de preparación (*staging*), la limpieza con SQL, la trampa de `SELECT DISTINCT` y las cargas que se pueden ejecutar dos veces sin peligro.
+
+**Pruébalo.** Pídele a una IA que cargue un CSV en tablas normalizadas. ¿Mantiene juntos los valores de cada fila? ¿Se puede ejecutar el script dos veces sin peligro? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Comprueba lo que aprendiste
 
 1. ¿Por qué cargar en una tabla de preparación con todas las columnas `TEXT` en lugar de cargar directamente en tus tablas finales?

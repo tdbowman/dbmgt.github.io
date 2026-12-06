@@ -210,3 +210,12 @@ Escribe una consulta para cada inciso. Inténtalo antes de revisar el [cuaderno 
 
 ### 66 5fa178a0
 **Siguiente:** [Práctica de SQL: cuaderno de Jupyter](sql-practice.ipynb)
+
+### 65 e3d90b03
+**Qué hacen aquí las herramientas de IA.** Las herramientas de texto a SQL (*text-to-SQL*) convierten preguntas en lenguaje natural en consultas. El SQL suele ejecutarse; el riesgo es que responda una pregunta ligeramente distinta.
+
+### 66 591a82d9
+**Lo que necesitas saber para revisarlas.** `SELECT`, `WHERE`, `NULL` y el orden lógico de una consulta.
+
+### 67 566ed650
+**Pruébalo.** Dale a una IA la definición de la tabla `patrons` y pídele "los usuarios sin correo electrónico". ¿Usa `IS NULL`? ¿Su conteo coincide con el tuyo? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

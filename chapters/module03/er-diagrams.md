@@ -292,6 +292,15 @@ Parent tables come first, so each foreign key has something to refer to. Compare
 Cardinality is a claim about the world. `TITLE ||--|{ ITEM` says every title has at least one copy, which is true of a physical collection but not of a catalog that also lists items on order or available only by interlibrary loan. `PATRON ||--|| HOME_BRANCH` says every patron belongs to exactly one branch, which doesn't fit someone who works near Central and lives near Southside. Diagram the world you actually serve.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI tools draw ER diagrams, often as Mermaid code, that look finished and professional.
+
+**What you need to know to check them.** Cardinality and participation. A clean diagram can still say something false about the world, and the crow's foot marks are where AI errors hide.
+
+**Try it.** Ask an AI to diagram a small event-registration system. Read every relationship aloud in both directions. Which would you change? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - Rob & Coronel, *Database Systems*, Chapter 4, "Entity Relationship (ER) Modeling" (on Canvas)

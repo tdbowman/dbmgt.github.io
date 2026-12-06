@@ -285,6 +285,15 @@ Notice that the patron's card number is checked before anything happens, so one 
 Code is where privacy policies succeed or fail. A database can restrict who reads the `patrons` table, but if the application connects as a superuser and logs every query (including card numbers) to a file, the protections are gone. Connect with a least-privilege role, don't log personal data, and keep secrets like passwords out of your source code.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI coding assistants write database code in Python. Much of what they learned from uses psycopg2 and builds SQL with f-strings.
+
+**What you need to know to check them.** Parameterized queries, psycopg 3, and connecting with a role that has only the permissions the program needs.
+
+**Try it.** Ask an AI for Python that looks up a patron by card number. Is the card number passed as a parameter? Which library does it import? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - psycopg 3 documentation: [Getting started](https://www.psycopg.org/psycopg3/docs/basic/usage.html), [Passing parameters](https://www.psycopg.org/psycopg3/docs/basic/params.html), [Differences from psycopg2](https://www.psycopg.org/psycopg3/docs/basic/from_pg2.html)

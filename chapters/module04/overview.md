@@ -75,6 +75,10 @@ Due dates are on Canvas. Everything you need for these is in this book; see the 
 - **Exercise 3**: Normalization in PostgreSQL
 - **Weekly Discussion**
 
+## Foundations First: AI and This Module
+
+AI normalizes tables and writes loading scripts, but it only sees the rows you show it. Functional dependencies come from the world, not the sample. Each chapter in this module ends with an **AI check**.
+
 ## Optional Readings
 
 These offer another explanation or more depth. They're not required.

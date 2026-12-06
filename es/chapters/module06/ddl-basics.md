@@ -184,6 +184,15 @@ DROP SCHEMA practice CASCADE;           -- CASCADE también elimina todo lo que 
 
 Usa los esquemas para agrupar tablas relacionadas, separar tu trabajo de los datos compartidos y controlar los permisos (módulo 14). Para una tarea, normalmente lo adecuado es una base de datos con un esquema propio.
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA escribe scripts `CREATE TABLE` al instante, a menudo con `VARCHAR(255)` en todas partes, punto flotante para el dinero y `SERIAL` en lugar de columnas de identidad.
+
+**Lo que necesitas saber para revisarlas.** Los tipos de datos y las restricciones, y por qué los identificadores que parecen números son texto.
+
+**Pruébalo.** Pídele a una IA el DDL de una pequeña tabla de multas. Encuentra tres decisiones que cambiarías y explica por qué con este capítulo. (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Comprueba lo que aprendiste
 
 1. Elige un tipo para cada uno: la fecha de vencimiento de una tarjeta de la biblioteca; el importe de una multa; el momento en que se hizo una reserva; un número de teléfono de 10 dígitos; el número de asientos de una sala de reuniones.

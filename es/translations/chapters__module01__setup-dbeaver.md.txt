@@ -276,3 +276,12 @@ Ahora que tus herramientas están listas, ¡puedes aprender sobre el modelo rela
 
 ### 68 6155e95c
 Pero antes, completa el **Ejercicio 1** en Canvas para practicar lo que aprendiste.
+
+### 70 a85a7f8d
+**Qué hacen aquí las herramientas de IA.** Muchas herramientas de SQL ya ofrecen asistentes de IA que escriben consultas a partir de una descripción de lo que quieres.
+
+### 71 7a38743f
+**Lo que necesitas saber para revisarlas.** Qué envía ese asistente a un servicio externo: nombres de tablas y columnas, tus consultas y, a veces, tus resultados. Sábelo antes de activarlo.
+
+### 72 24b72c84
+**Pruébalo.** Revisa la configuración de DBeaver en busca de funciones de IA. Si activaras una, ¿qué saldría de tu computadora? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

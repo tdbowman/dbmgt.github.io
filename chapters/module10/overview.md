@@ -39,6 +39,10 @@ Due dates are on Canvas. Everything you need for these is in this book; see the 
 - Begin **Assignment 3**: Advanced Database Features and Performance Tuning
 - **Weekly Discussion**
 
+## Foundations First: AI and This Module
+
+AI coding assistants write database code fast, and still build SQL with f-strings. Parameterized queries and least privilege are how you check them. Each chapter in this module ends with an **AI check**.
+
 ## Optional Readings
 
 These offer another explanation or more depth. They're not required.

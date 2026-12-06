@@ -36,6 +36,10 @@ Due dates are on Canvas. Everything you need for these is in this book; see the 
 - **Exercise 2** due: Designing ER Diagrams for PostgreSQL
 - **Weekly Discussion**
 
+## Foundations First: AI and This Module
+
+AI draws ER diagrams that look finished. Cardinality and participation are how you check whether a diagram tells the truth about the world. Each chapter in this module ends with an **AI check**.
+
 ## Optional Readings
 
 These offer another explanation or more depth. They're not required.

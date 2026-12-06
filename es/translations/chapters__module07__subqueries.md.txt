@@ -194,3 +194,12 @@ La trampa de `NOT IN` es un ejemplo pequeño de un patrón grande: **los `NULL` 
 
 ### 66 981f12bb
 **Siguiente:** [Agregación](aggregation.md)
+
+### 65 12f9aaee
+**Qué hacen aquí las herramientas de IA.** La IA escribe subconsultas y CTE que parecen correctas y a veces no devuelven nada.
+
+### 66 e3fdea5b
+**Lo que necesitas saber para revisarlas.** Cómo se comporta `NOT IN` cuando la lista contiene un `NULL`, y por qué `NOT EXISTS` es más seguro.
+
+### 67 b486e3c7
+**Pruébalo.** Pídele a una IA "los usuarios que nunca usaron una computadora de la biblioteca". Si usa `NOT IN` sobre `computer_sessions.patron_id`, ejecútala. ¿Cuántas filas devuelve? (No es para trabajos calificados; consulta la política de uso de IA del curso.)

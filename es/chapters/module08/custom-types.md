@@ -213,6 +213,15 @@ Elige un tipo personalizado que **resuelva un problema de tu escenario** y expli
 2. Crea un ENUM para los grupos de edad de los programas (`'all_ages'`, `'children'`, `'teens'`, `'adults'`, `'seniors'`). ¿Sería mejor aquí una tabla de búsqueda? ¿Por qué?
 3. Usa `room_bookings` para reservar tres eventos que no se traslapen y uno que sí. Después escribe una consulta que liste las reservaciones de un día usando el operador `@>` ("contiene").
 
+```{admonition} Comprobación de IA
+:class: tip
+**Qué hacen aquí las herramientas de IA.** La IA elige tipos y categorías por ti: aquí un enum, allá una lista `CHECK`.
+
+**Lo que necesitas saber para revisarlas.** Los tipos personalizados imponen categorías, y cada lista de categorías decide quién cabe. Además, los enums son difíciles de cambiar después.
+
+**Pruébalo.** Pídele a una IA un tipo de columna para el género o los pronombres de un usuario. ¿Qué categorías supuso, y quién no cabe? (El Módulo 13 vuelve sobre esto.) (No es para trabajos calificados; consulta la política de uso de IA del curso.)
+```
+
 ## Lecturas opcionales
 
 - Documentación de PostgreSQL: [Enumerated Types](https://www.postgresql.org/docs/current/datatype-enum.html), [CREATE DOMAIN](https://www.postgresql.org/docs/current/sql-createdomain.html), [Composite Types](https://www.postgresql.org/docs/current/rowtypes.html), [Range Types](https://www.postgresql.org/docs/current/rangetypes.html) (en inglés)

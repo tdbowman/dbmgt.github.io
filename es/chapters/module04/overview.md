@@ -75,6 +75,10 @@ Las fechas de entrega están en Canvas. Todo lo que necesitas para estas tareas 
 - **Ejercicio 3**: Normalización en PostgreSQL
 - **Foro de discusión semanal**
 
+## Primero los fundamentos: la IA y este módulo
+
+La IA normaliza tablas y escribe scripts de carga, pero solo ve las filas que le muestras. Las dependencias funcionales salen del mundo, no de la muestra. Cada capítulo de este módulo termina con una **comprobación de IA**.
+
 ## Lecturas opcionales
 
 Ofrecen otra explicación o más profundidad. No son obligatorias.

@@ -236,3 +236,13 @@ You've installed PostgreSQL and can:
 ---
 
 **Next:** [Setting Up DBeaver](setup-dbeaver.md)
+
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** AI assistants write installation steps in seconds, often for a different operating system, an older PostgreSQL version, or a setup that isn't yours.
+
+**What you need to know to check them.** What each step in this chapter does: the version you installed, where `psql` lives, port 5432, and what the `postgres` password protects.
+
+**Try it.** Ask an AI how to install PostgreSQL on your computer. Compare its steps with this chapter, and note one step it got wrong, skipped, or added. (Not for graded work; see the course's AI Use Policy.)
+```
+

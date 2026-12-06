@@ -38,3 +38,6 @@
 
 ### 18 050fba40
 Comienza con [¿Qué es una base de datos?](what-is-database.md).
+
+### 16 2f7c47c4
+Los asistentes de IA pueden explicar estas ideas y escribir tus pasos de instalación en segundos. Saber qué son una base de datos y un SGBD es lo que te permite juzgar si sus respuestas se ajustan a tu situación. Cada capítulo de este módulo termina con una **comprobación de IA**.

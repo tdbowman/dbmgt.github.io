@@ -239,6 +239,15 @@ Embedding models learn from huge amounts of web text, and they carry that text's
 2. Search the catalog for "bridge" with full-text search and with `ILIKE '%bridge%'`. Compare the results and the `EXPLAIN ANALYZE` timings.
 3. Using a recursive CTE, find the shortest co-authorship path between two authors of your choice.
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** This is where AI and databases meet directly: embeddings, vector search, and retrieval-augmented generation (RAG) are how chatbots answer from an organization's own documents.
+
+**What you need to know to check them.** An AI answer is only as good as the database behind it. If the documents are out of date or missing, the chatbot will be confidently wrong.
+
+**Try it.** Pick one question a library chatbot might get. Which tables, documents, or vectors would it need to answer correctly, and who keeps them accurate? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - PostgreSQL Documentation: [JSON Types](https://www.postgresql.org/docs/current/datatype-json.html), [Full Text Search](https://www.postgresql.org/docs/current/textsearch.html), [WITH Queries (recursive)](https://www.postgresql.org/docs/current/queries-with.html)

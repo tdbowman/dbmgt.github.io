@@ -38,3 +38,6 @@ Las aplicaciones se comunican con las bases de datos desde el código. Este mód
 
 ### 18 4e001e42
 Comienza con [Python y PostgreSQL](python-postgresql.md).
+
+### 16 4e3c1072
+Los asistentes de programación con IA escriben código de bases de datos rápido, y todavía construyen SQL con f-strings. Las consultas parametrizadas y el mínimo privilegio son la forma de revisarlos. Cada capítulo de este módulo termina con una **comprobación de IA**.

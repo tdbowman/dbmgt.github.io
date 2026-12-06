@@ -210,6 +210,15 @@ The child entity can exist independently. The parent's key is just a foreign key
 Choosing entities is choosing what the system can see. A library that models PATRON but not HOUSEHOLD can't offer family cards; one that models only BOOKs can't track the Wi-Fi hotspots and laptops many patrons depend on. Before drawing boxes, ask who will use the system and whose needs the boxes leave out.
 ```
 
+```{admonition} AI check
+:class: tip
+**What AI tools do here.** Give an AI a paragraph about a library and it will list entities and relationships, often missing the ones the paragraph only implies.
+
+**What you need to know to check them.** How to read a description for entities, relationships, and the distinctions that matter, such as a *title* versus the physical *items* on the shelf.
+
+**Try it.** Describe PLPL holds to an AI in a few sentences. Does its model separate TITLE from ITEM? Does a hold point at the right one? (Not for graded work; see the course's AI Use Policy.)
+```
+
 ## Optional Readings
 
 - Rob & Coronel, *Database Systems*, Chapter 4, "Entity Relationship (ER) Modeling" (on Canvas)

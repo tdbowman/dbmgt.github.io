@@ -141,3 +141,12 @@ Otros tipos de bases de datos (de documentos, de grafos, vectoriales) resuelven 
 
 ### 39 addd31af
 **Siguiente:** [Claves y restricciones](keys-constraints.md)
+
+### 34 a9c49edd
+**Qué hacen aquí las herramientas de IA.** Si le pides "una tabla para los préstamos de la biblioteca", una IA la produce enseguida, a menudo repitiendo títulos y nombres de usuarios en cada fila.
+
+### 35 f4998d4e
+**Lo que necesitas saber para revisarlas.** Un dato, un solo lugar. Un diseño que repite datos tarde o temprano se contradice a sí mismo.
+
+### 36 0b164c43
+**Pruébalo.** Pídele a una IA que diseñe una tabla de préstamos. ¿Guarda el título o el nombre del usuario en la tabla de préstamos? ¿Qué falla cuando se corrige un título? (No es para trabajos calificados; consulta la política de uso de IA del curso.)
