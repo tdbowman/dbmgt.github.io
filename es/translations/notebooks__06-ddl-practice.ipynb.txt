@@ -365,3 +365,60 @@ Verificar que se crearon todas las tablas
 
 ### 111 a2fa99eb
 **¡Felicidades!** Completaste el laboratorio de práctica de DDL. ¡Ahora puedes crear y modificar estructuras de bases de datos con confianza!
+
+### 2 c58a9ef7
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tdbowman/dbmgt.github.io/blob/main/notebooks/06-ddl-practice.ipynb)
+
+### 7 62f3b56b
+### Dónde ejecutar este cuaderno
+
+### 8 67836d89
+Este cuaderno funciona en dos lugares. Las celdas de configuración de abajo detectan cuál estás usando.
+
+### 9 d9f89678
+- **En tu propia computadora** (Jupyter, JupyterLab o VS Code), con el servidor PostgreSQL que instalaste en el Módulo 1. Todo lo que crea el cuaderno se guarda en tu propio PostgreSQL, así que puedes abrirlo en **DBeaver** y seguir trabajando ahí. Usa esta opción para los ejercicios y las tareas.
+- **En Google Colab** (haz clic en *Open in Colab* al principio). No hay nada que instalar en tu computadora: la celda de configuración instala un servidor PostgreSQL temporal dentro de tu sesión de Colab. Tarda alrededor de un minuto, DBeaver no puede verlo y desaparece cuando termina la sesión. Ideal para practicar desde cualquier lugar.
+
+### 10 58fa6825
+Paso 1: instala los paquetes de Python que usa este cuaderno (ejecútalo una vez)
+
+### 11 80e6cc90
+Paso 2: conéctate a PostgreSQL y crea la base de datos propia de este cuaderno.
+
+### 12 0dc11f55
+Ejecuta esta celda tal como está. Funciona en Google Colab y en tu propia computadora.
+
+### 13 771099be
+la base de datos de práctica de este cuaderno
+
+### 14 9a879047
+Google Colab: instala un servidor PostgreSQL dentro de esta sesión de Colab (alrededor de un minuto)
+
+### 15 aa578fa0
+Tu propia computadora: escribe la contraseña que elegiste al instalar PostgreSQL
+
+### 16 430188c8
+CREATE DATABASE no puede ejecutarse dentro de una transacción, así que esta conexión usa autocommit.
+
+### 17 f8cf1041
+Si vuelves a ejecutar esta celda, la base de datos de práctica empieza de cero.
+
+### 18 606673b7
+Paso 3: carga la extensión de SQL (jupysql) y apúntala a la base de datos de este cuaderno.
+
+### 19 73e9feec
+Debes ejecutar esta celda antes de cualquier celda %%sql.
+
+### 20 ab2e0dd0
+### Velo en DBeaver (en tu propia computadora)
+
+### 21 26e4722c
+Todo lo que crea este cuaderno vive en la base de datos **`ddl_practice_db`** de tu propio servidor PostgreSQL:
+
+### 22 bdb8f69a
+1. En DBeaver, haz clic derecho en tu conexión de PostgreSQL y elige **Refresh** (o presiona F5).
+2. Expande **Databases → ddl_practice_db → Schemas → public → Tables**. Si la base de datos no aparece, haz clic derecho en la conexión → **Edit Connection** → pestaña **PostgreSQL** → marca **Show all databases**.
+3. Cualquier celda de SQL de este cuaderno también se ejecuta en DBeaver: abre un editor de SQL sobre `ddl_practice_db` y pega la celda sin su línea `%%sql`.
+
+### 23 6b1ede17
+En Google Colab, la base de datos vive dentro de tu sesión de Colab, así que DBeaver no puede verla.

@@ -4,8 +4,7 @@
 
 # Notebooks
 jupyter>=1.0.0
-ipython-sql>=0.5.0
-prettytable<3.10          # ipython-sql 0.5 needs an older prettytable
+jupysql>=0.10            # %sql / %%sql cells (the maintained successor to ipython-sql)
 sqlalchemy>=2.0.0
 psycopg[binary]>=3.1      # psycopg 3 (the successor to psycopg2)
 

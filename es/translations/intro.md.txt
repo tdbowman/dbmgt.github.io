@@ -148,3 +148,13 @@ Los asistentes de IA ya pueden diseñar esquemas, escribir SQL, ajustar consulta
 
 ### 21 8411ce36
 Por eso este libro enseña primero los fundamentos. Tienes que entender la gestión de bases de datos para aprovechar al máximo las herramientas de IA para bases de datos, y para saber cuándo no confiar en ellas. Cada capítulo termina con una **comprobación de IA** (*AI check*): qué hacen las herramientas de IA con el tema del capítulo, qué necesitas saber para revisar su trabajo y un breve ejercicio para probar. Consulta la política de uso de IA del curso para saber qué está permitido en los trabajos calificados.
+
+### 35 bfe70c3f
+Todos los ejemplos de SQL de los capítulos se ejecutan en **DBeaver** (o en `psql`) sobre la base de datos del curso en tu propia computadora.
+
+### 36 e1456b24
+Los cuadernos prácticos funcionan en dos lugares, y sus celdas de configuración detectan cuál estás usando:
+
+### 37 431defd1
+1. **En tu propia computadora** (Jupyter, JupyterLab o VS Code), con el servidor PostgreSQL que instalaste en el Módulo 1. La celda de configuración te pide tu contraseña de PostgreSQL, crea la base de datos de práctica del cuaderno, y todo lo que crea se ve en DBeaver. Usa esta opción para los ejercicios y las tareas.
+2. **En Google Colab**: haz clic en **Open in Colab** al principio de cualquier cuaderno. La celda de configuración instala un servidor PostgreSQL temporal dentro de tu sesión de Colab (alrededor de un minuto). No se instala nada en tu computadora, pero DBeaver no puede ver esa base de datos, y desaparece cuando termina la sesión.

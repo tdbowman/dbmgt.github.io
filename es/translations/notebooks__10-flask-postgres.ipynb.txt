@@ -349,3 +349,36 @@ Eliminar
 
 ### 119 73ab2e1c
 **¡Felicidades!** ¡Aprendiste a construir una aplicación web completa con Flask y PostgreSQL!
+
+### 2 2a46d201
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tdbowman/dbmgt.github.io/blob/main/notebooks/10-flask-postgres.ipynb)
+
+### 8 a279de05
+Instala los paquetes necesarios (ejecútalo una vez)
+
+### 10 c30645ec
+Primero, vamos a crear una base de datos para nuestra aplicación Flask. En tu propia computadora, la celda te pide tu contraseña de PostgreSQL; en Google Colab, primero instala un servidor PostgreSQL temporal (alrededor de un minuto).
+
+### 11 a6266bf3
+Crea la base de datos para la aplicación Flask.
+
+### 12 0dc11f55
+Ejecuta esta celda tal como está. Funciona en Google Colab y en tu propia computadora.
+
+### 13 771099be
+la base de datos de práctica de este cuaderno
+
+### 14 9a879047
+Google Colab: instala un servidor PostgreSQL dentro de esta sesión de Colab (alrededor de un minuto)
+
+### 15 aa578fa0
+Tu propia computadora: escribe la contraseña que elegiste al instalar PostgreSQL
+
+### 16 430188c8
+CREATE DATABASE no puede ejecutarse dentro de una transacción, así que esta conexión usa autocommit.
+
+### 17 f8cf1041
+Si vuelves a ejecutar esta celda, la base de datos de práctica empieza de cero.
+
+### 30 344cb53c
+Configuración de la base de datos (PG_PASSWORD se definió en el Paso 2)

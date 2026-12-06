@@ -41,6 +41,7 @@ REWRITES = [
     (":alt: Database Management by Timothy D. Bowman. INF 251 / IM 751 / LIS 751, Spring 2027",
      ":alt: Gestión de Bases de Datos, de Timothy D. Bowman. INF 251 / IM 751 / LIS 751, primavera de 2027. Edición en español"),
     ("https://tdbowman.github.io/dbmgt.github.io/videos/module", "https://tdbowman.github.io/dbmgt.github.io/videos/es-module"),
+    ("colab.research.google.com/github/tdbowman/dbmgt.github.io/blob/main/", "colab.research.google.com/github/tdbowman/dbmgt.github.io/blob/main/es/"),
 ]
 DIRECTIVES = {"note", "tip", "warning", "danger", "important", "seealso", "admonition", "dropdown",
               "iframe", "attention", "caution", "hint", "error", "grid", "grid-item-card", "card"}

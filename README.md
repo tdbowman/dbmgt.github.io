@@ -12,7 +12,7 @@ The book is the course's required reading: every exercise and assignment can be 
 ├── myst.yml                 # Book settings and table of contents (Jupyter Book 2)
 ├── intro.md                 # Landing page
 ├── chapters/moduleNN/       # One folder per course module (MyST Markdown)
-├── notebooks/               # Hands-on Jupyter notebooks (ipython-sql + psycopg 3)
+├── notebooks/               # Hands-on Jupyter notebooks (jupysql + psycopg 3; run locally or on Google Colab)
 ├── appendices/              # Assignment guide, technical reports, cheat sheet, glossary, resources
 ├── data/
 │   ├── library/             # Prairie Lakes Public Library: the book's running example

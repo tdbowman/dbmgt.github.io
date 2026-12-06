@@ -91,10 +91,12 @@ This interactive textbook combines:
 
 ### Running the Code Examples
 
-You have several options for running the interactive notebooks:
+Every SQL example in the chapters runs in **DBeaver** (or `psql`) against the course database on your own computer.
 
-1. **Google Colab** (Recommended for beginners): Click the rocket icon → "Colab" on any notebook page
-2. **Local Installation**: Install PostgreSQL and Jupyter on your own machine
+The hands-on notebooks run in two places, and their setup cells detect which one you are using:
+
+1. **On your own computer** (Jupyter, JupyterLab, or VS Code), using the PostgreSQL server you installed in Module 1. The setup cell asks for your PostgreSQL password, creates the notebook's own practice database, and everything it creates is visible in DBeaver. Use this for exercises and assignments.
+2. **On Google Colab**: click **Open in Colab** at the top of any notebook. The setup cell installs a temporary PostgreSQL server inside your Colab session (about a minute). Nothing is installed on your computer, but DBeaver can't see that database, and it disappears when the session ends.
 
 ## Required Software
 
